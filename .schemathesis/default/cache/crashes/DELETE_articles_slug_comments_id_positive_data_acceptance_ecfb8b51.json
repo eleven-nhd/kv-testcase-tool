@@ -1,0 +1,365 @@
+{
+  "operation": "DELETE /articles/{slug}/comments/{id}",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}/comments/{id}",
+  "fingerprint": "ecfb8b51",
+  "case_id": "fdcw5D",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0090\": {}, \"\\u0014V\\u00a3\\u00a7\\u00b2\\udadf\\ude15Q\\u0096\": [], \"\\uda5f\\uddd5\\u00f5Z\": 136220, \"\\u00d4\\u00be\\u00fa\": [{}], \"\\u0094\\u00c8\\u00f3A\": {\"\\ud835\\udd4b\\ud835\\udd59\\ud835\\udd56 \\ud835\\udd62\\ud835\\udd66\\ud835\\udd5a\\ud835\\udd54\\ud835\\udd5c \\ud835\\udd53\\ud835\\udd63\\ud835\\udd60\\ud835\\udd68\\ud835\\udd5f \\ud835\\udd57\\ud835\\udd60\\ud835\\udd69 \\ud835\\udd5b\\ud835\\udd66\\ud835\\udd5e\\ud835\\udd61\\ud835\\udd64 \\ud835\\udd60\\ud835\\udd67\\ud835\\udd56\\ud835\\udd63 \\ud835\\udd65\\ud835\\udd59\\ud835\\udd56 \\ud835\\udd5d\\ud835\\udd52\\ud835\\udd6b\\ud835\\udd6a \\ud835\\udd55\\ud835\\udd60\\ud835\\udd58\": null, \"\\u00d9#\\u00bc\": \"\\ud9a5\\udc63\\u00beC\\u00a0\\u00b8\\u0002;\\u0085\\u00ce\", \"\\u00ae#\\u00e9h\\u0002A\\u009f\\u0081\": \"\\u092e\\u0928\\u0940\\u0937 \\u0645\\u0646\\u0634\"}, \"comment\": {\"body\": \"\\u0095\\u0089\\u00d2~\\u007fd!\\u00da\"}, \"body\": \"\\u00b6\\u00b9\\udbfd\\ude06\\ud910\\udff5\\u008a\"}' http://localhost:3199/api/articles/th%2B-62e73854/comments\ncurl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/harness_user/follow\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/th%2B-62e73854/comments/4\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/th%2B-62e73854/comments/4",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles/th%2B-62e73854/comments",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "CbdKAq",
+        "Content-Type": "application/json",
+        "Content-Length": "855"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "273"
+        },
+        "body": "{\n  \"comment\": {\n    \"id\": 4,\n    \"createdAt\": \"2026-11-20T19:23:46.204Z\",\n    \"updatedAt\": \"2026-11-20T19:23:46.204Z\",\n    \"body\": \"\u0095\u0089\u00d2~\u007fd!\u00da\",\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.003660299998955452,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "POST /articles/{slug}/comments",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": true,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "-5416bcd4",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments",
+      "path_parameters": {
+        "slug": "th%2B-62e73854"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u0090": {},
+          "\u0014V\u00a3\u00a7\u00b2\udadf\ude15Q\u0096": [],
+          "\uda5f\uddd5\u00f5Z": 136220,
+          "\u00d4\u00be\u00fa": [
+            {}
+          ],
+          "\u0094\u00c8\u00f3A": {
+            "\ud835\udd4b\ud835\udd59\ud835\udd56 \ud835\udd62\ud835\udd66\ud835\udd5a\ud835\udd54\ud835\udd5c \ud835\udd53\ud835\udd63\ud835\udd60\ud835\udd68\ud835\udd5f \ud835\udd57\ud835\udd60\ud835\udd69 \ud835\udd5b\ud835\udd66\ud835\udd5e\ud835\udd61\ud835\udd64 \ud835\udd60\ud835\udd67\ud835\udd56\ud835\udd63 \ud835\udd65\ud835\udd59\ud835\udd56 \ud835\udd5d\ud835\udd52\ud835\udd6b\ud835\udd6a \ud835\udd55\ud835\udd60\ud835\udd58": null,
+            "\u00d9#\u00bc": "\ud9a5\udc63\u00beC\u00a0\u00b8\u0002;\u0085\u00ce",
+            "\u00ae#\u00e9h\u0002A\u009f\u0081": "\u092e\u0928\u0940\u0937 \u0645\u0646\u0634"
+          },
+          "comment": {
+            "body": "\u0095\u0089\u00d2~\u007fd!\u00da"
+          },
+          "body": "\u00b6\u00b9\udbfd\ude06\ud910\udff5\u008a"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles/{slug}/comments"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/profiles/harness_user/follow",
+      "url_template": "http://localhost:3199/api/profiles/{username}/follow",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "VhsNkj",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "112"
+        },
+        "body": "{\n  \"profile\": {\n    \"username\": \"harness_user\",\n    \"bio\": null,\n    \"image\": null,\n    \"following\": true\n  }\n}"
+      },
+      "link": {
+        "operationId": "POST /articles/{slug}/comments -> [201] PostProfile -> POST /profiles/{username}/follow",
+        "parameters": {
+          "path.username": "$response.body#/comment/author/username"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.00035770000067714136,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/profiles/{username}/follow",
+      "path_parameters": {
+        "username": "harness_user"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "POST /profiles/{username}/follow"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/th%2B-62e73854/comments/4",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "EOzX7X",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 204,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": ""
+      },
+      "link": {
+        "operationId": "POST /articles/{slug}/comments -> [201] DeleteComment -> DELETE /articles/{slug}/comments/{id}",
+        "parameters": {
+          "path.id": "$response.body#/comment/id",
+          "path.slug": "$request.path.slug"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0004650999999284977,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments/{id}",
+      "path_parameters": {
+        "id": 4,
+        "slug": "th%2B-62e73854"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}/comments/{id}"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/th%2B-62e73854/comments/4",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "fdcw5D",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "36"
+        },
+        "body": "{\"errors\":{\"comment\":[\"not found\"]}}"
+      },
+      "link": {
+        "operationId": "POST /articles/{slug}/comments -> [201] DeleteComment -> DELETE /articles/{slug}/comments/{id}",
+        "parameters": {
+          "path.id": "$response.body#/comment/id",
+          "path.slug": "$request.path.slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0003704999999172287,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments/{id}",
+      "path_parameters": {
+        "id": 4,
+        "slug": "th%2B-62e73854"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}/comments/{id}"
+    }
+  ],
+  "aliases": [
+    "cPjdVD"
+  ]
+}

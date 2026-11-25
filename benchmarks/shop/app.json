@@ -1,0 +1,6 @@
+{
+  "name": "shop",
+  "startUrl": "/",
+  "reset": { "method": "POST", "path": "/__reset" },
+  "start": { "script": "benchmarks/shop/src/server.ts", "port": 3199 }
+}

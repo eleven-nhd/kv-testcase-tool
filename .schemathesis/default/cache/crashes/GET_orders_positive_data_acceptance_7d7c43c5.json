@@ -1,0 +1,84 @@
+{
+  "operation": "GET /orders",
+  "method": "GET",
+  "path_template": "/orders",
+  "fingerprint": "7d7c43c5",
+  "case_id": "u8FmOw",
+  "code_sample": "curl -X GET http://localhost:3199/orders",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/orders",
+      "url_template": "http://localhost:3199/orders",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "u8FmOw"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "64",
+          "etag": "W/\"40-5q/54gb/J0SwMpwIobvgoICXIHU\"",
+          "date": "Fri, 20 Nov 2026 18:40:31 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"status must be one of created,paid,shipped,cancelled\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0008551999999326654,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /orders"
+    }
+  ],
+  "aliases": [
+    "yzqTkI"
+  ]
+}

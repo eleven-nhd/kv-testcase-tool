@@ -1,0 +1,17 @@
+{
+  "app": "shop",
+  "note": "Ground truth for the Shop benchmark. Enable with BUGS=S1,S2,... A bug counts as detected when a test passes on the clean app and fails with that bug enabled. S1-S6, S9 need business-rule knowledge (descriptions) or multi-step setup (product -> order -> action); S7, S10, S11 are schema/status level.",
+  "bugs": [
+    { "id": "S1", "layer": "api", "endpoint": "POST /orders", "category": "business-rule", "description": "Order total ignores quantity (total = unit price)" },
+    { "id": "S2", "layer": "api", "endpoint": "POST /orders", "category": "state", "description": "Product stock is not decreased when an order is placed" },
+    { "id": "S3", "layer": "api", "endpoint": "POST /orders/{id}/cancel", "category": "state", "description": "Cancelling an order does not return the quantity to stock" },
+    { "id": "S4", "layer": "api", "endpoint": "POST /orders/{id}/pay", "category": "state-machine", "description": "A cancelled order can still be paid (200 instead of 409)" },
+    { "id": "S5", "layer": "api", "endpoint": "POST /orders/{id}/ship", "category": "state-machine", "description": "An unpaid (created) order can be shipped (200 instead of 409)" },
+    { "id": "S6", "layer": "api", "endpoint": "POST /orders", "category": "business-rule", "description": "Order with quantity above stock is accepted (oversell instead of 409)" },
+    { "id": "S7", "layer": "api", "endpoint": "POST|PUT /products", "category": "validation", "description": "Negative price is accepted" },
+    { "id": "S8", "layer": "api", "endpoint": "GET /products", "category": "filter", "description": "maxPrice filter is inverted (returns price >= maxPrice)" },
+    { "id": "S9", "layer": "api", "endpoint": "DELETE /products/{id}", "category": "referential", "description": "Product with an active order can be deleted (204 instead of 409)" },
+    { "id": "S10", "layer": "api", "endpoint": "POST /orders/{id}/pay", "category": "error-handling", "description": "Unknown order id returns 500 instead of 404" },
+    { "id": "S11", "layer": "api", "endpoint": "POST /orders", "category": "boundary", "description": "quantity = 100 rejected (off-by-one upper bound)" }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "operation": "POST /products",
+  "method": "POST",
+  "path_template": "/products",
+  "fingerprint": "fccc5436",
+  "case_id": "cVuQpn",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"name\": {}, \"price\": 6.235818572772166e+16, \"stock\": \"\\udbd0\\ude90y\"}' http://localhost:3199/products",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "cVuQpn",
+        "Content-Type": "application/json",
+        "Content-Length": "70"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "60",
+          "etag": "W/\"3c-oF8w27Z/WxEMB6rU8jBYXUUusGs\"",
+          "date": "Fri, 20 Nov 2026 18:33:39 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":4,\"name\":{},\"price\":62358185727721660,\"stock\":\"\udbd0\ude90y\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n{} is not of type \"string\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/ProductInput/properties/name:\n\n    {\n        \"type\": \"string\",\n        \"minLength\": 1,\n        \"maxLength\": 80\n    }\n\nValue:\n\n    {}"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0038943999988987343,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "- violates `type` at /properties/stock (was integer, became string)\n- violates `maximum` at /properties/price\n- violates `type` at /properties/name (was string, became object)",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "stock"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/stock",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "stock",
+                "original_value": "integer",
+                "new_value": "string"
+              },
+              {
+                "path": [
+                  "price"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/price",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "maximum"
+                ],
+                "parameter": "price",
+                "original_value": null,
+                "new_value": null
+              },
+              {
+                "path": [
+                  "name"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/name",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "name",
+                "original_value": "string",
+                "new_value": "object"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "name": {},
+          "price": 6.235818572772166e+16,
+          "stock": "\udbd0\ude90y"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    }
+  ],
+  "aliases": [
+    "VHNinB"
+  ]
+}

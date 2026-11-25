@@ -1,0 +1,111 @@
+{
+  "operation": "POST /books",
+  "method": "TRACE",
+  "path_template": "/books",
+  "fingerprint": "857e5f5e",
+  "case_id": "Em2CkE",
+  "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '{\"title\": \"0\", \"author\": \"[Filtered]\", \"year\": 1000}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "TRACE",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "Em2CkE",
+        "Content-Type": "application/json",
+        "Content-Length": "43"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-security-policy": "default-src 'none'",
+          "x-content-type-options": "nosniff",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "146",
+          "date": "Fri, 20 Nov 2026 18:43:12 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot TRACE /books</pre>\n</body>\n</html>\n"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "unsupported_method",
+          "status": "failure",
+          "message": "Wrong response to undeclared method\n\nUnsupported method TRACE returned 404, expected 405 Method Not Allowed\n\nReturn 405 for methods not listed in the OpenAPI spec"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 1.7000002117129043e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: TRACE",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "title": "0",
+          "author": "[Filtered]",
+          "year": 1000
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "zQfDdA",
+    "FEZuWY",
+    "8eI621",
+    "8Oeww0",
+    "x13ppV",
+    "EWRuun",
+    "R1FibT",
+    "cbwDz6",
+    "lR8Ddf",
+    "LVgsdW",
+    "qg4zzs",
+    "YKIHJg",
+    "2GGbye",
+    "a4cKm8",
+    "dNdgKe",
+    "NqYqxF",
+    "1x7jNX",
+    "89ol4X",
+    "1pq3sT",
+    "jWgx27"
+  ]
+}

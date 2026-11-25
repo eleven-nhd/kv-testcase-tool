@@ -1,0 +1,10 @@
+{
+  "name": "bookshelf",
+  "startUrl": "/",
+  "reset": { "method": "POST", "path": "/__reset" },
+  "seed": [
+    { "method": "POST", "path": "/books", "body": { "title": "Dune", "author": "Frank Herbert", "year": 1965 } },
+    { "method": "POST", "path": "/books", "body": { "title": "Emma", "author": "Jane Austen" } }
+  ],
+  "start": { "script": "benchmarks/bookshelf/src/server.ts", "port": 3199 }
+}

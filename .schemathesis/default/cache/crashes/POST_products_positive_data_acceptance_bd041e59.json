@@ -1,0 +1,102 @@
+{
+  "operation": "POST /products",
+  "method": "POST",
+  "path_template": "/products",
+  "fingerprint": "bd041e59",
+  "case_id": "QqmQ2d",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00c1o\": {}, \"stock\": 2766434799287, \"price\": 64747.794442261315, \"name\": \"H\"}' http://localhost:3199/products",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "QqmQ2d",
+        "Content-Type": "application/json",
+        "Content-Length": "81"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "50",
+          "etag": "W/\"32-Yl1sfn1ukb1QfuMIC7NqenqeI6Q\"",
+          "date": "Fri, 20 Nov 2026 18:32:39 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"price must be a number in 0.01..100000\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 1 additional property not defined in the schema (`\u00c1o`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.003403799999432522,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u00c1o": {},
+          "stock": 2766434799287,
+          "price": 64747.794442261315,
+          "name": "H"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    }
+  ],
+  "aliases": [
+    "u9Hzp4",
+    "NsqcOb",
+    "6SyQlV",
+    "vuKnNv",
+    "beyEOi",
+    "UEMliw",
+    "FOPPwx",
+    "V8nyug",
+    "fVKVn8",
+    "DzwiLi",
+    "m3OKM1"
+  ]
+}

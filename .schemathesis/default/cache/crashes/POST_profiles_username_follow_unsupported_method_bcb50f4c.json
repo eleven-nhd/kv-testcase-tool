@@ -1,0 +1,129 @@
+{
+  "operation": "POST /profiles/{username}/follow",
+  "method": "TRACE",
+  "path_template": "/profiles/{username}/follow",
+  "fingerprint": "bcb50f4c",
+  "case_id": "ARdf3X",
+  "code_sample": "curl -X TRACE -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/0/follow",
+  "sequence": [
+    {
+      "method": "TRACE",
+      "url": "http://localhost:3199/api/profiles/0/follow",
+      "url_template": "http://localhost:3199/api/profiles/{username}/follow",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "ARdf3X",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "971"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/profiles/0/follow\",\n  \"statusCode\": 405,\n  \"statusMessage\": \"Method trace is not allowed on this route.\",\n  \"message\": \"Method trace is not allowed on this route.\",\n  \"stack\": [\n    \"Method trace is not allowed on this route.\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at matchHandler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2238:16)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2249:19)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:31)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "unsupported_method",
+          "status": "failure",
+          "message": "Wrong response to undeclared method\n\nTRACE returned 405 without required `Allow` header\n\nAdd `Allow` header listing supported methods (required by RFC 9110)"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 5.999998393235728e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "positive",
+          "HEADER": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: TRACE",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "username"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "username": "0"
+          },
+          "HEADER": {
+            "Authorization": ""
+          }
+        }
+      },
+      "path": "/profiles/{username}/follow",
+      "path_parameters": {
+        "username": "0"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /profiles/{username}/follow"
+    }
+  ],
+  "aliases": [
+    "ptq1SU",
+    "29Euou",
+    "dTRnwq",
+    "XBnOWA",
+    "rzu6J8",
+    "lbMEMN",
+    "M25j5C",
+    "mPgn93",
+    "WeBPkx",
+    "yGyXqn",
+    "JyRP93",
+    "tLgIIz",
+    "N88sJu",
+    "byUDvW",
+    "GL0UVN",
+    "8OCHWr",
+    "TJkni6",
+    "fbrkXy",
+    "oTY0ke",
+    "4Tnpnw"
+  ]
+}

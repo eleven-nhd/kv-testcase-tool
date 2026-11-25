@@ -1,0 +1,111 @@
+{
+  "operation": "GET /orders",
+  "method": "TRACE",
+  "path_template": "/orders",
+  "fingerprint": "005502fb",
+  "case_id": "wK4rWd",
+  "code_sample": "curl -X TRACE 'http://localhost:3199/orders?status=created'",
+  "sequence": [
+    {
+      "method": "TRACE",
+      "url": "http://localhost:3199/orders?status=created",
+      "url_template": "http://localhost:3199/orders",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "wK4rWd",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-security-policy": "default-src 'none'",
+          "x-content-type-options": "nosniff",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "147",
+          "date": "Fri, 20 Nov 2026 18:43:59 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot TRACE /orders</pre>\n</body>\n</html>\n"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "unsupported_method",
+          "status": "failure",
+          "message": "Wrong response to undeclared method\n\nUnsupported method TRACE returned 404, expected 405 Method Not Allowed\n\nReturn 405 for methods not listed in the OpenAPI spec"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 2.5000008463393897e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: TRACE",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "QUERY": {
+            "status": "created"
+          }
+        }
+      },
+      "path": "/orders",
+      "path_parameters": {},
+      "query": {
+        "status": "created"
+      },
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /orders"
+    }
+  ],
+  "aliases": [
+    "4LwZA9",
+    "1uxTvw",
+    "HrEuHk",
+    "uTCD7T",
+    "bQDD0V",
+    "MEeKoD",
+    "VehHPr",
+    "blTjlw",
+    "yxyGRz",
+    "I3jvok",
+    "TYuOgM",
+    "De2ktn",
+    "ZOjxvd",
+    "f0oyWS",
+    "RmsYEB",
+    "aUz1iA",
+    "8MOaKH",
+    "NeWMGR",
+    "mz0U6K",
+    "VoABHV"
+  ]
+}

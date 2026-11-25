@@ -1,0 +1,133 @@
+{
+  "operation": "POST /articles",
+  "method": "POST",
+  "path_template": "/articles",
+  "fingerprint": "a395eb97",
+  "case_id": "nZlyJZ",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud97f\\udf93\\u00ba\\u00db\": {}, \"\\u00a7\\u00bd\": {}, \"\\ud85d\\udf5a\\u00c5\\u00e4\\u00b9\\u00afO\\udbd3\\udc80\\u0015\": [{\"\\u1f89\\u008f\\u00a6\\u00b8\": 3.486581874365045e+63, \"4\\u00d0\\u00d1\\ud908\\uddc4\\u0017c\\ud89c\\ude46\\u0002\\ud85c\\udd04\\u000e\\u00ff\\ud824\\udead\\u008c\": null, \"A\": -9.094021699967257e-231}], \"article\": {\"__proto__\": {}, \"\\u00fb\\u001e\\u00fb\\u00cf\\uda9d\\ude96\\ud819\\uddd3\\u00bb\": [], \"\\u009ed~\\udb9f\\ude8d\\udb4e\\ude9f\\u0018\\udb89\\ude75\\udb58\\udc67ae2\\u0013\\uc6d8\": {\"\": [null]}, \"\\u00b7\\uda13\\udfdf\\ud8a8\\ude0e\\u00b7\\u00dfu\\u00c6n\\ud9f6\\uddc8P\\u0013\\ud9f3\\udfd2\\rN+8\\u007ft\": [{\"\\u0011\\u001f\\ud9e7\\udc40\": \"M@\\u00a27\\u00f7\\u0092\\u00f1*=,\\u00eb\\uda74\\udfec\", \"\\u00a5\\u008d\\udba1\\udc6c\\u00c5u\\u00fd\\u00e8\\\"\\u00a9\\u0090\\ud81f\\udd2c\\u00ca\\u0003T\\udb3f\\udc79\\udb36\\ude6eT\\u0017\\uac67\": null}], \"\\uda29\\udc1a1\\uda1f\\udd02\\u00c9\\u00da\\r\": [{}], \"title\": \"\\u00d3lO\\u00c2\\u00b9t\\u00a6\", \"description\": \"\\u008f\\u00f4\\u00e5\\uda40\\ude84\\u00cd\\u00d7\\udbfa\\udc18\\u0010e\", \"body\": \"\"}, \"description\": \"\\u00c3\", \"body\": \"\\u00c6\\u009e\\ud80e\\uddee84\\u00f9\\udb94\\udee6\\udb27\\udd29\\u00f8\\u00f5\\u00c02\", \"title\": \"AP\"}' http://localhost:3199/api/articles",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "nZlyJZ",
+        "Content-Type": "application/json",
+        "Content-Length": "1103"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:26:28 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "984"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles\",\n  \"statusCode\": 400,\n  \"statusMessage\": \"Bad Request\",\n  \"message\": \"Invalid JSON body\",\n  \"stack\": [\n    \"Invalid JSON body\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at _parseJSON (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:517:11)\",\n    \"at readBody (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:443:14)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2451:57)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 6 additional properties not defined in the schema (`body`, `description`, `title` and 3 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.004075000000739237,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\ud97f\udf93\u00ba\u00db": {},
+          "\u00a7\u00bd": {},
+          "\ud85d\udf5a\u00c5\u00e4\u00b9\u00afO\udbd3\udc80\u0015": [
+            {
+              "\u1f89\u008f\u00a6\u00b8": 3.486581874365045e+63,
+              "4\u00d0\u00d1\ud908\uddc4\u0017c\ud89c\ude46\u0002\ud85c\udd04\u000e\u00ff\ud824\udead\u008c": null,
+              "A": -9.094021699967257e-231
+            }
+          ],
+          "article": {
+            "__proto__": {},
+            "\u00fb\u001e\u00fb\u00cf\uda9d\ude96\ud819\uddd3\u00bb": [],
+            "\u009ed~\udb9f\ude8d\udb4e\ude9f\u0018\udb89\ude75\udb58\udc67ae2\u0013\uc6d8": {
+              "": [
+                null
+              ]
+            },
+            "\u00b7\uda13\udfdf\ud8a8\ude0e\u00b7\u00dfu\u00c6n\ud9f6\uddc8P\u0013\ud9f3\udfd2\rN+8\u007ft": [
+              {
+                "\u0011\u001f\ud9e7\udc40": "M@\u00a27\u00f7\u0092\u00f1*=,\u00eb\uda74\udfec",
+                "\u00a5\u008d\udba1\udc6c\u00c5u\u00fd\u00e8\"\u00a9\u0090\ud81f\udd2c\u00ca\u0003T\udb3f\udc79\udb36\ude6eT\u0017\uac67": null
+              }
+            ],
+            "\uda29\udc1a1\uda1f\udd02\u00c9\u00da\r": [
+              {}
+            ],
+            "title": "\u00d3lO\u00c2\u00b9t\u00a6",
+            "description": "\u008f\u00f4\u00e5\uda40\ude84\u00cd\u00d7\udbfa\udc18\u0010e",
+            "body": ""
+          },
+          "description": "\u00c3",
+          "body": "\u00c6\u009e\ud80e\uddee84\u00f9\udb94\udee6\udb27\udd29\u00f8\u00f5\u00c02",
+          "title": "AP"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    }
+  ],
+  "aliases": [
+    "Nzi53R",
+    "dpoUib",
+    "xhYZ7z"
+  ]
+}

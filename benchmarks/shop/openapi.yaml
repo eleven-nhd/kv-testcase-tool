@@ -1,0 +1,238 @@
+openapi: 3.0.3
+info:
+  title: Shop API
+  version: 1.0.0
+  description: Products and orders. Benchmark target for the test generation tool.
+servers:
+  - url: http://localhost:3100
+paths:
+  /products:
+    get:
+      operationId: listProducts
+      summary: List products (paginated, optional price filter)
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+        - name: maxPrice
+          in: query
+          description: Only products whose price is less than or equal to this value are returned. `total` counts the filtered products.
+          schema: { type: number, minimum: 0 }
+      responses:
+        '200':
+          description: A page of products. `items` holds at most `limit` entries.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Product' } }
+                  total: { type: integer }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    post:
+      operationId: createProduct
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+  /products/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    get:
+      operationId: getProduct
+      summary: Get a product
+      responses:
+        '200':
+          description: The product
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      operationId: updateProduct
+      summary: Replace a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductInput' }
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      operationId: deleteProduct
+      summary: Delete a product
+      description: A product that has at least one order which is not cancelled cannot be deleted.
+      responses:
+        '204': { description: Deleted }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /orders:
+    get:
+      operationId: listOrders
+      summary: List orders, optionally by status
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/OrderStatus' } }
+      responses:
+        '200':
+          description: Orders (all of them, no paging). `total` is the number of returned orders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Order' } }
+                  total: { type: integer }
+        '400': { $ref: '#/components/responses/BadRequest' }
+    post:
+      operationId: createOrder
+      summary: Place an order
+      description: >
+        The product must exist (404 otherwise). If the product has less stock than `quantity` the order is
+        refused with 409 and nothing changes. On success the product stock decreases by `quantity`, the order starts
+        in status `created`, and `total` equals the product price multiplied by `quantity`, rounded to 2 decimals.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /orders/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    get:
+      operationId: getOrder
+      summary: Get an order
+      responses:
+        '200':
+          description: The order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /orders/{id}/pay:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    post:
+      operationId: payOrder
+      summary: Pay an order
+      description: Only an order in status `created` can be paid; the status becomes `paid`. Any other status gives 409.
+      responses:
+        '200':
+          description: Paid
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /orders/{id}/ship:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    post:
+      operationId: shipOrder
+      summary: Ship an order
+      description: Only an order in status `paid` can be shipped; the status becomes `shipped`. Any other status gives 409.
+      responses:
+        '200':
+          description: Shipped
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /orders/{id}/cancel:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    post:
+      operationId: cancelOrder
+      summary: Cancel an order
+      description: >
+        An order in status `created` or `paid` can be cancelled; the status becomes `cancelled` and the ordered
+        quantity is added back to the product stock. Any other status gives 409.
+      responses:
+        '200':
+          description: Cancelled
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+components:
+  responses:
+    BadRequest:
+      description: Validation error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: The request conflicts with the current state
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+    OrderStatus:
+      type: string
+      enum: [created, paid, shipped, cancelled]
+    ProductInput:
+      type: object
+      required: [name, price, stock]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        price: { type: number, minimum: 0.01, maximum: 100000 }
+        stock: { type: integer, minimum: 0 }
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/ProductInput'
+        - type: object
+          required: [id]
+          properties:
+            id: { type: integer }
+    OrderInput:
+      type: object
+      required: [productId, quantity]
+      properties:
+        productId: { type: integer, minimum: 1 }
+        quantity: { type: integer, minimum: 1, maximum: 100 }
+    Order:
+      type: object
+      required: [id, productId, quantity, status, total, createdAt]
+      properties:
+        id: { type: integer }
+        productId: { type: integer }
+        quantity: { type: integer }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        total: { type: number }
+        createdAt: { type: string, format: date-time }

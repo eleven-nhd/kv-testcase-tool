@@ -1,0 +1,106 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "c7302d39",
+  "case_id": "spIWZ3",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"author\": \"[Filtered]\", \"title\": \"\"}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "spIWZ3",
+        "Content-Type": "application/json",
+        "Content-Length": "28"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "72",
+          "etag": "W/\"48-oZVm+HAt+yQMi4juKnPbIiVL14E\"",
+          "date": "Fri, 20 Nov 2026 18:23:01 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":80,\"title\":\"\",\"author\":\"0\",\"createdAt\":\"2026-11-20T18:23:01.957Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"\" is shorter than 1 character\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/title:\n\n    {\n        \"minLength\": 1,\n        \"type\": \"string\",\n        \"maxLength\": 100\n    }\n\nValue:\n\n    \"\""
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0008830999995552702,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "violates `minLength` at /properties/title (was \"0\", became \"\")",
+            "location": "/properties/title",
+            "parameter": "title",
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "title"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/title",
+                "channel": "value",
+                "operator": "value_violator",
+                "keywords": [
+                  "minLength"
+                ],
+                "parameter": "title",
+                "original_value": "0",
+                "new_value": ""
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "author": "[Filtered]",
+          "title": ""
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "f2tRzw"
+  ]
+}

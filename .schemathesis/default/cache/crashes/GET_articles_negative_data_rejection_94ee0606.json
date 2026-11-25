@@ -1,0 +1,142 @@
+{
+  "operation": "GET /articles",
+  "method": "GET",
+  "path_template": "/articles",
+  "fingerprint": "94ee0606",
+  "case_id": "S5aYta",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' 'http://localhost:3199/api/articles?limit=false&limit=%3BS%2A%C2%93&limit=%00W%F3%B1%A6%85&limit=true&limit=-3.488971047071697e%2B16&limit=false'",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles?limit=false&limit=%3BS%2A%C2%93&limit=%00W%F3%B1%A6%85&limit=true&limit=-3.488971047071697e%2B16&limit=false",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "S5aYta"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "42"
+        },
+        "body": "{\n  \"articles\": [],\n  \"articlesCount\": 0\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "negative_data_rejection",
+          "status": "failure",
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `limit` in query - violates `type` at /properties/limit (was integer, became array)"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.004483199998503551,
+          "mode": "negative"
+        },
+        "components": {
+          "QUERY": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "violates `type` at /properties/limit (was integer, became array)",
+            "location": "/properties/limit",
+            "parameter": "limit",
+            "parameter_location": "QUERY",
+            "mutations": [
+              {
+                "path": [
+                  "limit"
+                ],
+                "parameter_location": "query",
+                "schema_pointer": "/properties/limit",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "limit",
+                "original_value": "integer",
+                "new_value": "array"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {
+        "limit": [
+          "false",
+          {
+            ";S*\u0093": [
+              []
+            ],
+            "\u0000W\udb86\udd85": [
+              {
+                "\u00aa!": "true",
+                "{^\u000f\u00a1\udac6\udf02\u00a5(": "null"
+              }
+            ]
+          },
+          "true",
+          -3.488971047071697e+16,
+          "false"
+        ]
+      },
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles"
+    }
+  ],
+  "aliases": [
+    "dvkI9b",
+    "8q7oZD",
+    "cDQLyZ",
+    "gd07H5",
+    "eGEt37",
+    "0YBfZ6",
+    "tl28Re",
+    "yDpyw5",
+    "pKZ5Vd",
+    "Y0mD7Z",
+    "0HGlZy",
+    "aamOBn",
+    "nenxnS",
+    "tXzX81",
+    "XLKZYW",
+    "dlU6hg",
+    "M5bpRn",
+    "9re6aB",
+    "DZLeT2",
+    "2iQwng"
+  ]
+}

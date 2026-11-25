@@ -1,0 +1,136 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "bc119a67",
+  "case_id": "weEdEI",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"5\\u000e\\ud829\\udcba\\u00ee\\u00b9\": [true, true], \"\\u0006\": [-1.6801845712686128e+16, 1946397, -6734472278376019.0], \"&\\u00e8\\u0090\": {\"\": \"\\u001f\\u0089\\u00be\\u00e5\\\\\\u00cbC\", \"\\ud9c2\\uded5\\u00fd\\ud865\\udc86\\ud8bf\\uddab2\": -4.128667219619197e+16, \"lorem \\u0644\\u0627 \\u0628\\u0633\\u0645 \\u0627\\u0644\\u0644\\u0647 ipsum \\u4f60\\u597d1234\\u4f60\\u597d\": null}, \"author\": \"[Filtered]\", \"title\": \"\\u00be\", \"year\": 1174}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "weEdEI",
+        "Content-Type": "application/json",
+        "Content-Length": "419"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "49",
+          "etag": "W/\"31-w60wVp6xTZjwvSBDHoMuZ7HcRbI\"",
+          "date": "Fri, 20 Nov 2026 18:24:12 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"year must be an integer in 1000..2100\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 3 additional properties not defined in the schema (`\u0006`, `&\u00e8\u0090`, `5\u000e\ud829\udcba\u00ee\u00b9`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0024040000007516937,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "author"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "author",
+            "value": "\u00e4\u00ec\u008e",
+            "source_operation": "POST /books"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "5\u000e\ud829\udcba\u00ee\u00b9": [
+            true,
+            true
+          ],
+          "\u0006": [
+            -1.6801845712686128e+16,
+            1946397,
+            -6734472278376019.0
+          ],
+          "&\u00e8\u0090": {
+            "": "\u001f\u0089\u00be\u00e5\\\u00cbC",
+            "\ud9c2\uded5\u00fd\ud865\udc86\ud8bf\uddab2": -4.128667219619197e+16,
+            "lorem \u0644\u0627 \u0628\u0633\u0645 \u0627\u0644\u0644\u0647 ipsum \u4f60\u597d1234\u4f60\u597d": null
+          },
+          "author": "[Filtered]",
+          "title": "\u00be",
+          "year": 1174
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "WvJLaK",
+    "avTb4e",
+    "RWzkNJ",
+    "y2lDuQ",
+    "Et8GRb",
+    "0dbdfh",
+    "CNh9Jh",
+    "qaL4AH",
+    "wXE7IW",
+    "k6yqf9",
+    "0jKUSd",
+    "ti7ZvT",
+    "wAHnzU",
+    "w5FmWs",
+    "mPAF5w",
+    "gYfO63",
+    "8wK0ZT",
+    "q1FRqf",
+    "N3mLTm",
+    "U42EWT"
+  ]
+}

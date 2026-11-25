@@ -1,0 +1,143 @@
+{
+  "operation": "POST /articles/{slug}/comments",
+  "method": "POST",
+  "path_template": "/articles/{slug}/comments",
+  "fingerprint": "b542424c",
+  "case_id": "stCiXU",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\\x00' http://localhost:3199/api/articles/%3F%F2%B4%AE%91/comments",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles/%3F%F2%B4%AE%91/comments",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "stCiXU",
+        "Content-Type": "application/json",
+        "Content-Length": "1"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:34:54 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "1009"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/%3F%F2%B4%AE%91/comments\",\n  \"statusCode\": 400,\n  \"statusMessage\": \"Bad Request\",\n  \"message\": \"Invalid JSON body\",\n  \"stack\": [\n    \"Invalid JSON body\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at _parseJSON (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:517:11)\",\n    \"at readBody (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:443:14)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2451:57)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 400\nDocumented: 201, 401, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.003250300000217976,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Invalid syntax: random bytes",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "syntax_fuzzing",
+                "keywords": [],
+                "parameter": null,
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "GET /articles/{slug}",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments",
+      "path_parameters": {
+        "slug": "%3F%F2%B4%AE%91"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "base64",
+        "value": "AA=="
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles/{slug}/comments"
+    }
+  ],
+  "aliases": [
+    "Nfd63Y",
+    "34htAS",
+    "dHYJcE",
+    "9OiVai",
+    "vYYyEx",
+    "GgQrdV",
+    "jduSQl",
+    "qnELQi",
+    "MG8P9h",
+    "3Ng0BF",
+    "LsY9rN",
+    "USwRKS",
+    "0af9Xa",
+    "MPY3z3",
+    "ZCclPe",
+    "NOX8C9",
+    "q4ozE9",
+    "ALDP1f",
+    "h2RGWk",
+    "tMndS3"
+  ]
+}

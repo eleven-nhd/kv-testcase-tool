@@ -1,0 +1,90 @@
+{
+  "operation": "POST /profiles/{username}/follow",
+  "method": "POST",
+  "path_template": "/profiles/{username}/follow",
+  "fingerprint": "05a6dad6",
+  "case_id": "TPleVW",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/P%26/follow",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/profiles/P%26/follow",
+      "url_template": "http://localhost:3199/api/profiles/{username}/follow",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "TPleVW",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:32:24 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "36"
+        },
+        "body": "{\"errors\":{\"profile\":[\"not found\"]}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0009729000012157485,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/profiles/{username}/follow",
+      "path_parameters": {
+        "username": "P%26"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /profiles/{username}/follow"
+    }
+  ],
+  "aliases": []
+}

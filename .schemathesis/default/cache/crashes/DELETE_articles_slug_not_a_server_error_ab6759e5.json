@@ -1,0 +1,110 @@
+{
+  "operation": "DELETE /articles/{slug}",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}",
+  "fingerprint": "ab6759e5",
+  "case_id": "IhF95b",
+  "code_sample": "curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/0",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/0",
+      "url_template": "http://localhost:3199/api/articles/{slug}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "IhF95b",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:28:41 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "734"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/0\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Cannot read properties of null (reading 'author')\",\n  \"stack\": [\n    \"Cannot read properties of null (reading 'author')\",\n    \"at D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\routes\\\\api\\\\articles\\\\[slug]\\\\index.delete.ts:25:24)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "not_a_server_error",
+          "status": "failure",
+          "message": "Server error"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00010470000052009709,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "HEADER": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "slug"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "slug": "0"
+          },
+          "HEADER": {
+            "Authorization": ""
+          }
+        }
+      },
+      "path": "/articles/{slug}",
+      "path_parameters": {
+        "slug": "0"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}"
+    }
+  ],
+  "aliases": [
+    "1saSGn"
+  ]
+}

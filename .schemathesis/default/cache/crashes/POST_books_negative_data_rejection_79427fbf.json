@@ -1,0 +1,93 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "79427fbf",
+  "case_id": "MHWT9Z",
+  "code_sample": "curl -X POST http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "MHWT9Z",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "47",
+          "etag": "W/\"2f-IhIHNkuBc0hj5Xasb3L9ZoPHK3s\"",
+          "date": "Fri, 20 Nov 2026 18:24:20 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":1,\"createdAt\":\"2026-11-20T18:24:20.526Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "negative_data_rejection",
+          "status": "failure",
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: Missing request body"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 4.499999704421498e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing request body",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "fC5xcg",
+    "911svA",
+    "f2tRzw",
+    "1FrsON",
+    "edrlyR",
+    "RSZSEB",
+    "zftosw",
+    "spIWZ3",
+    "mnRyAc"
+  ]
+}

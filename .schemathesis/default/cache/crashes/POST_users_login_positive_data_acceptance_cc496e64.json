@@ -1,0 +1,129 @@
+{
+  "operation": "POST /users/login",
+  "method": "POST",
+  "path_template": "/users/login",
+  "fingerprint": "cc496e64",
+  "case_id": "MMKaKk",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"user\": {\"email\": \"harness_user@example.com\", \"password\": \"[Filtered]\"}}' http://localhost:3199/api/users/login",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/users/login",
+      "url_template": "http://localhost:3199/api/users/login",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "MMKaKk",
+        "Content-Type": "application/json",
+        "Content-Length": "63"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "42"
+        },
+        "body": "{\"errors\":{\"password\":[\"can't be blank\"]}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.002669199999218108,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "user",
+              "email"
+            ],
+            "type_token": "string",
+            "format_token": "email",
+            "pattern_hash": null,
+            "normalized_name": "email",
+            "value": "harness_user@example.com",
+            "source_operation": "GET /user"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/users/login",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "user": {
+            "email": "harness_user@example.com",
+            "password": "[Filtered]"
+          }
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /users/login"
+    }
+  ],
+  "aliases": [
+    "l1JQiN",
+    "vnvnMi",
+    "z7LsG7",
+    "YTj2S8",
+    "A6KjPF",
+    "MYga7y",
+    "8ZTdJC",
+    "KuuUI5",
+    "DSgdXR",
+    "QvSMLw",
+    "Xdywui",
+    "BgkCBS",
+    "RTSkDx",
+    "87PgX9",
+    "tnJQ2I",
+    "ePJFdz",
+    "zgKFSP",
+    "Rv2wMY",
+    "rVJzMa",
+    "UlXpey"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "188e400f",
+  "case_id": "Dxx50P",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d $'\\x00' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "Dxx50P",
+        "Content-Type": "application/json",
+        "Content-Length": "1"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-security-policy": "default-src 'none'",
+          "x-content-type-options": "nosniff",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "1090",
+          "date": "Fri, 20 Nov 2026 18:43:12 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>SyntaxError: Unexpected token &#39;\u0000&#39;, &quot;\u0000&quot; is not valid JSON<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at createStrictSyntaxError (D:\\project\\kv-testcase-tool\\node_modules\\body-parser\\lib\\types\\json.js:169:10)<br> &nbsp; &nbsp;at parse (D:\\project\\kv-testcase-tool\\node_modules\\body-parser\\lib\\types\\json.js:90:15)<br> &nbsp; &nbsp;at D:\\project\\kv-testcase-tool\\node_modules\\body-parser\\lib\\read.js:146:18<br> &nbsp; &nbsp;at AsyncResource.runInAsyncScope (node:async_hooks:214:14)<br> &nbsp; &nbsp;at invokeCallback (D:\\project\\kv-testcase-tool\\node_modules\\raw-body\\index.js:238:16)<br> &nbsp; &nbsp;at done (D:\\project\\kv-testcase-tool\\node_modules\\raw-body\\index.js:227:7)<br> &nbsp; &nbsp;at IncomingMessage.onEnd (D:\\project\\kv-testcase-tool\\node_modules\\raw-body\\index.js:287:7)<br> &nbsp; &nbsp;at IncomingMessage.emit (node:events:508:28)<br> &nbsp; &nbsp;at endReadableNT (node:internal/streams/readable:1701:12)</pre>\n</body>\n</html>\n"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "content_type_conformance",
+          "status": "failure",
+          "message": "Undocumented Content-Type\n\nReceived: text/html; charset=utf-8\nDocumented: application/json"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.011454900000899215,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Invalid syntax: random bytes",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "syntax_fuzzing",
+                "keywords": [],
+                "parameter": null,
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "base64",
+        "value": "AA=="
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "XcksY9",
+    "fP9BxX",
+    "n5RJBO",
+    "HrAwwD",
+    "F66woC",
+    "JbOyp7",
+    "PjVvox",
+    "pNOY7d",
+    "O7SwIr",
+    "Vuws32",
+    "YWsfXo",
+    "KLqKzb",
+    "5n8Zyn",
+    "2x1Xsp",
+    "f6k0BM",
+    "c5M4uv",
+    "pB8109",
+    "e9SHxv",
+    "aA9B0e",
+    "Sw4cy3"
+  ]
+}

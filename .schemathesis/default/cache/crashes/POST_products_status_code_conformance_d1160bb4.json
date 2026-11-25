@@ -1,0 +1,88 @@
+{
+  "operation": "POST /products",
+  "method": "POST",
+  "path_template": "/products",
+  "fingerprint": "d1160bb4",
+  "case_id": "IOYd8O",
+  "code_sample": "curl -X POST http://localhost:3199/products",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "IOYd8O",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-security-policy": "default-src 'none'",
+          "x-content-type-options": "nosniff",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "1330",
+          "date": "Fri, 20 Nov 2026 18:31:27 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>TypeError: Cannot read properties of undefined (reading &#39;length&#39;)<br> &nbsp; &nbsp;at validateProduct (D:\\project\\kv-testcase-tool\\benchmarks\\shop\\.mutants\\server.L43-4.ts:43:46)<br> &nbsp; &nbsp;at &lt;anonymous&gt; (D:\\project\\kv-testcase-tool\\benchmarks\\shop\\.mutants\\server.L43-4.ts:51:17)<br> &nbsp; &nbsp;at Layer.handle [as handle_request] (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\layer.js:95:5)<br> &nbsp; &nbsp;at next (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\route.js:149:13)<br> &nbsp; &nbsp;at Route.dispatch (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\route.js:119:3)<br> &nbsp; &nbsp;at Layer.handle [as handle_request] (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\layer.js:95:5)<br> &nbsp; &nbsp;at D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:284:15<br> &nbsp; &nbsp;at router.process_params (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:346:12)<br> &nbsp; &nbsp;at next (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:280:10)<br> &nbsp; &nbsp;at jsonParser (D:\\project\\kv-testcase-tool\\node_modules\\body-parser\\lib\\types\\json.js:126:7)</pre>\n</body>\n</html>\n"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 500\nDocumented: 201, 400"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 6.8999997893115506e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing request body",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    }
+  ],
+  "aliases": [
+    "llX0uv",
+    "6mPGTX",
+    "eelS0f"
+  ]
+}

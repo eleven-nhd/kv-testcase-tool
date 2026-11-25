@@ -1,0 +1,24 @@
+{
+  "name": "realworld",
+  "startUrl": "/",
+  "apiBase": "/api",
+  "auth": {
+    "register": { "method": "POST", "path": "/users", "body": { "user": { "username": "harness_user", "email": "harness_user@example.com", "password": "harness-password-1" } } },
+    "tokenPath": "user.token",
+    "header": "Authorization",
+    "prefix": "Token "
+  },
+  "start": {
+    "port": 3199,
+    "cwd": "external/realworld-nitro",
+    "command": ["node", "node_modules/nitropack/dist/cli/index.mjs", "dev", "--port", "{port}"],
+    "env": { "JWT_SECRET": "test-secret-not-for-production", "DATABASE_URL": "file:{root}/external/rw-run.db" },
+    "health": "/api/tags",
+    "freshDb": { "from": "external/rw-template.db", "to": "external/rw-run.db" }
+  },
+  "mutate": {
+    "dir": "external/realworld-nitro",
+    "paths": ["server/routes/api"],
+    "restore": ["git", "-C", "external/realworld-nitro", "checkout", "--", "server"]
+  }
+}

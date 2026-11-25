@@ -1,0 +1,102 @@
+{
+  "operation": "POST /articles/{slug}/favorite",
+  "method": "POST",
+  "path_template": "/articles/{slug}/favorite",
+  "fingerprint": "074f73f7",
+  "case_id": "TcP3CY",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/-702ea303/favorite",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles/-702ea303/favorite",
+      "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "TcP3CY",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:27:41 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "36"
+        },
+        "body": "{\"errors\":{\"article\":[\"not found\"]}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 400\nDocumented: 200, 401, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0008903999987524003,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "-702ea303",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/favorite",
+      "path_parameters": {
+        "slug": "-702ea303"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles/{slug}/favorite"
+    }
+  ],
+  "aliases": []
+}

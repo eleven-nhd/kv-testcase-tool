@@ -1,0 +1,116 @@
+{
+  "operation": "PUT /books/{id}",
+  "method": "PUT",
+  "path_template": "/books/{id}",
+  "fingerprint": "dc163da3",
+  "case_id": "TPRHPf",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"title\": \"0\", \"author\": \"[Filtered]\", \"year\": 1000}' http://localhost:3199/books/0",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/books/0",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "TPRHPf",
+        "Content-Type": "application/json",
+        "Content-Length": "43"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-security-policy": "default-src 'none'",
+          "x-content-type-options": "nosniff",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "1251",
+          "date": "Fri, 20 Nov 2026 18:27:09 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>TypeError: Cannot convert undefined or null to object<br> &nbsp; &nbsp;at Object.assign (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at &lt;anonymous&gt; (D:\\project\\kv-testcase-tool\\benchmarks\\bookshelf\\.mutants\\server.L95-1.ts:101:12)<br> &nbsp; &nbsp;at Layer.handle [as handle_request] (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\layer.js:95:5)<br> &nbsp; &nbsp;at next (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\route.js:149:13)<br> &nbsp; &nbsp;at Route.dispatch (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\route.js:119:3)<br> &nbsp; &nbsp;at Layer.handle [as handle_request] (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\layer.js:95:5)<br> &nbsp; &nbsp;at D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:284:15<br> &nbsp; &nbsp;at param (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:365:14)<br> &nbsp; &nbsp;at param (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:376:14)<br> &nbsp; &nbsp;at router.process_params (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:421:3)</pre>\n</body>\n</html>\n"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "not_a_server_error",
+          "status": "failure",
+          "message": "Server error"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 2.190000122936908e-05,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "negative",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Value smaller than minimum",
+            "location": "/minimum",
+            "parameter": "id",
+            "parameter_location": "PATH",
+            "scenario": "value_below_minimum"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "id"
+          ],
+          [
+            "body",
+            "title"
+          ],
+          [
+            "body",
+            "author"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "id": 0
+          }
+        }
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "title": "0",
+          "author": "[Filtered]",
+          "year": 1000
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PUT /books/{id}"
+    }
+  ],
+  "aliases": [
+    "QvGOFQ",
+    "qvUibP",
+    "gv9ewa",
+    "fTGiyN",
+    "uETZYW"
+  ]
+}

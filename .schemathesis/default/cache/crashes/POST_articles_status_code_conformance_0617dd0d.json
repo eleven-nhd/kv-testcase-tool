@@ -1,0 +1,101 @@
+{
+  "operation": "POST /articles",
+  "method": "POST",
+  "path_template": "/articles",
+  "fingerprint": "0617dd0d",
+  "case_id": "GEh3IF",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0089\\u008a\": {}, \"title\": \"\\u00a4\\u00b6#\\u009f\\u00c4\", \"article\": {\"\\u00b8\\u00f9P\\u00ae\\u00991O\": {}, \"description\": \"\\ud8f5\\udf1cTp\\u0097\\u00d8\\u00d5\\u0005\", \"body\": \"\\u0012C\\udb68\\udeb5\\u0092\\u00da)\\u00b6\", \"title\": \"\\b\\udacd\\uddab\\udb3e\\udd7e\"}, \"description\": \"f\\u00c43X\\u00ce\\u00d6\", \"body\": \"\\udb35\\udc03\\ud98c\\udfde\\u000b\\udb61\\udd6e,\\u00c9J#\\uba48+\"}' http://localhost:3199/api/articles",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "GEh3IF",
+        "Content-Type": "application/json",
+        "Content-Length": "362"
+      },
+      "response": {
+        "status_code": 202,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:22:29 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "427"
+        },
+        "body": "{\n  \"article\": {\n    \"slug\": \"-76ce41b7\",\n    \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n    \"description\": \"\ud8f5\udf1cTp\u0097\u00d8\u00d5\\u0005\",\n    \"body\": \"\\u0012C\udb68\udeb5\u0092\u00da)\u00b6\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:22:29.109Z\",\n    \"updatedAt\": \"2026-11-20T19:22:29.109Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 202\nDocumented: 201, 401, 409, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0018289999989065109,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u0089\u008a": {},
+          "title": "\u00a4\u00b6#\u009f\u00c4",
+          "article": {
+            "\u00b8\u00f9P\u00ae\u00991O": {},
+            "description": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
+            "body": "\u0012C\udb68\udeb5\u0092\u00da)\u00b6",
+            "title": "\b\udacd\uddab\udb3e\udd7e"
+          },
+          "description": "f\u00c43X\u00ce\u00d6",
+          "body": "\udb35\udc03\ud98c\udfde\u000b\udb61\udd6e,\u00c9J#\uba48+"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,162 @@
+{
+  "operation": "DELETE /articles/{slug}",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}",
+  "fingerprint": "393cee55",
+  "case_id": "AMbpdI",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/a-4c7b15b9",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "rLjgze"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:29:38 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "567"
+        },
+        "body": "{\n  \"articles\": [\n    {\n      \"slug\": \"a-4c7b15b9\",\n      \"title\": \"\u00e1\",\n      \"description\": \"5\u00c1\",\n      \"tagList\": [\n        \"\",\n        \"?\",\n        \"Q\udaaf\ude0c\u00b1\",\n        \"id\u00c1\u00a1\",\n        \"\u00b2\u00daz\u00fb\",\n        \"\u00cd\u00fb\ud8e5\udf25\u0080\",\n        \"\udb62\uddbe\u00c4E\udb5f\udd16K\"\n      ],\n      \"createdAt\": \"2026-11-20T19:29:38.719Z\",\n      \"updatedAt\": \"2026-11-20T19:29:38.719Z\",\n      \"favorited\": false,\n      \"favoritesCount\": 0,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    }\n  ],\n  \"articlesCount\": 1\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.00048040000001492444,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/a-4c7b15b9",
+      "url_template": "http://localhost:3199/api/articles/{slug}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "AMbpdI",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 203,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "date": "Fri, 20 Nov 2026 19:29:38 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked"
+        },
+        "body": ""
+      },
+      "link": {
+        "operationId": "GET /articles -> [200] DeleteArticle -> DELETE /articles/{slug}",
+        "parameters": {
+          "path.slug": "$response.body#/articles/*/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 203\nDocumented: 204, 401, 403, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00040810000064084306,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}",
+      "path_parameters": {
+        "slug": "a-4c7b15b9"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}"
+    }
+  ],
+  "aliases": []
+}

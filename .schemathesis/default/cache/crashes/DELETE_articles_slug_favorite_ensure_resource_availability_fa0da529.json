@@ -1,0 +1,253 @@
+{
+  "operation": "DELETE /articles/{slug}/favorite",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}/favorite",
+  "fingerprint": "fa0da529",
+  "case_id": "MDWTtN",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud421\\u008b\\u009d?\\u00b3\\u00b4\\n\\ud825\\udc1eR\": [], \"\\u00ccT_\\ud989\\udf2d\\u009c\\udb8b\\udf27\": {\",\\u00fb\": -1.0821013873241956e+16, \"\": {\"?\\u00d9\\udba7\\udc80\\u0098\\u00fd\": -1.950827194622454e-278}}, \"\\u0013\\ud93f\\udcc2\": {\"\\u00ba\\u00d8\\u00b3!\\u0089\\u00b2\\u00c6\\u00f1\\u00cdzY\\u00f7:O^`<\\u00ed@\\uda85\\udce4j\\u00a4\\u0089Y`\\ud945\\udeee\\u009e\": [-0.014197401274572545]}, \"title\": \"\\u00e3\", \"body\": \"None\", \"article\": {\"\\u00f3\\udb96\\udc6a\\u00afK\\ud942\\udfde\\u008b\": {}, \"\\u169b\\u1684\\u1693\\u1690\\u168b\\u1692\\u1684\\u1680\\u1691\\u1684\\u1682\\u1691\\u168f\\u1685\\u169c\": {\"-Infinity\": -8078770603290327.0, \"\\udb58\\ude66\\ud9aa\\udc03\\u00d2\\u0098\": [null, false, -1.6907199345339602e+250], \"\\u0018\\uda97\\udeae\\u0004W\": [false]}, \"I\\u0000\": {\"\\u00c6\": {\"\": null, \"U\\u0092\\udadf\\udd6a9\\u0007F\\u00d4\": 1.43796298533964e-92}, \".\": {}, \"\\u000e\\u00ea\\u00b0}\\ud86e\\udf61\\u00f2\\u0019\": [-20715488, \"7\", \"\\u00ce\\u009a\\u00b1\\u00a9\\ud8cd\\udc2dKLk\\uda45\\ude31\\u00ce\\u00fa\\u008f\\u001b=y\"]}, \"title\": \"w3\\u00e6\\u00c2\\ud933\\udf92F\\u00bb\", \"tagList\": [\"j\\udbb3\\ude14\\udb65\\udcbe\\t\\u00ebzE\\u0089\\ud876\\uddca\\u0018\\u00c7\\uda10\\udf02\\u001eR\", \"\\u00fd\\ud832\\ude3f\\u00b5\\u00fd\\u00dbG\\u00f5\\ud9b6\\udd6f\\u009d\\u00c6\\udab6\\udeec\\u00e3\\u001e\\ud89c\\uddf8\", \"\\u00e3\\u001a\"], \"body\": \"w\", \"description\": \"True\"}, \"description\": \"True\"}' http://localhost:3199/api/articles\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/w3aeAF-6ab50871/favorite",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "VD2Xqj",
+        "Content-Type": "application/json",
+        "Content-Length": "1293"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:27:27 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "526"
+        },
+        "body": "{\n  \"article\": {\n    \"slug\": \"w3aeAF-6ab50871\",\n    \"title\": \"w3\u00e6\u00c2\ud933\udf92F\u00bb\",\n    \"description\": \"True\",\n    \"body\": \"w\",\n    \"tagList\": [\n      \"j\udbb3\ude14\udb65\udcbe\\t\u00ebzE\u0089\ud876\uddca\\u0018\u00c7\uda10\udf02\\u001eR\",\n      \"\u00fd\ud832\ude3f\u00b5\u00fd\u00dbG\u00f5\ud9b6\udd6f\u009d\u00c6\udab6\udeec\u00e3\\u001e\ud89c\uddf8\",\n      \"\u00e3\\u001a\"\n    ],\n    \"createdAt\": \"2026-11-20T19:27:27.016Z\",\n    \"updatedAt\": \"2026-11-20T19:27:27.016Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.006384000000252854,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "True",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "True",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "None",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\ud421\u008b\u009d?\u00b3\u00b4\n\ud825\udc1eR": [],
+          "\u00ccT_\ud989\udf2d\u009c\udb8b\udf27": {
+            ",\u00fb": -1.0821013873241956e+16,
+            "": {
+              "?\u00d9\udba7\udc80\u0098\u00fd": -1.950827194622454e-278
+            }
+          },
+          "\u0013\ud93f\udcc2": {
+            "\u00ba\u00d8\u00b3!\u0089\u00b2\u00c6\u00f1\u00cdzY\u00f7:O^`<\u00ed@\uda85\udce4j\u00a4\u0089Y`\ud945\udeee\u009e": [
+              -0.014197401274572545
+            ]
+          },
+          "title": "\u00e3",
+          "body": "None",
+          "article": {
+            "\u00f3\udb96\udc6a\u00afK\ud942\udfde\u008b": {},
+            "\u169b\u1684\u1693\u1690\u168b\u1692\u1684\u1680\u1691\u1684\u1682\u1691\u168f\u1685\u169c": {
+              "-Infinity": -8078770603290327.0,
+              "\udb58\ude66\ud9aa\udc03\u00d2\u0098": [
+                null,
+                false,
+                -1.6907199345339602e+250
+              ],
+              "\u0018\uda97\udeae\u0004W": [
+                false
+              ]
+            },
+            "I\u0000": {
+              "\u00c6": {
+                "": null,
+                "U\u0092\udadf\udd6a9\u0007F\u00d4": 1.43796298533964e-92
+              },
+              ".": {},
+              "\u000e\u00ea\u00b0}\ud86e\udf61\u00f2\u0019": [
+                -20715488,
+                "7",
+                "\u00ce\u009a\u00b1\u00a9\ud8cd\udc2dKLk\uda45\ude31\u00ce\u00fa\u008f\u001b=y"
+              ]
+            },
+            "title": "w3\u00e6\u00c2\ud933\udf92F\u00bb",
+            "tagList": [
+              "j\udbb3\ude14\udb65\udcbe\t\u00ebzE\u0089\ud876\uddca\u0018\u00c7\uda10\udf02\u001eR",
+              "\u00fd\ud832\ude3f\u00b5\u00fd\u00dbG\u00f5\ud9b6\udd6f\u009d\u00c6\udab6\udeec\u00e3\u001e\ud89c\uddf8",
+              "\u00e3\u001a"
+            ],
+            "body": "w",
+            "description": "True"
+          },
+          "description": "True"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/w3aeAF-6ab50871/favorite",
+      "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "MDWTtN",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:27:27 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "36"
+        },
+        "body": "{\"errors\":{\"article\":[\"not found\"]}}"
+      },
+      "link": {
+        "operationId": "POST /articles -> [201] DeleteArticle_1 -> DELETE /articles/{slug}/favorite",
+        "parameters": {
+          "path.slug": "$response.body#/article/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "ensure_resource_availability",
+          "status": "failure",
+          "message": "Created resource not found\n\nThe API returned `404 Not Found` for a resource that was just created.\n\nCreated with      : `POST /articles`\nNot available with: `DELETE /articles/{slug}/favorite`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00040780000017548446,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/favorite",
+      "path_parameters": {
+        "slug": "w3aeAF-6ab50871"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}/favorite"
+    }
+  ],
+  "aliases": [
+    "CMLk1c"
+  ]
+}

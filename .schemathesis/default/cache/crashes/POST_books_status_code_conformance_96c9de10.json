@@ -1,0 +1,88 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "96c9de10",
+  "case_id": "JPbJLH",
+  "code_sample": "curl -X POST http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "JPbJLH",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-security-policy": "default-src 'none'",
+          "x-content-type-options": "nosniff",
+          "content-type": "text/html; charset=utf-8",
+          "content-length": "1333",
+          "date": "Fri, 20 Nov 2026 18:22:38 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>TypeError: Cannot read properties of undefined (reading &#39;length&#39;)<br> &nbsp; &nbsp;at validate (D:\\project\\kv-testcase-tool\\benchmarks\\bookshelf\\.mutants\\server.L58-4.ts:58:46)<br> &nbsp; &nbsp;at &lt;anonymous&gt; (D:\\project\\kv-testcase-tool\\benchmarks\\bookshelf\\.mutants\\server.L58-4.ts:70:17)<br> &nbsp; &nbsp;at Layer.handle [as handle_request] (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\layer.js:95:5)<br> &nbsp; &nbsp;at next (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\route.js:149:13)<br> &nbsp; &nbsp;at Route.dispatch (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\route.js:119:3)<br> &nbsp; &nbsp;at Layer.handle [as handle_request] (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\layer.js:95:5)<br> &nbsp; &nbsp;at D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:284:15<br> &nbsp; &nbsp;at router.process_params (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:346:12)<br> &nbsp; &nbsp;at next (D:\\project\\kv-testcase-tool\\node_modules\\express\\lib\\router\\index.js:280:10)<br> &nbsp; &nbsp;at jsonParser (D:\\project\\kv-testcase-tool\\node_modules\\body-parser\\lib\\types\\json.js:126:7)</pre>\n</body>\n</html>\n"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 500\nDocumented: 201, 400"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 4.999999873689376e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing request body",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "DpW5Dn",
+    "jFBshL",
+    "6LxlJg"
+  ]
+}

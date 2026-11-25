@@ -1,0 +1,104 @@
+{
+  "operation": "GET /orders",
+  "method": "GET",
+  "path_template": "/orders",
+  "fingerprint": "b7169046",
+  "case_id": "uPrMXM",
+  "code_sample": "curl -X GET 'http://localhost:3199/orders?status=z%F2%84%B7%B4%C2%80'",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/orders?status=z%F2%84%B7%B4%C2%80",
+      "url_template": "http://localhost:3199/orders",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "uPrMXM"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "22",
+          "etag": "W/\"16-IfdoExwkJFY0ev5dtvGKgtFEuV8\"",
+          "date": "Fri, 20 Nov 2026 18:40:37 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"items\":[],\"total\":0}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "negative_data_rejection",
+          "status": "failure",
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `status` in query - violates `enum` at /properties/status"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.002122899999449146,
+          "mode": "negative"
+        },
+        "components": {
+          "QUERY": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "violates `enum` at /properties/status",
+            "location": "/properties/status",
+            "parameter": "status",
+            "parameter_location": "QUERY",
+            "mutations": [
+              {
+                "path": [
+                  "status"
+                ],
+                "parameter_location": "query",
+                "schema_pointer": "/properties/status",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "enum"
+                ],
+                "parameter": "status",
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders",
+      "path_parameters": {},
+      "query": {
+        "status": "z\ud9d3\uddf4\u0080"
+      },
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /orders"
+    }
+  ],
+  "aliases": [
+    "sY0OyC",
+    "Du4DL2",
+    "C19gES"
+  ]
+}

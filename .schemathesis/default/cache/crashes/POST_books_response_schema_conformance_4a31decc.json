@@ -1,0 +1,123 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "4a31decc",
+  "case_id": "ChdLZj",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"1/0\": [], \"year\": -5974127963, \"title\": null, \"author\": \"[Filtered]\"}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "ChdLZj",
+        "Content-Type": "application/json",
+        "Content-Length": "74"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "97",
+          "etag": "W/\"61-dSkQDZni5jRCqLLkwXQOzmtD4lc\"",
+          "date": "Fri, 20 Nov 2026 18:24:23 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":63,\"title\":null,\"author\":\"\ud92f\udc07K\",\"year\":-5974127963,\"createdAt\":\"2026-11-20T18:24:23.222Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\nnull is not of type \"string\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/title:\n\n    {\n        \"type\": \"string\",\n        \"minLength\": 1,\n        \"maxLength\": 100\n    }\n\nValue:\n\n    null"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0026699000009102747,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "- violates `type` at /properties/title (was string, became null)\n- violates `minimum` at /properties/year",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "title"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/title",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "title",
+                "original_value": "string",
+                "new_value": "null"
+              },
+              {
+                "path": [
+                  "year"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/year",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "minimum"
+                ],
+                "parameter": "year",
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "1/0": [],
+          "year": -5974127963,
+          "title": null,
+          "author": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "6vX9FW"
+  ]
+}

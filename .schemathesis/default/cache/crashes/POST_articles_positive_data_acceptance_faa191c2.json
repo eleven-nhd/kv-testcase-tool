@@ -1,0 +1,139 @@
+{
+  "operation": "POST /articles",
+  "method": "POST",
+  "path_template": "/articles",
+  "fingerprint": "faa191c2",
+  "case_id": "Q7yG8R",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud9ef\\udc7c\\udadc\\ude47\\uda91\\udef5P\\u009e\\u00e9\\u0091\\u008d\\u00b9\\u00ae\\u001c\\u00dc\\u009e\\u009b\\u00ce9\\u00ff\\ud821\\udd5cg\\fz\\u00dc\": [[-2.88184642356066e+16], []], \"\\u009d\\udab3\\udde4\": false, \"H%\": [{}, null], \"\": {\"\\u00ad\": 4.386028826431089e+16, \"\\u0002\\u00dd\\u00a4\\ud876\\udf37\\u00f8if\\u00a8\": {\"\\u00e7\\u008b\\ud9d5\\udc43\\u00f7N\\u00e5\\u00d5`\\udb1a\\udf35\\udb0b\\udcc1RM\\udb6b\\udf03\\u0098\": \"\\u0097\\u00d5\\u0098\\u00f1\\u001b\", \"\\uda44\\udc11p\\u00fd\\u00f6I\": 2.2085098921206828e+16, \"\\u000f\\ud90e\\udd2d/\\u00de\\u0081\\u00e855_\\u0003\\u00ee\\u00d1\\u0085f\\u00f4\\u0011iK\\ud8b7\\udfbd\\u00de\\u00fceC\\u00a0\": -0.5}}, \"article\": {\"body\": \"\", \"description\": \"\", \"title\": \"\"}, \"description\": \"0\", \"title\": \"0\", \"body\": \"0\"}' http://localhost:3199/api/articles",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Q7yG8R",
+        "Content-Type": "application/json",
+        "Content-Length": "708"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "98"
+        },
+        "body": "{\"errors\":{\"title\":[\"can't be blank\"],\"description\":[\"can't be blank\"],\"body\":[\"can't be blank\"]}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 7 additional properties not defined in the schema (``, `H%`, `body` and 4 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.1698934999985795,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\ud9ef\udc7c\udadc\ude47\uda91\udef5P\u009e\u00e9\u0091\u008d\u00b9\u00ae\u001c\u00dc\u009e\u009b\u00ce9\u00ff\ud821\udd5cg\fz\u00dc": [
+            [
+              -2.88184642356066e+16
+            ],
+            []
+          ],
+          "\u009d\udab3\udde4": false,
+          "H%": [
+            {},
+            null
+          ],
+          "": {
+            "\u00ad": 4.386028826431089e+16,
+            "\u0002\u00dd\u00a4\ud876\udf37\u00f8if\u00a8": {
+              "\u00e7\u008b\ud9d5\udc43\u00f7N\u00e5\u00d5`\udb1a\udf35\udb0b\udcc1RM\udb6b\udf03\u0098": "\u0097\u00d5\u0098\u00f1\u001b",
+              "\uda44\udc11p\u00fd\u00f6I": 2.2085098921206828e+16,
+              "\u000f\ud90e\udd2d/\u00de\u0081\u00e855_\u0003\u00ee\u00d1\u0085f\u00f4\u0011iK\ud8b7\udfbd\u00de\u00fceC\u00a0": -0.5
+            }
+          },
+          "article": {
+            "body": "",
+            "description": "",
+            "title": ""
+          },
+          "description": "0",
+          "title": "0",
+          "body": "0"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    }
+  ],
+  "aliases": [
+    "55DoVJ",
+    "gy3pu0",
+    "Vs3S30",
+    "1hRgWu",
+    "kF7DLZ",
+    "VIw5N4",
+    "TCZDS7",
+    "dJ66mT",
+    "20DYLq",
+    "oDRkE1",
+    "AVumLZ",
+    "E2eQNo",
+    "VhpjnM",
+    "ia2eYy",
+    "aVvaRt",
+    "QUMyK6",
+    "cU6fl5",
+    "chLda6",
+    "KgB2Mt",
+    "RFPtkk"
+  ]
+}

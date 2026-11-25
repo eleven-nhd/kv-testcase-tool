@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bookshelf</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; }
+    label { display: block; margin: .5rem 0 .2rem; }
+    [role=alert] { color: #b00020; min-height: 1.2em; }
+    li { display: flex; justify-content: space-between; padding: .3rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Bookshelf</h1>
+  <form id="add-form" novalidate>
+    <label for="title">Title</label><input id="title" name="title" />
+    <label for="author">Author</label><input id="author" name="author" />
+    <label for="year">Year</label><input id="year" name="year" inputmode="numeric" />
+    <p><button type="submit">Add book</button></p>
+  </form>
+  <p role="alert" id="error"></p>
+  <h2>Books (<span id="count">0</span>)</h2>
+  <ul id="list"></ul>
+  <script>
+    /*__BUGS__*/
+    const BUGS = new Set(window.__BUGS__ || []);
+    const $ = (id) => document.getElementById(id);
+
+    async function refresh() {
+      const { items, total } = await (await fetch('/books?limit=100')).json();
+      $('count').textContent = total;
+      $('list').innerHTML = '';
+      for (const b of items) {
+        const li = document.createElement('li');
+        li.dataset.testid = 'book-item';
+        li.setAttribute('data-testid', 'book-item');
+        const label = document.createElement('span');
+        label.textContent = `${b.title} — ${b.author}` + (b.year ? ` (${b.year})` : '');
+        const del = document.createElement('button');
+        del.textContent = 'Delete';
+        del.setAttribute('aria-label', `Delete ${b.title}`);
+        del.onclick = async () => {
+          // B7 (UI): deletes the first book instead of the clicked one
+          const id = BUGS.has('B7') ? items[0].id : b.id;
+          await fetch(`/books/${id}`, { method: 'DELETE' });
+          await refresh();
+        };
+        li.append(label, del);
+        $('list').append(li);
+      }
+    }
+
+    $('add-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('error').textContent = '';
+      const body = { title: $('title').value, author: $('author').value };
+      if ($('year').value) body.year = Number($('year').value);
+      const res = await fetch('/books', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+      });
+      if (!res.ok) { $('error').textContent = (await res.json()).error; return; }
+      e.target.reset();
+      if (!BUGS.has('B6')) await refresh(); // B6 (UI): list not refreshed after adding
+    });
+
+    refresh();
+  </script>
+</body>
+</html>

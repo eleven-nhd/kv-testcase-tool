@@ -1,0 +1,41 @@
+{
+  "name": "kv-testcase-tool",
+  "version": "1.0.0",
+  "description": "Generate API/UI tests from OpenAPI or user scenarios; measure executability and bugs found",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit",
+    "bench:start": "tsx benchmarks/bookshelf/src/server.ts",
+    "test:smoke": "playwright test tests/smoke",
+    "gen:api": "tsx src/cli.ts gen-api",
+    "eval": "tsx src/cli.ts eval",
+    "eval:det": "tsx src/cli.ts gen-api --spec benchmarks/bookshelf/openapi.yaml --out generated/bookshelf-det && tsx src/cli.ts eval --app bookshelf --tests generated/bookshelf-det --label det",
+    "models": "tsx src/cli.ts models",
+    "eval:llm": "tsx src/cli.ts gen-api --spec benchmarks/bookshelf/openapi.yaml --out generated/bookshelf-llm --mode llm && tsx src/cli.ts eval --app bookshelf --tests generated/bookshelf-llm --label llm",
+    "eval:hybrid": "tsx src/cli.ts gen-api --spec benchmarks/bookshelf/openapi.yaml --out generated/bookshelf-hybrid --mode hybrid --repair 2 && tsx src/cli.ts eval --app bookshelf --tests generated/bookshelf-hybrid --label hybrid-repair2",
+    "eval:ui": "tsx src/cli.ts gen-ui --app bookshelf --scenarios benchmarks/bookshelf/scenarios --out generated/bookshelf-ui --repair 2 && tsx src/cli.ts eval --app bookshelf --tests generated/bookshelf-ui --layer ui --label ui-snapshot-repair2",
+    "eval:ui:nosnap": "tsx src/cli.ts gen-ui --app bookshelf --scenarios benchmarks/bookshelf/scenarios --out generated/bookshelf-ui-nosnap --no-snapshot --repair 2 && tsx src/cli.ts eval --app bookshelf --tests generated/bookshelf-ui-nosnap --layer ui --label ui-nosnapshot-repair2",
+    "report": "tsx src/cli.ts report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
+    "@cucumber/gherkin": "^43.0.0",
+    "@cucumber/messages": "^35.0.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "express": "^4.22.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

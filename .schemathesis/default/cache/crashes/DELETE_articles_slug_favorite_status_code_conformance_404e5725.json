@@ -1,0 +1,128 @@
+{
+  "operation": "DELETE /articles/{slug}/favorite",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}/favorite",
+  "fingerprint": "404e5725",
+  "case_id": "zL88Q7",
+  "code_sample": "curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%3F%F2%B4%AE%91/favorite",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/%3F%F2%B4%AE%91/favorite",
+      "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "zL88Q7",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:34:54 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "990"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/%3F%F2%B4%AE%91/favorite\",\n  \"statusCode\": 405,\n  \"statusMessage\": \"Method delete is not allowed on this route.\",\n  \"message\": \"Method delete is not allowed on this route.\",\n  \"stack\": [\n    \"Method delete is not allowed on this route.\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at matchHandler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2238:16)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2249:19)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:31)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 405\nDocumented: 200, 401, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0010927000002993736,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "GET /articles/{slug}",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/favorite",
+      "path_parameters": {
+        "slug": "%3F%F2%B4%AE%91"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}/favorite"
+    }
+  ],
+  "aliases": [
+    "y1sU9L",
+    "TLWWW5",
+    "3BzKBF",
+    "Ovt8nu",
+    "Nqpdrl",
+    "y1PSAA",
+    "XALGDA",
+    "R89DbP",
+    "AUxplB",
+    "yerYL3",
+    "8MN1j0",
+    "QFvMCa",
+    "9tP6IB",
+    "Y69KZ9",
+    "51PArZ",
+    "pjX068",
+    "aAvRWS",
+    "ReVVzn",
+    "dw13b0",
+    "MKY05q"
+  ]
+}

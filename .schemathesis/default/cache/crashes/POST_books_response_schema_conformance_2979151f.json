@@ -1,0 +1,119 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "2979151f",
+  "case_id": "IpWKaV",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00c7\\udb25\\udcf2\\u00f8WE\\u00f3\\u00a0\": [{}, {\"\": 3.90436781789825e+247, \"\\u00e2\": 5244226, \"\\u00e5\\u00a2\": null}, {\"\\uda6c\\ude7a\\u00c1\\uda47\\ude58\\u00b9p\\u00e6\\u0010\\udac0\\udfc0\\udac4\\udfc6\\u001e6G\": \"\\ud965\\udcbd$2q\"}], \"\\u00b6\\r\\u00df\\u0015\\u00c9\\u00d3\\ud9cb\\udec4\\u008d?!\\u0019\\u00fb\\udbe7\\ude5e\": 530, \"title\": \"\\udbf5\\udeba\\u00d8\\u00ff\\\"\\udaae\\udeccc\\u0005\\u00b6@\\u009b\\ud881\\udfb62\\udaf4\\ude8c!\\ud844\\udf0c\\u0095s\\u00b3&N\\u008b\", \"author\": \"[Filtered]\", \"year\": 2101}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "IpWKaV",
+        "Content-Type": "application/json",
+        "Content-Length": "486"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "139",
+          "etag": "W/\"8b-m4Z1m0iyxZ7ZstJYvuiMBcH0+OM\"",
+          "date": "Fri, 20 Nov 2026 18:24:22 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":46,\"title\":\"\udbf5\udeba\u00d8\u00ff\\\"\udaae\udeccc\\u0005\u00b6@\u009b\ud881\udfb62\udaf4\ude8c!\ud844\udf0c\u0095s\u00b3&N\u008b\",\"author\":\"D\u0088\udb44\udd48\",\"year\":2101,\"createdAt\":\"2026-11-20T18:24:22.911Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n2101 is greater than the maximum of 2100\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/year:\n\n    {\n        \"maximum\": 2100,\n        \"type\": \"integer\",\n        \"minimum\": 1000\n    }\n\nValue:\n\n    2101"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.002269799999339739,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "violates `maximum` at /properties/year (was 1171, became 2101)",
+            "location": "/properties/year",
+            "parameter": "year",
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "year"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/year",
+                "channel": "value",
+                "operator": "value_violator",
+                "keywords": [
+                  "maximum"
+                ],
+                "parameter": "year",
+                "original_value": 1171,
+                "new_value": 2101
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u00c7\udb25\udcf2\u00f8WE\u00f3\u00a0": [
+            {},
+            {
+              "": 3.90436781789825e+247,
+              "\u00e2": 5244226,
+              "\u00e5\u00a2": null
+            },
+            {
+              "\uda6c\ude7a\u00c1\uda47\ude58\u00b9p\u00e6\u0010\udac0\udfc0\udac4\udfc6\u001e6G": "\ud965\udcbd$2q"
+            }
+          ],
+          "\u00b6\r\u00df\u0015\u00c9\u00d3\ud9cb\udec4\u008d?!\u0019\u00fb\udbe7\ude5e": 530,
+          "title": "\udbf5\udeba\u00d8\u00ff\"\udaae\udeccc\u0005\u00b6@\u009b\ud881\udfb62\udaf4\ude8c!\ud844\udf0c\u0095s\u00b3&N\u008b",
+          "author": "[Filtered]",
+          "year": 2101
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "xOhStf"
+  ]
+}

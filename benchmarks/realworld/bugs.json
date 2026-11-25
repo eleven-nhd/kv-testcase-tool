@@ -1,0 +1,5 @@
+{
+  "app": "realworld",
+  "note": "Third-party app (RealWorld, Nitro + Prisma + Zod backend). It has no seeded bugs: the clean build is defined as correct (it passes the RealWorld API test suite), and defects are measured by automatic mutation of server/routes/api only.",
+  "bugs": []
+}

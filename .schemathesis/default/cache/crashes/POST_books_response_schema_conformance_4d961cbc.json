@@ -1,0 +1,157 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "4d961cbc",
+  "case_id": "K5kglO",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00c4J\": {}, \"\\u0012\\u00c3\\u00c7\\u00ae\": {}, \"\\ud978\\udfdc*\\u00fc\\u0088\": [[\"\\u00a3\\u0093[\\u0084\\u00ff\\uda6a\\ude51\\u001aT\", null]], \"m\\udbb0\\udda3\\ud8e0\\udf4f\\u00ab\": [null, 1207, \"None\"], \"\\udb9c\\udc27#\\u000f\\u00f2\\u00a9\\u0002\\u00d3\": {\"\\u0096\\udab8\\udf03\\u00ca\\udba5\\ude97\\u00f6\\u0002\\u0014$<\\u00b8\\r\\u00cbk\\u00bd\": [\"\\u0002\\u00ec,\\u00f9\"]}, \"title\": null, \"author\": [\"[Filtered]\"], \"year\": \"\\u00f9 \"}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "K5kglO",
+        "Content-Type": "application/json",
+        "Content-Length": "551"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "177",
+          "etag": "W/\"b1-brMyo9+KiyPGmm3Lp0RS1iBLW98\"",
+          "date": "Fri, 20 Nov 2026 18:24:24 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":102,\"title\":null,\"author\":[{\"\u009c\ud957\udcb2\u00c5\u00a5\udb4e\udcce*\u00fe\\u0013\u007f\":[11444754,\"\u008c\u00a4\u00fd)\u00a9 \u00e7\u00abG\",true]},[],[],912780248335597300000],\"year\":\"\u00f9 \",\"createdAt\":\"2026-11-20T18:24:24.390Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"\u00f9 \" is not of type \"integer\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/year:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 1000,\n        \"maximum\": 2100\n    }\n\nValue:\n\n    \"\\u00f9 \""
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.016702899998563225,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "- violates `type` at /properties/author (was string, became array)\n- violates `type` at /properties/year (was integer, became string)\n- violates `type` at /properties/title (was string, became null)",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "author"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/author",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "author",
+                "original_value": "string",
+                "new_value": "array"
+              },
+              {
+                "path": [
+                  "year"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/year",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "year",
+                "original_value": "integer",
+                "new_value": "string"
+              },
+              {
+                "path": [
+                  "title"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/title",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "title",
+                "original_value": "string",
+                "new_value": "null"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u00c4J": {},
+          "\u0012\u00c3\u00c7\u00ae": {},
+          "\ud978\udfdc*\u00fc\u0088": [
+            [
+              "\u00a3\u0093[\u0084\u00ff\uda6a\ude51\u001aT",
+              null
+            ]
+          ],
+          "m\udbb0\udda3\ud8e0\udf4f\u00ab": [
+            null,
+            1207,
+            "None"
+          ],
+          "\udb9c\udc27#\u000f\u00f2\u00a9\u0002\u00d3": {
+            "\u0096\udab8\udf03\u00ca\udba5\ude97\u00f6\u0002\u0014$<\u00b8\r\u00cbk\u00bd": [
+              "\u0002\u00ec,\u00f9"
+            ]
+          },
+          "title": null,
+          "author": [
+            "[Filtered]"
+          ],
+          "year": "\u00f9 "
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "aik7iU"
+  ]
+}

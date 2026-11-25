@@ -1,0 +1,107 @@
+{
+  "operation": "GET /articles/{slug}",
+  "method": "GET",
+  "path_template": "/articles/{slug}",
+  "fingerprint": "a0e5ee75",
+  "case_id": "vZUSuW",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/0",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles/0",
+      "url_template": "http://localhost:3199/api/articles/{slug}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "vZUSuW"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:30:05 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "888"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/0\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Cannot read properties of null (reading 'slug')\",\n  \"stack\": [\n    \"Cannot read properties of null (reading 'slug')\",\n    \"at articleMapper (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\utils\\\\article.mapper.ts:4:16)\",\n    \"at definePrivateEventHandler.requireAuth (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\routes\\\\api\\\\articles\\\\[slug]\\\\index.get.ts:39:21)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 500\nDocumented: 200, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 7.580000055895653e-05,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "slug"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "slug": "0"
+          }
+        }
+      },
+      "path": "/articles/{slug}",
+      "path_parameters": {
+        "slug": "0"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles/{slug}"
+    }
+  ],
+  "aliases": [
+    "cL6y97",
+    "L4q2F0",
+    "z3Wde1"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "operation": "DELETE /articles/{slug}",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}",
+  "fingerprint": "da8e1b83",
+  "case_id": "yjMhdn",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u00ed\\ud820\\uddb6\\u00d9\\ud90c\\ude16\": {\"\\u00e4\\uda53\\udc9c\\ud9db\\udd24\\udac5\\udc6b\": null}, \"body\": \"none\", \"description\": \"\\u00c2\\u008e\\u00e4\\u0002\\u00fcQ\", \"article\": {\"\\u0015<\": true, \"\\u00de\\udba3\\ude27\\u008a\\u0080\\u009cj\\u00bc\\u009d\\uda85\\uddd9\\ud90e\\ude4dT\": null, \"i\": [{\"\": -4.0044615269624024e+16, \"\\u007f\\ud907\\udd0f\\u00c5\\u400dj]a\\u0086\\u00a6\\u0096\\ud854\\udf9d\\u00cd\": 70106}, [], [null]], \"\\u0090\": [], \"description\": \"Fw\", \"tagList\": [\"\\uda08\\ude71lw\\u00a4\", \"0{b\\u00ec\\u0085\\ud963\\udfcb\\u0018Q\\u0096\\ud9df\\udd9e\", \"\\u00c3\\u00c0\\u00c0a\\ud98f\\udee7\\u00efu\\u7ff1\", \"y\\u00d5.!\\u007f\"], \"body\": \"3n)\", \"title\": \"\\u00dd\\u00a8\\ud9c8\\udc18\\u00c3\"}, \"title\": \"\\ud889\\udc79\\u00b1?\\u00e1\\u0097\"}' http://localhost:3199/api/articles\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/YA-0a52951a",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "M6ypGN",
+        "Content-Type": "application/json",
+        "Content-Length": "701"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:29:26 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "497"
+        },
+        "body": "{\n  \"article\": {\n    \"slug\": \"YA-0a52951a\",\n    \"title\": \"\u00dd\u00a8\ud9c8\udc18\u00c3\",\n    \"description\": \"Fw\",\n    \"body\": \"3n)\",\n    \"tagList\": [\n      \"\uda08\ude71lw\u00a4\",\n      \"0{b\u00ec\u0085\ud963\udfcb\\u0018Q\u0096\ud9df\udd9e\",\n      \"\u00c3\u00c0\u00c0a\ud98f\udee7\u00efu\u7ff1\",\n      \"y\u00d5.!\u007f\"\n    ],\n    \"createdAt\": \"2026-11-20T19:29:26.176Z\",\n    \"updatedAt\": \"2026-11-20T19:29:26.176Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0033677999999781605,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u00ed\ud820\uddb6\u00d9\ud90c\ude16": {
+            "\u00e4\uda53\udc9c\ud9db\udd24\udac5\udc6b": null
+          },
+          "body": "none",
+          "description": "\u00c2\u008e\u00e4\u0002\u00fcQ",
+          "article": {
+            "\u0015<": true,
+            "\u00de\udba3\ude27\u008a\u0080\u009cj\u00bc\u009d\uda85\uddd9\ud90e\ude4dT": null,
+            "i": [
+              {
+                "": -4.0044615269624024e+16,
+                "\u007f\ud907\udd0f\u00c5\u400dj]a\u0086\u00a6\u0096\ud854\udf9d\u00cd": 70106
+              },
+              [],
+              [
+                null
+              ]
+            ],
+            "\u0090": [],
+            "description": "Fw",
+            "tagList": [
+              "\uda08\ude71lw\u00a4",
+              "0{b\u00ec\u0085\ud963\udfcb\u0018Q\u0096\ud9df\udd9e",
+              "\u00c3\u00c0\u00c0a\ud98f\udee7\u00efu\u7ff1",
+              "y\u00d5.!\u007f"
+            ],
+            "body": "3n)",
+            "title": "\u00dd\u00a8\ud9c8\udc18\u00c3"
+          },
+          "title": "\ud889\udc79\u00b1?\u00e1\u0097"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/YA-0a52951a",
+      "url_template": "http://localhost:3199/api/articles/{slug}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "yjMhdn",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 205,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "date": "Fri, 20 Nov 2026 19:29:26 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked"
+        },
+        "body": ""
+      },
+      "link": {
+        "operationId": "POST /articles -> [201] DeleteArticle -> DELETE /articles/{slug}",
+        "parameters": {
+          "path.slug": "$response.body#/article/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 205\nDocumented: 204, 401, 403, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00041339999916090164,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}",
+      "path_parameters": {
+        "slug": "YA-0a52951a"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}"
+    }
+  ],
+  "aliases": []
+}

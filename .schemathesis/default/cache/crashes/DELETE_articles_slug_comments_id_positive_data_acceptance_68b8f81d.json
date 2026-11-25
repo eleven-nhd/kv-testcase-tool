@@ -1,0 +1,129 @@
+{
+  "operation": "DELETE /articles/{slug}/comments/{id}",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}/comments/{id}",
+  "fingerprint": "68b8f81d",
+  "case_id": "NpNMXo",
+  "code_sample": "curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%3F%F2%B4%AE%91/comments/1",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/%3F%F2%B4%AE%91/comments/1",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "NpNMXo",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:34:54 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "992"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/%3F%F2%B4%AE%91/comments/1\",\n  \"statusCode\": 405,\n  \"statusMessage\": \"Method delete is not allowed on this route.\",\n  \"message\": \"Method delete is not allowed on this route.\",\n  \"stack\": [\n    \"Method delete is not allowed on this route.\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at matchHandler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2238:16)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2249:19)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:31)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0020546000014292076,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "GET /articles/{slug}",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments/{id}",
+      "path_parameters": {
+        "id": 1,
+        "slug": "%3F%F2%B4%AE%91"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}/comments/{id}"
+    }
+  ],
+  "aliases": [
+    "ntK539",
+    "E4jwOw",
+    "EAyBq0",
+    "L3iKKt",
+    "7R2eLP",
+    "YOeWRR",
+    "LGhhIR",
+    "AZ99tR",
+    "DbyUcg",
+    "vu0AWR",
+    "z3UOjl",
+    "ny1fYy",
+    "5OZPb6",
+    "HvpkyU",
+    "thVcbI",
+    "2ENCny",
+    "323l6w",
+    "xjJ48E",
+    "XbKbAP",
+    "mj0AtW"
+  ]
+}

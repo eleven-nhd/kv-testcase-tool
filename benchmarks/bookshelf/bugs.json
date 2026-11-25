@@ -1,0 +1,13 @@
+{
+  "app": "bookshelf",
+  "note": "Ground truth for the 'bugs detected' metric. Enable with BUGS=B1,B2,... A bug counts as detected when a test passes on the clean app and fails with that bug enabled.",
+  "bugs": [
+    { "id": "B1", "layer": "api", "endpoint": "POST /books", "category": "validation", "description": "Empty/missing title is accepted (201 instead of 400)" },
+    { "id": "B2", "layer": "api", "endpoint": "DELETE /books/{id}", "category": "state", "description": "Delete returns 204 but the book still exists (GET returns 200)" },
+    { "id": "B3", "layer": "api", "endpoint": "POST|PUT /books", "category": "boundary", "description": "year=2100 rejected (off-by-one upper bound)" },
+    { "id": "B4", "layer": "api", "endpoint": "GET /books", "category": "pagination", "description": "limit parameter ignored; items exceeds limit" },
+    { "id": "B5", "layer": "api", "endpoint": "PUT /books/{id}", "category": "error-handling", "description": "Unknown id returns 500 instead of 404" },
+    { "id": "B6", "layer": "ui", "flow": "add book", "category": "ui-state", "description": "List is not refreshed after adding a book" },
+    { "id": "B7", "layer": "ui", "flow": "delete book", "category": "ui-logic", "description": "Delete button removes the first book instead of the clicked one" }
+  ]
+}

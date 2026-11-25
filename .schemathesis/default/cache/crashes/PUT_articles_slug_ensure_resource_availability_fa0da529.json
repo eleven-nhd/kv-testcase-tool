@@ -1,0 +1,277 @@
+{
+  "operation": "PUT /articles/{slug}",
+  "method": "PUT",
+  "path_template": "/articles/{slug}",
+  "fingerprint": "fa0da529",
+  "case_id": "RVauP9",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"7\\u00d7\\u00ff\\u008e\\u00f9\\ud8e9\\ude6c\\u008fX\\udae6\\udd8eX\": -2.2250738585072014e-308, \"Q\\u00d3\\u00eb\\u00e3l\\u0092\\udb32\\ude15\\u00eb\\u00bbL\": {\"\\u00e4\\u00e5\\u001c\": {\"\": 1487, \"F\\u00b3\\uda53\\ude6e\\udaaf\\udc50\": null, \"D\\ud989\\udecd\": true}, \"\\ud910\\ude62<\\u008f\": 144483198, \"\": \"<G\\ud9e1\\ude32\"}, \"title\": \"\\udb05\\udc6d\", \"article\": {\"G\\u0098\\u00db\\u00d5\\u0007\\u00ec\\u00c1\\ud8cc\\udfa8\\u00196\\u00f3C\\u0091\\u0000\\ud8f4\\ude95\\r\\u00dd\\u00b1\\ud8bb\\udc47\\u00a1\\ud939\\udee6\\u00e8F\\u00edl\": {}, \"\\u00c4\\u00ba\": false, \"\": {\"\\u00c9A\": {}, \"M\\udbd8\\udc72\\udb57\\udc06\\u0082\": []}, \"body\": \"\\udbde\\ude64\\udbb4\\udce6C\", \"description\": \"1\\u0005\", \"title\": \"9\\fW\\udb4f\\udf69\\t\\ud81d\\udffa\\u00b9\"}, \"description\": \"\\u00dc\\u0084\\ud821\\udc78\\u00f1\\ud952\\udf23\\u00e1\\u00a4\\uda58\\udf64\\ud996\\udfe6y\\u0094\\ud86b\\uddbe\", \"body\": \"\\u009f\\u0084\\u00a6\"}' http://localhost:3199/api/articles\ncurl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"'\"'\"'\": {\"\\u0016\\u00b8D\": -1.1125369292536007e-308, \"\": true}, \"article\": {\"\\u00ba\\u00a5D\\u00bc\": [{\"\\uda09\\udeba\\u00d3\\u00c92\\u000f\": -7.116077410361837e+16, \"\\u009f\\u00b5!\": null}], \"\\u0091\\u0003O\\u0095\\u00f7\": {\"\\u00ecP\\u00f6\\u00ddS\\ud914\\udfec\\u00f7\\ud8d3\\ude2bn\\udaa2\\udce3<\\u00edi\\u0016\\u00a8\\u0001\\u00a6\\ud8bf\\ude3f\\ud91f\\ude65\": \"\\u0091)\\uda13\\udfd0\", \"\": \"\\ud96f\\udd60M\\\"C?\\ud856\\udcea\\ud9f0\\ude00\\udb11\\udd61\\u00dd\\u00bf\\u0016\\u0017\\\"\\u00ffb'\"'\"'\\ud951\\udcd7\\u008a\\u001d\\u0099r\", \"-Infinity\": -3.4686818919773388e+100}, \"\\u00ed\\u0094%\\u0018H\\u00c7\\ud94b\\udedb\": {\"\\u009e\\ud811\\uddaf\\u0012i$\\u0093\\u00a7\\u0099\\udb4f\\udd92\\u00b5I\\u00a5\\u00afy\\u0003\\u0084=\\u00e3\\udb7c\\udedd\\u00b8\\u00bdb\\u00fe\\ud8d4\\udf91\\u0006\\u00e1\": []}, \"\\udacf\\udcbd\\u00f5\\u00eee\\u00bc\\u00fa\\u00deC_.\\u00fe\": {}, \"\\u00fe\": {}}}' http://localhost:3199/api/articles/9-W-b5a284e0",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "l8UkgG",
+        "Content-Type": "application/json",
+        "Content-Length": "830"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:30:20 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "416"
+        },
+        "body": "{\n  \"article\": {\n    \"slug\": \"9-W-b5a284e0\",\n    \"title\": \"9\\fW\udb4f\udf69\\t\ud81d\udffa\u00b9\",\n    \"description\": \"1\\u0005\",\n    \"body\": \"\udbde\ude64\udbb4\udce6C\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:30:20.301Z\",\n    \"updatedAt\": \"2026-11-20T19:30:20.301Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.004256199999872479,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "article",
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "9\fW\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "1\u0005",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\udbde\ude64\udbb4\udce6C",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "\udb05\udc6d",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "\u00dc\u0084\ud821\udc78\u00f1\ud952\udf23\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "7\u00d7\u00ff\u008e\u00f9\ud8e9\ude6c\u008fX\udae6\udd8eX": -2.2250738585072014e-308,
+          "Q\u00d3\u00eb\u00e3l\u0092\udb32\ude15\u00eb\u00bbL": {
+            "\u00e4\u00e5\u001c": {
+              "": 1487,
+              "F\u00b3\uda53\ude6e\udaaf\udc50": null,
+              "D\ud989\udecd": true
+            },
+            "\ud910\ude62<\u008f": 144483198,
+            "": "<G\ud9e1\ude32"
+          },
+          "title": "\udb05\udc6d",
+          "article": {
+            "G\u0098\u00db\u00d5\u0007\u00ec\u00c1\ud8cc\udfa8\u00196\u00f3C\u0091\u0000\ud8f4\ude95\r\u00dd\u00b1\ud8bb\udc47\u00a1\ud939\udee6\u00e8F\u00edl": {},
+            "\u00c4\u00ba": false,
+            "": {
+              "\u00c9A": {},
+              "M\udbd8\udc72\udb57\udc06\u0082": []
+            },
+            "body": "\udbde\ude64\udbb4\udce6C",
+            "description": "1\u0005",
+            "title": "9\fW\udb4f\udf69\t\ud81d\udffa\u00b9"
+          },
+          "description": "\u00dc\u0084\ud821\udc78\u00f1\ud952\udf23\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe",
+          "body": "\u009f\u0084\u00a6"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/api/articles/9-W-b5a284e0",
+      "url_template": "http://localhost:3199/api/articles/{slug}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "RVauP9",
+        "Content-Type": "application/json",
+        "Content-Length": "800"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:30:20 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "36"
+        },
+        "body": "{\"errors\":{\"article\":[\"not found\"]}}"
+      },
+      "link": {
+        "operationId": "POST /articles -> [201] PutArticle -> PUT /articles/{slug}",
+        "parameters": {
+          "path.slug": "$response.body#/article/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "ensure_resource_availability",
+          "status": "failure",
+          "message": "Created resource not found\n\nThe API returned `404 Not Found` for a resource that was just created.\n\nCreated with      : `POST /articles`\nNot available with: `PUT /articles/{slug}`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0035284000005049165,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}",
+      "path_parameters": {
+        "slug": "9-W-b5a284e0"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "'": {
+            "\u0016\u00b8D": -1.1125369292536007e-308,
+            "": true
+          },
+          "article": {
+            "\u00ba\u00a5D\u00bc": [
+              {
+                "\uda09\udeba\u00d3\u00c92\u000f": -7.116077410361837e+16,
+                "\u009f\u00b5!": null
+              }
+            ],
+            "\u0091\u0003O\u0095\u00f7": {
+              "\u00ecP\u00f6\u00ddS\ud914\udfec\u00f7\ud8d3\ude2bn\udaa2\udce3<\u00edi\u0016\u00a8\u0001\u00a6\ud8bf\ude3f\ud91f\ude65": "\u0091)\uda13\udfd0",
+              "": "\ud96f\udd60M\"C?\ud856\udcea\ud9f0\ude00\udb11\udd61\u00dd\u00bf\u0016\u0017\"\u00ffb'\ud951\udcd7\u008a\u001d\u0099r",
+              "-Infinity": -3.4686818919773388e+100
+            },
+            "\u00ed\u0094%\u0018H\u00c7\ud94b\udedb": {
+              "\u009e\ud811\uddaf\u0012i$\u0093\u00a7\u0099\udb4f\udd92\u00b5I\u00a5\u00afy\u0003\u0084=\u00e3\udb7c\udedd\u00b8\u00bdb\u00fe\ud8d4\udf91\u0006\u00e1": []
+            },
+            "\udacf\udcbd\u00f5\u00eee\u00bc\u00fa\u00deC_.\u00fe": {},
+            "\u00fe": {}
+          }
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "PUT /articles/{slug}"
+    }
+  ],
+  "aliases": []
+}

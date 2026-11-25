@@ -1,0 +1,413 @@
+{
+  "operation": "PUT /books/{id}",
+  "method": "PUT",
+  "path_template": "/books/{id}",
+  "fingerprint": "1be58a19",
+  "case_id": "A1v7XL",
+  "code_sample": "curl -X GET http://localhost:3199/books\ncurl -X DELETE http://localhost:3199/books/90\ncurl -X DELETE http://localhost:3199/books/90\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"title\": \"\\ud855\\ude43\\u001a2\\u0006\", \"author\": \"[Filtered]\"}' http://localhost:3199/books/90\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"title\": \"Y****************************************************************************************************\", \"author\": \"[Filtered]\"}' http://localhost:3199/books/87",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "SC8Yf8"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "345",
+          "etag": "W/\"159-ua9tI3eNmMXQLW7hT3WcFssfpl4\"",
+          "date": "Fri, 20 Nov 2026 18:22:56 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"items\":[{\"id\":87,\"title\":\"Y****************************************************************************************************\",\"author\":\"y\u0094\udbe4\udf4d\udb46\udd67\u00a3\udb6f\udf1b\u00f3\ud80a\uddb9\u00b1\udb8c\ude9a\udaac\udfb6O\u00a3\u007f\u00b2\udb30\udc93\u00ed\",\"createdAt\":\"2026-11-20T18:22:56.853Z\"},{\"id\":90,\"title\":\"\ud855\ude43\\u001a2\\u0006\",\"author\":\"\u00d74\u00f2\",\"year\":1617,\"createdAt\":\"2026-11-20T18:22:56.959Z\"}],\"total\":2}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.00039479999941249844,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /books"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/books/90",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "EOduFv",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 204,
+        "headers": {
+          "x-powered-by": "Express",
+          "date": "Fri, 20 Nov 2026 18:22:56 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": ""
+      },
+      "link": {
+        "operationId": "GET /books -> [200] DeleteBook -> DELETE /books/{id}",
+        "parameters": {
+          "path.id": "$response.body#/items/*/id"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0002144999998563435,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": 90
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /books/{id}"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/books/90",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "Gf8tjt",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "21",
+          "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+          "date": "Fri, 20 Nov 2026 18:22:56 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"not found\"}"
+      },
+      "link": {
+        "operationId": "GET /books -> [200] DeleteBook -> DELETE /books/{id}",
+        "parameters": {
+          "path.id": "$response.body#/items/*/id"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.00016209999921557028,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": 90
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /books/{id}"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/books/90",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "oSdmBE",
+        "Content-Type": "application/json",
+        "Content-Length": "65"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "21",
+          "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+          "date": "Fri, 20 Nov 2026 18:22:56 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"not found\"}"
+      },
+      "link": {
+        "operationId": "GET /books -> [200] PutBook -> PUT /books/{id}",
+        "parameters": {
+          "path.id": "$response.body#/items/*/id"
+        },
+        "requestBody": {
+          "title": "$response.body#/items/*/title",
+          "author": "$response.body#/items/*/author"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0018164000011893222,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Invalid syntax: random bytes",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "syntax_fuzzing",
+                "keywords": [],
+                "parameter": null,
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": 90
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "title": "\ud855\ude43\u001a2\u0006",
+          "author": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "PUT /books/{id}"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/books/87",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "A1v7XL",
+        "Content-Type": "application/json",
+        "Content-Length": "262"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "217",
+          "etag": "W/\"d9-EUhr91zCbObiQRhCIsbYeim4lCw\"",
+          "date": "Fri, 20 Nov 2026 18:22:57 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":87,\"title\":\"Y****************************************************************************************************\",\"author\":\"y\u0094\udbe4\udf4d\udb46\udd67\u00a3\udb6f\udf1b\u00f3\ud80a\uddb9\u00b1\udb8c\ude9a\udaac\udfb6O\u00a3\u007f\u00b2\udb30\udc93\u00ed\",\"createdAt\":\"2026-11-20T18:22:56.853Z\"}"
+      },
+      "link": {
+        "operationId": "GET /books -> [200] PutBook -> PUT /books/{id}",
+        "parameters": {
+          "path.id": "$response.body#/items/*/id"
+        },
+        "requestBody": {
+          "title": "$response.body#/items/*/title",
+          "author": "$response.body#/items/*/author"
+        }
+      },
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"Y************************************************************************** ... is longer than 100 characters\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/BookInput/properties/title:\n\n    {\n        \"maxLength\": 100,\n        \"type\": \"string\",\n        \"minLength\": 1\n    }\n\nValue:\n\n    \"Y***************************************************************************..."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0011606999996729428,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Invalid syntax: random bytes",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "syntax_fuzzing",
+                "keywords": [],
+                "parameter": null,
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": 87
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "title": "Y****************************************************************************************************",
+          "author": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "PUT /books/{id}"
+    }
+  ],
+  "aliases": [
+    "48nc07",
+    "KdxkiJ",
+    "EytrPh"
+  ]
+}

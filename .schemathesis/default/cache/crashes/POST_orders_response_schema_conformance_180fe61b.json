@@ -1,0 +1,181 @@
+{
+  "operation": "POST /orders",
+  "method": "POST",
+  "path_template": "/orders",
+  "fingerprint": "180fe61b",
+  "case_id": "tWMn9N",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"price\": 0.3333333333333333, \"stock\": 13079, \"name\": \"\\u00ec\\u008a\"}' http://localhost:3199/products\ncurl -X POST -H 'Content-Type: application/json' -d '{\"productId\": 16}' http://localhost:3199/orders",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "PF0qrw",
+        "Content-Type": "application/json",
+        "Content-Length": "69"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "64",
+          "etag": "W/\"40-43aKDyZ6HFw40LPnL+46cUFVKbI\"",
+          "date": "Fri, 20 Nov 2026 18:39:53 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":16,\"name\":\"\u00ec\u008a\",\"price\":0.3333333333333333,\"stock\":13079}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0006059999996068655,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "price": 0.3333333333333333,
+          "stock": 13079,
+          "name": "\u00ec\u008a"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/orders",
+      "url_template": "http://localhost:3199/orders",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "tWMn9N",
+        "Content-Type": "application/json",
+        "Content-Length": "17"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "94",
+          "etag": "W/\"5e-S6hp7kWjBXjVWXBVqFq+kriuefQ\"",
+          "date": "Fri, 20 Nov 2026 18:39:53 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":5,\"productId\":16,\"status\":\"created\",\"total\":null,\"createdAt\":\"2026-11-20T18:39:53.366Z\"}"
+      },
+      "link": {
+        "operationId": "POST /products -> [201] PostProduct -> POST /orders",
+        "parameters": {},
+        "requestBody": {
+          "productId": "$response.body#/id"
+        }
+      },
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\nnull is not of type \"number\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/Order/properties/total:\n\n    {\n        \"type\": \"number\"\n    }\n\nValue:\n\n    null"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0014111000000411877,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Invalid syntax: random bytes",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "syntax_fuzzing",
+                "keywords": [],
+                "parameter": null,
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "productId": 16
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "POST /orders"
+    }
+  ],
+  "aliases": [
+    "8g9Qfi",
+    "AwGGCl",
+    "DeuPFy"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "930d70dd",
+  "case_id": "jD2qpz",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u0010\\u00ee\\u00e5>Q\\u00c3\\u00dd=\": true, \"title\": \"\\ud83c\\udffb****************************************************************************************************\", \"author\": \"[Filtered]\"}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "jD2qpz",
+        "Content-Type": "application/json",
+        "Content-Length": "239"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "200",
+          "etag": "W/\"c8-U6JObbBv71xCRw5g8Jw2jss4UQ4\"",
+          "date": "Fri, 20 Nov 2026 18:24:22 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":38,\"title\":\"\ud83c\udffb****************************************************************************************************\",\"author\":\"\u00acRe\u00a5\u00e8\u00e7\u00e5\udbe5\ude0e~\\u0010\u00e1\",\"createdAt\":\"2026-11-20T18:24:22.647Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"\ud83c\udffb************************************************************************** ... is longer than 100 characters\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/title:\n\n    {\n        \"maxLength\": 100,\n        \"type\": \"string\",\n        \"minLength\": 1\n    }\n\nValue:\n\n    \"\\ud83c\\udffb****************************************************************..."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0015954000009514857,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "violates `maxLength` at /properties/title (was \"\ud83c\udffb\", became \"\ud83c\udffb****************************************************************************************************\")",
+            "location": "/properties/title",
+            "parameter": "title",
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "title"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/title",
+                "channel": "value",
+                "operator": "value_violator",
+                "keywords": [
+                  "maxLength"
+                ],
+                "parameter": "title",
+                "original_value": "\ud83c\udffb",
+                "new_value": "\ud83c\udffb****************************************************************************************************"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u0010\u00ee\u00e5>Q\u00c3\u00dd=": true,
+          "title": "\ud83c\udffb****************************************************************************************************",
+          "author": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "fC5xcg",
+    "911svA",
+    "K0mgfh",
+    "RSZSEB",
+    "zftosw"
+  ]
+}

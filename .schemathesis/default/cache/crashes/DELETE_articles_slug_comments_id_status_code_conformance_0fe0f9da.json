@@ -1,0 +1,229 @@
+{
+  "operation": "DELETE /articles/{slug}/comments/{id}",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}/comments/{id}",
+  "fingerprint": "0fe0f9da",
+  "case_id": "GkndB7",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud835\\udd7f\\ud835\\udd8d\\ud835\\udd8a \\ud835\\udd96\\ud835\\udd9a\\ud835\\udd8e\\ud835\\udd88\\ud835\\udd90 \\ud835\\udd87\\ud835\\udd97\\ud835\\udd94\\ud835\\udd9c\\ud835\\udd93 \\ud835\\udd8b\\ud835\\udd94\\ud835\\udd9d \\ud835\\udd8f\\ud835\\udd9a\\ud835\\udd92\\ud835\\udd95\\ud835\\udd98 \\ud835\\udd94\\ud835\\udd9b\\ud835\\udd8a\\ud835\\udd97 \\ud835\\udd99\\ud835\\udd8d\\ud835\\udd8a \\ud835\\udd91\\ud835\\udd86\\ud835\\udd9f\\ud835\\udd9e \\ud835\\udd89\\ud835\\udd94\\ud835\\udd8c\": [], \"body\": \"I\", \"comment\": {\"K^N\\u00b9\": \"\\u00a3\\u00fe%\\udb9c\\udc59\", \"\\u0015GH\\t\\u00ff\\u001e6\\t\": [\"\\ud833\\udc9c\\u0006\", null], \"Ms|\\t_\\ud8d1\\udc0a\\u0003\": null, \"body\": \"then\"}}' http://localhost:3199/api/articles/e-e6ac4da2/comments\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/e-e6ac4da2/comments/8",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles/e-e6ac4da2/comments",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Q5zrS2",
+        "Content-Type": "application/json",
+        "Content-Length": "613"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:24:45 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "265"
+        },
+        "body": "{\n  \"comment\": {\n    \"id\": 8,\n    \"createdAt\": \"2026-11-20T19:24:45.193Z\",\n    \"updatedAt\": \"2026-11-20T19:24:45.193Z\",\n    \"body\": \"then\",\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0036576000002241926,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "GET /articles",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "e-622ece96",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "comment",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "then",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "I",
+            "source_operation": "PUT /articles/{slug}"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments",
+      "path_parameters": {
+        "slug": "e-e6ac4da2"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\ud835\udd7f\ud835\udd8d\ud835\udd8a \ud835\udd96\ud835\udd9a\ud835\udd8e\ud835\udd88\ud835\udd90 \ud835\udd87\ud835\udd97\ud835\udd94\ud835\udd9c\ud835\udd93 \ud835\udd8b\ud835\udd94\ud835\udd9d \ud835\udd8f\ud835\udd9a\ud835\udd92\ud835\udd95\ud835\udd98 \ud835\udd94\ud835\udd9b\ud835\udd8a\ud835\udd97 \ud835\udd99\ud835\udd8d\ud835\udd8a \ud835\udd91\ud835\udd86\ud835\udd9f\ud835\udd9e \ud835\udd89\ud835\udd94\ud835\udd8c": [],
+          "body": "I",
+          "comment": {
+            "K^N\u00b9": "\u00a3\u00fe%\udb9c\udc59",
+            "\u0015GH\t\u00ff\u001e6\t": [
+              "\ud833\udc9c\u0006",
+              null
+            ],
+            "Ms|\t_\ud8d1\udc0a\u0003": null,
+            "body": "then"
+          }
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles/{slug}/comments"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/e-e6ac4da2/comments/8",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "GkndB7",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 205,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "date": "Fri, 20 Nov 2026 19:24:45 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked"
+        },
+        "body": ""
+      },
+      "link": {
+        "operationId": "POST /articles/{slug}/comments -> [201] DeleteComment -> DELETE /articles/{slug}/comments/{id}",
+        "parameters": {
+          "path.id": "$response.body#/comment/id",
+          "path.slug": "$request.path.slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 205\nDocumented: 204, 401, 403, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0004451000004337402,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments/{id}",
+      "path_parameters": {
+        "id": 8,
+        "slug": "e-e6ac4da2"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}/comments/{id}"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,120 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "6ecc6c20",
+  "case_id": "amD7pZ",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\ud8a3\\udde8\\u000f\\u00c8\\udac2\\udd44\\u00b00\\ud92e\\udf0e\\u00de\": [{\"\\u023a\": {\"!\\uda04\\ude64\": false, \"\": true, \"D-\\u0092\": null}, \"4k\": 3.3889439903212445e-93}], \"\\u00ff\": {}, \"author\": \"[Filtered]\", \"year\": -9999999999999999999, \"title\": \"r\\ud8db\\uddc9\\u00f0\\t^\\ud880\\ude7d\"}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "amD7pZ",
+        "Content-Type": "application/json",
+        "Content-Length": "287"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "120",
+          "etag": "W/\"78-6imQSH65rHnv48vmP5Jx86Gda48\"",
+          "date": "Fri, 20 Nov 2026 18:24:21 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":8,\"title\":\"r\ud8db\uddc9\u00f0\\t^\ud880\ude7d\",\"author\":\"0\u00fd\uda83\ude0f\",\"year\":-10000000000000000000,\"createdAt\":\"2026-11-20T18:24:21.839Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n-10000000000000000000 is less than the minimum of 1000\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/year:\n\n    {\n        \"minimum\": 1000,\n        \"type\": \"integer\",\n        \"maximum\": 2100\n    }\n\nValue:\n\n    -10000000000000000000"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0035095999992336147,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "violates `minimum` at /properties/year",
+            "location": "/properties/year",
+            "parameter": "year",
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "year"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/year",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "minimum"
+                ],
+                "parameter": "year",
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\ud8a3\udde8\u000f\u00c8\udac2\udd44\u00b00\ud92e\udf0e\u00de": [
+            {
+              "\u023a": {
+                "!\uda04\ude64": false,
+                "": true,
+                "D-\u0092": null
+              },
+              "4k": 3.3889439903212445e-93
+            }
+          ],
+          "\u00ff": {},
+          "author": "[Filtered]",
+          "year": -9999999999999999999,
+          "title": "r\ud8db\uddc9\u00f0\t^\ud880\ude7d"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "1FrsON",
+    "nk6ajj",
+    "mnRyAc"
+  ]
+}

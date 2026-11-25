@@ -1,0 +1,290 @@
+{
+  "operation": "DELETE /articles/{slug}/comments/{id}",
+  "method": "DELETE",
+  "path_template": "/articles/{slug}/comments/{id}",
+  "fingerprint": "8919c23e",
+  "case_id": "JwcP8d",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"body\": \"W\\udb4f\\udf69\\t\\ud81d\\udffa\\u00b9\", \"description\": \"j\\ud91b\\udebfD\\u00a4\", \"title\": \"t\"}, \"body\": \"W\\udb4f\\udf69\\t\\ud81d\\udffa\\u00b9\", \"description\": \"j\\ud91b\\udebfD\\u00a4\", \"title\": \"\\u00d1gB\\u00db@j\\u0085\\uda46\\udd85\\u00ce\"}' http://localhost:3199/api/articles\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/t-9dbb7805/comments/null",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "eJml8X",
+        "Content-Type": "application/json",
+        "Content-Length": "248"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:34:30 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "405"
+        },
+        "body": "{\n  \"article\": {\n    \"slug\": \"t-9dbb7805\",\n    \"title\": \"t\",\n    \"description\": \"j\ud91b\udebfD\u00a4\",\n    \"body\": \"W\udb4f\udf69\\t\ud81d\udffa\u00b9\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:34:30.402Z\",\n    \"updatedAt\": \"2026-11-20T19:34:30.402Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": false\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0016040000009525102,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "article",
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "t",
+            "source_operation": "PUT /articles/{slug}"
+          },
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "j\ud91b\udebfD\u00a4",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "W\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "\u00d1gB\u00db@j\u0085\uda46\udd85\u00ce",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "j\ud91b\udebfD\u00a4",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "W\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "article": {
+            "body": "W\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "description": "j\ud91b\udebfD\u00a4",
+            "title": "t"
+          },
+          "body": "W\udb4f\udf69\t\ud81d\udffa\u00b9",
+          "description": "j\ud91b\udebfD\u00a4",
+          "title": "\u00d1gB\u00db@j\u0085\uda46\udd85\u00ce"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/t-9dbb7805/comments/null",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "JwcP8d",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:34:30 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "2426"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/t-9dbb7805/comments/null\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.comment.findFirst()` invocation:\\n\\n{\\n  where: {\\n    articleId: 21,\\n+   id: {\\n+     equals: Int | IntFieldRefInput,\\n+     in: Int[],\\n+     notIn: Int[],\\n+     lt: Int | IntFieldRefInput,\\n+     lte: Int | IntFieldRefInput,\\n+     gt: Int | IntFieldRefInput,\\n+     gte: Int | IntFieldRefInput,\\n+     not: Int | NestedIntFilter\\n+   }\\n  },\\n  select: {\\n    author: {\\n      select: {\\n        id: true\\n      }\\n    }\\n  }\\n}\\n\\nArgument `id` is missing.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.comment.findFirst()` invocation:\",\n    \"\",\n    \"{\",\n    \"where: {\",\n    \"articleId: 21,\",\n    \"+   id: {\",\n    \"+     equals: Int | IntFieldRefInput,\",\n    \"+     in: Int[],\",\n    \"+     notIn: Int[],\",\n    \"+     lt: Int | IntFieldRefInput,\",\n    \"+     lte: Int | IntFieldRefInput,\",\n    \"+     gt: Int | IntFieldRefInput,\",\n    \"+     gte: Int | IntFieldRefInput,\",\n    \"+     not: Int | NestedIntFilter\",\n    \"+   }\",\n    \"},\",\n    \"select: {\",\n    \"author: {\",\n    \"select: {\",\n    \"id: true\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"\",\n    \"Argument `id` is missing.\",\n    \"at Fr (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:10:1373)\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8276)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:1830:19)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": {
+        "operationId": "POST /articles -> [201] DeleteArticle_0 -> DELETE /articles/{slug}/comments/{id}",
+        "parameters": {
+          "path.slug": "$response.body#/article/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 500\nDocumented: 204, 401, 403, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.002537000000302214,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "violates `type` at /properties/id (was integer, became null)",
+            "location": "/properties/id",
+            "parameter": "id",
+            "parameter_location": "PATH",
+            "mutations": [
+              {
+                "path": [
+                  "id"
+                ],
+                "parameter_location": "path",
+                "schema_pointer": "/properties/id",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "id",
+                "original_value": "integer",
+                "new_value": "null"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments/{id}",
+      "path_parameters": {
+        "slug": "t-9dbb7805",
+        "id": "null"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /articles/{slug}/comments/{id}"
+    }
+  ],
+  "aliases": [
+    "IpXPkD",
+    "EkPkPe",
+    "oSLFP5",
+    "bvL7lh",
+    "88Mpoz",
+    "CUF6uq",
+    "5sP1wj",
+    "wflI9R",
+    "g0vC7Y",
+    "Furul5",
+    "3O76H3",
+    "JBZFh1",
+    "rmEB2e",
+    "qtkKGc",
+    "Astuqn",
+    "4azP9N",
+    "5X4XTt",
+    "815mr2",
+    "Fs7eti",
+    "2hUROu"
+  ]
+}

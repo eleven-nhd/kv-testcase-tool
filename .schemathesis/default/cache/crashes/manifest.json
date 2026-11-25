@@ -1,0 +1,8 @@
+{
+  "format_version": 1,
+  "schemathesis_version": "4.33.4",
+  "schema_location": "benchmarks\\realworld\\openapi.yaml",
+  "base_url": "http://localhost:3199/api",
+  "created_at": "2026-11-20T19:34:52.776734+00:00",
+  "tls_verify": true
+}

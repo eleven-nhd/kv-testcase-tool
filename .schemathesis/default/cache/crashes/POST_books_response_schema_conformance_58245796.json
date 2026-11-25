@@ -1,0 +1,138 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "58245796",
+  "case_id": "sP4cHm",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\ud841\\ude85\\u00dd?\\u00c4f\": {\"j\\ud903\\udf7c\\u00e8\": null, \"\\u00c0\\u00feq\\u00e5\\u00a9\\u00d7.>\\u009d\\udb54\\udc72F\\u5556\\u00fb\\u00bf\": \"r\"}, \"\\uda22\\udc54\\u00ca\\u0012R\\u00d6\\\")\\u0012\\u00d5\\u00de~\\u00eb\\ud8f1\\udf55\": [[\"\\u00eb\\u00bf\\u001d\\u00da\\u00f9\\u00ec\\u00b2\\u00ed\", null, 62866914014810]], \"\\u00dd\\u008d\\ud98e\\udc3d\\u00da&\\u00f5p\\u00a5\\ud8b8\\udcc5\\u0016\\u00c4t\\u00d0\\u001c\": {\"\": null}, \"\\udba0\\udd44\": {}, \"2`\\u00a1\\u00b0\\u00fc\\u00de\\u00c4\\udb46\\udca8\\u00c8\\u0018\": {}, \"title\": null, \"year\": 1665, \"author\": \"[Filtered]\"}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "sP4cHm",
+        "Content-Type": "application/json",
+        "Content-Length": "517"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "85",
+          "etag": "W/\"55-FanjxQ4NvLOmzfnq4ot6RRvKmFs\"",
+          "date": "Fri, 20 Nov 2026 18:24:23 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":69,\"title\":null,\"author\":\"\",\"year\":1665,\"createdAt\":\"2026-11-20T18:24:23.357Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"\" is shorter than 1 character\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/author:\n\n    {\n        \"minLength\": 1,\n        \"type\": \"string\"\n    }\n\nValue:\n\n    \"\""
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.004453300000022864,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "- violates `minLength` at /properties/author\n- violates `type` at /properties/title (was string, became null)",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "author"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/author",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "minLength"
+                ],
+                "parameter": "author",
+                "original_value": null,
+                "new_value": null
+              },
+              {
+                "path": [
+                  "title"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/title",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "title",
+                "original_value": "string",
+                "new_value": "null"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\ud841\ude85\u00dd?\u00c4f": {
+            "j\ud903\udf7c\u00e8": null,
+            "\u00c0\u00feq\u00e5\u00a9\u00d7.>\u009d\udb54\udc72F\u5556\u00fb\u00bf": "r"
+          },
+          "\uda22\udc54\u00ca\u0012R\u00d6\")\u0012\u00d5\u00de~\u00eb\ud8f1\udf55": [
+            [
+              "\u00eb\u00bf\u001d\u00da\u00f9\u00ec\u00b2\u00ed",
+              null,
+              62866914014810
+            ]
+          ],
+          "\u00dd\u008d\ud98e\udc3d\u00da&\u00f5p\u00a5\ud8b8\udcc5\u0016\u00c4t\u00d0\u001c": {
+            "": null
+          },
+          "\udba0\udd44": {},
+          "2`\u00a1\u00b0\u00fc\u00de\u00c4\udb46\udca8\u00c8\u0018": {},
+          "title": null,
+          "year": 1665,
+          "author": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "VZ57o2"
+  ]
+}

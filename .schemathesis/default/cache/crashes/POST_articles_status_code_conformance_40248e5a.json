@@ -1,0 +1,104 @@
+{
+  "operation": "POST /articles",
+  "method": "POST",
+  "path_template": "/articles",
+  "fingerprint": "40248e5a",
+  "case_id": "uhS7PI",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u00caqg\\u00f1\": null, \"\\ud865\\uddd15V\\u00c3\\u00c6\\u00cc\\udaaf\\ude4f\\u00e3d\\u00f5\\u0005\\ud8f4\\udc1f\\u0084\\u0004\\\"\\u00f7\\u00d2\": [], \"\\u00ef\\u00e1\\u0012\\u00ae\\ud8e9\\udc24\\u0092\": {\"\\u00d8\": -7822179491662076.0}, \"body\": \"\\u00d2\\u00e3n\\ud9cb\\udcfev\\u00a6\\u001f\", \"description\": \"D\\ud972\\udcde\", \"title\": \"\\u0006\\u00a1\\u0089\\u00fea\\u0019N\", \"article\": {\"description\": \"9\\fW\\udb4f\\udf69\\t\\ud81d\\udffa\\u00b9\", \"body\": \"\\u0093\\uda33\\udc79Y\\u008f\\u00afR\\u00e1\\u00a4\\uda58\\udf64\\ud996\\udfe6y\\u0094\\ud86b\\uddbe\", \"title\": \"j\\ud91b\\udebfD\\u00a4\"}}' http://localhost:3199/api/articles",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "uhS7PI",
+        "Content-Type": "application/json",
+        "Content-Length": "539"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:22:40 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "446"
+        },
+        "body": "{\n  \"article\": {\n    \"slug\": \"jDcurrency-a8f8d7f1\",\n    \"title\": \"j\ud91b\udebfD\u00a4\",\n    \"description\": \"9\\fW\udb4f\udf69\\t\ud81d\udffa\u00b9\",\n    \"body\": \"\u0093\uda33\udc79Y\u008f\u00afR\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:22:40.639Z\",\n    \"updatedAt\": \"2026-11-20T19:22:40.639Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 200\nDocumented: 201, 401, 409, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.004184200000963756,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u00caqg\u00f1": null,
+          "\ud865\uddd15V\u00c3\u00c6\u00cc\udaaf\ude4f\u00e3d\u00f5\u0005\ud8f4\udc1f\u0084\u0004\"\u00f7\u00d2": [],
+          "\u00ef\u00e1\u0012\u00ae\ud8e9\udc24\u0092": {
+            "\u00d8": -7822179491662076.0
+          },
+          "body": "\u00d2\u00e3n\ud9cb\udcfev\u00a6\u001f",
+          "description": "D\ud972\udcde",
+          "title": "\u0006\u00a1\u0089\u00fea\u0019N",
+          "article": {
+            "description": "9\fW\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "body": "\u0093\uda33\udc79Y\u008f\u00afR\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe",
+            "title": "j\ud91b\udebfD\u00a4"
+          }
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,96 @@
+{
+  "operation": "GET /profiles/{username}",
+  "method": "GET",
+  "path_template": "/profiles/{username}",
+  "fingerprint": "cf81c911",
+  "case_id": "PBMbJM",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/S%C2%88n",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/api/profiles/S%C2%88n",
+      "url_template": "http://localhost:3199/api/profiles/{username}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "PBMbJM"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:33:07 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "906"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/profiles/S%C2%88n\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Cannot read properties of null (reading 'username')\",\n  \"stack\": [\n    \"Cannot read properties of null (reading 'username')\",\n    \"at profileMapper (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\utils\\\\profile.utils.ts:5:17)\",\n    \"at definePrivateEventHandler.requireAuth (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\routes\\\\api\\\\profiles\\\\[username]\\\\index.get.ts:24:21)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 500\nDocumented: 200, 401, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0011991000010311836,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/profiles/{username}",
+      "path_parameters": {
+        "username": "S%C2%88n"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /profiles/{username}"
+    }
+  ],
+  "aliases": [
+    "qveAdE"
+  ]
+}

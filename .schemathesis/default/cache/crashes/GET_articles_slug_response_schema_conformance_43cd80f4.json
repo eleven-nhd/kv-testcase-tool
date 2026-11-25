@@ -1,0 +1,110 @@
+{
+  "operation": "GET /articles/{slug}",
+  "method": "GET",
+  "path_template": "/articles/{slug}",
+  "fingerprint": "43cd80f4",
+  "case_id": "Ifjt0w",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%3F%F2%B4%AE%91",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles/%3F%F2%B4%AE%91",
+      "url_template": "http://localhost:3199/api/articles/{slug}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Ifjt0w"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "42"
+        },
+        "body": "{\n  \"articles\": [],\n  \"articlesCount\": 0\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"article\" is a required property\n\nValidated against the response schema for status code 200.\n\nSchema:\n\n    {\n        \"required\": [\n            \"article\"\n        ],\n        \"type\": \"object\",\n        \"properties\": {\n            \"article\": {\n                \"$ref\": \"#/components/schemas/Article\"\n            }\n        },\n        \"components\": {\n            \"schemas\": {\n                \"Profile\": {\n                    \"required\": [\n                        \"bio\",\n                        \"following\",\n                        \"image\",\n                        \"username\"\n                    ],\n        // Output truncated...\n    }\n\nValue:\n\n    {\n        \"articles\": [],\n        \"articlesCount\": 0\n    }"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.001112099998863414,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}",
+      "path_parameters": {
+        "slug": "%3F%F2%B4%AE%91"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles/{slug}"
+    }
+  ],
+  "aliases": [
+    "Bk2fCk",
+    "InGjCq",
+    "q8Nw4z",
+    "8v7Wot",
+    "7uCBDc",
+    "3GVUnz",
+    "WK2DrN",
+    "jP4aPK",
+    "bMzoFV",
+    "VE46H8",
+    "WELbaV",
+    "8nP4DY",
+    "6bxPUn",
+    "WB2sLJ",
+    "yzczbo",
+    "A6bpIW",
+    "ap6H5Q",
+    "dtU4dJ",
+    "O31cxm",
+    "lRjqQC"
+  ]
+}

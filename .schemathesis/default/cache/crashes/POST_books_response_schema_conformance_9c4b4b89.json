@@ -1,0 +1,85 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "9c4b4b89",
+  "case_id": "MHWT9Z",
+  "code_sample": "curl -X POST http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "MHWT9Z",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "47",
+          "etag": "W/\"2f-IhIHNkuBc0hj5Xasb3L9ZoPHK3s\"",
+          "date": "Fri, 20 Nov 2026 18:24:20 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":1,\"createdAt\":\"2026-11-20T18:24:20.526Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"title\" is a required property\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput:\n\n    {\n        \"required\": [\n            \"title\",\n            \"author\"\n        ],\n        \"type\": \"object\",\n        \"properties\": {\n            \"title\": {\n                \"type\": \"string\",\n                \"minLength\": 1,\n                \"maxLength\": 100\n            },\n            \"author\": {\n                \"type\": \"string\",\n                \"minLength\": 1\n            },\n            \"year\": {\n                \"type\": \"integer\",\n                \"minimum\": 1000,\n        // Output truncated...\n    }\n\nValue:\n\n    {\n        \"id\": 1,\n        \"createdAt\": \"2026-11-20T18:24:20.526Z\"\n    }"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 4.499999704421498e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing request body",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "edrlyR"
+  ]
+}

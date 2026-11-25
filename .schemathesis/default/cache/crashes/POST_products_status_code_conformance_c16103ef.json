@@ -1,0 +1,92 @@
+{
+  "operation": "POST /products",
+  "method": "POST",
+  "path_template": "/products",
+  "fingerprint": "c16103ef",
+  "case_id": "aKni2B",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00c1o\": {}, \"stock\": 2766434799287, \"price\": 64747.794442261315, \"name\": \"H\"}' http://localhost:3199/products",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "aKni2B",
+        "Content-Type": "application/json",
+        "Content-Length": "81"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "68",
+          "etag": "W/\"44-6pxB01cEcFWorx3pS9wufdR9YjE\"",
+          "date": "Fri, 20 Nov 2026 18:33:47 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":1,\"name\":\"H\",\"price\":64747.794442261315,\"stock\":2766434799287}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 200\nDocumented: 201, 400"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.003592499999285792,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u00c1o": {},
+          "stock": 2766434799287,
+          "price": 64747.794442261315,
+          "name": "H"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    }
+  ],
+  "aliases": [
+    "eCVHQs"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "operation": "GET /articles/feed",
+  "method": "GET",
+  "path_template": "/articles/feed",
+  "fingerprint": "5c2b496d",
+  "case_id": "lZeV2z",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' 'http://localhost:3199/api/articles/feed?offset=-1'",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles/feed?offset=-1",
+      "url_template": "http://localhost:3199/api/articles/feed",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "lZeV2z"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:20:11 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "42"
+        },
+        "body": "{\n  \"articles\": [],\n  \"articlesCount\": 0\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "negative_data_rejection",
+          "status": "failure",
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `offset` in query - offset: Value smaller than minimum"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 1.6899999536690302e-05,
+          "mode": "negative"
+        },
+        "components": {
+          "HEADER": "positive",
+          "QUERY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "offset: Value smaller than minimum",
+            "location": null,
+            "parameter": "offset",
+            "parameter_location": "QUERY",
+            "scenario": "value_below_minimum"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": ""
+          },
+          "QUERY": {
+            "offset": -1
+          }
+        }
+      },
+      "path": "/articles/feed",
+      "path_parameters": {},
+      "query": {
+        "offset": "-1"
+      },
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles/feed"
+    }
+  ],
+  "aliases": []
+}

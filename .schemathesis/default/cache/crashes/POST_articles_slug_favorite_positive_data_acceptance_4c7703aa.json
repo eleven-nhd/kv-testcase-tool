@@ -1,0 +1,123 @@
+{
+  "operation": "POST /articles/{slug}/favorite",
+  "method": "POST",
+  "path_template": "/articles/{slug}/favorite",
+  "fingerprint": "4c7703aa",
+  "case_id": "Iw1Iwg",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%3F%F2%B4%AE%91/favorite",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles/%3F%F2%B4%AE%91/favorite",
+      "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Iw1Iwg",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 20 Nov 2026 19:34:54 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "32"
+        },
+        "body": "{\"errors\":{\"body\":[\"Required\"]}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00116639999760082,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "GET /articles/{slug}",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/favorite",
+      "path_parameters": {
+        "slug": "%3F%F2%B4%AE%91"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles/{slug}/favorite"
+    }
+  ],
+  "aliases": [
+    "1T0l6d",
+    "96B8xA",
+    "q7V4bi",
+    "ziqP4F",
+    "C8FMVV",
+    "zpPgge",
+    "k4OGN4",
+    "aAZ1vj",
+    "Yk6zi5",
+    "bz1iIV",
+    "9i0dNy",
+    "soGh48",
+    "ack1gB",
+    "ZVLZTj",
+    "Da8rni",
+    "Et3yMY",
+    "PKSCPp",
+    "WUukgZ",
+    "a8f81I",
+    "UQ4xV6"
+  ]
+}

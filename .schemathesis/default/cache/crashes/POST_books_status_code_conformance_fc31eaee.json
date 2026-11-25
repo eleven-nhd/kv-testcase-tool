@@ -1,0 +1,101 @@
+{
+  "operation": "POST /books",
+  "method": "POST",
+  "path_template": "/books",
+  "fingerprint": "fc31eaee",
+  "case_id": "wrrPat",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"jV4\": [[]], \"\\ud80a\\udfcf\\udbda\\udff9'\"'\"'%\\u00ed\\u00c2k:\\udb1a\\udd63\": -1.2541827700356356e+16, \"n\": [], \"\\ud8dc\\ude74\\u00f6\\u00efUQ\\u00ab\\u00eb\\uda8a\\udcd6\\u00cf\\u0015\\u00ed\\uda05\\udc82\\u00bb\\u00e2\\u00ff\\u009a\\u009b\\u009f+\\u000e\\u009dv\\ud8a7\\uddca\\u00c2\": {\"\\u00ec\": 205133765771, \"\\udabf\\udf12\\ud8d7\\ude0a\\u00c1\\u00af\\u00a4\\u0095U\\u0001\\u00e1_>\\ud860\\udc16\": 2.311320897947572e-93, \"\\u00b8*\": true}, \"GO\": true, \"title\": \"\\u00b5\\u00ec\\u00e9\\u00a6\\u0089\\u009b\", \"author\": \"[Filtered]\"}' http://localhost:3199/books",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "wrrPat",
+        "Content-Type": "application/json",
+        "Content-Length": "493"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "88",
+          "etag": "W/\"58-RkndpTCvLnrPFVGC8SZqKITPqQg\"",
+          "date": "Fri, 20 Nov 2026 18:24:35 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":1,\"title\":\"\u00b5\u00ec\u00e9\u00a6\u0089\u009b\",\"author\":\"\u00e4\u00ec\u008e\",\"createdAt\":\"2026-11-20T18:24:35.721Z\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 200\nDocumented: 201, 400"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.009237300000677351,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "jV4": [
+            []
+          ],
+          "\ud80a\udfcf\udbda\udff9'%\u00ed\u00c2k:\udb1a\udd63": -1.2541827700356356e+16,
+          "n": [],
+          "\ud8dc\ude74\u00f6\u00efUQ\u00ab\u00eb\uda8a\udcd6\u00cf\u0015\u00ed\uda05\udc82\u00bb\u00e2\u00ff\u009a\u009b\u009f+\u000e\u009dv\ud8a7\uddca\u00c2": {
+            "\u00ec": 205133765771,
+            "\udabf\udf12\ud8d7\ude0a\u00c1\u00af\u00a4\u0095U\u0001\u00e1_>\ud860\udc16": 2.311320897947572e-93,
+            "\u00b8*": true
+          },
+          "GO": true,
+          "title": "\u00b5\u00ec\u00e9\u00a6\u0089\u009b",
+          "author": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    }
+  ],
+  "aliases": [
+    "Vf0Ma7"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "operation": "POST /profiles/{username}/follow",
+  "method": "POST",
+  "path_template": "/profiles/{username}/follow",
+  "fingerprint": "d2139b23",
+  "case_id": "00w08X",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/%F2%97%89%AC/follow",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/profiles/%F2%97%89%AC/follow",
+      "url_template": "http://localhost:3199/api/profiles/{username}/follow",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "00w08X",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 20 Nov 2026 19:32:14 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "1688"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/profiles/%F2%97%89%AC/follow\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.user.update()` invocation:\\n\\n\\nAn operation failed because it depends on one or more records that were required but not found. No 'User' record was found for a connect on many-to-many relation 'UserFollows'.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.user.update()` invocation:\",\n    \"\",\n    \"\",\n    \"An operation failed because it depends on one or more records that were required but not found. No 'User' record was found for a connect on many-to-many relation 'UserFollows'.\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8639)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2564:19)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "not_a_server_error",
+          "status": "failure",
+          "message": "Server error"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0012081999993824866,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/profiles/{username}/follow",
+      "path_parameters": {
+        "username": "%F2%97%89%AC"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /profiles/{username}/follow"
+    }
+  ],
+  "aliases": []
+}

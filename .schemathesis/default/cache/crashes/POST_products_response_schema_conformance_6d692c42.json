@@ -1,0 +1,85 @@
+{
+  "operation": "POST /products",
+  "method": "POST",
+  "path_template": "/products",
+  "fingerprint": "6d692c42",
+  "case_id": "QrcY76",
+  "code_sample": "curl -X POST http://localhost:3199/products",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "QrcY76",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "8",
+          "etag": "W/\"8-h5EdGu1QmHe4OkjsU292jNzSLfE\"",
+          "date": "Fri, 20 Nov 2026 18:33:33 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":1}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n\"name\" is a required property\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/ProductInput:\n\n    {\n        \"required\": [\n            \"name\",\n            \"price\",\n            \"stock\"\n        ],\n        \"type\": \"object\",\n        \"properties\": {\n            \"name\": {\n                \"type\": \"string\",\n                \"minLength\": 1,\n                \"maxLength\": 80\n            },\n            \"price\": {\n                \"type\": \"number\",\n                \"minimum\": 0.01,\n                \"maximum\": 100000\n            },\n            \"stock\": {\n        // Output truncated...\n    }\n\nValue:\n\n    {\n        \"id\": 1\n    }"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 4.600000465870835e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing request body",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    }
+  ],
+  "aliases": [
+    "lcint7"
+  ]
+}

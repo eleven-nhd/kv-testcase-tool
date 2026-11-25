@@ -1,0 +1,3 @@
+I want to keep track of my books. When I type a title and an author and click Add book, the book should show up in the list below the form, and the number next to "Books" goes up.
+If I forget the author, the page must tell me with an error and nothing is added.
+After I add two books, Dune and Emma, I can remove Emma with her Delete button and Dune must stay on the shelf.

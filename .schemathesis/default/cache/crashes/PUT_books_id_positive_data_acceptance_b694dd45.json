@@ -1,0 +1,115 @@
+{
+  "operation": "PUT /books/{id}",
+  "method": "PUT",
+  "path_template": "/books/{id}",
+  "fingerprint": "b694dd45",
+  "case_id": "XLonl5",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"title\": \"0\", \"author\": \"[Filtered]\", \"year\": 1000}' http://localhost:3199/books/9223372036854775808",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/books/9223372036854775808",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "XLonl5",
+        "Content-Type": "application/json",
+        "Content-Length": "43"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "21",
+          "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+          "date": "Fri, 20 Nov 2026 18:27:14 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"not found\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 2.119999953720253e-05,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Number beyond common integer widths",
+            "location": null,
+            "parameter": "id",
+            "parameter_location": "PATH",
+            "scenario": "large_number"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "id"
+          ],
+          [
+            "body",
+            "title"
+          ],
+          [
+            "body",
+            "author"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "id": 9223372036854775808
+          }
+        }
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": "9223372036854775808"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "title": "0",
+          "author": "[Filtered]",
+          "year": 1000
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PUT /books/{id}"
+    }
+  ],
+  "aliases": [
+    "gKZgoj",
+    "9rnFaX",
+    "HUpnQb",
+    "j4oA78",
+    "woImB2"
+  ]
+}

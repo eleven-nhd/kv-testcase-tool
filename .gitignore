@@ -1,0 +1,11 @@
+node_modules/
+test-results/
+playwright-report/
+reports/*
+!reports/.gitkeep
+generated/
+.env
+.cache/
+.mutants/
+tools/
+external/
