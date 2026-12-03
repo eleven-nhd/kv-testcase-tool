@@ -1,0 +1,357 @@
+{
+  "pbi": "001",
+  "layer": "api",
+  "precondition": "Trước mỗi ca: POST /__reset (mong đợi phản hồi 2xx; 204 là suy từ mã nguồn) để danh sách rỗng. Các ca chạy tuần tự, không song song.",
+  "cases": [
+    {
+      "tcId": "001-api-01", "layer": "api", "type": "happy",
+      "title": "Thêm sách đủ title, author, year",
+      "steps": ["POST /books với {\"title\":\"Dune\",\"author\":\"Frank Herbert\",\"year\":1965}"],
+      "expected": ["Trả 201", "Body có title=\"Dune\", author=\"Frank Herbert\", year=1965", "id là số nguyên", "createdAt là chuỗi date-time hợp lệ"],
+      "source": "AC1; openapi.yaml createBook 201, schema Book", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-02", "layer": "api", "type": "happy",
+      "title": "Thêm sách không có year",
+      "steps": ["POST /books với {\"title\":\"Emma\",\"author\":\"Jane Austen\"}"],
+      "expected": ["Trả 201", "Body có id và createdAt", "Body không có trường year"],
+      "source": "AC1, AC3; openapi.yaml BookInput (year không bắt buộc); bookshelf.feature 'Add a book without a year'", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-03", "layer": "api", "type": "state",
+      "title": "Sách vừa tạo đọc lại được theo id",
+      "steps": ["POST /books với {\"title\":\"Dune\",\"author\":\"Frank Herbert\",\"year\":1965}", "GET /books/{id} với id lấy từ phản hồi"],
+      "expected": ["GET trả 200", "Body có title, author, year, id, createdAt khớp với phản hồi lúc tạo"],
+      "source": "AC1; openapi.yaml getBook", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-04", "layer": "api", "type": "state",
+      "title": "Hai sách tạo liên tiếp có id khác nhau",
+      "steps": ["POST /books sách thứ nhất", "POST /books sách thứ hai"],
+      "expected": ["Cả hai trả 201", "Hai id khác nhau"],
+      "source": "AC1 ('mã số' của sách); đặc tả không nêu rõ tính duy nhất", "assumption": true, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-05", "layer": "api", "type": "negative",
+      "title": "Thiếu title bị từ chối",
+      "steps": ["POST /books với {\"author\":\"Frank Herbert\"}"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "AC2; openapi.yaml BadRequest, Error; bookshelf.feature 'Adding a book without a title is refused'", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-06", "layer": "api", "type": "negative",
+      "title": "Title là chuỗi rỗng bị từ chối",
+      "steps": ["POST /books với {\"title\":\"\",\"author\":\"X\"}"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "AC2; openapi.yaml title.minLength=1", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-07", "layer": "api", "type": "negative",
+      "title": "Thiếu author bị từ chối",
+      "steps": ["POST /books với {\"title\":\"Dune\"}"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "AC2; bookshelf-free.txt dòng 2", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-08", "layer": "api", "type": "negative",
+      "title": "Author là chuỗi rỗng bị từ chối",
+      "steps": ["POST /books với {\"title\":\"Dune\",\"author\":\"\"}"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "AC2; openapi.yaml author.minLength=1", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-09", "layer": "api", "type": "state",
+      "title": "Yêu cầu bị từ chối thì không tạo sách",
+      "steps": ["POST /books với {\"author\":\"Frank Herbert\"} (thiếu title), mong đợi 400", "GET /books"],
+      "expected": ["GET trả 200", "total = 0", "items rỗng"],
+      "source": "AC2; bookshelf.feature 'the shelf still has no books'; bookshelf-free.txt dòng 2", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-10", "layer": "api", "type": "negative",
+      "title": "Title sai kiểu (số) bị từ chối",
+      "steps": ["POST /books với {\"title\":123,\"author\":\"X\"}"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml BookInput title type=string (suy ra từ OpenAPI, AC2 không nói rõ)", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-11", "layer": "api", "type": "negative",
+      "title": "Author là null bị từ chối",
+      "steps": ["POST /books với {\"title\":\"Dune\",\"author\":null}"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml BookInput author type=string, không nullable", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-12", "layer": "api", "type": "negative",
+      "title": "Body {} bị từ chối",
+      "steps": ["POST /books với {}"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml BookInput required [title, author]", "assumption": false, "priority": "P3"
+    },
+    {
+      "tcId": "001-api-13", "layer": "api", "type": "boundary",
+      "title": "Title dài 1 ký tự được chấp nhận",
+      "steps": ["POST /books với title=\"A\", author=\"X\""],
+      "expected": ["Trả 201", "Body có title=\"A\""],
+      "source": "openapi.yaml title.minLength=1", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-14", "layer": "api", "type": "boundary",
+      "title": "Title dài 100 ký tự được chấp nhận",
+      "steps": ["POST /books với title gồm 100 ký tự 'a', author=\"X\""],
+      "expected": ["Trả 201", "Body có title đúng 100 ký tự"],
+      "source": "openapi.yaml title.maxLength=100", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-15", "layer": "api", "type": "boundary",
+      "title": "Title dài 101 ký tự bị từ chối",
+      "steps": ["POST /books với title gồm 101 ký tự 'a', author=\"X\""],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml title.maxLength=100", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-16", "layer": "api", "type": "boundary",
+      "title": "Year = 1000 được chấp nhận",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=1000"],
+      "expected": ["Trả 201", "Body có year=1000"],
+      "source": "AC3; openapi.yaml year.minimum=1000; bookshelf.feature 'Year validation' (1000)", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-17", "layer": "api", "type": "boundary",
+      "title": "Year = 999 bị từ chối",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=999"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "AC3; openapi.yaml year.minimum=1000; bookshelf.feature 'Year validation' (999)", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-18", "layer": "api", "type": "boundary",
+      "title": "Year = 2100 được chấp nhận",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=2100"],
+      "expected": ["Trả 201", "Body có year=2100"],
+      "source": "AC3; openapi.yaml year.maximum=2100", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-19", "layer": "api", "type": "boundary",
+      "title": "Year = 2101 bị từ chối",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=2101"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "AC3; openapi.yaml year.maximum=2100", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-20", "layer": "api", "type": "boundary",
+      "title": "Year = 2099 được chấp nhận",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=2099"],
+      "expected": ["Trả 201", "Body có year=2099"],
+      "source": "AC3; openapi.yaml year trong khoảng 1000..2100", "assumption": false, "priority": "P3"
+    },
+    {
+      "tcId": "001-api-21", "layer": "api", "type": "negative",
+      "title": "Year là chuỗi \"1965\" bị từ chối",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=\"1965\" (chuỗi)"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml year type=integer", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-22", "layer": "api", "type": "negative",
+      "title": "Year không phải số nguyên (1965.5) bị từ chối",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=1965.5"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml year type=integer", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-23", "layer": "api", "type": "negative",
+      "title": "Year = null bị từ chối",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=null"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml year type=integer; OpenAPI 3.0.3 mặc định không nullable (A5)", "assumption": false, "priority": "P3"
+    },
+    {
+      "tcId": "001-api-24", "layer": "api", "type": "boundary",
+      "title": "Year = 0 bị từ chối",
+      "steps": ["POST /books với title=\"Test\", author=\"Author\", year=0"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml year.minimum=1000", "assumption": false, "priority": "P3"
+    },
+    {
+      "tcId": "001-api-25", "layer": "api", "type": "happy",
+      "title": "Danh sách mặc định trả đủ sách và total",
+      "steps": ["POST /books 3 sách", "GET /books (không tham số)"],
+      "expected": ["Trả 200", "items là mảng có 3 phần tử", "total = 3"],
+      "source": "AC4; openapi.yaml listBooks (limit mặc định 20, offset mặc định 0)", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-26", "layer": "api", "type": "boundary",
+      "title": "Mặc định limit = 20 khi có 21 sách",
+      "steps": ["POST /books 21 sách", "GET /books (không tham số)"],
+      "expected": ["Trả 200", "items có đúng 20 phần tử", "total = 21"],
+      "source": "AC4; openapi.yaml limit default=20", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-27", "layer": "api", "type": "business-rule",
+      "title": "items không vượt quá limit, total là tổng",
+      "steps": ["POST /books 5 sách", "GET /books?limit=2"],
+      "expected": ["Trả 200", "items có đúng 2 phần tử", "total = 5"],
+      "source": "AC4; openapi.yaml 200 'items holds at most limit entries; total is the number of all books'", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-28", "layer": "api", "type": "business-rule",
+      "title": "offset dịch trang",
+      "steps": ["POST /books 5 sách", "GET /books?limit=2&offset=0", "GET /books?limit=2&offset=2"],
+      "expected": ["Cả hai trả 200", "Mỗi trang có 2 phần tử", "Hai trang không có id trùng nhau", "total = 5 ở cả hai"],
+      "source": "AC4; openapi.yaml offset", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-29", "layer": "api", "type": "boundary",
+      "title": "Trang cuối thiếu phần tử",
+      "steps": ["POST /books 5 sách", "GET /books?limit=2&offset=4"],
+      "expected": ["Trả 200", "items có đúng 1 phần tử", "total = 5"],
+      "source": "AC4; openapi.yaml listBooks", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-30", "layer": "api", "type": "boundary",
+      "title": "offset vượt tổng trả items rỗng",
+      "steps": ["POST /books 3 sách", "GET /books?offset=10"],
+      "expected": ["Trả 200", "items rỗng", "total = 3"],
+      "source": "openapi.yaml offset chỉ ràng buộc >= 0, không nêu lỗi khi vượt tổng (giả định A6)", "assumption": true, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-31", "layer": "api", "type": "boundary",
+      "title": "limit = 1 được chấp nhận",
+      "steps": ["POST /books 3 sách", "GET /books?limit=1"],
+      "expected": ["Trả 200", "items có đúng 1 phần tử", "total = 3"],
+      "source": "AC4; openapi.yaml limit.minimum=1", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-32", "layer": "api", "type": "boundary",
+      "title": "limit = 100 được chấp nhận",
+      "steps": ["POST /books 3 sách", "GET /books?limit=100"],
+      "expected": ["Trả 200", "items có 3 phần tử (không quá 100)", "total = 3"],
+      "source": "AC4; openapi.yaml limit.maximum=100", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-33", "layer": "api", "type": "boundary",
+      "title": "limit = 0 bị từ chối",
+      "steps": ["GET /books?limit=0"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml limit.minimum=1, response 400", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-34", "layer": "api", "type": "boundary",
+      "title": "limit = 101 bị từ chối",
+      "steps": ["GET /books?limit=101"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml limit.maximum=100, response 400", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-35", "layer": "api", "type": "boundary",
+      "title": "offset = -1 bị từ chối",
+      "steps": ["GET /books?offset=-1"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml offset.minimum=0, response 400", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-36", "layer": "api", "type": "negative",
+      "title": "limit = abc bị từ chối",
+      "steps": ["GET /books?limit=abc"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml limit type=integer, response 400", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-37", "layer": "api", "type": "negative",
+      "title": "limit = 1.5 bị từ chối",
+      "steps": ["GET /books?limit=1.5"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml limit type=integer, response 400", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-38", "layer": "api", "type": "negative",
+      "title": "offset = abc bị từ chối",
+      "steps": ["GET /books?offset=abc"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml offset type=integer, response 400", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-39", "layer": "api", "type": "state",
+      "title": "total tăng theo số sách đã thêm",
+      "steps": ["GET /books", "POST /books \"Dune\"", "GET /books", "POST /books \"Emma\"", "GET /books"],
+      "expected": ["total lần lượt là 0, 1, 2"],
+      "source": "AC4; bookshelf.feature 'Counting books'; bookshelf-free.txt dòng 1", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-40", "layer": "api", "type": "business-rule",
+      "title": "Sách thêm sau xuất hiện trước (chờ Q1)",
+      "steps": ["POST /books \"Dune\" / \"Frank Herbert\"", "POST /books \"Emma\" / \"Jane Austen\"", "GET /books"],
+      "expected": ["items[0].title = \"Emma\"", "items[1].title = \"Dune\""],
+      "source": "AC5 (OpenAPI không nêu thứ tự; chưa rõ AC5 áp dụng cho API, Q1)", "assumption": true, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-41", "layer": "api", "type": "business-rule",
+      "title": "Thứ tự mới nhất trước khi phân trang (chờ Q1, Q2)",
+      "steps": ["POST /books lần lượt A, B, C", "GET /books?limit=1"],
+      "expected": ["items có 1 phần tử là C (sách thêm sau cùng)"],
+      "source": "AC5 (chưa rõ sắp xếp trước hay sau phân trang, Q2)", "assumption": true, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-42", "layer": "api", "type": "happy",
+      "title": "Xóa sách tồn tại trả 204",
+      "steps": ["POST /books tạo một sách", "DELETE /books/{id}"],
+      "expected": ["Trả 204"],
+      "source": "AC6; openapi.yaml deleteBook 204", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-43", "layer": "api", "type": "state",
+      "title": "Sau khi xóa, GET theo id trả 404",
+      "steps": ["POST /books tạo một sách", "DELETE /books/{id}", "GET /books/{id}"],
+      "expected": ["GET trả 404", "Body có error là chuỗi không rỗng"],
+      "source": "AC6; openapi.yaml deleteBook 'afterwards GET returns 404', getBook 404", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-44", "layer": "api", "type": "state",
+      "title": "Sau khi xóa, sách không còn trong danh sách",
+      "steps": ["POST /books tạo một sách", "DELETE /books/{id}", "GET /books"],
+      "expected": ["items không chứa sách đã xóa", "total = 0"],
+      "source": "AC6", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-45", "layer": "api", "type": "business-rule",
+      "title": "Xóa một sách không ảnh hưởng sách khác",
+      "steps": ["POST /books \"Dune\" / \"Frank Herbert\"", "POST /books \"Emma\" / \"Jane Austen\"", "DELETE sách \"Emma\" theo id", "GET /books"],
+      "expected": ["items chỉ còn \"Dune\"", "total = 1"],
+      "source": "bookshelf.feature 'Deleting the second book keeps the first one'; bookshelf-free.txt dòng 3", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-46", "layer": "api", "type": "negative",
+      "title": "Xóa id không tồn tại trả 404",
+      "steps": ["DELETE /books/9999 khi danh sách rỗng"],
+      "expected": ["Trả 404", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml deleteBook 404, NotFound", "assumption": false, "priority": "P1"
+    },
+    {
+      "tcId": "001-api-47", "layer": "api", "type": "state",
+      "title": "Xóa lần hai cùng id trả 404",
+      "steps": ["POST /books tạo một sách", "DELETE /books/{id}, mong đợi 204", "DELETE /books/{id} lần nữa"],
+      "expected": ["Lần hai trả 404", "Body có error là chuỗi không rỗng"],
+      "source": "AC6; openapi.yaml deleteBook 404", "assumption": false, "priority": "P2"
+    },
+    {
+      "tcId": "001-api-48", "layer": "api", "type": "state",
+      "title": "Sách đã xóa vẫn không xem được sau khi tạo sách mới",
+      "steps": ["POST /books tạo sách A, ghi lại idA", "DELETE /books/{idA}", "POST /books tạo sách B", "GET /books/{idA}"],
+      "expected": ["GET /books/{idA} trả 404"],
+      "source": "AC6 ('sau đó không còn xem được sách đó nữa')", "assumption": false, "priority": "P3"
+    },
+    {
+      "tcId": "001-api-49", "layer": "api", "type": "negative",
+      "title": "Body là mảng bị từ chối",
+      "steps": ["POST /books với body JSON [] (Content-Type: application/json)"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml BookInput type=object, requestBody required=true", "assumption": false, "priority": "P3"
+    },
+    {
+      "tcId": "001-api-50", "layer": "api", "type": "negative",
+      "title": "Không gửi body bị từ chối",
+      "steps": ["POST /books không có body"],
+      "expected": ["Trả 400", "Body có error là chuỗi không rỗng"],
+      "source": "openapi.yaml createBook requestBody required=true; BookInput required [title, author]", "assumption": false, "priority": "P3"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "qc",
+  "version": "0.1.0",
+  "description": "QC Kit: sinh, chạy và đánh giá test Playwright theo mã PBI, từ đặc tả OpenAPI hoặc kịch bản người dùng"
+}

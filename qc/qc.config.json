@@ -1,0 +1,19 @@
+{
+  "schema": "qc.config/1",
+  "note": "Cấu hình DEMO để thử skill trên app Bookshelf. Không dùng để đo đạc: app này có lỗi cài sẵn.",
+  "app": "bookshelf-demo",
+  "inputs": {
+    "openapi": "benchmarks/bookshelf/openapi.yaml",
+    "scenarios": ["benchmarks/bookshelf/scenarios/"]
+  },
+  "target": {
+    "mode": "managed",
+    "command": ["npx", "tsx", "benchmarks/bookshelf/src/server.ts"],
+    "port": 3199,
+    "health": "/healthz"
+  },
+  "startUrl": "/",
+  "reset": { "method": "POST", "path": "/__reset" },
+  "allowedHosts": ["localhost", "127.0.0.1"],
+  "maxRepair": 2
+}

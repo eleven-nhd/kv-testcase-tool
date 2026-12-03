@@ -1,0 +1,17 @@
+{
+  "name": "qc-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Engine xác định của QC Kit: guard, freeze, run, report. Không gọi LLM.",
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --outfile=qc.mjs --banner:js=\"import{createRequire as __cr}from'module';const require=__cr(import.meta.url);\"",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.8.3"
+  }
+}
