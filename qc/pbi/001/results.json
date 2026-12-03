@@ -1,0 +1,212 @@
+{
+  "pbi": "001",
+  "runId": "20261203-174736",
+  "createdAt": "2026-12-03T17:48:13.670Z",
+  "frozenHash": "7b2ab70d79e196d4c3c7c9f2ac0eb67ce20678c2937071b90758068e511b3dd7",
+  "testsHash": "7b2ab70d79e196d4c3c7c9f2ac0eb67ce20678c2937071b90758068e511b3dd7",
+  "planStatus": "approved",
+  "repeat": 2,
+  "cleanStateGuaranteed": true,
+  "iterations": 1,
+  "repairsUsed": 0,
+  "plannedCases": 50,
+  "casesNotGenerated": [
+    "001-api-02",
+    "001-api-03",
+    "001-api-04",
+    "001-api-06",
+    "001-api-07",
+    "001-api-08",
+    "001-api-09",
+    "001-api-10",
+    "001-api-11",
+    "001-api-12",
+    "001-api-13",
+    "001-api-14",
+    "001-api-15",
+    "001-api-16",
+    "001-api-17",
+    "001-api-18",
+    "001-api-19",
+    "001-api-20",
+    "001-api-21",
+    "001-api-22",
+    "001-api-23",
+    "001-api-24",
+    "001-api-25",
+    "001-api-26",
+    "001-api-27",
+    "001-api-28",
+    "001-api-29",
+    "001-api-30",
+    "001-api-31",
+    "001-api-32",
+    "001-api-33",
+    "001-api-34",
+    "001-api-35",
+    "001-api-36",
+    "001-api-37",
+    "001-api-38",
+    "001-api-39",
+    "001-api-41",
+    "001-api-42",
+    "001-api-43",
+    "001-api-44",
+    "001-api-46",
+    "001-api-47",
+    "001-api-48",
+    "001-api-49",
+    "001-api-50"
+  ],
+  "totals": {
+    "declared": 4,
+    "passed": 3,
+    "assertion_failure": 1
+  },
+  "rates": {
+    "executable": {
+      "count": 4,
+      "of": 4,
+      "value": 1
+    },
+    "pass": {
+      "count": 3,
+      "of": 4,
+      "value": 0.75
+    },
+    "stablePass": {
+      "count": 3,
+      "of": 4,
+      "value": 0.75
+    },
+    "flaky": {
+      "count": 0,
+      "of": 4,
+      "value": 0
+    },
+    "retention": {
+      "count": 4,
+      "of": 4,
+      "value": 1
+    }
+  },
+  "beforeRepair": {
+    "totals": {
+      "declared": 4,
+      "passed": 3,
+      "assertion_failure": 1
+    },
+    "rates": {
+      "executable": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "pass": {
+        "count": 3,
+        "of": 4,
+        "value": 0.75
+      },
+      "stablePass": {
+        "count": 3,
+        "of": 4,
+        "value": 0.75
+      },
+      "flaky": {
+        "count": 0,
+        "of": 4,
+        "value": 0
+      },
+      "retention": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      }
+    }
+  },
+  "bugsFound": {
+    "confirmed": 0,
+    "candidate": 1,
+    "rejected": 0,
+    "unanalysedFailures": 0
+  },
+  "acceptance": [
+    {
+      "ac": "AC1",
+      "state": "xanh",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    },
+    {
+      "ac": "AC2",
+      "state": "xanh",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    },
+    {
+      "ac": "AC3",
+      "state": "chưa có test",
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    },
+    {
+      "ac": "AC4",
+      "state": "chưa có test",
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    },
+    {
+      "ac": "AC5",
+      "state": "nghi lỗi",
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "other": 0,
+      "onlyAssumptions": true
+    },
+    {
+      "ac": "AC6",
+      "state": "xanh",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "tcIds": [
+        "001-api-40"
+      ],
+      "ac": "AC5",
+      "steps": [
+        "POST /__reset",
+        "POST /books {\"title\":\"Dune\",\"author\":\"Frank Herbert\"} -> 201",
+        "POST /books {\"title\":\"Emma\",\"author\":\"Jane Austen\"} -> 201",
+        "GET /books -> 200, đọc items[0].title"
+      ],
+      "expected": "items[0].title = \"Emma\" (sách thêm sau đứng đầu danh sách)",
+      "source": "pbi.md AC5: \"Danh sách hiển thị sách mới thêm lên đầu.\" OpenAPI không nêu thứ tự; chưa rõ AC5 có áp dụng cho API không (spec.md Q1).",
+      "actual": "items[0].title = \"Dune\" (cả 2 lần chạy)",
+      "confidence": "medium",
+      "status": "candidate",
+      "reason": ""
+    }
+  ],
+  "changedExpectations": [],
+  "warnings": []
+}

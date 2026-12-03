@@ -47,7 +47,7 @@ layer: <api|ui|all>
 ```
 Rồi: bảng ca (TC-ID, lớp, loại, tiêu đề, ưu tiên), dữ liệu và môi trường cần có, ca không làm và lý do.
 
-**`plan.json`**: mỗi ca gồm `tcId`, `layer`, `type` (happy, negative, boundary, business-rule, state), `title`, `steps[]`, `expected[]`, `source`, `assumption` (true nếu kỳ vọng không suy được từ đặc tả), `priority`.
+**`plan.json`**: mỗi ca gồm `tcId`, `layer`, `type` (happy, negative, boundary, business-rule, state), `title`, `steps[]`, `expected[]`, `source`, `assumption` (true nếu kỳ vọng không suy được từ đặc tả), `priority`, `ac` (mảng mã tiêu chí mà ca phủ, ví dụ `["AC1"]`).
 
 TC-ID có dạng `<mã PBI>-<lớp>-<số>`, ví dụ `001-api-03`. Mỗi ca kiểm một điều. Ca âm phải nêu mã lỗi hoặc thông báo mong đợi nếu đặc tả có nói.
 

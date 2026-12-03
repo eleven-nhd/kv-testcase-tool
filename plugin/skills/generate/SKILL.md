@@ -3,7 +3,7 @@ name: generate
 description: Sinh test Playwright từ plan đã được người dùng duyệt của một mã PBI. Dùng sau /qc:analyze khi plan đã ở trạng thái approved.
 argument-hint: "<mã PBI> [TC-ID...]"
 disable-model-invocation: true
-allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Bash(node *qc.mjs guard *)
+allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Bash(node *qc.mjs* guard *)
 ---
 
 # /qc:generate
@@ -31,11 +31,13 @@ Nhiệm vụ: viết file test Playwright cho các ca trong plan đã duyệt. *
    - Dòng đầu mỗi file: `import { test, expect } from '@playwright/test';` và không import gì khác trừ helper của engine nếu có.
    - Tiêu đề test có dạng `test('<TC-ID> <tiêu đề>', ...)`, duy nhất trong cả bộ.
    - Mỗi test độc lập: tự tạo dữ liệu nó cần, không dựa vào test khác hay thứ tự chạy.
+   - Cần trạng thái sạch thì dùng helper của engine, **không gọi thẳng đường dẫn reset hay health** (guard sẽ loại file):
+     `import { resetApp } from '../_qc/helpers';` rồi `test.beforeEach(async ({ request }) => { await resetApp(request); });`. Không tự viết file trong `tests/_qc/`; engine sinh nó khi chạy.
    - Mỗi assertion nghiệp vụ có chú thích ngay trên dòng: `// spec: <nguồn, ví dụ AC2 hoặc POST /books 400>`.
    - Ca có `assumption: true`: thêm chú thích `// assumption: <vì sao kỳ vọng chưa chắc>`.
    - API dùng `request` của Playwright. UI dùng locator theo role hoặc label, không dùng CSS dài hay XPath.
 5. **Tự rà.** Với từng test: có TC-ID, có `expect`, kỳ vọng khớp `plan.json`, không có điều cấm nào bị vi phạm.
-6. **Guard.** Nếu có engine: chạy `node "${CLAUDE_PLUGIN_ROOT}/engine/qc.mjs" guard --pbi <mã>`. Sửa vi phạm do bạn gây ra rồi chạy lại, tối đa 2 lần. Nếu engine chưa có hoặc không chạy được, ghi rõ trong báo cáo là **chưa qua guard**.
+6. **Guard.** **Gọi engine đúng nguyên dạng:** mỗi lần gọi Bash đúng một lệnh `node ".../qc.mjs" ...`; không thêm `cd`, `;`, `&&`, `echo` hay pipe, vì lệnh ghép không khớp quyền đã cấp. Mã thoát đã có trong JSON (`exitCode`); mã thoát 1 là có phát hiện, không phải lệnh hỏng. Nếu có engine: chạy `node "${CLAUDE_PLUGIN_ROOT}/engine/qc.mjs" guard --pbi <mã>`. Sửa vi phạm do bạn gây ra rồi chạy lại, tối đa 2 lần. Nếu engine chưa có hoặc không chạy được, ghi rõ trong báo cáo là **chưa qua guard**.
 7. **Ghi danh sách.** Ghi `qc/pbi/<mã>/tests/generated.md`: bảng TC-ID → file, và bảng ca bị bỏ kèm lý do.
 8. **Báo cáo** không quá 15 dòng: số ca đã sinh, số ca bỏ, kết quả guard. Nhắc bước kế: `/qc:run-test <mã>`.
 

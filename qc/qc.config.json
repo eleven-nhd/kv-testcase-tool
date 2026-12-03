@@ -9,6 +9,7 @@
   "target": {
     "mode": "managed",
     "command": ["npx", "tsx", "benchmarks/bookshelf/src/server.ts"],
+    "env": { "PORT": "{port}" },
     "port": 3199,
     "health": "/healthz"
   },

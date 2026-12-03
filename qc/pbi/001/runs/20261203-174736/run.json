@@ -1,0 +1,178 @@
+{
+  "runId": "20261203-174736",
+  "pbi": "001",
+  "frozenHash": "7b2ab70d79e196d4c3c7c9f2ac0eb67ce20678c2937071b90758068e511b3dd7",
+  "beforeRepair": {
+    "iteration": 0,
+    "testsHash": "7b2ab70d79e196d4c3c7c9f2ac0eb67ce20678c2937071b90758068e511b3dd7",
+    "status": "complete",
+    "totals": {
+      "declared": 4,
+      "passed": 3,
+      "assertion_failure": 1
+    },
+    "rates": {
+      "executable": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "pass": {
+        "count": 3,
+        "of": 4,
+        "value": 0.75
+      },
+      "stablePass": {
+        "count": 3,
+        "of": 4,
+        "value": 0.75
+      },
+      "flaky": {
+        "count": 0,
+        "of": 4,
+        "value": 0
+      },
+      "retention": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "testsHash": "7b2ab70d79e196d4c3c7c9f2ac0eb67ce20678c2937071b90758068e511b3dd7",
+      "status": "complete",
+      "totals": {
+        "declared": 4,
+        "passed": 3,
+        "assertion_failure": 1
+      },
+      "rates": {
+        "executable": {
+          "count": 4,
+          "of": 4,
+          "value": 1
+        },
+        "pass": {
+          "count": 3,
+          "of": 4,
+          "value": 0.75
+        },
+        "stablePass": {
+          "count": 3,
+          "of": 4,
+          "value": 0.75
+        },
+        "flaky": {
+          "count": 0,
+          "of": 4,
+          "value": 0
+        },
+        "retention": {
+          "count": 4,
+          "of": 4,
+          "value": 1
+        }
+      }
+    }
+  ],
+  "latest": {
+    "runId": "20261203-174736",
+    "pbi": "001",
+    "status": "complete",
+    "iteration": 0,
+    "repairsUsed": 0,
+    "maxRepair": 2,
+    "repeat": 2,
+    "testsHash": "7b2ab70d79e196d4c3c7c9f2ac0eb67ce20678c2937071b90758068e511b3dd7",
+    "cleanStateGuaranteed": true,
+    "totals": {
+      "declared": 4,
+      "passed": 3,
+      "assertion_failure": 1
+    },
+    "rates": {
+      "executable": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "pass": {
+        "count": 3,
+        "of": 4,
+        "value": 0.75
+      },
+      "stablePass": {
+        "count": 3,
+        "of": 4,
+        "value": 0.75
+      },
+      "flaky": {
+        "count": 0,
+        "of": 4,
+        "value": 0
+      },
+      "retention": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      }
+    },
+    "tests": [
+      {
+        "tcId": "001-api-01",
+        "title": "001-api-01 Thêm sách đủ title, author, year",
+        "file": "api/books.spec.ts",
+        "flaky": false,
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "message": ""
+      },
+      {
+        "tcId": "001-api-05",
+        "title": "001-api-05 Thiếu title bị từ chối",
+        "file": "api/books.spec.ts",
+        "flaky": false,
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "message": ""
+      },
+      {
+        "tcId": "001-api-40",
+        "title": "001-api-40 Sách thêm sau xuất hiện trước (chờ Q1)",
+        "file": "api/books.spec.ts",
+        "flaky": false,
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Emma\"\nReceived: \"Dune\"\n\n  60 |   const page = await res.json();\n  61 |   // spec: AC5 (sách mới thêm lên đầu)\n> 62 |   expect(page.items[0].title).toBe('Emma');\n     |                               ^\n  63 |   // spec: AC5 (sách thêm trước đứng sau)\n  64 |   expect(page.items[1].title).toBe('Dune');\n  65 | });\n    at e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\api\\books.spec.ts:62:31"
+      },
+      {
+        "tcId": "001-api-45",
+        "title": "001-api-45 Xóa một sách không ảnh hưởng sách khác",
+        "file": "api/books.spec.ts",
+        "flaky": false,
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "message": ""
+      }
+    ],
+    "loadErrors": [],
+    "violations": [],
+    "addedTestsNotCounted": [],
+    "environmentErrors": []
+  }
+}

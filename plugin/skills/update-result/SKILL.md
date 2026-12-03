@@ -3,7 +3,7 @@ name: update-result
 description: Tổng hợp kết quả chạy test của một mã PBI thành báo cáo theo từng tiêu chí nghiệm thu, áp xác nhận của người dùng về nghi lỗi. Dùng sau /qc:run-test.
 argument-hint: "<mã PBI> [runId] [--confirm TC-ID] [--reject TC-ID \"lý do\"]"
 disable-model-invocation: true
-allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Agent Bash(node *qc.mjs *)
+allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Agent Bash(node *qc.mjs*)
 ---
 
 # /qc:update-result
@@ -23,20 +23,11 @@ Nhiệm vụ: tạo `qc/pbi/<mã>/report.md` từ kết quả của một lần 
 
 ## Các bước
 1. **Chọn lần chạy.** Dùng `runId` được cho, hoặc thư mục mới nhất trong `qc/pbi/<mã>/runs/`. Không có thì dừng, nhắc `/qc:run-test <mã>`.
-2. **Kiểm tra toàn vẹn.** Gọi `node "${CLAUDE_PLUGIN_ROOT}/engine/qc.mjs" report --pbi <mã> --run <runId>`. Nếu engine báo run `incomplete`, hoặc hash file test khác bản đã chạy: **từ chối** và nêu lý do. Nếu engine chưa có: dừng, nói rõ; không tự tính số liệu.
-3. **Áp xác nhận của người dùng.** Với mỗi `--confirm` hoặc `--reject`, cập nhật `status` của bản ghi tương ứng trong `defects.json` (`rejected` phải kèm lý do người dùng đưa). TC-ID không có trong `defects.json` thì báo và bỏ qua.
-4. **Đánh giá.** Gọi subagent `qc:result-evaluator` với mã PBI và `runId`. Nếu không gọi được, tự làm theo `agents/result-evaluator.md`. Agent chỉ trả nội dung; bạn ghi file.
-5. **Viết `report.md`** theo mẫu dưới. Số liệu lấy từ `results.json`; phần nhận xét lấy từ agent, có đánh dấu.
-6. **Hiển thị** bản tóm tắt không quá 20 dòng: trạng thái từng AC, số nghi lỗi theo trạng thái, việc cần người dùng làm tiếp.
-
-## Mẫu `report.md`
-1. Thông tin lần chạy: PBI, `runId`, ngày, hash bộ test, phiên bản công cụ (trích từ engine).
-2. **Số liệu** (chỉ trích từ engine): tổng số test khai báo, số theo từng `class`, tỉ lệ chạy được (cùng công thức engine dùng), số vòng sửa.
-3. **Theo tiêu chí nghiệm thu:** bảng AC → TC-ID → kết quả (`xanh`, `nghi lỗi`, `chưa có test`, `test yếu`).
-4. **Nghi lỗi:** bảng theo trạng thái `candidate`, `confirmed`, `rejected`; mỗi dòng có TC-ID, bước tái hiện, mong đợi kèm nguồn, thực tế.
-5. **Lịch sử sửa test:** trích từ `repairs.md`; nêu test bị sửa nhiều và mọi lần đổi kỳ vọng.
-6. **Nhận xét của Claude, không phải số liệu:** vấn đề chất lượng bộ test, phần chưa được kiểm, việc đề xuất.
-7. **Giới hạn:** nói rõ số liệu nào chỉ là cận dưới hoặc chưa kiểm chứng.
+2. **Gọi engine đúng nguyên dạng:** mỗi lần gọi Bash đúng một lệnh `node ".../qc.mjs" ...`; không thêm `cd`, `;`, `&&`, `echo` hay pipe, vì lệnh ghép không khớp quyền đã cấp. Mã thoát đã có trong JSON (`exitCode`); mã thoát 1 là có phát hiện, không phải lệnh hỏng.
+   **Lập báo cáo bằng engine:** `node "${CLAUDE_PLUGIN_ROOT}/engine/qc.mjs" report --pbi <mã> --run <runId>`. Thêm `--confirm <TC-ID>` và `--reject "<TC-ID>:<lý do>"` **đúng theo tham số người dùng đã gõ**, mỗi quyết định một cờ; không thêm cái nào người dùng không gõ. Engine ghi `report.md`, `results.json` và `decisions.json`. Thoát mã 4 (bộ test khác bản đã chạy, lần chạy dở dang, bản gốc bị sửa) hoặc mã 2: **dừng**, nêu `errors`. Không tự viết báo cáo hay tự tính số liệu.
+3. **Đánh giá.** Gọi subagent `qc:result-evaluator` với mã PBI và `runId`. Nếu không gọi được, tự làm theo `agents/result-evaluator.md`. Agent chỉ trả nội dung; bạn ghi file.
+4. **Điền nhận xét.** Trong `report.md`, chỉ thay dòng `<!-- QC:NHAN-XET -->` bằng nhận xét: vấn đề chất lượng bộ test, phần chưa được kiểm, việc đề xuất. **Không sửa mục nào khác** của báo cáo.
+5. **Hiển thị** bản tóm tắt không quá 20 dòng: trạng thái từng AC, số nghi lỗi theo trạng thái, cảnh báo của engine, việc cần người dùng làm tiếp (lệnh `--confirm`, `--reject` với TC-ID cụ thể).
 
 ## Khi kết thúc
 Liệt kê file đã ghi. Không nói PBI "đã xong" hay app "đạt"; chỉ nêu trạng thái từng AC theo số liệu và nghi lỗi còn chờ người dùng.

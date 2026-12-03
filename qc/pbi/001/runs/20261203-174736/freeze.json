@@ -1,0 +1,35 @@
+{
+  "runId": "20261203-174736",
+  "pbi": "001",
+  "createdAt": "2026-12-03T17:47:36.311Z",
+  "planStatus": "approved",
+  "hash": "7b2ab70d79e196d4c3c7c9f2ac0eb67ce20678c2937071b90758068e511b3dd7",
+  "declaredTests": 4,
+  "tests": [
+    {
+      "key": "001-api-01",
+      "file": "api/books.spec.ts",
+      "title": "001-api-01 Thêm sách đủ title, author, year",
+      "tcId": "001-api-01"
+    },
+    {
+      "key": "001-api-05",
+      "file": "api/books.spec.ts",
+      "title": "001-api-05 Thiếu title bị từ chối",
+      "tcId": "001-api-05"
+    },
+    {
+      "key": "001-api-40",
+      "file": "api/books.spec.ts",
+      "title": "001-api-40 Sách thêm sau xuất hiện trước (chờ Q1)",
+      "tcId": "001-api-40"
+    },
+    {
+      "key": "001-api-45",
+      "file": "api/books.spec.ts",
+      "title": "001-api-45 Xóa một sách không ảnh hưởng sách khác",
+      "tcId": "001-api-45"
+    }
+  ],
+  "rejectedFiles": []
+}

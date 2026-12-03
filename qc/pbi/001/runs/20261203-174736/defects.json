@@ -1,0 +1,19 @@
+{
+  "defects": [
+    {
+      "id": "D1",
+      "tcIds": ["001-api-40"],
+      "ac": "AC5",
+      "steps": [
+        "POST /__reset",
+        "POST /books {\"title\":\"Dune\",\"author\":\"Frank Herbert\"} -> 201",
+        "POST /books {\"title\":\"Emma\",\"author\":\"Jane Austen\"} -> 201",
+        "GET /books -> 200, đọc items[0].title"
+      ],
+      "expected": "items[0].title = \"Emma\" (sách thêm sau đứng đầu danh sách)",
+      "source": "pbi.md AC5: \"Danh sách hiển thị sách mới thêm lên đầu.\" OpenAPI không nêu thứ tự; chưa rõ AC5 có áp dụng cho API không (spec.md Q1).",
+      "actual": "items[0].title = \"Dune\" (cả 2 lần chạy)",
+      "confidence": "medium"
+    }
+  ]
+}

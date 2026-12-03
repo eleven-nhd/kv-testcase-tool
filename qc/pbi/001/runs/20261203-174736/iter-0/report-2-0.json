@@ -1,0 +1,273 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "e:\\Master\\kv-testcase-tool\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\_qc\\playwright.config.mjs"
+    ],
+    "configFile": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\_qc\\playwright.config.mjs",
+    "rootDir": "e:/Master/kv-testcase-tool/qc/pbi/001/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "e:/Master/kv-testcase-tool/qc/pbi/001/runs/20261203-174736/iter-0/output/2-0",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "e:/Master/kv-testcase-tool/qc/pbi/001/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/e:\\\\Master\\\\kv-testcase-tool\\\\qc\\\\pbi\\\\001\\\\tests\\\\api\\\\books\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\runs\\20261203-174736\\iter-0\\output\\2-0",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests",
+        "snapshotDir": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3199"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\runs\\20261203-174736\\iter-0\\report-2-0.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\books.spec.ts",
+      "file": "api/books.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "001-api-01 Thêm sách đủ title, author, year",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 63,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T17:47:45.998Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e5907094829ab3c25da-46e4882782e514d20beb",
+          "file": "api/books.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "001-api-05 Thiếu title bị từ chối",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T17:47:46.106Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e5907094829ab3c25da-76144396c4a035410a5f",
+          "file": "api/books.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "001-api-40 Sách thêm sau xuất hiện trước (chờ Q1)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Emma\"\u001b[39m\nReceived: \u001b[31m\"Dune\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Emma\"\u001b[39m\nReceived: \u001b[31m\"Dune\"\u001b[39m\n    at e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\api\\books.spec.ts:62:31",
+                    "location": {
+                      "file": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\api\\books.spec.ts",
+                      "column": 31,
+                      "line": 62
+                    },
+                    "snippet": "  60 |   const page = await res.json();\n  61 |   // spec: AC5 (sách mới thêm lên đầu)\n> 62 |   expect(page.items[0].title).toBe('Emma');\n     |                               ^\n  63 |   // spec: AC5 (sách thêm trước đứng sau)\n  64 |   expect(page.items[1].title).toBe('Dune');\n  65 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\api\\books.spec.ts",
+                        "column": 31,
+                        "line": 62
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Emma\"\u001b[39m\nReceived: \u001b[31m\"Dune\"\u001b[39m\n\n  60 |   const page = await res.json();\n  61 |   // spec: AC5 (sách mới thêm lên đầu)\n> 62 |   expect(page.items[0].title).toBe('Emma');\n     |                               ^\n  63 |   // spec: AC5 (sách thêm trước đứng sau)\n  64 |   expect(page.items[1].title).toBe('Dune');\n  65 | });\n    at e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\api\\books.spec.ts:62:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T17:47:46.140Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\runs\\20261203-174736\\iter-0\\output\\2-0\\api-books-001-api-40-Sách-thêm-sau-xuất-hiện-trước-chờ-Q1-\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\001\\tests\\api\\books.spec.ts",
+                    "column": 31,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5e5907094829ab3c25da-9dbb75adeb792aa86416",
+          "file": "api/books.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "001-api-45 Xóa một sách không ảnh hưởng sách khác",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 50,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T17:47:46.779Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e5907094829ab3c25da-44b6985ffccfdcceac1a",
+          "file": "api/books.spec.ts",
+          "line": 67,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T17:47:45.186Z",
+    "duration": 1711.3760000000002,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

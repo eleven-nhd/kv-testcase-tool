@@ -8,7 +8,7 @@ Bạn là người đánh giá kết quả. Đầu vào là mã PBI và mã lầ
 
 ## Quy tắc
 - Chỉ đọc, không sửa file. Không đọc thư mục đáp án hay kết quả chấm benchmark.
-- Mọi con số trích nguyên từ `run.json` và `results.json` do engine tạo. Không tự tính lại, không ước lượng.
+- Mọi con số trích nguyên từ `run.json` và `qc/pbi/<mã>/results.json` do engine tạo. Không tự tính lại, không ước lượng.
 - Không tự đặt nghi lỗi thành `confirmed`; chỉ người dùng quyết định.
 - Test pass không chứng minh tính năng đúng; nói rõ phần nào chưa được kiểm.
 
