@@ -40,6 +40,7 @@ const { values: v } = parseArgs({
     tool: { type: 'string', default: 'schemathesis' },
     'max-examples': { type: 'string', default: '100' },
     checks: { type: 'string' },
+    'st-seed': { type: 'string', default: '1' },
     prompt: { type: 'string', default: 'structured' }, // structured | naive (ablation baseline)
     seed: { type: 'string', default: '1' },
     'no-snapshot': { type: 'boolean', default: false },
@@ -241,6 +242,7 @@ async function evalExternalCmd() {
     label: v.label ?? `${v.tool}`,
     maxExamples: Number(v['max-examples']),
     checks: v.checks,
+    variantSeed: Number(v['st-seed']),
     mutants: v.mutants ? { max: Number(v.mutants), seed: Number(v.seed) } : undefined,
   });
   const pct = (x: number) => (x * 100).toFixed(1) + '%';

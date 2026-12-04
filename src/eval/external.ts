@@ -29,6 +29,8 @@ export interface ExternalOptions {
   checks?: string;
   mutants?: { max: number; seed: number };
   cleanSeeds?: number[];
+  /** seed of the tool for seeded-bug and mutant runs (default 1); clean noise runs use [seed, seed+1] unless cleanSeeds is given */
+  variantSeed?: number;
 }
 
 /** Failure signatures ("GET /books | ST105") and the number of generated test cases from a JUnit report. */
@@ -98,7 +100,8 @@ export async function evaluateExternal(opts: ExternalOptions) {
     );
 
   // ---- clean runs: the noise floor ----
-  const seeds = opts.cleanSeeds ?? [1, 2];
+  const variantSeed = opts.variantSeed ?? 1;
+  const seeds = opts.cleanSeeds ?? [variantSeed, variantSeed + 1];
   const noise = new Set<string>();
   let cases = 0;
   for (const s of seeds) {
@@ -111,7 +114,7 @@ export async function evaluateExternal(opts: ExternalOptions) {
   // ---- seeded bugs ----
   const perBug = [];
   for (const b of bugs) {
-    const r = await run(profile.start?.script, b.id, 1, `bug-${b.id}`);
+    const r = await run(profile.start?.script, b.id, variantSeed, `bug-${b.id}`);
     const f = fresh(r.signatures);
     perBug.push({ id: b.id, description: b.description, detected: f.length > 0, detectedByCount: f.length, examples: f.slice(0, 3), files: [], failureClusters: f.length });
   }
@@ -121,7 +124,7 @@ export async function evaluateExternal(opts: ExternalOptions) {
   if (opts.mutants) {
     let n = 0;
     mutation = await runMutation(opts.app, profile, opts.mutants, async ({ serverScript: script }) => {
-      const r = await run(script, '', 1, `mutant-${String(++n).padStart(3, '0')}`);
+      const r = await run(script, '', variantSeed, `mutant-${String(++n).padStart(3, '0')}`);
       const f = fresh(r.signatures);
       return f.length ? f[0] : null;
     });
@@ -147,7 +150,7 @@ export async function evaluateExternal(opts: ExternalOptions) {
     },
     mutation,
     perBug,
-    generation: { tool: opts.tool, maxExamples: opts.maxExamples, checks: opts.checks ?? 'default', cleanSeeds: seeds, note: 'external tool; detection = failure signature absent from all clean runs' },
+    generation: { tool: opts.tool, maxExamples: opts.maxExamples, checks: opts.checks ?? 'default', cleanSeeds: seeds, variantSeed, note: 'external tool; detection = failure signature absent from all clean runs' },
   };
   writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2));
   return { summary, outDir };
