@@ -1,0 +1,2 @@
+# Dữ liệu đo trong qc/ phải giữ nguyên byte khi commit và checkout (engine băm nội dung).
+qc/** -text

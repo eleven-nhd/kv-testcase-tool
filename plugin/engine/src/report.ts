@@ -1,9 +1,13 @@
-// Tổng hợp một lần chạy thành report.md và results.json. Mọi con số do engine tính.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+// Tổng hợp một lần đóng băng thành report.md và results.json. Mọi con số do engine tính lại từ dữ liệu thô.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { InputError, LimitError, loadConfig, pbiDir, readSuite, suiteHash } from './common.ts';
+import { EXECUTABLE, stripAnsi, SUSPECT } from './classify.ts';
+import { configPathOf, fileHash, InputError, LimitError, pbiDir, readSuite, sha256, suiteHash } from './common.ts';
+import {
+  evaluate, isSuspect, iterationNumbers, readJson, results, summarize, verifySeals, type TestResult,
+} from './evaluate.ts';
 import { analyzeSuite, compareSuites } from './guard.ts';
-import { latestRun, summarize, type TestResult } from './run.ts';
+import { latestRun } from './run.ts';
 
 export const COMMENT_MARK = '<!-- QC:NHAN-XET -->';
 
@@ -19,7 +23,8 @@ export interface Defect {
 }
 
 type Status = 'candidate' | 'confirmed' | 'rejected';
-interface Decision { status: Exclude<Status, 'candidate'>; reason: string; at: string }
+/** Quyết định của người dùng gắn với đúng thân test và thông báo lỗi đã xem. */
+interface Decision { status: Exclude<Status, 'candidate'>; reason: string; at: string; bodyHash: string; messageHash: string }
 
 export interface ReportOptions {
   runId?: string;
@@ -28,13 +33,6 @@ export interface ReportOptions {
   now?: Date;
 }
 
-const readJson = (path: string) => {
-  try {
-    return JSON.parse(readFileSync(path, 'utf8'));
-  } catch (error) {
-    throw new InputError(`Không đọc được ${path}: ${(error as Error).message}`);
-  }
-};
 const writeJson = (path: string, value: unknown) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
 const cell = (value: unknown) => String(value ?? '').replace(/\r?\n/g, ' ').replaceAll('|', '\\|').trim();
 const table = (head: string[], rows: unknown[][]) => rows.length
@@ -42,6 +40,8 @@ const table = (head: string[], rows: unknown[][]) => rows.length
   : '_Không có._';
 const percent = (r: { count: number; of: number }) => `${r.count}/${r.of} (${r.of ? ((100 * r.count) / r.of).toFixed(1) : '0.0'}%)`;
 const acsIn = (text: string) => [...new Set(text.match(/\bAC\d+\b/g) ?? [])];
+// Bỏ call log vì số lần thử trong đó đổi giữa các lượt.
+const messageHash = (message: string) => sha256(stripAnsi(message).split(/\n\s*Call [Ll]og:/)[0]!.trim());
 
 /** Ca trong plan và AC mà mỗi ca phủ: trường "ac", nếu không có thì lấy từ bảng plan.md và "source". */
 function readPlan(dir: string): Map<string, { acs: string[]; assumption: boolean }> {
@@ -70,34 +70,75 @@ function readDefects(runDir: string): Defect[] {
   return list;
 }
 
+function listFreezes(dir: string) {
+  const runs = join(dir, 'runs');
+  return readdirSync(runs).filter((n) => existsSync(join(runs, n, 'freeze.json'))).map((n) => {
+    const f = readJson(join(runs, n, 'freeze.json'));
+    return {
+      runId: n, createdAt: String(f.createdAt), declaredTests: Number(f.declaredTests),
+      hash: String(f.hash).slice(0, 16), iterations: iterationNumbers(join(runs, n)).length,
+    };
+  }).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
 export function report(project: string, pbi: string, options: ReportOptions = {}) {
-  const config = loadConfig(project);
   const dir = pbiDir(project, pbi);
   const runId = options.runId ?? latestRun(dir);
   if (!/^[\w-]+$/.test(runId)) throw new InputError(`runId không hợp lệ: ${runId}`);
   const runDir = join(dir, 'runs', runId);
   if (!existsSync(join(runDir, 'run.json'))) throw new InputError(`Lần ${runId} chưa chạy. Dùng lệnh run trước.`);
-  const frozen = readJson(join(runDir, 'freeze.json'));
-  const history = readJson(join(runDir, 'run.json'));
-  const latest = history.latest;
-
-  const original = readSuite(join(runDir, 'original'));
-  if (suiteHash(original) !== frozen.hash) throw new LimitError('Bản đóng băng đã bị sửa. Từ chối lập báo cáo.');
+  const sealWarnings = verifySeals(runDir);
+  const ev = evaluate(runDir);
+  const { frozen, original, uncountable } = ev.ctx;
+  const latest = ev.iterations.at(-1);
+  if (!latest) throw new InputError(`Lần ${runId} không còn dữ liệu iter-*`);
   if (latest.status !== 'complete') throw new LimitError(`Lần chạy ${runId} chưa hoàn tất: ${latest.environmentErrors.join('; ')}`);
   const current = readSuite(join(dir, 'tests'));
   if (suiteHash(current) !== latest.testsHash) {
     throw new LimitError('Bộ test hiện tại khác bản đã chạy. Chạy lại lệnh run, hoặc khôi phục test.');
   }
+  if (!ev.baseline) {
+    throw new LimitError('Không có lần chạy đầy đủ nào trên đúng bản đóng băng: không lập được cột "Trước sửa".');
+  }
 
-  const tests: TestResult[] = latest.tests;
-  const { totals, rates } = summarize(tests, latest.rates.retention.count);
-  const before = history.beforeRepair;
-  const opts = { pbi, allowedHosts: config.allowedHosts };
+  const before = results(ev, ev.baseline, 'suite');
+  const tests = results(ev, latest, 'body');
+  const first = summarize(before);
+  const { totals, rates, changedBodies } = summarize(tests);
+  const opts = { pbi, allowedHosts: frozen.allowedHosts };
   const changedExpectations = compareSuites(analyzeSuite(original.files, opts), analyzeSuite(current.files, opts))
     .filter((v) => v.severity === 'warning');
+  const transitions = tests.flatMap((t, i) => t.class === 'passed' && before[i]!.class !== 'passed' ? [{
+    test: t.tcId ?? t.title, from: before[i]!.class, bodyChanged: t.changed,
+    changes: changedExpectations.filter((v) => v.test === t.title).map((v) => v.message),
+  }] : []);
+  const unexecutedAssertions = tests.filter((t) => t.unexecuted.length)
+    .map((t) => ({ test: t.tcId ?? t.title, file: t.file, lines: t.unexecuted }));
+  const freezes = listFreezes(dir);
+  const iterationLog = ev.iterations.map((i) => ({
+    iteration: i.n, testsHash: i.testsHash.slice(0, 16), status: i.status, attempts: i.attempts,
+    passed: [...i.entries.values()].filter((e) => !e.excluded && e.attempts[0]!.class === 'passed').length,
+  }));
+  const repairsUsed = new Set([frozen.hash, ...ev.iterations.map((i) => i.testsHash)]).size - 1;
+
+  // Cảnh báo làm thay đổi cách đọc số liệu: đặt ở đầu báo cáo.
+  const alerts: string[] = [];
+  if (freezes.length > 1) {
+    alerts.push(`PBI này đã đóng băng ${freezes.length} lần. Số liệu dưới đây chỉ thuộc lần ${runId}; phải đọc cùng các lần còn lại (mục 1).`);
+  }
+  if (uncountable.length) {
+    alerts.push(`Có khai báo test không đếm tĩnh được (${uncountable.map((u) => `${u.file}:${u.line}`).join(', ')}): mẫu số không đáng tin.`);
+  }
+  for (const [file, hash] of [['plan.json', frozen.planHash], ['pbi.md', frozen.pbiHash]] as const) {
+    if (fileHash(join(dir, file)) !== hash) alerts.push(`${file} đã đổi sau khi đóng băng: bảng theo tiêu chí nghiệm thu không còn là bản đã duyệt.`);
+  }
+  if (fileHash(configPathOf(project)) !== frozen.configHash) alerts.push('qc.config.json đã đổi sau khi đóng băng.');
+  if (repairsUsed > frozen.maxRepair) alerts.push(`Đã dùng ${repairsUsed} vòng sửa, quá trần ${frozen.maxRepair}.`);
+  alerts.push(...sealWarnings);
 
   const warnings: string[] = [];
-  const failing = new Set(tests.filter((t) => t.class === 'assertion_failure' && t.tcId).map((t) => t.tcId!));
+  const suspects = new Map(tests.filter((t) => t.tcId && isSuspect(t)).map((t) => [t.tcId!, t]));
+  const byId = new Map(tests.map((t) => [t.tcId, t]));
   const defects = readDefects(runDir);
 
   // Quyết định của người dùng được lưu riêng; trường status trong defects.json bị bỏ qua.
@@ -105,8 +146,9 @@ export function report(project: string, pbi: string, options: ReportOptions = {}
   const decisions: Record<string, Decision> = existsSync(decisionsPath) ? readJson(decisionsPath) : {};
   const at = (options.now ?? new Date()).toISOString();
   const decide = (tcId: string, status: Decision['status'], reason: string) => {
-    if (!failing.has(tcId)) throw new InputError(`${tcId} không phải test assertion fail của lần chạy ${runId}`);
-    decisions[tcId] = { status, reason, at };
+    const t = suspects.get(tcId);
+    if (!t) throw new InputError(`${tcId} không phải test assertion fail hay element_mismatch của lần chạy ${runId}`);
+    decisions[tcId] = { status, reason, at, bodyHash: t.bodyHash, messageHash: messageHash(t.message) };
   };
   for (const tcId of options.confirm ?? []) decide(tcId, 'confirmed', '');
   for (const entry of options.reject ?? []) {
@@ -117,94 +159,164 @@ export function report(project: string, pbi: string, options: ReportOptions = {}
   }
   if (options.confirm?.length || options.reject?.length) writeJson(decisionsPath, decisions);
 
-  const grouped: (Defect & { status: Status; reason: string })[] = [];
+  const valid = (tcId: string): Decision | undefined => {
+    const d = decisions[tcId];
+    const t: TestResult | undefined = byId.get(tcId);
+    return d && t && isSuspect(t) && d.bodyHash === t.bodyHash && d.messageHash === messageHash(t.message) ? d : undefined;
+  };
+  for (const tcId of Object.keys(decisions)) {
+    if (!valid(tcId)) warnings.push(`Quyết định cũ về ${tcId} không còn hiệu lực vì thân test hoặc thông báo lỗi đã đổi`);
+  }
+
+  const grouped: (Defect & { status: Status; reason: string; flaky: boolean; classes: string })[] = [];
   const covered = new Set<string>();
-  for (const d of defects) {
-    const valid = d.tcIds.filter((id) => failing.has(id) && !covered.has(id));
-    if (valid.length !== d.tcIds.length) {
-      warnings.push(`Nghi lỗi ${d.id}: bỏ TC-ID không phải assertion fail hoặc đã thuộc nghi lỗi khác`);
+  const group = (d: Defect, ids: string[]) => {
+    // Test flaky không được cộng chung: nhóm có test ổn định thì chỉ tính theo test ổn định.
+    const stable = ids.filter((id) => !suspects.get(id)!.flaky);
+    const basis = stable.length ? stable : ids;
+    if (basis.length < ids.length) {
+      warnings.push(`Nghi lỗi ${d.id}: ${ids.filter((id) => !basis.includes(id)).join(', ')} là test flaky, không dùng để tính`);
     }
-    if (!valid.length) continue;
-    valid.forEach((id) => covered.add(id));
-    const made = valid.map((id) => decisions[id]);
+    const made = basis.map(valid);
     const status: Status = made.some((m) => m?.status === 'confirmed') ? 'confirmed'
       : made.every((m) => m?.status === 'rejected') ? 'rejected' : 'candidate';
-    grouped.push({ ...d, tcIds: valid, status, reason: made.map((m) => m?.reason).filter(Boolean).join('; ') });
+    const classes = [...new Set(basis.map((id) => {
+      const t = suspects.get(id)!;
+      return SUSPECT.has(t.class) ? t.class : t.runs.find((c) => SUSPECT.has(c))!;
+    }))].join(', ');
+    grouped.push({
+      ...d, tcIds: basis, status, classes, flaky: !stable.length,
+      reason: made.map((m) => m?.reason).filter(Boolean).join('; '),
+    });
+  };
+  for (const d of defects) {
+    const ids = d.tcIds.filter((id) => suspects.has(id) && !covered.has(id));
+    if (ids.length !== d.tcIds.length) {
+      warnings.push(`Nghi lỗi ${d.id}: bỏ TC-ID không phải test fail hoặc đã thuộc nghi lỗi khác`);
+    }
+    if (!ids.length) continue;
+    ids.forEach((id) => covered.add(id));
+    group(d, ids);
   }
-  const unanalysed = [...failing].filter((id) => !covered.has(id));
-  if (unanalysed.length) warnings.push(`Assertion fail chưa có trong defects.json: ${unanalysed.join(', ')}`);
+  const unanalysed: string[] = [];
+  for (const [id, t] of suspects) {
+    if (covered.has(id)) continue;
+    // Người dùng đã quyết định, hoặc test flaky: vẫn là một nghi lỗi riêng.
+    if (valid(id) || t.flaky) group({ id: `TC ${id}`, tcIds: [id], actual: t.message.split('\n', 1)[0] }, [id]);
+    else unanalysed.push(id);
+  }
+  if (unanalysed.length) warnings.push(`Test fail chưa có trong defects.json: ${unanalysed.join(', ')}`);
 
   const plan = readPlan(dir);
   const pbiPath = join(dir, 'pbi.md');
   const criteria = existsSync(pbiPath) ? acsIn(readFileSync(pbiPath, 'utf8')) : [];
   if (!plan.size) warnings.push('Không có plan.json: không lập được bảng theo tiêu chí nghiệm thu');
-  const statusOfFailure = (tcId: string): Status => decisions[tcId]?.status ?? 'candidate';
+  const statusOf = (t: TestResult): Status => valid(t.tcId!)?.status ?? 'candidate';
   const acceptance = criteria.map((ac) => {
     const own = tests.filter((t) => t.tcId && plan.get(t.tcId)?.acs.includes(ac));
-    const failed = own.filter((t) => t.class === 'assertion_failure');
+    const suspect = own.filter(isSuspect);
+    const stable = suspect.filter((t) => !t.flaky);
     const state = !own.length ? 'chưa có test'
-      : failed.some((t) => statusOfFailure(t.tcId!) === 'confirmed') ? 'lỗi đã xác nhận'
-      : failed.some((t) => statusOfFailure(t.tcId!) === 'candidate') ? 'nghi lỗi'
+      : stable.some((t) => statusOf(t) === 'confirmed') ? 'lỗi đã xác nhận'
+      : stable.some((t) => statusOf(t) === 'candidate') ? 'nghi lỗi'
+      : suspect.some((t) => t.flaky && statusOf(t) !== 'rejected') ? 'nghi lỗi (flaky)'
       : own.every((t) => t.class === 'passed' && !t.flaky) ? 'xanh'
       : 'chưa kiểm đủ';
     return {
       ac, state, tests: own.length,
       passed: own.filter((t) => t.class === 'passed').length,
-      failed: failed.length,
-      other: own.filter((t) => t.class !== 'passed' && t.class !== 'assertion_failure').length,
+      failed: own.filter((t) => SUSPECT.has(t.class)).length,
+      other: own.filter((t) => t.class !== 'passed' && !SUSPECT.has(t.class)).length,
       onlyAssumptions: own.length > 0 && own.every((t) => plan.get(t.tcId!)!.assumption),
     };
   });
   const declaredIds = new Set(tests.map((t) => t.tcId));
   const notGenerated = [...plan.keys()].filter((id) => !declaredIds.has(id));
 
-  const count = (status: Status) => grouped.filter((d) => d.status === status).length;
-  const results = {
+  const count = (flaky: boolean, status: Status) => grouped.filter((d) => d.flaky === flaky && d.status === status).length;
+  const tally = (flaky: boolean) => ({
+    confirmed: count(flaky, 'confirmed'), candidate: count(flaky, 'candidate'), rejected: count(flaky, 'rejected'),
+  });
+  const output = {
     pbi, runId, createdAt: at, frozenHash: frozen.hash, testsHash: latest.testsHash,
-    planStatus: frozen.planStatus, repeat: latest.repeat, cleanStateGuaranteed: latest.cleanStateGuaranteed,
-    iterations: history.iterations.length, repairsUsed: latest.repairsUsed,
+    planStatus: frozen.planStatus, repeat: latest.repeat, cleanStateGuaranteed: frozen.cleanStateGuaranteed,
+    iterations: ev.iterations.length, iterationLog, repairsUsed, freezes,
+    countReliable: uncountable.length === 0,
     plannedCases: plan.size, casesNotGenerated: notGenerated,
-    totals, rates, beforeRepair: { totals: before.totals, rates: before.rates },
-    bugsFound: { confirmed: count('confirmed'), candidate: count('candidate'), rejected: count('rejected'), unanalysedFailures: unanalysed.length },
-    acceptance, defects: grouped, changedExpectations, warnings,
+    totals, rates, changedBodies, beforeRepair: { totals: first.totals, rates: first.rates },
+    bugsFound: { ...tally(false), unanalysedFailures: unanalysed.length },
+    flakySuspects: tally(true),
+    acceptance, defects: grouped, transitions, unexecutedAssertions, changedExpectations,
+    warnings: [...alerts, ...warnings],
   };
-  writeJson(join(dir, 'results.json'), results);
+  writeJson(join(dir, 'results.json'), output);
 
   const repairsPath = join(runDir, 'repairs.md');
-  const rateRows = ([['Tỉ lệ chạy được', 'executable'], ['Pass', 'pass'], ['Pass ổn định', 'stablePass'],
-    ['Flaky', 'flaky'], ['Giữ lại', 'retention']] as const)
-    .map(([label, key]) => [label, percent(before.rates[key]), percent(rates[key])]);
+  const rateRows = ([['Tỉ lệ chạy được (chặt)', 'executable'], ['Chạy được tính cả element_mismatch', 'executableWithElementMismatch'],
+    ['Pass', 'pass'], ['Pass ổn định', 'stablePass'], ['Flaky', 'flaky'], ['Giữ lại', 'retention']] as const)
+    .map(([label, key]) => [label, percent(first.rates[key]), percent(rates[key])]);
+  const defectTable = (flaky: boolean) => table(['Mã', 'Trạng thái', 'TC-ID', 'Loại', 'AC', 'Mong đợi', 'Thực tế', 'Nguồn', 'Lý do bác'],
+    grouped.filter((d) => d.flaky === flaky).map((d) => [
+      d.id, d.status, d.tcIds.join(', '), d.classes, d.ac, d.expected, d.actual, d.source, d.status === 'rejected' ? d.reason : '',
+    ]));
+  const completed = ev.iterations.filter((i) => i.status === 'complete').length;
   const markdown = `# Báo cáo test PBI ${pbi}
-
+${alerts.length ? `\n**CẢNH BÁO QUAN TRỌNG, đọc trước khi dùng số liệu:**\n${alerts.map((w) => `- ${cell(w)}`).join('\n')}\n` : ''}
 ## 1. Lần chạy
 ${table(['Mục', 'Giá trị'], [
     ['runId', runId], ['Thời điểm lập báo cáo', at], ['Hash bộ test gốc', frozen.hash.slice(0, 16)],
     ['Hash bộ test đã chạy', latest.testsHash.slice(0, 16)], ['Trạng thái plan khi đóng băng', frozen.planStatus],
-    ['Số lần chạy lặp', latest.repeat], ['Số vòng sửa đã dùng', latest.repairsUsed],
-    ['App khởi động sạch mỗi lần', latest.cleanStateGuaranteed ? 'có' : 'không'],
+    ['Số lần chạy lệnh run', `${ev.iterations.length} (${completed} hoàn tất)`],
+    ['Số lượt lặp của lần chạy cuối', latest.repeat], ['Số vòng sửa đã dùng', repairsUsed],
+    ['App khởi động sạch mỗi lượt', frozen.cleanStateGuaranteed ? 'có' : 'không'],
     ['Node', process.versions.node],
   ])}
 
+Mọi lần đóng băng của PBI này:
+
+${table(['runId', 'Thời điểm', 'Số test', 'Hash', 'Số lần chạy', ''],
+    freezes.map((f) => [f.runId, f.createdAt, f.declaredTests, f.hash, f.iterations, f.runId === runId ? 'báo cáo này' : '']))}
+
+Mọi lần chạy của lần đóng băng này:
+
+${table(['iter', 'Hash bộ test', 'Trạng thái', 'Số lượt', 'Pass ở lượt đầu'],
+    iterationLog.map((i) => [i.iteration, i.testsHash, i.status, i.attempts, i.passed]))}
+
 ## 2. Số liệu
-Mẫu số là ${totals.declared} test khai báo trong bản gốc. Plan có ${plan.size} ca, ${notGenerated.length} ca chưa được sinh.
+Mẫu số là ${totals.declared} test khai báo trong bản gốc${uncountable.length ? ' (đếm không đáng tin, xem cảnh báo)' : ''}. Plan có ${plan.size} ca, ${notGenerated.length} ca chưa được sinh.
+"Trước sửa" là các lần chạy đầy đủ trên đúng bản gốc. Loại kết quả lấy từ lượt đầu; flaky và pass ổn định tính trên mọi lần chạy có cùng test.
 
 ${table(['Chỉ số', 'Trước sửa', 'Sau sửa'], rateRows)}
+
+Số test bị đổi thân so với bản gốc (gồm hook, hàm dùng chung): ${changedBodies}/${totals.declared}.
 
 ${table(['Loại kết quả (sau sửa)', 'Số test'], Object.entries(totals).filter(([k]) => k !== 'declared'))}
 
 ## 3. Theo tiêu chí nghiệm thu
-${table(['AC', 'Trạng thái', 'Số test', 'Pass', 'Assertion fail', 'Không chạy được', 'Ghi chú'],
+${table(['AC', 'Trạng thái', 'Số test', 'Pass', 'Fail (assertion, element_mismatch)', 'Không chạy được', 'Ghi chú'],
     acceptance.map((a) => [a.ac, a.state, a.tests, a.passed, a.failed, a.other, a.onlyAssumptions ? 'chỉ dựa trên giả định' : '']))}
 
 ## 4. Nghi lỗi
-Đã xác nhận: ${count('confirmed')}. Chờ xem: ${count('candidate')}. Đã bác: ${count('rejected')}. Assertion fail chưa phân tích: ${unanalysed.length}.
+Đã xác nhận: ${count(false, 'confirmed')}. Chờ xem: ${count(false, 'candidate')}. Đã bác: ${count(false, 'rejected')}. Test fail chưa phân tích: ${unanalysed.length}.
 
-${table(['Mã', 'Trạng thái', 'TC-ID', 'AC', 'Mong đợi', 'Thực tế', 'Nguồn', 'Lý do bác'],
-    grouped.map((d) => [d.id, d.status, d.tcIds.join(', '), d.ac, d.expected, d.actual, d.source, d.status === 'rejected' ? d.reason : '']))}
+${defectTable(false)}
+
+Nghi lỗi chỉ đến từ test flaky, **không cộng vào số trên** (xác nhận: ${count(true, 'confirmed')}, chờ xem: ${count(true, 'candidate')}, bác: ${count(true, 'rejected')}):
+
+${defectTable(true)}
 
 ## 5. Test không chạy được và lịch sử sửa
-${table(['TC-ID', 'Loại', 'Flaky', 'Thông báo'], tests.filter((t) => t.flaky || (t.class !== 'passed' && t.class !== 'assertion_failure'))
+${table(['TC-ID', 'Loại', 'Flaky', 'Thông báo'], tests.filter((t) => t.flaky || !EXECUTABLE.has(t.class))
     .map((t) => [t.tcId ?? t.title, t.class, t.flaky ? 'có' : '', t.message.slice(0, 160)]))}
+
+Test chuyển từ không pass sang pass (người đọc phải kiểm trước khi tính):
+
+${table(['Test', 'Loại trước sửa', 'Thân đổi', 'Kỳ vọng hoặc hook đổi'],
+    transitions.map((t) => [t.test, t.from, t.bodyChanged ? 'có' : 'không', t.changes.join(' / ')]))}
+
+Test pass nhưng có dòng expect không hề chạy (ví dụ vòng lặp trên danh sách rỗng, hàm không được gọi):
+
+${table(['Test', 'File', 'Dòng'], unexecutedAssertions.map((u) => [u.test, u.file, u.lines.join(', ')]))}
 
 Kỳ vọng đã đổi so với bản gốc (cần người đọc kiểm):
 
@@ -219,8 +331,8 @@ ${COMMENT_MARK}
 - Test pass không chứng minh tính năng đúng.
 - Nghi lỗi chỉ được tính là lỗi sau khi người dùng xác nhận.
 - Guard chỉ kiểm tĩnh; chất lượng của assertion cần người đọc.
-${warnings.length ? `\n**Cảnh báo của engine:**\n${warnings.map((w) => `- ${cell(w)}`).join('\n')}\n` : ''}`;
-  const reportPath = join(dir, 'report.md');
-  writeFileSync(reportPath, markdown);
-  return results;
+- Dữ liệu thô nằm trong thư mục ghi được: engine phát hiện sửa tay vô ý, không chống được người cố tình tạo lại cả dữ liệu lẫn hash.
+${warnings.length ? `\n**Cảnh báo khác của engine:**\n${warnings.map((w) => `- ${cell(w)}`).join('\n')}\n` : ''}`;
+  writeFileSync(join(dir, 'report.md'), markdown);
+  return output;
 }

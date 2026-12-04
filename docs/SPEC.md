@@ -267,34 +267,43 @@ Mọi lệnh in **một object JSON** ra stdout, log ra stderr:
 | Mã thoát | Nghĩa |
 |---|---|
 | 0 | Xong, không có phát hiện |
-| 1 | Xong, có phát hiện (test fail, file bị loại, lỗi compile) |
+| 1 | Xong, có phát hiện (test fail, file hoặc test bị loại) |
 | 2 | Sai tham số hoặc đầu vào |
 | 3 | Lỗi môi trường |
-| 4 | Vượt giới hạn quy trình (hết vòng sửa, file bị đổi sau đóng băng) |
+| 4 | Vượt giới hạn quy trình (hết vòng sửa; config, bản đóng băng hoặc dữ liệu thô bị đổi) |
 
 | Lệnh | Việc | Đầu ra chính |
 |---|---|---|
-| `doctor` | Kiểm Node, phụ thuộc, trình duyệt, cổng trống, đặc tả parse được | danh sách kiểm |
-| `init` | Tạo config mẫu | `qc.config.json` |
-| `ingest` | Đọc OpenAPI (chịu `$ref` vòng), Gherkin (gồm `Rule`, bảng, DocString), snapshot. Văn bản tự do trả nguyên văn để Claude chuẩn hóa | `operations[]`, `scenarios[]`, `snapshots[]`, `unsupported[]` |
-| `guard` | Kiểm tĩnh bằng AST; `--against` so với bản trước | vi phạm theo file/dòng; test bị xóa; assertion bị yếu đi; phân loại assertion |
-| `freeze` | Băm và sao lưu bộ test | hash, danh sách TC-ID |
-| `run` | guard → typecheck → chạy trên app sạch → phân loại | `totals`, `rates`, `tests[]`, `loadErrors[]` |
-| `score` | Chạy bộ đã đóng băng trên từng biến thể lỗi (chỉ chạy ngoài phiên) | kết quả từng lỗi/mutant, dữ liệu thô |
-| `report` | Gộp và tính số liệu từ JSON thô | `report.md`, `results.json` |
+| `doctor` | Kiểm Node, config, Playwright, app khởi động được, reset | danh sách kiểm |
+| `snapshot` | Chụp cây accessibility của trang để đặt locator | `snapshots/ui.md` |
+| `guard` | Kiểm tĩnh bằng AST; `--against` so với bản trước | vi phạm theo file/dòng; `rejectedFiles`, `rejectedTests` |
+| `freeze` | Sao lưu bộ test; băm test, `qc.config.json`, `plan.json`, `pbi.md` | hash, danh sách TC-ID, `countReliable` |
+| `run` | guard → chạy trên app sạch (ít nhất 2 lượt) → phân loại | `totals`, `rates`, `tests[]`, `loadErrors[]` |
+| `report` | Tính lại số liệu từ dữ liệu thô trong `iter-*` | `report.md`, `results.json` |
+
+**Chưa có:** `init`, `ingest`, `score`; bước **typecheck** (nên không bao giờ sinh `compile_error`, test sai kiểu vẫn chạy và có thể được tính là chạy được); trạng thái nghi lỗi `duplicate` (gom trùng bằng cách đặt nhiều TC-ID vào một bản ghi của `defects.json`).
+
+Quy trình `run` và `report`:
+
+- `run` từ chối khi `qc.config.json` đổi sau đóng băng, khi chưa có lần đầy đủ nào mà bộ test đã khác bản đóng băng, khi quá `maxRepair` (trần 2), hoặc khi có `node_modules`, `package.json`, `tsconfig*.json` trong `qc/`, `qc/pbi/`, `qc/pbi/<mã>/`.
+- Playwright chạy với config, reporter và `--tsconfig` do engine sinh trong `tests/_qc/`; `actionTimeout` 10 s nhỏ hơn timeout của test 30 s.
+- Test đã `passed` hoặc `assertion_failure` ở lần đầy đủ đầu tiên trên bản gốc, và không flaky, phải giữ nguyên thân, hook và khai báo dùng chung mà nó dựa vào (bỏ qua khoảng trắng, xuống dòng, chú thích, tiêu đề). Đổi thì test đó thành `rejected`.
+- `report` tính lại mọi thứ từ dữ liệu thô; từ chối khi dữ liệu thô không khớp hash trong `run.json` hoặc không có lần đầy đủ trên đúng bản gốc. Đầu báo cáo cảnh báo: PBI đóng băng hơn một lần, mẫu số đếm không tin được, `plan.json`, `pbi.md`, config đổi.
+- Quyết định xác nhận hoặc bác gắn với hash thân test và thông báo lỗi; đổi thì về `candidate`.
+- Hash tính sau khi đổi CRLF thành LF; `.gitattributes` đặt `qc/** -text`.
 
 ### 7.1 Quy tắc guard
 
 | # | Quy tắc |
 |---|---|
-| G1 | Import chỉ `@playwright/test` và helper của engine |
+| G1 | Import chỉ `@playwright/test` và đúng `tests/_qc/helpers` (tính theo độ sâu file) |
 | G2 | Cấm `import()`, `require`, `export from`, `eval`, `Function`, `process`, `globalThis` |
 | G3 | Cấm URL ngoài `allowedHosts`, kể cả dạng `//host`; cấm `fetch` toàn cục |
-| G4 | Cấm `skip`, `fixme`, `only`, `fail` ở test và describe |
-| G5 | Mỗi test có ít nhất một `expect`; tiêu đề duy nhất, chứa TC-ID |
+| G4 | Cấm `skip`, `fixme`, `only`, `fail` ở test và describe; `test.use`, `test.extend`, `test.describe.configure`; `expect.extend`, `expect.configure`; khai báo lại, gán hay truyền `test`, `expect` |
+| G5 | Mỗi test có ít nhất một `expect`; tiêu đề duy nhất, chứa TC-ID; cấm assertion trên hằng số hoặc so một biểu thức với chính nó; bắt buộc `await` với `expect.poll` và matcher của locator, page, response |
 | G6 | Cấm `waitForTimeout`, `page.evaluate`, `route`, đường dẫn quản trị ngoài reset do helper gọi |
 | G7 | Assertion nghiệp vụ có chú thích `// spec: <nguồn>` |
-| G8 | So với bản trước: không giảm số test, không giảm số `expect`, không nới matcher, không bọc assertion trong `if`/`try` |
+| G8 | So với bản trước: không giảm số test, không giảm số `expect`, không nới matcher, không bọc assertion trong `if`/`try`/`.then`/`.catch`/`allSettled`; đổi đối tượng hay giá trị của assertion, hoặc hook dùng chung, thành cảnh báo; test đã đóng băng thân thì loại riêng test đó |
 
 File vi phạm **không được chạy**, nhưng test trong đó **vẫn nằm trong mẫu số**. Mỗi quy tắc có ít nhất một ca vi phạm và một ca hợp lệ trong test của engine. G7, G8 chỉ kiểm được một phần bằng máy; người triage vẫn phải đọc.
 
@@ -321,22 +330,26 @@ File vi phạm **không được chạy**, nhưng test trong đó **vẫn nằm 
 
 ## 9. Định nghĩa chỉ số
 
-`N` = số test **khai báo** (đếm tĩnh) trong mọi file đã sinh, gồm file bị loại. Tính cả **trước sửa** và **sau sửa**.
+`N` = số test **khai báo** (đếm tĩnh) trong bản đóng băng, gồm file bị loại. Khai báo trong vòng lặp, điều kiện, hàm phụ hoặc gọi gián tiếp làm `countReliable=false`.
+
+**Trước sửa** = các lần chạy đầy đủ trên đúng bản đóng băng. **Sau sửa** = lần chạy cuối. Loại kết quả lấy từ lượt sạch đầu tiên; flaky và stable pass tính trên mọi lượt của mọi lần chạy đầy đủ có cùng test (trước sửa: cùng hash bộ test; sau sửa: cùng thân test gồm hook và khai báo dùng chung, rộng hơn "cùng hash bộ test" để sửa một dòng không liên quan không xóa được lịch sử).
 
 | Chỉ số | Công thức |
 |---|---|
-| **Tỉ lệ chạy được** (C2) | (passed + assertion_failure) ở lần chạy sạch đầu / N |
+| **Tỉ lệ chạy được** (C2, chặt) | (passed + assertion_failure) ở lượt chạy sạch đầu / N |
+| Chạy được gồm element_mismatch | (passed + assertion_failure + element_mismatch) / N; in cạnh tỉ lệ chặt |
 | Pass rate | passed / N |
-| Stable pass | số test pass mọi lần chạy / N |
-| Flaky rate | số test đổi trạng thái giữa các lần / N |
-| Giữ lại (retention) | test sau sửa có gốc từ bản trước / N trước sửa |
+| Stable pass | số test pass mọi lượt và không flaky / N |
+| Flaky rate | số test đổi loại giữa các lượt hoặc phải thử lại / N |
+| Giữ lại (retention) | test sau sửa không `rejected` và không `missing` / N; kèm số test bị đổi thân |
 | **Số lỗi phát hiện, benchmark** (C2) | số lỗi có đáp án bị ít nhất một test stable-pass bắt |
-| **Số lỗi phát hiện, repo thật** (C2) | số nghi lỗi người dùng đã xác nhận, sau khi gom trùng |
+| **Số lỗi phát hiện, repo thật** (C2) | số nghi lỗi người dùng đã xác nhận, sau khi gom trùng; TC xác nhận mà chưa gom là một lỗi riêng; nghi lỗi chỉ từ test flaky đếm riêng, không cộng |
 | Mutation score | bị diệt / (lấy mẫu − không khởi động được); gọi là cận dưới |
 | Chất lượng assertion | tỷ lệ test thuộc mức Q3 trong các test stable-pass |
 | Chi phí | thời gian, số lượt, token từ JSON của `claude -p` khi có |
 
-- **Không phải chạy được:** `script_error`, `locator_error` (không tìm thấy phần tử, strict mode), `harness_error`, `load_error`, `compile_error`, `rejected`, `skipped`.
+- **Không phải chạy được:** `element_mismatch` (matcher của `expect` không thấy phần tử hoặc vi phạm strict mode; vẫn là ứng viên nghi lỗi; `toHaveCount` sai số lượng là `assertion_failure`), `vacuous` (pass nhưng không `expect` nào chạy trong thân, hoặc `expect` fail bị nuốt), `locator_error` (chỉ cho thao tác như click, fill), `script_error` (có ở bất kỳ lỗi nào của test), `harness_error` (gồm mọi fail trong hook), `timeout`, `load_error`, `rejected`, `skipped`, `missing`.
+- **`env_error`** (chỉ lỗi kết nối bị từ chối, thiếu trình duyệt, reset hỏng) làm lần chạy `incomplete`.
 - **Một "kill":** `assertion_failure` ở ít nhất 2/3 lần chạy lại trên biến thể. Timeout và crash báo riêng.
 - **Mức assertion:** Q0 không có hoặc luôn đúng · Q1 chỉ status hay tồn tại · Q2 thêm schema/cấu trúc · Q3 giá trị hoặc quan hệ lấy từ đặc tả.
 - Tỉ lệ sau sửa luôn báo kèm retention.

@@ -1,0 +1,145 @@
+{
+  "pbi": "002",
+  "runId": "20261204-165517",
+  "createdAt": "2026-12-04T16:55:45.639Z",
+  "frozenHash": "d59dd02c9d01e142d03a0d76a3badfa07d8f8e2c3f7ead34a5b1385971534f27",
+  "testsHash": "d59dd02c9d01e142d03a0d76a3badfa07d8f8e2c3f7ead34a5b1385971534f27",
+  "planStatus": "approved",
+  "repeat": 2,
+  "cleanStateGuaranteed": true,
+  "iterations": 1,
+  "repairsUsed": 0,
+  "plannedCases": 14,
+  "casesNotGenerated": [
+    "002-ui-02",
+    "002-ui-04",
+    "002-ui-05",
+    "002-ui-06",
+    "002-ui-07",
+    "002-ui-10",
+    "002-ui-11",
+    "002-ui-12",
+    "002-ui-13",
+    "002-ui-14"
+  ],
+  "totals": {
+    "declared": 4,
+    "passed": 4
+  },
+  "rates": {
+    "executable": {
+      "count": 4,
+      "of": 4,
+      "value": 1
+    },
+    "pass": {
+      "count": 4,
+      "of": 4,
+      "value": 1
+    },
+    "stablePass": {
+      "count": 4,
+      "of": 4,
+      "value": 1
+    },
+    "flaky": {
+      "count": 0,
+      "of": 4,
+      "value": 0
+    },
+    "retention": {
+      "count": 4,
+      "of": 4,
+      "value": 1
+    }
+  },
+  "beforeRepair": {
+    "totals": {
+      "declared": 4,
+      "passed": 4
+    },
+    "rates": {
+      "executable": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "pass": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "stablePass": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "flaky": {
+        "count": 0,
+        "of": 4,
+        "value": 0
+      },
+      "retention": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      }
+    }
+  },
+  "bugsFound": {
+    "confirmed": 0,
+    "candidate": 0,
+    "rejected": 0,
+    "unanalysedFailures": 0
+  },
+  "acceptance": [
+    {
+      "ac": "AC1",
+      "state": "xanh",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    },
+    {
+      "ac": "AC2",
+      "state": "xanh",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": true
+    },
+    {
+      "ac": "AC3",
+      "state": "chưa có test",
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    },
+    {
+      "ac": "AC4",
+      "state": "xanh",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    },
+    {
+      "ac": "AC5",
+      "state": "xanh",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "other": 0,
+      "onlyAssumptions": false
+    }
+  ],
+  "defects": [],
+  "changedExpectations": [],
+  "warnings": []
+}

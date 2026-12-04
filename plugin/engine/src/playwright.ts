@@ -1,10 +1,10 @@
-// Chạy từng file test bằng Playwright của project và đọc báo cáo JSON.
+// Chạy từng file test bằng Playwright của project và đọc báo cáo thô do reporter của engine ghi.
 // Chạy từng file vì một file lỗi nạp sẽ làm Playwright bỏ cả lượt.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
-import { classify, stripAnsi, type TestClass } from './classify.ts';
+import { classify, describeVacuous, stripAnsi, type RawResult, type TestClass } from './classify.ts';
 import { EnvError, type Config } from './common.ts';
 import { cleanEnv } from './server.ts';
 
@@ -19,6 +19,7 @@ export function findPlaywright(project: string): string {
   }
 }
 
+// actionTimeout phải nhỏ hơn timeout của test, để thao tác hỏng luôn cho cùng một loại lỗi.
 const CONFIG = (baseUrl: string) => String.raw`const escape = (s) => s.replace(/[.*+?^$` + String.raw`{}()|[\]\\]/g, '\\$&');
 
 export default {
@@ -30,12 +31,62 @@ export default {
   timeout: 30_000,
   expect: { timeout: 5_000 },
   outputDir: process.env.QC_OUTPUT,
-  reporter: [['json', { outputFile: process.env.QC_REPORT }]],
-  use: { baseURL: ` + JSON.stringify(baseUrl) + ` },
+  reporter: [['./reporter.mjs']],
+  use: { actionTimeout: 10_000, baseURL: ` + JSON.stringify(baseUrl) + ` },
 };
 `;
 
-/** Sinh lại tests/_qc: helper reset và cấu hình Playwright. Ghi đè mọi thứ trong đó. */
+// Reporter ghi dữ liệu thô: bước expect nào đã chạy, lỗi nào phát ra trong hook, mọi lần thử của một test.
+const REPORTER = `import { writeFileSync } from 'node:fs';
+
+export default class QcReporter {
+  tests = new Map();
+  errors = [];
+
+  onTestEnd(test, result) {
+    let expects = 0;
+    let swallowed = 0;
+    let hookFailed = false;
+    const lines = [];
+    const walk = (steps, inHook, inExpect) => {
+      for (const step of steps) {
+        const isExpect = step.category === 'expect';
+        const hook = inHook || step.category === 'hook';
+        if (!inHook && step.category === 'hook' && step.error) hookFailed = true;
+        if (isExpect && step.duration >= 0) {
+          if (!hook && step.location?.file === test.location.file) lines.push(step.location.line);
+          if (!inExpect) {
+            if (!hook) expects++;
+            if (step.error) swallowed++;
+            if (hook && step.error) hookFailed = true;
+          }
+        }
+        walk(step.steps, hook, inExpect || isExpect);
+      }
+    };
+    walk(result.steps, false, false);
+    const errors = result.errors.map((e) => String(e.message ?? e.value ?? ''));
+    const entry = this.tests.get(test.id) ?? { title: test.title, results: [] };
+    entry.results.push({ status: result.status, errors, expects, swallowed, hookFailed, lines });
+    this.tests.set(test.id, entry);
+  }
+
+  onError(error) {
+    this.errors.push(String(error.message ?? error.value ?? ''));
+  }
+
+  onEnd() {
+    const report = { schema: 'qc.raw/1', tests: [...this.tests.values()], errors: this.errors };
+    writeFileSync(process.env.QC_REPORT, JSON.stringify(report, null, 1) + '\\n');
+  }
+
+  printsToStdio() {
+    return false;
+  }
+}
+`;
+
+/** Sinh lại tests/_qc: helper reset, cấu hình Playwright, tsconfig, reporter. Ghi đè mọi thứ trong đó. */
 export function writeHarness(testsDir: string, config: Config): string {
   const dir = join(testsDir, '_qc');
   if (existsSync(dir)) {
@@ -61,6 +112,9 @@ ${reset}
 
   const configPath = join(dir, 'playwright.config.mjs');
   writeFileSync(configPath, CONFIG(config.target.baseUrl));
+  writeFileSync(join(dir, 'reporter.mjs'), REPORTER);
+  // Ép Playwright dùng tsconfig này, để "paths" trong tsconfig nào khác không thay được "@playwright/test".
+  writeFileSync(join(dir, 'tsconfig.json'), '{ "compilerOptions": {} }\n');
   return configPath;
 }
 
@@ -68,6 +122,8 @@ export interface Outcome {
   title: string;
   class: TestClass;
   message: string;
+  retried: boolean;
+  lines: number[];
 }
 
 export interface FileRun {
@@ -78,14 +134,15 @@ export interface FileRun {
 export async function runFile(args: {
   cli: string; configPath: string; project: string; filePath: string; reportPath: string; outputDir: string;
   timeoutMs?: number;
-}): Promise<FileRun> {
+}): Promise<void> {
   rmSync(args.reportPath, { force: true }); // không bao giờ đọc lại báo cáo cũ
   const env = cleanEnv({
     QC_FILE: args.filePath, QC_REPORT: args.reportPath, QC_OUTPUT: args.outputDir, FORCE_COLOR: '0',
   });
+  const tsconfig = join(dirname(args.configPath), 'tsconfig.json');
   let output = '';
   await new Promise<void>((done, fail) => {
-    const child = spawn(process.execPath, [args.cli, 'test', '--config', args.configPath], {
+    const child = spawn(process.execPath, [args.cli, 'test', '--config', args.configPath, '--tsconfig', tsconfig], {
       cwd: args.project, env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
     });
     const keep = (chunk: Buffer) => { output = (output + chunk.toString()).slice(-4000); };
@@ -98,25 +155,22 @@ export async function runFile(args: {
   if (!existsSync(args.reportPath)) {
     throw new EnvError(`Playwright không tạo báo cáo. Đầu ra:\n${stripAnsi(output)}`);
   }
-  return parseReport(JSON.parse(readFileSync(args.reportPath, 'utf8')));
 }
 
+export const readReport = (path: string): FileRun => parseReport(JSON.parse(readFileSync(path, 'utf8')));
+
 export function parseReport(report: any): FileRun {
-  const outcomes: Outcome[] = [];
-  const walk = (suite: any) => {
-    for (const spec of suite.specs ?? []) {
-      const result = spec.tests?.[0]?.results?.at(-1);
-      const errors: string[] = (result?.errors ?? []).map((e: any) => String(e.message ?? ''));
-      if (!errors.length && result?.error?.message) errors.push(String(result.error.message));
-      outcomes.push({
-        title: spec.title,
-        class: classify(result?.status ?? 'skipped', errors),
-        message: stripAnsi(errors.join('\n')).slice(0, 2000),
-      });
-    }
-    for (const child of suite.suites ?? []) walk(child);
-  };
-  for (const suite of report.suites ?? []) walk(suite);
-  const top = (report.errors ?? []).map((e: any) => stripAnsi(String(e.message ?? ''))).join('\n');
+  const outcomes: Outcome[] = (report.tests ?? []).map((t: any) => {
+    // Luôn lấy lần thử đầu; có thử lại nghĩa là test không ổn định.
+    const first: RawResult = t.results?.[0]
+      ?? { status: 'skipped', errors: [], expects: 0, swallowed: 0, hookFailed: false, lines: [] };
+    const cls = classify(first);
+    const message = cls === 'vacuous' ? describeVacuous(first) : stripAnsi(first.errors.join('\n'));
+    return {
+      title: t.title, class: cls, message: message.slice(0, 2000),
+      retried: (t.results?.length ?? 0) > 1, lines: first.lines,
+    };
+  });
+  const top = (report.errors ?? []).map((e: any) => stripAnsi(String(e))).join('\n');
   return { outcomes, loadError: outcomes.length === 0 ? (top || 'Không nạp được test nào').slice(0, 2000) : null };
 }

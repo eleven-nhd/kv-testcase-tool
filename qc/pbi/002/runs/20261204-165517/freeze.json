@@ -1,0 +1,35 @@
+{
+  "runId": "20261204-165517",
+  "pbi": "002",
+  "createdAt": "2026-12-04T16:55:17.472Z",
+  "planStatus": "approved",
+  "hash": "d59dd02c9d01e142d03a0d76a3badfa07d8f8e2c3f7ead34a5b1385971534f27",
+  "declaredTests": 4,
+  "tests": [
+    {
+      "key": "002-ui-01",
+      "file": "ui/bookshelf.spec.ts",
+      "title": "002-ui-01 Thêm sách có năm thì danh sách hiện đúng dòng kèm năm",
+      "tcId": "002-ui-01"
+    },
+    {
+      "key": "002-ui-03",
+      "file": "ui/bookshelf.spec.ts",
+      "title": "002-ui-03 Bỏ trống tiêu đề thì hiện lỗi về tiêu đề",
+      "tcId": "002-ui-03"
+    },
+    {
+      "key": "002-ui-08",
+      "file": "ui/bookshelf.spec.ts",
+      "title": "002-ui-08 Thêm thành công thì ô Title và Author trống lại",
+      "tcId": "002-ui-08"
+    },
+    {
+      "key": "002-ui-09",
+      "file": "ui/bookshelf.spec.ts",
+      "title": "002-ui-09 Xóa sách thứ hai thì chỉ còn sách thứ nhất",
+      "tcId": "002-ui-09"
+    }
+  ],
+  "rejectedFiles": []
+}

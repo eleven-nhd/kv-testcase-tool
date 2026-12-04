@@ -1,12 +1,11 @@
 // Chạy trọn freeze → run bằng Playwright thật, với một app nhỏ trong thư mục tạm có khoảng trắng.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { classify } from '../src/classify.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const engine = join(root, 'qc.mjs');
@@ -21,6 +20,10 @@ let items = [];
 createServer((req, res) => {
   const send = (code, body) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); };
   if (req.url === '/health') return send(200, { ok: true });
+  if (req.url === '/page') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end('<h1>Kệ ' + items.length + '</h1><button>Thêm</button><button disabled>Khóa</button><script>window.__BI_MAT__ = 1</script>');
+  }
   if (req.url === '/__reset') { items = []; return send(200, {}); }
   if (req.url === '/env') return send(200, { secret: process.env.QC_TEST_SECRET ?? null });
   if (req.method === 'POST') { items.push(1); return send(201, { total: items.length }); }
@@ -55,6 +58,8 @@ const writeConfig = (command = ['node', 'app.mjs']) => writeFileSync(join(projec
   target: { command, env: { PORT: '{port}' }, port, health: '/health' },
   reset: { method: 'POST', path: '/__reset' },
   maxRepair: 1,
+  startUrl: '/page',
+  seed: [{ method: 'POST', path: '/items' }],
 }));
 
 before(async () => {
@@ -72,7 +77,7 @@ before(async () => {
 });`,
   ].join('\n')));
   writeFileSync(join(testsDir, 'api', 'broken.spec.ts'),
-    spec(`import { nothing } from '../_qc/absent';\n${one('001-api-04', '/items', 200, 'nothing();')}`));
+    spec(`JSON.parse('{'); // lỗi ngay khi nạp file\n${one('001-api-04', '/items', 200)}`));
   writeFileSync(join(testsDir, 'api', 'banned.spec.ts'), spec(one('001-api-05', '/items', 200, 'test.skip();')));
 });
 
@@ -89,6 +94,17 @@ const classes = (data: any) => Object.fromEntries(full(data).tests.map((t: any) 
 test('doctor khởi động app, reset và tắt sạch', () => {
   const { status, out } = qc('doctor');
   assert.equal(status, 0, JSON.stringify(out));
+});
+
+test('snapshot ghi cây accessibility ở trạng thái rỗng và có dữ liệu, không lộ script', () => {
+  const { status, out } = qc('snapshot', '--pbi', '001');
+  assert.equal(status, 0, JSON.stringify(out));
+  const text = readFileSync(join(project, out.data.file), 'utf8');
+  assert.match(text, /Kệ 0/);
+  assert.match(text, /Kệ 1/);
+  assert.match(text, /button "Thêm"/);
+  assert.doesNotMatch(text, /__BI_MAT__/);
+  assert.equal(qc('snapshot', '--pbi', '001', '--path', '//evil.test/x').status, 2);
 });
 
 test('freeze rồi run: phân loại đúng và mẫu số gồm mọi test khai báo', () => {
@@ -109,10 +125,11 @@ test('freeze rồi run: phân loại đúng và mẫu số gồm mọi test khai
 
 test('xóa test khi sửa: vẫn nằm trong mẫu số, retention giảm', () => {
   rmSync(join(testsDir, 'api', 'broken.spec.ts'));
-  const { out } = qc('run', '--pbi', '001', '--repeat', '1');
+  assert.equal(qc('run', '--pbi', '001', '--repeat', '1').status, 2, 'một lượt thì không phát hiện được flaky');
+  const { out } = qc('run', '--pbi', '001', '--repeat', '2');
   assert.equal(classes(out.data)['001-api-04'], 'missing');
   assert.equal(out.data.totals.declared, 6);
-  assert.equal(out.data.rates.retention.count, 5);
+  assert.equal(out.data.rates.retention.count, 4, 'test missing và rejected không được tính là giữ lại');
   assert.equal(out.data.repairsUsed, 1);
 });
 
@@ -145,13 +162,84 @@ test('engine không xóa thư mục _qc lạ', () => {
   rmSync(join(testsDir, '_qc'), { recursive: true, force: true });
 });
 
-test('phân loại: không tìm thấy phần tử không phải assertion (bẫy T4)', () => {
-  const missing = "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('button')\nExpected: visible\nError: element(s) not found";
-  assert.equal(classify('failed', [missing]), 'locator_error');
-  assert.equal(classify('failed', ['Error: locator.click: Error: strict mode violation: ...']), 'locator_error');
-  assert.equal(classify('timedOut', ['Test timeout of 30000ms exceeded.', "Error: locator.click: waiting for getByRole('x')"]), 'locator_error');
-  assert.equal(classify('failed', ['Error: expect(locator).toHaveText(expected) failed\nExpected: "a"\nReceived: "b"']), 'assertion_failure');
-  assert.equal(classify('failed', ['Error: số lượng sai\n\nexpect(received).toBe(expected)']), 'assertion_failure');
-  assert.equal(classify('failed', ['Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:1']), 'env_error');
-  assert.equal(classify('timedOut', ['Test timeout of 30000ms exceeded.']), 'timeout');
+// Một vòng đời đầy đủ trên PBI 002: chạy bản gốc, sửa, chạy lại, lập báo cáo.
+const second = join(project, 'qc', 'pbi', '002', 'tests');
+const writeSecond = (file: string, body: string[]) => writeFileSync(join(second, 'api', file), spec(body.join('\n')));
+const total = (id: string, expected: string, extra = '') => `test('${id} ca', async ({ request }) => {
+  const body = await (await request.get('/items')).json();
+  ${extra}
+  // spec: AC1
+  expect(body.total).toBe(${expected});
+});`;
+const locked = (line: string) => `test('002-ui-04 nút khóa', async ({ page }) => {
+  await page.goto('/page');
+  ${line}
+});`;
+const ORIGINAL = [
+  total('002-api-01', '0'), total('002-api-02', '1'), total('002-api-03', '0', 'const x: any = undefined; x.id;'),
+  locked("await page.getByRole('button', { name: 'Khóa' }).click();\n  // spec: AC2\n  await expect(page.getByRole('heading')).toBeVisible();"),
+];
+const HELPED = ['const none = () => 0;', total('002-api-05', 'none()')];
+
+test('C6: thao tác trên nút bị khóa cho cùng một loại ở mọi lượt', () => {
+  mkdirSync(join(second, 'api'), { recursive: true });
+  writeSecond('a.spec.ts', ORIGINAL);
+  writeSecond('b.spec.ts', HELPED);
+  assert.equal(qc('freeze', '--pbi', '002').status, 0);
+  const { out } = qc('run', '--pbi', '002');
+  assert.deepEqual(classes(out.data), {
+    '002-api-01': 'passed', '002-api-02': 'assertion_failure', '002-api-03': 'script_error',
+    '002-ui-04': 'locator_error', '002-api-05': 'passed',
+  }, JSON.stringify(out.data.notStablePass, null, 2));
+  assert.equal(out.data.rates.flaky.count, 0);
+});
+
+test('A2: sửa test đã pass hoặc đã fail ở lần đầu thì test đó bị loại, test lỗi script được sửa', () => {
+  // Đổi kỳ vọng của test fail, đổi hàm dùng chung của test pass; định dạng lại test khác không sao.
+  writeSecond('a.spec.ts', [
+    total('002-api-01', '0').replace('const body =', '// ghi chú\n  const body\n    ='),
+    total('002-api-02', '0'), total('002-api-03', '0'),
+    locked("// spec: AC2\n  await expect(page.getByRole('button', { name: 'Khóa' })).toBeDisabled();"),
+  ]);
+  writeSecond('b.spec.ts', ['const none = () => 1 - 1;', total('002-api-05', 'none()')]);
+  const [id] = readdirSync(join(project, 'qc', 'pbi', '002', 'runs'));
+  const checked = qc('guard', '--pbi', '002', '--against', `qc/pbi/002/runs/${id}/original`);
+  assert.equal(checked.status, 1, JSON.stringify(checked.out));
+  assert.deepEqual(checked.out.data.rejectedTests.sort(), ['002-api-02 ca', '002-api-05 ca']);
+  assert.deepEqual(checked.out.data.rejectedFiles, []);
+  const { out } = qc('run', '--pbi', '002');
+  assert.deepEqual(classes(out.data), {
+    '002-api-01': 'passed', '002-api-02': 'rejected', '002-api-03': 'passed',
+    '002-ui-04': 'passed', '002-api-05': 'rejected',
+  }, JSON.stringify(out.data.notStablePass, null, 2));
+  const reported = qc('report', '--pbi', '002');
+  assert.equal(reported.status, 0, JSON.stringify(reported.out));
+  const { data } = reported.out;
+  assert.deepEqual(data.rates.retention, { count: 3, of: 5, value: 0.6 });
+  assert.equal(data.beforeRepair.totals.assertion_failure, 1);
+  assert.equal(data.changedBodies, 4);
+  assert.deepEqual(data.transitions.map((t: any) => [t.test, t.from]),
+    [['002-api-03', 'script_error'], ['002-ui-04', 'locator_error']]);
+});
+
+test('D5, B2, A4: config đổi, chạy lần đầu trên bản đã sửa, hay node_modules phía trên test đều bị từ chối', () => {
+  const config = join(project, 'qc', 'qc.config.json');
+  const kept = readFileSync(config, 'utf8');
+  writeFileSync(config, kept.replace('"maxRepair":1', '"maxRepair":2'));
+  const changed = qc('run', '--pbi', '002');
+  assert.equal(changed.status, 4);
+  assert.match(changed.out.errors[0], /đã đổi sau khi đóng băng/);
+  writeFileSync(config, kept);
+
+  assert.equal(qc('freeze', '--pbi', '002').status, 0);
+  writeSecond('b.spec.ts', HELPED);
+  const early = qc('run', '--pbi', '002');
+  assert.equal(early.status, 4);
+  assert.match(early.out.errors[0], /bản đóng băng/);
+
+  const fake = join(project, 'qc', 'pbi', '002', 'node_modules');
+  mkdirSync(fake);
+  assert.equal(qc('freeze', '--pbi', '002').status, 2);
+  assert.equal(qc('run', '--pbi', '002').status, 2);
+  rmSync(fake, { recursive: true });
 });

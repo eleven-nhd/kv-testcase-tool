@@ -1,0 +1,243 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "e:\\Master\\kv-testcase-tool\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "e:\\Master\\kv-testcase-tool\\qc\\pbi\\002\\tests\\_qc\\playwright.config.mjs"
+    ],
+    "configFile": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\002\\tests\\_qc\\playwright.config.mjs",
+    "rootDir": "e:/Master/kv-testcase-tool/qc/pbi/002/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "e:/Master/kv-testcase-tool/qc/pbi/002/runs/20261204-165517/iter-0/output/1-0",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "e:/Master/kv-testcase-tool/qc/pbi/002/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/e:\\\\Master\\\\kv-testcase-tool\\\\qc\\\\pbi\\\\002\\\\tests\\\\ui\\\\bookshelf\\.spec\\.ts$/"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\002\\runs\\20261204-165517\\iter-0\\output\\1-0",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\002\\tests",
+        "snapshotDir": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\002\\tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3199"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "e:\\Master\\kv-testcase-tool\\qc\\pbi\\002\\runs\\20261204-165517\\iter-0\\report-1-0.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui\\bookshelf.spec.ts",
+      "file": "ui/bookshelf.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "002-ui-01 Thêm sách có năm thì danh sách hiện đúng dòng kèm năm",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:55:24.152Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1fd69441ff646d35d3da-0b340714a21a4fe15b34",
+          "file": "ui/bookshelf.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "002-ui-03 Bỏ trống tiêu đề thì hiện lỗi về tiêu đề",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:55:24.827Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1fd69441ff646d35d3da-f6861c0b528b585680e6",
+          "file": "ui/bookshelf.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "002-ui-08 Thêm thành công thì ô Title và Author trống lại",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 216,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:55:25.076Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1fd69441ff646d35d3da-6e821076db70b73bca92",
+          "file": "ui/bookshelf.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "002-ui-09 Xóa sách thứ hai thì chỉ còn sách thứ nhất",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 379,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:55:25.312Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1fd69441ff646d35d3da-8c7981d02526a556c0ae",
+          "file": "ui/bookshelf.spec.ts",
+          "line": 47,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T16:55:23.050Z",
+    "duration": 2734.001,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

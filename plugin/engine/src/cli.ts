@@ -1,10 +1,14 @@
 import { existsSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { checkPbi, checkSuite, EnvError, InputError, LimitError, loadConfig, pbiDir, readSuite } from './common.ts';
+import {
+  assertNoForeignModules, checkPbi, checkSuite, EnvError, InputError, LimitError, loadConfig, pbiDir, readSuite,
+} from './common.ts';
 import { doctor } from './doctor.ts';
+import { evaluate } from './evaluate.ts';
 import { report } from './report.ts';
 import { freeze, run } from './run.ts';
+import { snapshot } from './snapshot.ts';
 
 // Mã thoát: 0 không có phát hiện, 1 có phát hiện, 2 sai đầu vào, 3 lỗi môi trường, 4 vượt giới hạn quy trình.
 function emit(command: string, exitCode: number, data: unknown, errors: string[] = [], warnings: string[] = []): void {
@@ -17,19 +21,25 @@ function guard(project: string, pbi: string, against: string | undefined): void 
   const dir = join(pbiDir(project, pbi), 'tests');
   if (!existsSync(dir)) throw new InputError(`Không có thư mục test: ${dir}`);
   const { allowedHosts } = loadConfig(project);
+  assertNoForeignModules(project, pbi);
   const suite = readSuite(dir);
   if (suite.files.length === 0 && !against) throw new InputError(`Không có file *.spec.ts trong ${dir}`);
   let baseline;
+  let frozen: Set<string> | undefined;
   if (against) {
     const base = resolve(project, against);
     if (!existsSync(base)) throw new InputError(`Không có bản để so: ${base}`);
     baseline = readSuite(base);
+    // So với bản đóng băng đã chạy thì biết luôn test nào không còn được đổi thân.
+    if (existsSync(join(dirname(base), 'freeze.json'))) frozen = evaluate(dirname(base)).frozenKeys;
   }
-  const { results, violations, rejected } = checkSuite(suite, { pbi, allowedHosts }, baseline);
-  emit('guard', rejected.length ? 1 : 0, {
+  const { results, violations, rejected } = checkSuite(suite, { pbi, allowedHosts }, baseline, frozen);
+  const rejectedTests = violations.filter((v) => v.scope === 'test').map((v) => v.test);
+  emit('guard', rejected.length || rejectedTests.length ? 1 : 0, {
     files: suite.files.length,
     declaredTests: results.reduce((n, r) => n + r.tests.length, 0), // gồm cả test trong file bị loại
     rejectedFiles: rejected,
+    rejectedTests,
     testsInRejectedFiles: results.filter((r) => rejected.includes(r.file)).reduce((n, r) => n + r.tests.length, 0),
     tests: results.flatMap((r) => r.tests.map((t) => ({
       file: t.file, line: t.line, tcId: t.tcId, title: t.title, assertions: t.assertions.length,
@@ -45,8 +55,8 @@ function brief(project: string, result: Awaited<ReturnType<typeof run>>) {
     ...rest,
     resultFile: relative(project, join(pbiDir(project, result.pbi), 'runs', result.runId, `iter-${result.iteration}`, 'result.json'))
       .replaceAll('\\', '/'),
-    notStablePass: tests.filter((t) => t.class !== 'passed' || t.flaky)
-      .map((t) => ({ ...t, message: t.message.slice(0, 400) })),
+    notStablePass: tests.filter((t) => t.class !== 'passed' || t.flaky || t.unexecuted.length)
+      .map(({ bodyHash, ...t }) => ({ ...t, message: t.message.slice(0, 400) })),
     violations: violations.filter((v) => v.severity === 'error' || v.rule === 'G8'),
     loadErrors: loadErrors.map((e) => ({ ...e, message: e.message.slice(0, 400) })),
   };
@@ -61,6 +71,7 @@ async function main(): Promise<void> {
       options: {
         pbi: { type: 'string' }, project: { type: 'string' }, against: { type: 'string' },
         run: { type: 'string' }, repeat: { type: 'string' },
+        path: { type: 'string', multiple: true },
         confirm: { type: 'string', multiple: true }, reject: { type: 'string', multiple: true },
       },
     });
@@ -76,11 +87,12 @@ async function main(): Promise<void> {
       emit('freeze', data.rejectedFiles.length ? 1 : 0, data, [], warnings);
     } else if (command === 'run') {
       const repeat = Number(values.repeat ?? 2);
-      if (!Number.isInteger(repeat) || repeat < 1 || repeat > 10) throw new InputError('--repeat phải từ 1 đến 10');
       const result = await run(project, checkPbi(values.pbi), values.run, repeat);
       emit('run', result.rates.stablePass.count === result.totals.declared ? 0 : 1, brief(project, result));
+    } else if (command === 'snapshot') {
+      emit('snapshot', 0, await snapshot(project, checkPbi(values.pbi), values.path ?? []));
     } else if (command === 'report') {
-      const { warnings, defects, changedExpectations, ...data } = report(project, checkPbi(values.pbi),
+      const { warnings, defects, changedExpectations, iterationLog, ...data } = report(project, checkPbi(values.pbi),
         { runId: values.run, confirm: values.confirm, reject: values.reject });
       emit('report', 0, {
         ...data, reportFile: `qc/pbi/${data.pbi}/report.md`,
@@ -88,7 +100,7 @@ async function main(): Promise<void> {
         changedExpectations: changedExpectations.length,
       }, [], warnings);
     } else {
-      throw new InputError(`Lệnh chưa có: "${command}". Hiện có: doctor, guard, freeze, run, report`);
+      throw new InputError(`Lệnh chưa có: "${command}". Hiện có: doctor, snapshot, guard, freeze, run, report`);
     }
   } catch (error) {
     const code = error instanceof LimitError ? 4

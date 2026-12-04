@@ -1,0 +1,175 @@
+{
+  "runId": "20261204-165517",
+  "pbi": "002",
+  "frozenHash": "d59dd02c9d01e142d03a0d76a3badfa07d8f8e2c3f7ead34a5b1385971534f27",
+  "beforeRepair": {
+    "iteration": 0,
+    "testsHash": "d59dd02c9d01e142d03a0d76a3badfa07d8f8e2c3f7ead34a5b1385971534f27",
+    "status": "complete",
+    "totals": {
+      "declared": 4,
+      "passed": 4
+    },
+    "rates": {
+      "executable": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "pass": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "stablePass": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "flaky": {
+        "count": 0,
+        "of": 4,
+        "value": 0
+      },
+      "retention": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "testsHash": "d59dd02c9d01e142d03a0d76a3badfa07d8f8e2c3f7ead34a5b1385971534f27",
+      "status": "complete",
+      "totals": {
+        "declared": 4,
+        "passed": 4
+      },
+      "rates": {
+        "executable": {
+          "count": 4,
+          "of": 4,
+          "value": 1
+        },
+        "pass": {
+          "count": 4,
+          "of": 4,
+          "value": 1
+        },
+        "stablePass": {
+          "count": 4,
+          "of": 4,
+          "value": 1
+        },
+        "flaky": {
+          "count": 0,
+          "of": 4,
+          "value": 0
+        },
+        "retention": {
+          "count": 4,
+          "of": 4,
+          "value": 1
+        }
+      }
+    }
+  ],
+  "latest": {
+    "runId": "20261204-165517",
+    "pbi": "002",
+    "status": "complete",
+    "iteration": 0,
+    "repairsUsed": 0,
+    "maxRepair": 2,
+    "repeat": 2,
+    "testsHash": "d59dd02c9d01e142d03a0d76a3badfa07d8f8e2c3f7ead34a5b1385971534f27",
+    "cleanStateGuaranteed": true,
+    "totals": {
+      "declared": 4,
+      "passed": 4
+    },
+    "rates": {
+      "executable": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "pass": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "stablePass": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      },
+      "flaky": {
+        "count": 0,
+        "of": 4,
+        "value": 0
+      },
+      "retention": {
+        "count": 4,
+        "of": 4,
+        "value": 1
+      }
+    },
+    "tests": [
+      {
+        "tcId": "002-ui-01",
+        "title": "002-ui-01 Thêm sách có năm thì danh sách hiện đúng dòng kèm năm",
+        "file": "ui/bookshelf.spec.ts",
+        "flaky": false,
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-03",
+        "title": "002-ui-03 Bỏ trống tiêu đề thì hiện lỗi về tiêu đề",
+        "file": "ui/bookshelf.spec.ts",
+        "flaky": false,
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-08",
+        "title": "002-ui-08 Thêm thành công thì ô Title và Author trống lại",
+        "file": "ui/bookshelf.spec.ts",
+        "flaky": false,
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-09",
+        "title": "002-ui-09 Xóa sách thứ hai thì chỉ còn sách thứ nhất",
+        "file": "ui/bookshelf.spec.ts",
+        "flaky": false,
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "message": ""
+      }
+    ],
+    "loadErrors": [],
+    "violations": [],
+    "addedTestsNotCounted": [],
+    "environmentErrors": []
+  }
+}

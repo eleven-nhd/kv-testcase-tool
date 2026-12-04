@@ -32,10 +32,16 @@ Nhiệm vụ: viết file test Playwright cho các ca trong plan đã duyệt. *
    - Tiêu đề test có dạng `test('<TC-ID> <tiêu đề>', ...)`, duy nhất trong cả bộ.
    - Mỗi test độc lập: tự tạo dữ liệu nó cần, không dựa vào test khác hay thứ tự chạy.
    - Cần trạng thái sạch thì dùng helper của engine, **không gọi thẳng đường dẫn reset hay health** (guard sẽ loại file):
-     `import { resetApp } from '../_qc/helpers';` rồi `test.beforeEach(async ({ request }) => { await resetApp(request); });`. Không tự viết file trong `tests/_qc/`; engine sinh nó khi chạy.
+     `import { resetApp } from '../_qc/helpers';` rồi `test.beforeEach(async ({ request }) => { await resetApp(request); });`. Đường dẫn phải đúng theo độ sâu file (`tests/api/x.spec.ts` dùng `../_qc/helpers`, `tests/x.spec.ts` dùng `./_qc/helpers`). Không tự viết file trong `tests/_qc/`; engine sinh nó khi chạy.
+   - Guard còn chặn: khai báo lại hay gán `test`/`expect`; `expect.extend`, `expect.configure`, `test.use`, `test.describe.configure`; `.then`, `.catch`, `Promise.allSettled/any/race` bọc `expect`; thiếu `await` trước `expect.poll` và matcher của locator, page, response; so một biểu thức với chính nó hoặc kiểm hằng số.
+   - Khai báo test trực tiếp (hoặc trong `test.describe`), không trong vòng lặp, điều kiện hay hàm phụ: nếu không, mẫu số bị đánh dấu không đáng tin.
+   - Mỗi `expect` trong thân test phải thật sự chạy. Test pass mà không `expect` nào chạy bị xếp `vacuous`. Trước khi lặp qua một danh sách, kiểm số phần tử của nó.
+   - Không đặt `expect` trong hook: lỗi trong hook được tính là `harness_error`, không phải assertion fail.
    - Mỗi assertion nghiệp vụ có chú thích ngay trên dòng: `// spec: <nguồn, ví dụ AC2 hoặc POST /books 400>`.
    - Ca có `assumption: true`: thêm chú thích `// assumption: <vì sao kỳ vọng chưa chắc>`.
    - API dùng `request` của Playwright. UI dùng locator theo role hoặc label, không dùng CSS dài hay XPath.
+   - UI: đọc `qc/pbi/<mã>/snapshots/ui.md` và đặt locator theo đúng role và tên trong đó. Thiếu file này thì dừng, nhắc chạy lại `/qc:analyze <mã> ui`. Phần tử chỉ hiện sau thao tác (ví dụ thông báo lỗi) thì được đọc mã giao diện để tìm locator, nhưng **kỳ vọng vẫn lấy từ đặc tả**.
+   - UI: chờ bằng assertion của Playwright (`await expect(locator)...`), mỗi test tự `page.goto('/')` sau khi reset.
 5. **Tự rà.** Với từng test: có TC-ID, có `expect`, kỳ vọng khớp `plan.json`, không có điều cấm nào bị vi phạm.
 6. **Guard.** **Gọi engine đúng nguyên dạng:** mỗi lần gọi Bash đúng một lệnh `node ".../qc.mjs" ...`; không thêm `cd`, `;`, `&&`, `echo` hay pipe, vì lệnh ghép không khớp quyền đã cấp. Mã thoát đã có trong JSON (`exitCode`); mã thoát 1 là có phát hiện, không phải lệnh hỏng. Nếu có engine: chạy `node "${CLAUDE_PLUGIN_ROOT}/engine/qc.mjs" guard --pbi <mã>`. Sửa vi phạm do bạn gây ra rồi chạy lại, tối đa 2 lần. Nếu engine chưa có hoặc không chạy được, ghi rõ trong báo cáo là **chưa qua guard**.
 7. **Ghi danh sách.** Ghi `qc/pbi/<mã>/tests/generated.md`: bảng TC-ID → file, và bảng ca bị bỏ kèm lý do.

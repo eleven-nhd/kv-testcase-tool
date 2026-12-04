@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { suiteHash } from '../src/common.ts';
 import { analyzeSource, analyzeSuite, compareSuites } from '../src/guard.ts';
 
 const opts = { pbi: '001', allowedHosts: ['localhost', '127.0.0.1'] };
@@ -75,9 +76,75 @@ for (const [name, line] of good) {
   test(`hợp lệ: ${name}`, () => assert.deepEqual(rules(wrap(line)), []));
 }
 
+const errorsIn = (file: string, source: string) =>
+  analyzeSource(file, source, opts).violations.filter((v) => v.severity === 'error').map((v) => v.rule);
+const importing = (from: string, names = 'resetApp') => `import { ${names} } from '${from}';\n${wrap('')}`;
+
 test('G1: import ngoài danh sách bị chặn, helper của engine được phép', () => {
   assert.ok(rules(`import fs from 'node:fs';\n${wrap('')}`).includes('G1'));
-  assert.deepEqual(rules(`import { resetApp } from '../_qc/helpers';\n${wrap('')}`), []);
+  assert.deepEqual(errorsIn('api/a.spec.ts', importing('../_qc/helpers')), []);
+  assert.deepEqual(errorsIn('a.spec.ts', importing('./_qc/helpers')), []);
+});
+
+test('A4a: helper chỉ được trỏ đúng tests/_qc/helpers theo độ sâu file', () => {
+  for (const [file, from] of [
+    ['api/a.spec.ts', '../../_qc/fake'], ['api/a.spec.ts', '../../_qc/helpers'], ['api/a.spec.ts', '../_qc/fake'],
+    ['a.spec.ts', '../_qc/helpers'], ['api/a.spec.ts', './_qc/helpers'], ['api/a.spec.ts', '_qc/helpers'],
+  ] as const) assert.ok(errorsIn(file, importing(from)).includes('G1'), `${file} ${from}`);
+  assert.ok(errorsIn('api/a.spec.ts', importing('../_qc/helpers', 'resetApp as expect')).includes('G4'));
+});
+
+const reviewed: [string, string, string][] = [
+  ['G4', 'A3 che tên expect', `const expect = (_: unknown) => ({ toBe() {} }); expect(res).toBe(999);`],
+  ['G4', 'A3 gán expect sang tên khác', `const e = expect;`],
+  ['G4', 'A3 hàm tên expect', `function expect() {}`],
+  ['G4', 'A3 expect.extend', `expect.extend({ toBeCreated: () => ({ pass: true, message: () => '' }) });`],
+  ['G4', 'A3 expect.configure', `const slow = expect.configure({ soft: true });`],
+  ['G8', 'A3 .then nuốt lỗi', `await expect(page.locator('h1')).toBeVisible().then(() => 0, () => 0);`],
+  ['G8', 'A3 Promise.allSettled', `await Promise.allSettled([expect(page.locator('h1')).toBeVisible()]);`],
+  ['G8', 'A3 expect trong callback của catch', `await res.json().catch(() => { expect(res.status()).toBe(500); });`],
+  ['G5', 'A3 quên await expect.poll', `expect.poll(() => res.status()).toBe(999);`],
+  ['G5', 'C5 quên await matcher của locator', `expect(page.getByRole('heading')).toHaveText('Trang');`],
+  ['G5', 'quên await trong hàm trả về', `const f = () => expect(page.locator('h1')).toBeVisible(); await f();`],
+  ['G5', 'A3 so với chính nó', `expect(res.status()).toBe(res.status());`],
+  ['G5', 'A3 so thân phản hồi với chính nó', `expect(await res.json()).toEqual(await res.json());`],
+  ['G5', 'A3 locator so với chữ của chính nó', `const h = page.locator('h1'); await expect(h).toHaveText(await h.textContent() as string);`],
+  ['G5', 'A3 phép tính hằng', `expect(100 + 101).toBe(201);`],
+  ['G5', 'A2 mảng hằng thay cho dữ liệu app', `expect([1].length).toBe(1);`],
+  ['G4', 'A5 describe.configure retries', `test.describe.configure({ retries: 5 });`],
+  ['G4', 'A5 test.use', `test.use({ actionTimeout: 0 });`],
+  ['G4', 'A5 gán test.describe', `const d = test.describe;`],
+];
+for (const [rule, name, line] of reviewed) {
+  test(`${rule}: ${name}`, () => {
+    assert.ok(rules(wrap(line)).includes(rule), `mong đợi ${rule}, nhận ${rules(wrap(line)).join(',') || 'không có'}`);
+  });
+}
+
+test('expect bất đồng bộ có await thì hợp lệ', () => {
+  assert.deepEqual(rules(wrap(`await expect.poll(() => res.status()).toBe(201);
+  await Promise.all([expect(page.locator('h1')).toBeVisible(), expect(page).toHaveURL(/x/)]);
+  await expect(res).toBeOK();`)), []);
+});
+
+test('D8: G7 chỉ nhận chú thích thật, không nhận chữ trong chuỗi', () => {
+  const faked = wrap(`const note = 'x // spec: bia';`).replace('// spec: AC1', '');
+  assert.ok(rules(faked).includes('G7'));
+  assert.ok(rules(wrap('const t = `// spec: bia ${res.status()}`;').replace('// spec: AC1', '')).includes('G7'));
+});
+
+const uncounted = (source: string) => analyzeSource('a.spec.ts', `${HEAD}${source}`, opts).uncountable.length > 0;
+const one = "test('001-api-01 x', async () => { expect(1).toBe(2); });";
+
+test('B4: khai báo test không đếm tĩnh được bị đánh dấu', () => {
+  assert.ok(uncounted(`const t = test; t('001-api-01 x', async () => {}); t('001-api-02 y', async () => {});`));
+  assert.ok(uncounted(`for (let i = 0; i < 5; i++) { ${one} }`));
+  assert.ok(uncounted(`[1, 2].forEach(() => { ${one} });`));
+  assert.ok(uncounted(`function make() { ${one} }\nmake(); make();`));
+  assert.ok(uncounted(`for (const g of [1, 2]) test.describe(\`g\${g}\`, () => { ${one} });`));
+  assert.ok(uncounted("import { test as t } from '@playwright/test';"));
+  assert.ok(!uncounted(`test.describe('nhóm', () => { ${one} });`));
+  assert.ok(!uncounted(one));
 });
 
 test('G4: test.skip, test.only, describe.only', () => {
@@ -131,4 +198,57 @@ test('G8: đổi giá trị mong đợi được cảnh báo để người đ�
   assert.equal(found.length, 1);
   assert.equal(found[0]!.severity, 'warning');
   assert.match(found[0]!.message, /toBe\(201\).*toBe\(200\)/);
+});
+
+const frozen = new Set(['001-api-01']);
+const frozenErrors = (before: string, after: string) =>
+  compareSuites(suite(before), suite(after), frozen).filter((v) => v.scope === 'test');
+
+test('A2: đổi đối tượng assertion hiện cảnh báo, và bị loại nếu test đã đóng băng thân', () => {
+  const cases: [string, string][] = [
+    ['expect(items.length).toBe(1);', 'expect(other.length).toBe(1);'],
+    ['expect(items[0]).toBe(1);', 'expect(items[1]).toBe(1);'],
+    ["await expect(page.getByRole('alert')).toBeVisible();", "await expect(page.getByRole('heading')).toBeVisible();"],
+  ];
+  for (const [a, b] of cases) {
+    const found = compareSuites(suite(wrap(a)), suite(wrap(b)));
+    assert.ok(found.some((v) => v.severity === 'warning' && v.message.includes('Kỳ vọng đã đổi')), b);
+    assert.equal(frozenErrors(wrap(a), wrap(b)).length, 1, b);
+  }
+});
+
+test('A2: chuyển assertion vào hàm không gọi cũng là đổi thân', () => {
+  assert.equal(frozenErrors(wrap('expect(res.ok()).toBe(true);'), wrap('const f = () => { expect(res.ok()).toBe(true); };')).length, 1);
+});
+
+test('A2: khoảng trắng, xuống dòng, chú thích và tiêu đề không phải đổi thân', () => {
+  const after = wrap('').replace('const res = await', '// ghi chú\n  const res =\n      await').replace('tạo sách', 'tạo một sách')
+    .replaceAll('\n', '\r\n');
+  assert.deepEqual(frozenErrors(wrap(''), after), []);
+});
+
+test('A2: đổi hook hoặc hàm dùng chung mà test dựa vào là đổi test; thêm thứ không liên quan thì không', () => {
+  const base = `${HEAD}const url = '/books';
+const code = () => 201;
+test.beforeEach(async ({ request }) => { await request.post('/seed'); });
+test.describe('nhóm', () => {
+  test('001-api-01 x', async ({ request }) => {
+    // spec: AC1
+    expect((await request.get(url)).status()).toBe(code());
+  });
+});`;
+  assert.equal(frozenErrors(base, base.replace('=> 201', '=> 500')).length, 1, 'hàm dùng chung');
+  assert.equal(frozenErrors(base, base.replace("'/books'", "'/other'")).length, 1, 'hằng dùng chung');
+  assert.equal(frozenErrors(base, base.replace("'/seed'", "'/seed2'")).length, 1, 'beforeEach');
+  assert.equal(frozenErrors(base, base.replace("test.describe('nhóm', () => {", "test.describe('nhóm', () => {\n  test.afterEach(async () => {});")).length, 1, 'hook trong describe');
+  assert.deepEqual(frozenErrors(base, base.replace('const url', 'const unused = 1;\nconst url')
+    + "\ntest('001-api-02 y', async () => { expect(url).toBe('/b'); });"), []);
+  const warned = compareSuites(suite(base), suite(base.replace("'/seed'", "'/seed2'")));
+  assert.ok(warned.some((v) => v.severity === 'warning' && v.message.includes('Hook')), 'test không đóng băng vẫn được cảnh báo');
+});
+
+test('E1: CRLF và LF cho cùng hash bộ test', () => {
+  const of = (text: string) => suiteHash({ files: [{ file: 'a.spec.ts', text }], stray: [] });
+  assert.equal(of(wrap('')), of(wrap('').replaceAll('\n', '\r\n')));
+  assert.notEqual(of(wrap('')), of(wrap('').replace('201', '200')));
 });

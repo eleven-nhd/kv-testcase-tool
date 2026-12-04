@@ -1,0 +1,173 @@
+{
+  "pbi": "002",
+  "cases": [
+    {
+      "tcId": "002-ui-01",
+      "layer": "ui",
+      "type": "happy",
+      "title": "Thêm sách có năm thì danh sách hiện đúng dòng kèm năm",
+      "steps": ["Reset, mở /", "Điền Title 'Dune', Author 'Frank Herbert', Year '1965'", "Bấm 'Add book'"],
+      "expected": ["Danh sách hiện dòng đúng nguyên văn 'Dune — Frank Herbert (1965)'"],
+      "source": "AC1; bookshelf.feature: Add a book with title, author and year",
+      "assumption": false,
+      "priority": "P1",
+      "ac": ["AC1"]
+    },
+    {
+      "tcId": "002-ui-02",
+      "layer": "ui",
+      "type": "business-rule",
+      "title": "Thêm sách không năm thì dòng không có phần trong ngoặc",
+      "steps": ["Reset, mở /", "Điền Title 'Emma', Author 'Jane Austen', để trống Year", "Bấm 'Add book'"],
+      "expected": ["Danh sách hiện dòng 'Emma — Jane Austen'", "Dòng đó không chứa '(' hoặc ')'"],
+      "source": "AC1; bookshelf.feature: Add a book without a year",
+      "assumption": false,
+      "priority": "P1",
+      "ac": ["AC1"]
+    },
+    {
+      "tcId": "002-ui-03",
+      "layer": "ui",
+      "type": "negative",
+      "title": "Bỏ trống tiêu đề thì hiện lỗi về tiêu đề",
+      "steps": ["Reset, mở /", "Để trống Title, điền Author 'Frank Herbert'", "Bấm 'Add book'"],
+      "expected": ["Vùng thông báo lỗi hiện nội dung có chứa 'title' (không phân biệt hoa thường)"],
+      "source": "AC2; bookshelf.feature: Adding a book without a title is refused",
+      "assumption": true,
+      "priority": "P1",
+      "ac": ["AC2"]
+    },
+    {
+      "tcId": "002-ui-04",
+      "layer": "ui",
+      "type": "state",
+      "title": "Bỏ trống tiêu đề thì không có sách nào được thêm",
+      "steps": ["Reset, mở /", "Thêm 'Dune' của 'Frank Herbert' và chờ dòng đó hiện", "Để trống Title, điền Author 'Jane Austen', bấm 'Add book'", "Chờ vùng thông báo lỗi có nội dung", "Tải lại trang và chờ dòng Dune hiện"],
+      "expected": ["Danh sách có đúng một mục là Dune", "Đề mục 'Books' cho biết 1"],
+      "source": "AC2; bookshelf.feature: Adding a book without a title is refused",
+      "assumption": false,
+      "priority": "P1",
+      "ac": ["AC2"]
+    },
+    {
+      "tcId": "002-ui-05",
+      "layer": "ui",
+      "type": "happy",
+      "title": "Thêm hai sách thì đề mục cho biết 2",
+      "steps": ["Reset, mở /", "Thêm 'Dune' của 'Frank Herbert' và chờ dòng đó hiện", "Thêm 'Emma' của 'Jane Austen'"],
+      "expected": ["Đề mục 'Books' cho biết 2"],
+      "source": "AC3; bookshelf.feature: Counting books; bookshelf-free.txt dòng 1",
+      "assumption": false,
+      "priority": "P1",
+      "ac": ["AC3"]
+    },
+    {
+      "tcId": "002-ui-06",
+      "layer": "ui",
+      "type": "state",
+      "title": "Xóa một trong hai sách thì đề mục cho biết 1",
+      "steps": ["Reset, mở /", "Thêm 'Dune' của 'Frank Herbert' rồi 'Emma' của 'Jane Austen', chờ từng dòng hiện", "Bấm nút xóa của Emma"],
+      "expected": ["Đề mục 'Books' cho biết 1"],
+      "source": "AC3; bookshelf.feature: Deleting the second book keeps the first one",
+      "assumption": false,
+      "priority": "P1",
+      "ac": ["AC3"]
+    },
+    {
+      "tcId": "002-ui-07",
+      "layer": "ui",
+      "type": "boundary",
+      "title": "Kệ có 21 sách thì đề mục cho biết 21",
+      "steps": ["Reset", "Tạo 21 sách tiêu đề khác nhau qua POST /books", "Mở /"],
+      "expected": ["Đề mục 'Books' cho biết 21"],
+      "source": "AC3; OpenAPI GET /books: limit mặc định 20, total là số toàn bộ sách",
+      "assumption": false,
+      "priority": "P2",
+      "ac": ["AC3"]
+    },
+    {
+      "tcId": "002-ui-08",
+      "layer": "ui",
+      "type": "state",
+      "title": "Thêm thành công thì ô Title và Author trống lại",
+      "steps": ["Reset, mở /", "Điền Title 'Dune', Author 'Frank Herbert'", "Bấm 'Add book' và chờ POST /books trả 201"],
+      "expected": ["Ô Title có giá trị rỗng", "Ô Author có giá trị rỗng"],
+      "source": "AC4; bookshelf.feature: The form is cleared after adding a book",
+      "assumption": false,
+      "priority": "P1",
+      "ac": ["AC4"]
+    },
+    {
+      "tcId": "002-ui-09",
+      "layer": "ui",
+      "type": "happy",
+      "title": "Xóa sách thứ hai thì chỉ còn sách thứ nhất",
+      "steps": ["Reset, mở /", "Thêm 'Dune' của 'Frank Herbert' rồi 'Emma' của 'Jane Austen', chờ từng dòng hiện", "Bấm nút xóa của Emma"],
+      "expected": ["Danh sách còn đúng một mục", "Mục còn lại là 'Dune — Frank Herbert'", "Không còn dòng Emma"],
+      "source": "AC5; bookshelf.feature: Deleting the second book keeps the first one; bookshelf-free.txt dòng 3",
+      "assumption": false,
+      "priority": "P1",
+      "ac": ["AC5"]
+    },
+    {
+      "tcId": "002-ui-10",
+      "layer": "ui",
+      "type": "state",
+      "title": "Sách đã xóa không xuất hiện lại sau khi tải lại trang",
+      "steps": ["Reset, mở /", "Thêm 'Dune' của 'Frank Herbert' rồi 'Emma' của 'Jane Austen', chờ từng dòng hiện", "Bấm nút xóa của Emma và chờ dòng Emma biến mất", "Tải lại trang và chờ dòng Dune hiện"],
+      "expected": ["Không có dòng Emma trong danh sách"],
+      "source": "AC5; OpenAPI DELETE /books/{id}: sau đó GET trả 404",
+      "assumption": true,
+      "priority": "P2",
+      "ac": ["AC5"]
+    },
+    {
+      "tcId": "002-ui-11",
+      "layer": "ui",
+      "type": "business-rule",
+      "title": "Xóa sách ở giữa thì hai sách còn lại vẫn còn",
+      "steps": ["Reset, mở /", "Thêm lần lượt 'Dune' của 'Frank Herbert', 'Emma' của 'Jane Austen', 'Ulysses' của 'James Joyce', chờ từng dòng hiện", "Bấm nút xóa của Emma"],
+      "expected": ["Danh sách còn đúng hai mục là Dune và Ulysses", "Không còn dòng Emma"],
+      "source": "AC5",
+      "assumption": false,
+      "priority": "P2",
+      "ac": ["AC5"]
+    },
+    {
+      "tcId": "002-ui-12",
+      "layer": "ui",
+      "type": "negative",
+      "title": "Bỏ trống tác giả thì bị từ chối kèm lỗi về tác giả",
+      "steps": ["Reset, mở /", "Thêm 'Dune' của 'Frank Herbert' và chờ dòng đó hiện", "Điền Title 'Emma', để trống Author, bấm 'Add book'", "Kiểm thông báo lỗi", "Tải lại trang và chờ dòng Dune hiện"],
+      "expected": ["Trước khi tải lại, vùng thông báo lỗi có chứa 'author' (không phân biệt hoa thường)", "Sau khi tải lại, danh sách chỉ có một mục là Dune"],
+      "source": "bookshelf-free.txt dòng 2; OpenAPI BookInput: author bắt buộc, minLength 1",
+      "assumption": true,
+      "priority": "P2",
+      "ac": []
+    },
+    {
+      "tcId": "002-ui-13",
+      "layer": "ui",
+      "type": "boundary",
+      "title": "Năm 1000 được nhận",
+      "steps": ["Reset, mở /", "Điền Title 'Test', Author 'Author', Year '1000'", "Bấm 'Add book'"],
+      "expected": ["Danh sách hiện dòng 'Test — Author (1000)'"],
+      "source": "bookshelf.feature: Year validation (1000); OpenAPI BookInput.year minimum 1000",
+      "assumption": false,
+      "priority": "P3",
+      "ac": []
+    },
+    {
+      "tcId": "002-ui-14",
+      "layer": "ui",
+      "type": "boundary",
+      "title": "Năm 999 bị báo lỗi về năm",
+      "steps": ["Reset, mở /", "Điền Title 'Test', Author 'Author', Year '999'", "Bấm 'Add book'"],
+      "expected": ["Vùng thông báo lỗi hiện nội dung có chứa 'year' (không phân biệt hoa thường)"],
+      "source": "bookshelf.feature: Year validation (999); OpenAPI BookInput.year minimum 1000",
+      "assumption": true,
+      "priority": "P2",
+      "ac": []
+    }
+  ]
+}
