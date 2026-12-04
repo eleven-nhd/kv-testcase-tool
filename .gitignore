@@ -9,3 +9,7 @@ generated/
 .mutants/
 tools/
 external/
+# QC engine trong bench/: thư mục sinh lại mỗi lần chạy và ảnh, trace của Playwright
+bench/**/tests/_qc/
+bench/**/qc/pbi/*/runs/*/iter-*/output/
+bench/**/qc/pbi/*/scores/*/*/output/

@@ -2,10 +2,13 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadConfig, type Config } from './common.ts';
+import { runtime } from './runtime.ts';
 import { findPlaywright } from './playwright.ts';
-import { resetApp, startApp, type App } from './server.ts';
+import { resetApp, seedApp, sender, startApp, type App } from './server.ts';
+import { loadVariant } from './variant.ts';
 
-export async function doctor(project: string) {
+/** Với biến thể: chỉ kiểm bản đó khởi động, reset và nhận dữ liệu mẫu. */
+export async function doctor(project: string, variant?: { name: string; file?: string }) {
   const checks: { name: string; ok: boolean; detail: string }[] = [];
   const check = async (name: string, action: () => unknown): Promise<boolean> => {
     try {
@@ -22,7 +25,10 @@ export async function doctor(project: string) {
     return process.versions.node;
   });
   let config: Config | undefined;
-  await check('config', () => { config = loadConfig(project); });
+  await check('config', () => {
+    const base = loadConfig(project);
+    config = variant ? loadVariant(project, base, variant.name, variant.file).config : base;
+  });
   await check('playwright', () => findPlaywright(project));
   if (config) {
     const loaded = config;
@@ -34,6 +40,22 @@ export async function doctor(project: string) {
           if (!loaded.reset) return 'không khai báo';
           await resetApp(loaded);
         });
+        if (loaded.seed.length) {
+          await check('seed', async () => {
+            await resetApp(loaded);
+            await seedApp(loaded);
+            return `${loaded.seed.length} bước`;
+          });
+          const login = variant ? undefined : loaded.auth?.login;
+          if (login) {
+            for (const [name, user] of Object.entries(loaded.auth!.users)) {
+              await check(`login ${name}`, async () => {
+                await runtime.runLogin(sender(loaded.target.baseUrl), login, user);
+              });
+            }
+          }
+          await check('reset sau seed', () => resetApp(loaded));
+        }
       }
     } finally {
       await app?.stop();

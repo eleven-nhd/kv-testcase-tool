@@ -166,11 +166,30 @@ qc/
 }
 ```
 
+Trường thêm cho app có đăng nhập (ví dụ đầy đủ: [bench/vikunja/qc/qc.config.json](../bench/vikunja/qc/qc.config.json)):
+
+| Trường | Ý nghĩa |
+|---|---|
+| `inputs.wiki` | Thư mục wiki của project; skill đọc theo `index.md` |
+| `target.host` | Host engine và test dùng (mặc định `localhost`); phải có trong `allowedHosts` |
+| `target.command`, `cwd`, `env` | Chỗ thế `{port}`, `{dataDir}` (thư mục mới, rỗng cho mỗi lần khởi động, xóa khi tắt), `{root}`. `command[0]` có dấu `/` thì tính từ gốc project |
+| `target.healthExpect` | Trường JSON của health phải đúng (ví dụ `version`), để không đo nhầm bản |
+| `reset.headers` | Header cho reset, ví dụ token chỉ dùng cục bộ |
+| `seed[]` | Nhiều bước; `save: {"tên": "đường.dẫn"}` lưu giá trị từ phản hồi (`views[kind=list].id`), bước sau dùng `{{tên}}` trong path, header, body |
+| `auth` | `users`, `login` (API: method, path, body, `token`, `headers`), `ui` (path, các bước fill/click/check theo role, label..., `done`) |
+| `browser` | `locale`, `timezoneId` |
+| `guard.adminPaths` | Đường dẫn quản trị thêm; đường dẫn reset và token reset luôn bị guard chặn |
+| `variants.<tên>.target` | Bản khác của app để chấm: chỉ được đổi `command`, `cwd`, `env`, `port`, `health`, `healthExpect` |
+
+Helper engine sinh trong `tests/_qc/helpers`: `resetApp(request)`, `seedApp()` (reset rồi seed, trả giá trị đã lưu), `apiAs(user)`, `loginApi(user)`, `loginUi(page, user)`, `userOf(user)`. Seed hay reset hỏng là `env_error`.
+
 `target.mode: "external"` dùng app đang chạy sẵn (`baseUrl`): không tự khởi động, không chấm mutant, báo cáo ghi `cleanStateGuaranteed: false`.
 
 ### 5.2 `plan.json` (mỗi ca)
 
 `tcId`, `layer` (api|ui), `type` (happy|negative|boundary|business-rule|state), `title`, `steps[]`, `expected[]`, `source` (operationId, đoạn đặc tả hoặc scenario), `assumption` (true nếu kỳ vọng không suy được từ đặc tả), `priority`.
+
+Plan của PBI (`/qc:analyze`) ghi `given[]`, `when[]`, `then[]` (mỗi kỳ vọng kèm `source`), `data`, `source`, `ac`, `assumption`; `generate` làm việc từ plan. Khi có `inputs.wiki`: kỳ vọng chỉ lấy từ mục [Tài liệu] hoặc đặc tả, mục [Quan sát] chỉ để thao tác, `analyze` dừng nếu wiki thiếu module của PBI.
 
 ### 5.3 Manifest phiên
 
@@ -279,9 +298,12 @@ Mọi lệnh in **một object JSON** ra stdout, log ra stderr:
 | `guard` | Kiểm tĩnh bằng AST; `--against` so với bản trước | vi phạm theo file/dòng; `rejectedFiles`, `rejectedTests` |
 | `freeze` | Sao lưu bộ test; băm test, `qc.config.json`, `plan.json`, `pbi.md` | hash, danh sách TC-ID, `countReliable` |
 | `run` | guard → chạy trên app sạch (ít nhất 2 lượt) → phân loại | `totals`, `rates`, `tests[]`, `loadErrors[]` |
-| `report` | Tính lại số liệu từ dữ liệu thô trong `iter-*` | `report.md`, `results.json` |
+| `report` | Tính lại số liệu từ dữ liệu thô trong `iter-*`; số gộp và tách theo lớp `api`, `ui` (từ mã ca) | `report.md`, `results.json` |
+| `score` | Chạy bộ đã đóng băng trên biến thể của app (mục 7.2) | `scores/<id>/score.md`, `score.json` |
 
-**Chưa có:** `init`, `ingest`, `score`; bước **typecheck** (nên không bao giờ sinh `compile_error`, test sai kiểu vẫn chạy và có thể được tính là chạy được); trạng thái nghi lỗi `duplicate` (gom trùng bằng cách đặt nhiều TC-ID vào một bản ghi của `defects.json`).
+`doctor` còn kiểm seed và đăng nhập; `doctor --variant <tên>` chỉ kiểm biến thể khởi động, reset, seed. `snapshot --as <user> --path <đường dẫn>` chụp sau khi đăng nhập, đường dẫn dùng được `{{tên đã seed}}`.
+
+**Chưa có:** `init`, `ingest`; bước **typecheck** (nên không bao giờ sinh `compile_error`, test sai kiểu vẫn chạy và có thể được tính là chạy được); trạng thái nghi lỗi `duplicate` (gom trùng bằng cách đặt nhiều TC-ID vào một bản ghi của `defects.json`).
 
 Quy trình `run` và `report`:
 
@@ -301,11 +323,20 @@ Quy trình `run` và `report`:
 | G3 | Cấm URL ngoài `allowedHosts`, kể cả dạng `//host`; cấm `fetch` toàn cục |
 | G4 | Cấm `skip`, `fixme`, `only`, `fail` ở test và describe; `test.use`, `test.extend`, `test.describe.configure`; `expect.extend`, `expect.configure`; khai báo lại, gán hay truyền `test`, `expect` |
 | G5 | Mỗi test có ít nhất một `expect`; tiêu đề duy nhất, chứa TC-ID; cấm assertion trên hằng số hoặc so một biểu thức với chính nó; bắt buộc `await` với `expect.poll` và matcher của locator, page, response |
-| G6 | Cấm `waitForTimeout`, `page.evaluate`, `route`, đường dẫn quản trị ngoài reset do helper gọi |
+| G6 | Cấm `waitForTimeout`, `page.evaluate`, `route`, đường dẫn quản trị (mặc định, `guard.adminPaths`, đường dẫn reset) và token reset; chỉ helper được dùng |
 | G7 | Assertion nghiệp vụ có chú thích `// spec: <nguồn>` |
 | G8 | So với bản trước: không giảm số test, không giảm số `expect`, không nới matcher, không bọc assertion trong `if`/`try`/`.then`/`.catch`/`allSettled`; đổi đối tượng hay giá trị của assertion, hoặc hook dùng chung, thành cảnh báo; test đã đóng băng thân thì loại riêng test đó |
 
 File vi phạm **không được chạy**, nhưng test trong đó **vẫn nằm trong mẫu số**. Mỗi quy tắc có ít nhất một ca vi phạm và một ca hợp lệ trong test của engine. G7, G8 chỉ kiểm được một phần bằng máy; người triage vẫn phải đọc.
+
+### 7.2 `score`
+
+`qc score --pbi <mã> --variant <tên> [--variant-config <file>] [--run <runId>] [--repeat N]`, chạy ngoài phiên Claude, sau `run`.
+
+- Chạy bản đóng băng gốc và bản cuối sau sửa (lấy từ dữ liệu đã niêm của lần chạy cuối) trên biến thể, ít nhất 2 lượt, mỗi lượt app mới; reset, seed, đăng nhập giống bản gốc. Từ chối khi config đổi ngoài `variants`, dữ liệu thô bị sửa, hoặc lần chạy cuối dở dang. Lần chạy gốc chỉ được đọc; kết quả ở `qc/pbi/<mã>/scores/`.
+- Mỗi test, cho từng bộ: (a) **ứng viên lỗi**: fail ổn định ở bản gốc và pass ổn định ở biến thể; (c) fail ổn định ở cả hai; pass cả hai; pass ở bản gốc mà fail ở biến thể; flaky; không chạy được. "Fail" là `assertion_failure` hoặc `element_mismatch`, đếm riêng từng loại theo bản gốc. Có số gộp và tách API, giao diện.
+- Ứng viên chưa phải lỗi: người dùng đối chiếu từng ca (nhất là `element_mismatch`, vì giao diện đổi giữa hai bản cũng cho kết quả này, và test đã đổi thân).
+- Biến thể có thể khai báo ở file ngoài project (`--variant-config`) để phiên sinh test không thấy. Chấm lại nhiều lần thì các lần sau cảnh báo.
 
 ## 8. Yêu cầu và tiêu chí nghiệm thu
 

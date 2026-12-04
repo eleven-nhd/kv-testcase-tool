@@ -2,12 +2,13 @@ import { existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
-  assertNoForeignModules, checkPbi, checkSuite, EnvError, InputError, LimitError, loadConfig, pbiDir, readSuite,
+  assertNoForeignModules, checkPbi, checkSuite, EnvError, guardOptions, InputError, LimitError, loadConfig, pbiDir, readSuite,
 } from './common.ts';
 import { doctor } from './doctor.ts';
 import { evaluate } from './evaluate.ts';
 import { report } from './report.ts';
 import { freeze, run } from './run.ts';
+import { score } from './score.ts';
 import { snapshot } from './snapshot.ts';
 
 // Mã thoát: 0 không có phát hiện, 1 có phát hiện, 2 sai đầu vào, 3 lỗi môi trường, 4 vượt giới hạn quy trình.
@@ -20,7 +21,7 @@ function emit(command: string, exitCode: number, data: unknown, errors: string[]
 function guard(project: string, pbi: string, against: string | undefined): void {
   const dir = join(pbiDir(project, pbi), 'tests');
   if (!existsSync(dir)) throw new InputError(`Không có thư mục test: ${dir}`);
-  const { allowedHosts } = loadConfig(project);
+  const config = loadConfig(project);
   assertNoForeignModules(project, pbi);
   const suite = readSuite(dir);
   if (suite.files.length === 0 && !against) throw new InputError(`Không có file *.spec.ts trong ${dir}`);
@@ -33,7 +34,7 @@ function guard(project: string, pbi: string, against: string | undefined): void 
     // So với bản đóng băng đã chạy thì biết luôn test nào không còn được đổi thân.
     if (existsSync(join(dirname(base), 'freeze.json'))) frozen = evaluate(dirname(base)).frozenKeys;
   }
-  const { results, violations, rejected } = checkSuite(suite, { pbi, allowedHosts }, baseline, frozen);
+  const { results, violations, rejected } = checkSuite(suite, guardOptions(config, pbi), baseline, frozen);
   const rejectedTests = violations.filter((v) => v.scope === 'test').map((v) => v.test);
   emit('guard', rejected.length || rejectedTests.length ? 1 : 0, {
     files: suite.files.length,
@@ -71,14 +72,16 @@ async function main(): Promise<void> {
       options: {
         pbi: { type: 'string' }, project: { type: 'string' }, against: { type: 'string' },
         run: { type: 'string' }, repeat: { type: 'string' },
-        path: { type: 'string', multiple: true },
+        path: { type: 'string', multiple: true }, as: { type: 'string' },
+        variant: { type: 'string' }, 'variant-config': { type: 'string' },
         confirm: { type: 'string', multiple: true }, reject: { type: 'string', multiple: true },
       },
     });
     projectArg = values.project;
     const project = resolve(values.project ?? process.cwd());
     if (command === 'doctor') {
-      const result = await doctor(project);
+      const result = await doctor(project,
+        values.variant ? { name: values.variant, file: values['variant-config'] } : undefined);
       emit('doctor', result.ok ? 0 : 3, result);
     } else if (command === 'guard') {
       guard(project, checkPbi(values.pbi), values.against);
@@ -90,7 +93,22 @@ async function main(): Promise<void> {
       const result = await run(project, checkPbi(values.pbi), values.run, repeat);
       emit('run', result.rates.stablePass.count === result.totals.declared ? 0 : 1, brief(project, result));
     } else if (command === 'snapshot') {
-      emit('snapshot', 0, await snapshot(project, checkPbi(values.pbi), values.path ?? []));
+      emit('snapshot', 0, await snapshot(project, checkPbi(values.pbi), values.path ?? [], values.as));
+    } else if (command === 'score') {
+      if (!values.variant) throw new InputError('Cần --variant <tên biến thể>');
+      const result = await score(project, checkPbi(values.pbi), {
+        variant: values.variant, variantConfig: values['variant-config'], runId: values.run, repeat: Number(values.repeat ?? 2),
+      });
+      const { suites, warnings, seals, ...data } = result;
+      const found = suites.original.counts.candidate.count + suites.final.counts.candidate.count;
+      emit('score', found ? 1 : 0, {
+        ...data,
+        suites: Object.fromEntries(Object.entries(suites).map(([key, s]) => [key, {
+          counts: s.counts, layers: s.layers,
+          candidates: s.tests.filter((t) => t.verdict === 'candidate')
+            .map((t) => ({ tcId: t.tcId, kind: t.base.class, bodyChanged: t.changed })),
+        }])),
+      }, [], warnings);
     } else if (command === 'report') {
       const { warnings, defects, changedExpectations, iterationLog, ...data } = report(project, checkPbi(values.pbi),
         { runId: values.run, confirm: values.confirm, reject: values.reject });
@@ -100,7 +118,7 @@ async function main(): Promise<void> {
         changedExpectations: changedExpectations.length,
       }, [], warnings);
     } else {
-      throw new InputError(`Lệnh chưa có: "${command}". Hiện có: doctor, snapshot, guard, freeze, run, report`);
+      throw new InputError(`Lệnh chưa có: "${command}". Hiện có: doctor, snapshot, guard, freeze, run, report, score`);
     }
   } catch (error) {
     const code = error instanceof LimitError ? 4

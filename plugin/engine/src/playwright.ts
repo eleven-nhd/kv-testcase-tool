@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { classify, describeVacuous, stripAnsi, type RawResult, type TestClass } from './classify.ts';
 import { EnvError, type Config } from './common.ts';
+import { RUNTIME } from './runtime.ts';
 import { cleanEnv } from './server.ts';
 
 const MARKER = '.qc-engine';
@@ -20,7 +21,7 @@ export function findPlaywright(project: string): string {
 }
 
 // actionTimeout phải nhỏ hơn timeout của test, để thao tác hỏng luôn cho cùng một loại lỗi.
-const CONFIG = (baseUrl: string) => String.raw`const escape = (s) => s.replace(/[.*+?^$` + String.raw`{}()|[\]\\]/g, '\\$&');
+const CONFIG = (baseUrl: string, browser: Config['browser']) => String.raw`const escape = (s) => s.replace(/[.*+?^$` + String.raw`{}()|[\]\\]/g, '\\$&');
 
 export default {
   testDir: '..',
@@ -32,7 +33,7 @@ export default {
   expect: { timeout: 5_000 },
   outputDir: process.env.QC_OUTPUT,
   reporter: [['./reporter.mjs']],
-  use: { actionTimeout: 10_000, baseURL: ` + JSON.stringify(baseUrl) + ` },
+  use: { ...` + JSON.stringify(browser ?? {}) + `, actionTimeout: 10_000, baseURL: ` + JSON.stringify(baseUrl) + ` },
 };
 `;
 
@@ -86,6 +87,89 @@ export default class QcReporter {
 }
 `;
 
+/** Nội dung tests/_qc/helpers.ts: reset, dữ liệu mẫu và đăng nhập theo config. */
+function helpers(config: Config): string {
+  const reset = config.reset
+    ? `  const res = await request.fetch(${JSON.stringify(config.reset.path)}, ${JSON.stringify({ method: config.reset.method, headers: config.reset.headers ?? {} })});
+  if (!res.ok()) throw new Error('QC_RESET_FAILED: mã ' + res.status());`
+    : `  void request;
+  throw new Error('QC_RESET_FAILED: qc.config.json không khai báo reset');`;
+  return `// File do QC engine sinh từ qc.config.json, bị ghi đè mỗi lần chạy.
+import { request as playwrightRequest, type APIRequestContext, type Page } from '@playwright/test';
+
+const BASE_URL = ${JSON.stringify(config.target.baseUrl)};
+const SEED: any[] = ${JSON.stringify(config.seed ?? [])};
+const AUTH: any = ${JSON.stringify(config.auth ?? null)};
+${RUNTIME}
+function sender(context: APIRequestContext) {
+  return async (method: string, path: string, headers: any, body: any) => {
+    const res = await context.fetch(path, { method, headers, data: body });
+    return { ok: res.ok(), status: res.status(), text: await res.text() };
+  };
+}
+
+async function withContext<T>(action: (context: APIRequestContext) => Promise<T>): Promise<T> {
+  const context = await playwrightRequest.newContext({ baseURL: BASE_URL });
+  try {
+    return await action(context);
+  } finally {
+    await context.dispose();
+  }
+}
+
+/** Xóa dữ liệu của app. */
+export async function resetApp(request: APIRequestContext): Promise<void> {
+${reset}
+}
+
+/** Reset rồi tạo dữ liệu mẫu; trả các giá trị đã lưu theo tên trong "seed[].save" (id, token...). */
+export async function seedApp(): Promise<Record<string, any>> {
+  return withContext(async (context) => {
+    if (!SEED.length) throw new Error('QC_SEED_FAILED: qc.config.json không khai báo seed');
+    await resetApp(context);
+    try {
+      return await runSeed(sender(context), SEED);
+    } catch (error) {
+      throw new Error('QC_SEED_FAILED: ' + (error as Error).message);
+    }
+  });
+}
+
+/** Thông tin của một người dùng khai báo trong "auth.users". */
+export function userOf(name: string): Record<string, string> {
+  const user = AUTH?.users?.[name];
+  if (!user) throw new Error('QC_LOGIN_FAILED: qc.config.json không có auth.users.' + name);
+  return { ...user };
+}
+
+/** Đăng nhập qua API; người dùng phải đã tồn tại (thường do seedApp tạo). */
+export async function loginApi(name: string): Promise<{ token: string; headers: Record<string, string> }> {
+  const user = userOf(name);
+  if (!AUTH.login) throw new Error('QC_LOGIN_FAILED: qc.config.json không khai báo auth.login');
+  return withContext(async (context) => {
+    try {
+      return await runLogin(sender(context), AUTH.login, user);
+    } catch (error) {
+      throw new Error('QC_LOGIN_FAILED: ' + (error as Error).message);
+    }
+  });
+}
+
+/** Đăng nhập rồi trả một APIRequestContext mới, gửi kèm thông tin xác thực của người dùng đó. */
+export async function apiAs(name: string): Promise<APIRequestContext> {
+  const { headers } = await loginApi(name);
+  return playwrightRequest.newContext({ baseURL: BASE_URL, extraHTTPHeaders: headers });
+}
+
+/** Đăng nhập trên giao diện theo các bước trong "auth.ui". */
+export async function loginUi(page: Page, name: string): Promise<void> {
+  const user = userOf(name);
+  if (!AUTH.ui) throw new Error('QC_LOGIN_FAILED: qc.config.json không khai báo auth.ui');
+  await uiLogin(page, AUTH.ui, user);
+}
+`;
+}
+
 /** Sinh lại tests/_qc: helper reset, cấu hình Playwright, tsconfig, reporter. Ghi đè mọi thứ trong đó. */
 export function writeHarness(testsDir: string, config: Config): string {
   const dir = join(testsDir, '_qc');
@@ -98,20 +182,10 @@ export function writeHarness(testsDir: string, config: Config): string {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, MARKER), 'Thư mục do QC engine sinh, sẽ bị ghi đè mỗi lần chạy.\n');
 
-  const reset = config.reset
-    ? `  const res = await request.fetch(${JSON.stringify(config.reset.path)}, { method: ${JSON.stringify(config.reset.method)} });
-  if (!res.ok()) throw new Error('QC_RESET_FAILED: mã ' + res.status());`
-    : `  void request;
-  throw new Error('QC_RESET_FAILED: qc.config.json không khai báo reset');`;
-  writeFileSync(join(dir, 'helpers.ts'), `import type { APIRequestContext } from '@playwright/test';
-
-export async function resetApp(request: APIRequestContext): Promise<void> {
-${reset}
-}
-`);
+  writeFileSync(join(dir, 'helpers.ts'), helpers(config));
 
   const configPath = join(dir, 'playwright.config.mjs');
-  writeFileSync(configPath, CONFIG(config.target.baseUrl));
+  writeFileSync(configPath, CONFIG(config.target.baseUrl, config.browser));
   writeFileSync(join(dir, 'reporter.mjs'), REPORTER);
   // Ép Playwright dùng tsconfig này, để "paths" trong tsconfig nào khác không thay được "@playwright/test".
   writeFileSync(join(dir, 'tsconfig.json'), '{ "compilerOptions": {} }\n');

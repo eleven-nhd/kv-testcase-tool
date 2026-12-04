@@ -13,7 +13,7 @@ Bạn là người phản biện. Bạn không viết plan, nhiệm vụ là tì
 
 ## Kiểm tra
 1. Mọi AC có ít nhất một ca, gồm ca âm khi AC có điều kiện.
-2. Kỳ vọng có nguồn đúng; đánh dấu kỳ vọng suy từ mã hoặc tự đoán.
+2. Kỳ vọng có nguồn đúng; đánh dấu kỳ vọng suy từ mã hoặc tự đoán. Có wiki thì đối chiếu từng mã quy tắc: đúng nội dung và mang nhãn **[Tài liệu]**; kỳ vọng lấy từ [Quan sát], [Chưa rõ] hay bản chụp trang là vấn đề mức `chặn`.
 3. Ca thiếu: biên, trạng thái, quyền, dữ liệu không hợp lệ.
 4. Ca trùng hoặc không kiểm được gì cụ thể (chỉ status 2xx).
 5. Dữ liệu và môi trường cần có đã được nêu.

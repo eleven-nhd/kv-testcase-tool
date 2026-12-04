@@ -49,6 +49,7 @@ export interface FileResult {
 export interface GuardOptions {
   allowedHosts: string[];
   adminPaths?: string[];
+  secrets?: string[]; // giá trị chỉ helper của engine được dùng, ví dụ token reset
   pbi?: string;
 }
 
@@ -79,6 +80,8 @@ const SELF_MATCHERS = new Set([
   'toHaveTitle', 'toHaveURL', 'toHaveValue',
 ]);
 
+export const DEFAULT_ADMIN_PATHS = ['/healthz', '/__'];
+
 /** Helper hợp lệ duy nhất là tests/_qc/helpers, tính đúng theo độ sâu của file. */
 export function isHelperImport(file: string, from: string): boolean {
   return /^\.\.?\//.test(from) && posix.normalize(posix.join(posix.dirname(file), from)) === '_qc/helpers';
@@ -91,7 +94,7 @@ export function analyzeSource(file: string, source: string, opts: GuardOptions):
   const tests: TestInfo[] = [];
   const uncountable: Uncountable[] = [];
   const declarations = new Map<ts.Node, TestInfo>();
-  const adminPaths = opts.adminPaths ?? ['/healthz', '/__'];
+  const adminPaths = opts.adminPaths ?? DEFAULT_ADMIN_PATHS;
   const tcPattern = new RegExp(`\\b${opts.pbi ?? '[A-Za-z0-9_]+'}-(?:api|ui)-\\d+\\b`);
   const infoParams = new Set<string>();
 
@@ -223,6 +226,7 @@ export function analyzeSource(file: string, source: string, opts: GuardOptions):
     }
     const admin = adminPaths.find((p) => value.includes(p));
     if (admin) report('G6', node, `Không gọi đường dẫn quản trị "${admin}" trực tiếp; dùng helper của engine`);
+    if (opts.secrets?.some((s) => value.includes(s))) report('G6', node, 'Không dùng token reset trong test; dùng helper của engine');
   }
 
   // G8: không được nuốt lỗi của expect

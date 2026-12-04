@@ -3,8 +3,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { EXECUTABLE, SUSPECT, type TestClass } from './classify.ts';
-import { checkSuite, InputError, LimitError, readSuite, sha256, suiteHash, textHash, type Suite } from './common.ts';
-import { analyzeSuite, type TestInfo, type Uncountable, type Violation } from './guard.ts';
+import { checkSuite, InputError, LimitError, readSuite, sha256, suiteHash, textHash, type Config, type Suite } from './common.ts';
+import { analyzeSuite, type GuardOptions, type TestInfo, type Uncountable, type Violation } from './guard.ts';
 import { readReport, type FileRun, type Outcome } from './playwright.ts';
 
 export interface Frozen {
@@ -16,6 +16,8 @@ export interface Frozen {
   declaredTests: number;
   rejectedFiles: string[];
   configHash: string;
+  coreConfigHash?: string;
+  guard?: Config['guard'];
   planHash: string | null;
   pbiHash: string | null;
   allowedHosts: string[];
@@ -23,6 +25,8 @@ export interface Frozen {
   cleanStateGuaranteed: boolean;
   countReliable: boolean;
 }
+
+export const frozenOptions = (f: Frozen): GuardOptions => ({ pbi: f.pbi, allowedHosts: f.allowedHosts, ...f.guard });
 
 export interface Context {
   runDir: string;
@@ -106,7 +110,7 @@ export function loadFrozen(runDir: string): Context {
   }
   const original = readSuite(join(runDir, 'original'));
   if (suiteHash(original) !== frozen.hash) throw new LimitError('Bản đóng băng đã bị sửa. Số liệu không còn dùng được.');
-  const results = analyzeSuite(original.files, { pbi: frozen.pbi, allowedHosts: frozen.allowedHosts });
+  const results = analyzeSuite(original.files, frozenOptions(frozen));
   return {
     runDir, frozen, original,
     declared: results.flatMap((r) => r.tests),
@@ -155,12 +159,11 @@ export function verifySeals(runDir: string): string[] {
   return warnings;
 }
 
-function readIteration(ctx: Context, n: number): Iteration {
-  const dir = iterationDir(ctx.runDir, n);
+/** Đọc một lần chạy từ thư mục chứa tests/, meta.json và báo cáo thô. */
+export function readIteration(ctx: Context, dir: string, n: number): Iteration {
   const suite = readSuite(join(dir, 'tests'));
   const meta: Meta | null = existsSync(join(dir, 'meta.json')) ? readJson(join(dir, 'meta.json')) : null;
-  const opts = { pbi: ctx.frozen.pbi, allowedHosts: ctx.frozen.allowedHosts };
-  const checked = checkSuite(suite, opts, ctx.original);
+  const checked = checkSuite(suite, frozenOptions(ctx.frozen), ctx.original);
   const files = runnableFiles(suite, checked.rejected);
   const environment = [...(meta ? meta.environmentErrors : ['Lần chạy bị ngắt giữa chừng'])];
   const attempts = meta?.attempts ?? 0;
@@ -237,11 +240,11 @@ function peers(iterations: Iteration[], key: string, fingerprint: string | null)
   });
 }
 
-const isFlaky = (attempts: Attempt[]) => new Set(attempts.map((a) => a.class)).size > 1 || attempts.some((a) => a.retried);
+export const isFlaky = (attempts: Attempt[]) => new Set(attempts.map((a) => a.class)).size > 1 || attempts.some((a) => a.retried);
 
 export function evaluate(runDir: string): Evaluation {
   const ctx = loadFrozen(runDir);
-  const iterations = iterationNumbers(runDir).map((n) => readIteration(ctx, n));
+  const iterations = iterationNumbers(runDir).map((n) => readIteration(ctx, iterationDir(runDir, n), n));
   const baseline = iterations.find((i) => i.status === 'complete' && i.testsHash === ctx.frozen.hash) ?? null;
 
   const frozenKeys = new Set<string>();
@@ -292,7 +295,10 @@ export function results(ev: Evaluation, target: Iteration, group: 'suite' | 'bod
   });
 }
 
-export function summarize(tests: TestResult[]) {
+/** Lớp của test lấy từ mã ca <pbi>-(api|ui)-N. */
+export const layerOf = (t: { tcId: string | null }) => /-(api|ui)-\d+$/.exec(t.tcId ?? '')?.[1] ?? 'other';
+
+function measure(tests: TestResult[]) {
   const n = tests.length;
   const totals: Record<string, number> = { declared: n };
   for (const t of tests) totals[t.class] = (totals[t.class] ?? 0) + 1;
@@ -311,6 +317,15 @@ export function summarize(tests: TestResult[]) {
       retention: rate((t) => t.class !== 'rejected' && t.class !== 'missing'),
     },
     changedBodies: tests.filter((t) => t.changed).length,
+  };
+}
+
+/** Số gộp, kèm cùng các số đó tách theo lớp. */
+export function summarize(tests: TestResult[]) {
+  const layers = ['api', 'ui', ...(tests.some((t) => layerOf(t) === 'other') ? ['other'] : [])];
+  return {
+    ...measure(tests),
+    layers: Object.fromEntries(layers.map((l) => [l, measure(tests.filter((t) => layerOf(t) === l))])),
   };
 }
 

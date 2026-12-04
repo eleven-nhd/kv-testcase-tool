@@ -26,7 +26,7 @@ const MATCHER = /^(?:\w*Error: |Timed out \d+ms waiting for )?expect(?:\.soft|\.
 const MATCHER_MISUSE = /^(?:\w*Error: )?expect\([^\n]*\n\nMatcher error:/m;
 const ELEMENT = /^(?:Error: strict mode violation:|(?:Error|Received): <?element\(s\) not found>?$)/m;
 // Các mẫu dưới đây chỉ so với dòng đầu của lỗi.
-const ENVIRONMENT = /^(?:Error: QC_RESET_FAILED:|(?:\w*Error: )?(?:apiRequestContext\.\w+: connect ECONNREFUSED|(?:page|frame)\.\w+: net::ERR_CONNECTION_REFUSED|browserType\.\w+: Executable doesn't exist))/;
+const ENVIRONMENT = /^(?:Error: QC_(?:RESET|SEED)_FAILED:|(?:\w*Error: )?(?:apiRequestContext\.\w+: connect ECONNREFUSED|(?:page|frame)\.\w+: net::ERR_CONNECTION_REFUSED|browserType\.\w+: Executable doesn't exist))/;
 const SCRIPT = /^(?:Error: )?(?:TypeError|ReferenceError|SyntaxError|RangeError)\b|^Error: \w+ can be only used with/;
 const ACTION = /^(?:\w*Error: )?(?:(?:locator|elementHandle|keyboard|mouse|touchscreen)\.\w+|(?:page|frame)\.(?:click|dblclick|fill|check|uncheck|setChecked|selectOption|press|type|hover|tap|focus|setInputFiles|dragAndDrop|dispatchEvent|waitForSelector|textContent|innerText|innerHTML|inputValue|getAttribute|isChecked)):/;
 const TIMEOUT = /^(?:TimeoutError:|Test timeout of )/;

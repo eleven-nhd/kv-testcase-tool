@@ -1,11 +1,11 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  assertNoForeignModules, checkSuite, configPathOf, EnvError, fileHash, InputError, LimitError, loadConfig,
-  pbiDir, readSuite, suiteHash, type Suite,
+  assertNoForeignModules, checkSuite, configPathOf, coreConfigHash, EnvError, fileHash, guardOptions, InputError,
+  LimitError, loadConfig, pbiDir, readSuite, suiteHash, type Config, type Suite,
 } from './common.ts';
 import {
-  evaluate, iterationDir, iterationNumbers, readHistory, readJson, reportName, results, runnableFiles,
+  evaluate, frozenOptions, iterationDir, iterationNumbers, readHistory, readJson, reportName, results, runnableFiles,
   sealIteration, summarize, verifySeals, type Frozen, type Meta,
 } from './evaluate.ts';
 import { findPlaywright, readReport, runFile, writeHarness } from './playwright.ts';
@@ -13,7 +13,7 @@ import { resetApp, startApp } from './server.ts';
 
 const writeJson = (path: string, value: unknown) => writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
 
-function copySuite(from: string, to: string, suite: Suite): void {
+export function copySuite(from: string, to: string, suite: Suite): void {
   mkdirSync(to, { recursive: true });
   for (const file of [...suite.files.map((f) => f.file), ...suite.stray]) cpSync(join(from, file), join(to, file));
 }
@@ -24,6 +24,49 @@ function planStatus(dir: string): string {
   return /^status:\s*(\S+)/m.exec(readFileSync(path, 'utf8'))?.[1] ?? 'không rõ';
 }
 
+/**
+ * Chạy các file test "repeat" lượt, mỗi lượt trên một app khởi động mới, ghi dữ liệu thô vào iterDir.
+ * Lỗi môi trường được ghi vào meta.json; trả về lỗi khác (nếu có) để người gọi ném lại sau khi đã ghi.
+ */
+export async function runSuite(args: {
+  config: Config; project: string; testsDir: string; suite: Suite; files: string[];
+  harness: { cli: string; configPath: string } | null; iterDir: string; repeat: number;
+}): Promise<Error | null> {
+  const { config, project, testsDir, suite, files, harness, iterDir, repeat } = args;
+  const meta: Meta = { schema: 'qc.iter/1', repeat, attempts: 0, environmentErrors: [] };
+  let failure: Error | null = null;
+  try {
+    for (let n = 1; harness && n <= repeat && !meta.environmentErrors.length; n++) {
+      const app = await startApp(config, project, join(iterDir, `app-${n}.log`));
+      let environment = false;
+      try {
+        await resetApp(config);
+        meta.attempts = n;
+        for (const file of files) {
+          const reportPath = join(iterDir, reportName(n, suite.files.findIndex((f) => f.file === file)));
+          await runFile({
+            ...harness, project, reportPath,
+            filePath: join(testsDir, file), outputDir: join(iterDir, 'output', `${n}-${files.indexOf(file)}`),
+          });
+          environment ||= readReport(reportPath).outcomes.some((o) => o.class === 'env_error');
+          if (!app.alive()) {
+            meta.environmentErrors.push(`App đã thoát khi đang chạy ${file}`);
+            break;
+          }
+        }
+      } finally {
+        await app.stop();
+      }
+      if (environment) break; // không chạy thêm khi môi trường hỏng
+    }
+  } catch (error) {
+    failure = error as Error;
+    meta.environmentErrors.push(failure.message);
+  }
+  writeJson(join(iterDir, 'meta.json'), meta);
+  return failure;
+}
+
 /** Đóng băng bộ test gốc: bản này là mẫu số của mọi tỉ lệ. */
 export function freeze(project: string, pbi: string, now = new Date()) {
   const config = loadConfig(project);
@@ -32,7 +75,7 @@ export function freeze(project: string, pbi: string, now = new Date()) {
   if (!existsSync(testsDir)) throw new InputError(`Không có thư mục test: ${testsDir}`);
   assertNoForeignModules(project, pbi);
   const suite = readSuite(testsDir);
-  const checked = checkSuite(suite, { pbi, allowedHosts: config.allowedHosts });
+  const checked = checkSuite(suite, guardOptions(config, pbi));
   const tests = checked.results.flatMap((r) =>
     r.tests.map((t) => ({ key: t.tcId ?? t.title, file: t.file, title: t.title, tcId: t.tcId })));
   if (tests.length === 0) throw new InputError('Không có test nào để đóng băng');
@@ -47,7 +90,7 @@ export function freeze(project: string, pbi: string, now = new Date()) {
   const data: Frozen & { tests: typeof tests; uncountable: typeof uncountable } = {
     runId, pbi, createdAt: now.toISOString(), planStatus: status, hash: suiteHash(suite),
     declaredTests: tests.length, tests, rejectedFiles: checked.rejected,
-    configHash: fileHash(configPathOf(project))!,
+    configHash: fileHash(configPathOf(project))!, coreConfigHash: coreConfigHash(project), guard: config.guard,
     planHash: fileHash(join(dir, 'plan.json')), pbiHash: fileHash(join(dir, 'pbi.md')),
     allowedHosts: config.allowedHosts, maxRepair: config.maxRepair,
     cleanStateGuaranteed: config.target.mode === 'managed',
@@ -96,7 +139,7 @@ export async function run(project: string, pbi: string, runId: string | undefine
     throw new LimitError(`Đã quá số vòng sửa cho phép (${frozen.maxRepair}). Không chạy tiếp lần đóng băng này.`);
   }
 
-  const { rejected } = checkSuite(suite, { pbi, allowedHosts: frozen.allowedHosts }, original);
+  const { rejected } = checkSuite(suite, frozenOptions(frozen), original);
   const files = runnableFiles(suite, rejected);
   const harness = files.length ? { cli: findPlaywright(project), configPath: writeHarness(testsDir, config) } : null;
 
@@ -106,37 +149,7 @@ export async function run(project: string, pbi: string, runId: string | undefine
   mkdirSync(iterDir, { recursive: true });
   copySuite(testsDir, join(iterDir, 'tests'), suite);
 
-  const meta: Meta = { schema: 'qc.iter/1', repeat, attempts: 0, environmentErrors: [] };
-  let failure: Error | null = null;
-  try {
-    for (let n = 1; harness && n <= repeat && !meta.environmentErrors.length; n++) {
-      const app = await startApp(config, project, join(iterDir, `app-${n}.log`));
-      let environment = false;
-      try {
-        await resetApp(config);
-        meta.attempts = n;
-        for (const file of files) {
-          const reportPath = join(iterDir, reportName(n, suite.files.findIndex((f) => f.file === file)));
-          await runFile({
-            ...harness, project, reportPath,
-            filePath: join(testsDir, file), outputDir: join(iterDir, 'output', `${n}-${files.indexOf(file)}`),
-          });
-          environment ||= readReport(reportPath).outcomes.some((o) => o.class === 'env_error');
-          if (!app.alive()) {
-            meta.environmentErrors.push(`App đã thoát khi đang chạy ${file}`);
-            break;
-          }
-        }
-      } finally {
-        await app.stop();
-      }
-      if (environment) break; // không chạy thêm khi môi trường hỏng
-    }
-  } catch (error) {
-    failure = error as Error;
-    meta.environmentErrors.push(failure.message);
-  }
-  writeJson(join(iterDir, 'meta.json'), meta);
+  const failure = await runSuite({ config, project, testsDir, suite, files, harness, iterDir, repeat });
 
   const ev = evaluate(runDir);
   const it = ev.iterations.find((i) => i.n === iteration)!;
@@ -151,7 +164,7 @@ export async function run(project: string, pbi: string, runId: string | undefine
   writeJson(join(iterDir, 'result.json'), result);
   history.push({
     iteration, testsHash: hash, status: it.status, seal: sealIteration(iterDir),
-    totals: summary.totals, rates: summary.rates,
+    totals: summary.totals, rates: summary.rates, layers: summary.layers,
   });
   writeJson(join(runDir, 'run.json'), {
     runId: id, pbi, frozenHash: frozen.hash,

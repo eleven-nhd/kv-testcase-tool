@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { EXECUTABLE, stripAnsi, SUSPECT } from './classify.ts';
 import { configPathOf, fileHash, InputError, LimitError, pbiDir, readSuite, sha256, suiteHash } from './common.ts';
 import {
-  evaluate, isSuspect, iterationNumbers, readJson, results, summarize, verifySeals, type TestResult,
+  evaluate, frozenOptions, isSuspect, iterationNumbers, layerOf, readJson, results, summarize, verifySeals, type TestResult,
 } from './evaluate.ts';
 import { analyzeSuite, compareSuites } from './guard.ts';
 import { latestRun } from './run.ts';
@@ -104,8 +104,8 @@ export function report(project: string, pbi: string, options: ReportOptions = {}
   const before = results(ev, ev.baseline, 'suite');
   const tests = results(ev, latest, 'body');
   const first = summarize(before);
-  const { totals, rates, changedBodies } = summarize(tests);
-  const opts = { pbi, allowedHosts: frozen.allowedHosts };
+  const { totals, rates, changedBodies, layers } = summarize(tests);
+  const opts = frozenOptions(frozen);
   const changedExpectations = compareSuites(analyzeSuite(original.files, opts), analyzeSuite(current.files, opts))
     .filter((v) => v.severity === 'warning');
   const transitions = tests.flatMap((t, i) => t.class === 'passed' && before[i]!.class !== 'passed' ? [{
@@ -237,14 +237,26 @@ export function report(project: string, pbi: string, options: ReportOptions = {}
   const tally = (flaky: boolean) => ({
     confirmed: count(flaky, 'confirmed'), candidate: count(flaky, 'candidate'), rejected: count(flaky, 'rejected'),
   });
+  const layerNames = Object.keys(layers);
+  const inLayer = (d: { tcIds: string[] }, layer: string) => d.tcIds.some((id) => layerOf({ tcId: id }) === layer);
+  // Một nghi lỗi gom test của cả hai lớp được đếm ở mỗi lớp, nên tổng các lớp có thể lớn hơn số gộp.
+  const bugsByLayer = Object.fromEntries(layerNames.map((layer) => {
+    const of = (flaky: boolean, status: Status) =>
+      grouped.filter((d) => d.flaky === flaky && d.status === status && inLayer(d, layer)).length;
+    return [layer, {
+      confirmed: of(false, 'confirmed'), candidate: of(false, 'candidate'), rejected: of(false, 'rejected'),
+      unanalysedFailures: unanalysed.filter((id) => layerOf({ tcId: id }) === layer).length,
+      flaky: { confirmed: of(true, 'confirmed'), candidate: of(true, 'candidate'), rejected: of(true, 'rejected') },
+    }];
+  }));
   const output = {
     pbi, runId, createdAt: at, frozenHash: frozen.hash, testsHash: latest.testsHash,
     planStatus: frozen.planStatus, repeat: latest.repeat, cleanStateGuaranteed: frozen.cleanStateGuaranteed,
     iterations: ev.iterations.length, iterationLog, repairsUsed, freezes,
     countReliable: uncountable.length === 0,
     plannedCases: plan.size, casesNotGenerated: notGenerated,
-    totals, rates, changedBodies, beforeRepair: { totals: first.totals, rates: first.rates },
-    bugsFound: { ...tally(false), unanalysedFailures: unanalysed.length },
+    totals, rates, changedBodies, layers, beforeRepair: { totals: first.totals, rates: first.rates, layers: first.layers },
+    bugsFound: { ...tally(false), unanalysedFailures: unanalysed.length }, bugsByLayer,
     flakySuspects: tally(true),
     acceptance, defects: grouped, transitions, unexecutedAssertions, changedExpectations,
     warnings: [...alerts, ...warnings],
@@ -252,9 +264,17 @@ export function report(project: string, pbi: string, options: ReportOptions = {}
   writeJson(join(dir, 'results.json'), output);
 
   const repairsPath = join(runDir, 'repairs.md');
-  const rateRows = ([['Tỉ lệ chạy được (chặt)', 'executable'], ['Chạy được tính cả element_mismatch', 'executableWithElementMismatch'],
-    ['Pass', 'pass'], ['Pass ổn định', 'stablePass'], ['Flaky', 'flaky'], ['Giữ lại', 'retention']] as const)
-    .map(([label, key]) => [label, percent(first.rates[key]), percent(rates[key])]);
+  const RATES = [['Tỉ lệ chạy được (chặt)', 'executable'], ['Chạy được tính cả element_mismatch', 'executableWithElementMismatch'],
+    ['Pass', 'pass'], ['Pass ổn định', 'stablePass'], ['Flaky', 'flaky'], ['Giữ lại', 'retention']] as const;
+  const rateRows = RATES.map(([label, key]) => [label, percent(first.rates[key]), percent(rates[key])]);
+  const layerLabel = (l: string) => l === 'api' ? 'API' : l === 'ui' ? 'Giao diện' : 'Không rõ lớp';
+  const layerHead = ['Chỉ số', ...layerNames.flatMap((l) => [`${layerLabel(l)}: trước sửa`, `${layerLabel(l)}: sau sửa`])];
+  const layerRows = [
+    ['Test khai báo', ...layerNames.flatMap((l) => [first.layers[l]?.totals.declared ?? 0, layers[l]!.totals.declared])],
+    ...RATES.map(([label, key]) => [label, ...layerNames.flatMap((l) => [first.layers[l], layers[l]]
+      .map((m) => m && m.totals.declared ? percent(m.rates[key]) : 'không có test'))]),
+    ['Số test đổi thân', ...layerNames.flatMap((l) => ['', layers[l]!.changedBodies])],
+  ];
   const defectTable = (flaky: boolean) => table(['Mã', 'Trạng thái', 'TC-ID', 'Loại', 'AC', 'Mong đợi', 'Thực tế', 'Nguồn', 'Lý do bác'],
     grouped.filter((d) => d.flaky === flaky).map((d) => [
       d.id, d.status, d.tcIds.join(', '), d.classes, d.ac, d.expected, d.actual, d.source, d.status === 'rejected' ? d.reason : '',
@@ -290,7 +310,12 @@ ${table(['Chỉ số', 'Trước sửa', 'Sau sửa'], rateRows)}
 
 Số test bị đổi thân so với bản gốc (gồm hook, hàm dùng chung): ${changedBodies}/${totals.declared}.
 
-${table(['Loại kết quả (sau sửa)', 'Số test'], Object.entries(totals).filter(([k]) => k !== 'declared'))}
+Các số trên là số gộp. Tách theo lớp (mã ca <pbi>-(api|ui)-N):
+
+${table(layerHead, layerRows)}
+
+${table(['Loại kết quả (sau sửa)', 'Số test', ...layerNames.map(layerLabel)],
+    Object.entries(totals).filter(([k]) => k !== 'declared').map(([k, v]) => [k, v, ...layerNames.map((l) => layers[l]!.totals[k] ?? 0)]))}
 
 ## 3. Theo tiêu chí nghiệm thu
 ${table(['AC', 'Trạng thái', 'Số test', 'Pass', 'Fail (assertion, element_mismatch)', 'Không chạy được', 'Ghi chú'],
@@ -298,6 +323,11 @@ ${table(['AC', 'Trạng thái', 'Số test', 'Pass', 'Fail (assertion, element_m
 
 ## 4. Nghi lỗi
 Đã xác nhận: ${count(false, 'confirmed')}. Chờ xem: ${count(false, 'candidate')}. Đã bác: ${count(false, 'rejected')}. Test fail chưa phân tích: ${unanalysed.length}.
+
+${table(['Lớp', 'Đã xác nhận', 'Chờ xem', 'Đã bác', 'Fail chưa phân tích'], layerNames.map((l) => {
+    const b = bugsByLayer[l]!;
+    return [layerLabel(l), b.confirmed, b.candidate, b.rejected, b.unanalysedFailures];
+  }))}
 
 ${defectTable(false)}
 
