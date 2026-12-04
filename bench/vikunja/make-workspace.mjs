@@ -1,0 +1,135 @@
+// Tạo thư mục làm việc tách riêng cho phiên sinh test: plugin, config không có "variants", đặc tả, wiki,
+// PBI được chọn, đúng một binary của bản được đo, và Playwright chép từ repo (không cài gì).
+// Dùng: node bench/vikunja/make-workspace.mjs <thư mục đích ngoài repo> --pbi 001 [--pbi 002] [--with-raw]
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+
+const source = dirname(fileURLToPath(import.meta.url));
+const repo = resolve(source, '..', '..');
+
+function fail(message) {
+  console.error(message);
+  process.exit(2);
+}
+
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { pbi: { type: 'string', multiple: true }, 'with-raw': { type: 'boolean' } },
+});
+if (positionals.length !== 1 || !values.pbi?.length) {
+  fail('Dùng: node make-workspace.mjs <thư mục đích ngoài repo> --pbi <mã> [--pbi <mã>] [--with-raw]');
+}
+const dest = resolve(positionals[0]);
+const inside = (child, parent) => {
+  const path = relative(parent, child);
+  return path === '' || (!path.startsWith(`..${sep}`) && path !== '..' && !isAbsolute(path));
+};
+if (inside(dest, repo) || inside(repo, dest)) fail(`Thư mục đích phải nằm ngoài repo ${repo}`);
+if (existsSync(dest) && readdirSync(dest).length) fail(`Thư mục đích không rỗng: ${dest}`);
+for (let dir = dest; dir !== dirname(dir); dir = dirname(dir)) {
+  if (existsSync(join(dir, '.git'))) fail(`${dir} là một repo git: phiên sinh test sẽ thấy .git. Chọn chỗ khác.`);
+}
+
+const configPath = join(source, 'qc', 'qc.config.json');
+const config = JSON.parse(readFileSync(configPath, 'utf8'));
+const variants = Object.keys(config.variants ?? {});
+delete config.variants;
+
+const program = resolve(source, config.target.command[0]);
+if (!existsSync(program)) fail(`Không có chương trình của app: ${program}`);
+for (const code of values.pbi) {
+  if (!/^[A-Za-z0-9_]+$/.test(code)) fail(`Mã PBI không hợp lệ: ${code}`);
+  if (!existsSync(join(source, 'qc', 'pbi', code, 'pbi.md'))) fail(`Không có qc/pbi/${code}/pbi.md`);
+}
+
+/** Đường dẫn đầu vào trong config phải nằm trong thư mục nguồn, và được giữ nguyên ở đích. */
+function copyInput(path, filter) {
+  const from = resolve(source, path);
+  if (!inside(from, source) || !existsSync(from)) fail(`Đầu vào trong config không có hoặc nằm ngoài ${source}: ${path}`);
+  cpSync(from, join(dest, relative(source, from)), { recursive: true, filter });
+}
+
+mkdirSync(join(dest, 'qc'), { recursive: true });
+
+// Wiki: bỏ nhật ký, và bỏ raw/ (bản tải tài liệu nguyên trang) trừ khi yêu cầu hoặc PBI trỏ tới.
+const wiki = config.inputs?.wiki ? resolve(source, config.inputs.wiki) : null;
+if (wiki) {
+  copyInput(config.inputs.wiki, (from) => {
+    const path = relative(wiki, from).replaceAll('\\', '/');
+    return path !== 'log.md' && (values['with-raw'] || (path !== 'raw' && !path.startsWith('raw/')));
+  });
+}
+for (const path of [config.inputs?.openapi, ...(config.inputs?.scenarios ?? [])].filter(Boolean)) {
+  if (wiki && inside(resolve(source, path), wiki)) continue;
+  copyInput(path);
+}
+
+for (const code of values.pbi) {
+  const folder = join(source, 'qc', 'pbi', code);
+  mkdirSync(join(dest, 'qc', 'pbi', code), { recursive: true });
+  cpSync(join(folder, 'pbi.md'), join(dest, 'qc', 'pbi', code, 'pbi.md'));
+  // PBI có thể trỏ thẳng tới một file trong raw/ (ví dụ đặc tả): chép đúng những file được trỏ tới.
+  for (const [, link] of readFileSync(join(folder, 'pbi.md'), 'utf8').matchAll(/\]\(([^)#\s]+)/g)) {
+    const target = resolve(folder, link);
+    if (wiki && inside(target, join(wiki, 'raw')) && existsSync(target) && statSync(target).isFile()) {
+      cpSync(target, join(dest, relative(source, target)));
+    }
+  }
+}
+
+// Chỉ một binary, đặt trong workspace để config không trỏ ngược về repo.
+mkdirSync(join(dest, 'app'));
+cpSync(program, join(dest, 'app', basename(program)));
+config.target.command[0] = `app/${basename(program)}`;
+writeFileSync(join(dest, 'qc', 'qc.config.json'), `${JSON.stringify(config, null, 2)}\n`);
+
+for (const part of ['.claude-plugin', 'agents', 'skills', join('engine', 'qc.mjs')]) {
+  cpSync(join(repo, 'plugin', part), join(dest, 'plugin', part), { recursive: true });
+}
+
+// Playwright: chép đúng bản mà engine đang dùng khi chạy trong repo.
+const packages = {};
+let from = createRequire(join(source, 'noop.js'));
+for (const name of ['@playwright/test', 'playwright', 'playwright-core']) {
+  const manifest = from.resolve(`${name}/package.json`);
+  cpSync(dirname(manifest), join(dest, 'node_modules', name), { recursive: true });
+  packages[name] = JSON.parse(readFileSync(manifest, 'utf8')).version;
+  from = createRequire(manifest);
+}
+
+// Kiểm lại: chỗ nào trong bản chép còn nhắc tên biến thể hoặc đường dẫn repo.
+const mentions = [];
+const repoForms = [repo, repo.replaceAll('\\', '/'), repo.replaceAll('\\', '\\\\')].map((s) => s.toLowerCase());
+const walk = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) {
+      if (path !== join(dest, 'node_modules') && path !== join(dest, 'app')) walk(path);
+      continue;
+    }
+    const lines = readFileSync(path, 'utf8').split('\n');
+    const shown = relative(dest, path).replaceAll('\\', '/');
+    lines.forEach((line, i) => {
+      if (repoForms.some((r) => line.toLowerCase().includes(r))) mentions.push(`${shown}:${i + 1} chứa đường dẫn repo`);
+      if (shown.startsWith('plugin/engine/')) return; // mã đóng gói có nhiều chuỗi giống số phiên bản
+      for (const v of variants) if (line.includes(v)) mentions.push(`${shown}:${i + 1} nhắc "${v}"`);
+    });
+  }
+};
+walk(dest);
+
+console.log(JSON.stringify({
+  workspace: dest, pbi: values.pbi, program: `app/${basename(program)}`, playwright: packages,
+  rawIncluded: Boolean(values['with-raw']), mentions,
+  next: [
+    `Phiên sinh test (mở tại workspace): claude --plugin-dir ./plugin`,
+    `Chấm, chạy ngoài phiên, từ repo: node plugin/engine/qc.mjs score --project "${dest}" --pbi <mã> --variant <${variants.join('|')}> --variant-config "${configPath}"`,
+  ],
+  limits: [
+    'Phiên sinh test vẫn đọc được mọi nơi trên máy nếu được cấp quyền: phải kiểm transcript không có truy cập ra ngoài workspace.',
+    'Các dòng trong "mentions" cho phiên biết là có bản khác (không kèm đáp án nếu wiki không ghi).',
+  ],
+}, null, 2));

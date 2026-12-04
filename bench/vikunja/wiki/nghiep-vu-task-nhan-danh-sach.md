@@ -27,10 +27,10 @@
   [raw](raw/help_views.html) · https://vikunja.io/help/views · «By default, done tasks are hidden in the list view. You can change that by editing the view filter.»
 - **TSK-R39** [Tài liệu] List view sắp theo một trường mỗi lần.
   [raw](raw/help_views.html) · https://vikunja.io/help/views · «The list view sorts by one field at a time.»
-- **TSK-R40** [Tài liệu] API: `s` tìm chữ trong title và description, không dùng chung với `filter`.
-  [raw](raw/docs_filters.html) · https://vikunja.io/docs/filters · «Simple text search across task titles and descriptions. Cannot be combined with»
+- **TSK-R40** [Tài liệu] (v1) API: `s` tìm chữ trong title và description, không dùng chung với `filter`.
+  [raw](raw/docs_filters.html) · https://vikunja.io/docs/filters · «<td><code>s</code></td><td>Simple text search across task titles and descriptions. Cannot be combined with <code>filter</code>.</td>»
 - **TSK-R41** [Tài liệu] API: `filter_include_nulls=true` thì gồm cả task không có giá trị ở trường lọc.
-  [raw](raw/docs_filters.html) · https://vikunja.io/docs/filters · «includes tasks where the filtered field has no value set. Default:»
+  [raw](raw/docs_filters.html) · https://vikunja.io/docs/filters · «<td><code>filter_include_nulls</code></td><td>When <code>true</code>, includes tasks where the filtered field has no value set.»
 - **TSK-R42** [Tài liệu] Hướng sắp xếp sai: lỗi 400, mã 4014.
   [raw](raw/docs_errors.html) · https://vikunja.io/docs/errors · «<td>4014</td><td>400</td><td>The task sort order is invalid.</td></tr>»
 - **TSK-R52** [Tài liệu] Trường task không hợp lệ: lỗi 400, mã 4016.
@@ -48,7 +48,7 @@
 - **TSK-R46** [Tài liệu] Upcoming mặc định hiện task chưa xong có hạn từ hôm nay đến tuần sau.
   [raw](raw/help_dashboard.html) · https://vikunja.io/help/dashboard · «By default it displays incomplete tasks due between today and next week.»
 - **TSK-R47** [Tài liệu] Tạo task từ dashboard thì vào project mặc định.
-  [raw](raw/help_dashboard.html) · https://vikunja.io/help/dashboard · «Tasks created from the dashboard are added to your»
+  [raw](raw/help_dashboard.html) · https://vikunja.io/help/dashboard · «Tasks created from the dashboard are added to your <strong>default project</strong>.»
 
 ## Quick Add Magic (ô nhập title trên UI)
 

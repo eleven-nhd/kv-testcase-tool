@@ -6,11 +6,11 @@ Mọi mục ở đây là **[Chưa rõ]**. Không tự kết luận là lỗi, k
 
 ## B. Tài liệu mâu thuẫn hoặc có thể mới hơn 2.7.0
 
-- **Q-01** Thùng rác. [help/trash](raw/help_trash.html), help/projects, help/tasks nói xóa là vào trash 30 ngày, có Undo, task xóa không hỏi; chính các trang đó ghi trash có từ 2.8.0. Đặc tả 2.7.0 không có endpoint trash/restore nhưng trường `deleted_at` lại mô tả giữ 30 ngày. Không dùng bất cứ câu nào về trash làm kỳ vọng.
+- **Q-01** Thùng rác. [help/trash](raw/help_trash.html), help/projects, help/tasks nói xóa là vào trash 30 ngày, có Undo, task xóa không hỏi; chính các trang đó ghi tính năng này không có ở 2.7.0. Đặc tả 2.7.0 không có endpoint trash/restore nhưng trường `deleted_at` lại mô tả giữ 30 ngày. Không dùng bất cứ câu nào về trash làm kỳ vọng.
 - **Q-06** `repeat_mode`: mô tả v1 ghi "3 = repeats from the current date", enum v1 là 0,1,2, đặc tả v2 ghi 2.
 - **Q-08** Priority: help/filters ghi 1..5; đặc tả v1 ghi "Can be anything you want". Không kỳ vọng từ chối. Tên mức: quick-add ghi 1 (low)..5 (urgent); bảng tên-số đầy đủ không có trong tài liệu đã dùng.
 - **Q-12** Quy tắc gắn "(v2)" lấy từ đặc tả `/api/v2` của chính app. Trang api-v2 nói v2 bao phủ mọi thứ của v1, nhưng không cam kết từng ràng buộc áp dụng y hệt cho v1/UI. Mã HTTP khác nhau (v2: tạo 201, xóa 204, lỗi validate 422 theo docs/api-v2). Wiki này chưa chạy thử API v2 (giao diện 2.7.0 có gọi v2, ENV-O09).
-- **Q-14** Tài liệu trực tuyến không đánh phiên bản theo trang; vài mục ghi "from 2.8.0" (trash, lưu trang web thành task, liên kết tài khoản). Mục không ghi phiên bản vẫn có thể mới hơn 2.7.0. Câu "hộp thoại cho biết số sub-project và task sẽ bị xóa" nằm trong đoạn viết theo trash nên không gắn [Tài liệu].
+- **Q-14** Tài liệu trực tuyến không đánh phiên bản theo trang; vài mục ghi là chỉ có từ bản sau 2.7.0 (trash, lưu trang web thành task, liên kết tài khoản). Mục không ghi phiên bản vẫn có thể mới hơn 2.7.0. Câu "hộp thoại cho biết số sub-project và task sẽ bị xóa" nằm trong đoạn viết theo trash nên không gắn [Tài liệu].
 - **Q-19** Thiếu quyền: docs/errors có mã 3004 và 4005; chưa rõ thao tác nào trả mã nào.
 
 ## C. Tài liệu không đề cập (không có kỳ vọng)

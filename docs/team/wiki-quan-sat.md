@@ -76,3 +76,16 @@
 - **Q-26** Giờ mặc định khi chọn ngày mà chưa đặt Default due time (tài liệu chỉ nói "usual nearest time of day"; quan sát quick add "tomorrow" ra 09:00).
 - **Q-27** Response của `POST /tasks/{id}` thiếu `identifier`, `created_by`; không nói response cập nhật phải đủ trường. Thời gian có lúc trả `+07:00`, lúc `Z`.
 - **Q-28** Chuyển task vào project đã archive; xóa label thì task thay đổi gì qua API; xóa task thì label còn không.
+
+## Kịch bản mới (KB-P01..P32, KB-T01..T48) chạm quan sát đã biết
+
+Người viết kịch bản không đọc file này. Danh sách do Quản lý đối chiếu. Quan sát cũ làm trên API v1, chưa chạy lại trên v2. Nếu các ca này fail, báo cáo riêng là "đã biết trước khi sinh test", không cộng vào số lỗi do công cụ phát hiện.
+
+| Kịch bản | Quan sát |
+|---|---|
+| KB-P15 | Q-19 (403 với `code` 0, tài liệu ghi 3004) |
+| KB-P21 (biến thể writer) | Q-03 |
+| KB-P22 | Q-02 |
+| KB-T05 | Q-09 |
+| KB-T12 | Q-05 |
+| KB-T29 | Q-07 |

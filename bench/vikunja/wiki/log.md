@@ -13,3 +13,6 @@
 | 2026-12-05 | thêm kich-ban.md, chua-ro.md | các mã quy tắc ở trên; quan sát app 2.7.0 |
 | 2026-12-05 | sửa chay-va-du-lieu.md (ENV-O07..O09, seed dùng 127.0.0.1), man-hinh.md, man-hinh-task.md, chua-ro.md | chạy lại seed và locator trên app 2.7.0 (17/17 nhóm đạt) |
 | 2026-12-05 | tách mục quan sát hành vi khỏi các trang nghiệp vụ và chua-ro.md; bỏ con trỏ tới mục đã tách; gắn (v2) cho PRJ-R05, PRJ-R07, PRJ-R10, TSK-R34, TSK-R04, TSK-R10, TSK-R16, TSK-R17, TSK-R19 | Quản lý kiểm wiki |
+| 2026-12-05 | viết lại kich-ban.md (API v2, nhãn [api]/[ui], 80 kịch bản, bảng quy tắc chưa có kịch bản); sửa index.md; thêm 3 PBI ở qc/pbi/001..003 | các mã -R và raw/api-v2-openapi.json.txt |
+| 2026-12-05 | sửa câu trích cụt TSK-R40, TSK-R41, TSK-R47; gắn (v1) cho TSK-R40 | raw/docs_filters.html, raw/help_dashboard.html |
+| 2026-12-05 | bỏ số phiên bản dùng để chấm khỏi README.md và chua-ro.md (Q-01, Q-14); không đổi quy tắc | Quản lý |

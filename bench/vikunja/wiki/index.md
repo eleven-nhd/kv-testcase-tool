@@ -18,7 +18,7 @@
 |---|---|
 | Quy tắc tạo, sửa, cha con, lưu trữ, xóa, quyền (PRJ-) | [nghiep-vu-project.md](nghiep-vu-project.md) |
 | Màn hình, locator: đăng nhập, khung chung, project | [man-hinh.md](man-hinh.md) |
-| Kịch bản KB-P01..P14 | [kich-ban.md](kich-ban.md) |
+| Kịch bản KB-P01..P32 ([api], [ui]) | [kich-ban.md](kich-ban.md) |
 
 ## Module Task
 
@@ -27,7 +27,7 @@
 | Tạo, sửa, hoàn thành, hạn, ưu tiên, lặp, nhân bản, xóa (TSK-) | [nghiep-vu-task.md](nghiep-vu-task.md) |
 | Label, danh sách, sắp xếp, lọc, tìm, Quick Add Magic (TSK-) | [nghiep-vu-task-nhan-danh-sach.md](nghiep-vu-task-nhan-danh-sach.md) |
 | Màn hình, locator: list, chi tiết task, label, dashboard | [man-hinh-task.md](man-hinh-task.md) |
-| Kịch bản KB-T01..T20 | [kich-ban.md](kich-ban.md) |
+| Kịch bản KB-T01..T48 ([api], [ui]), quy tắc chưa có kịch bản | [kich-ban.md](kich-ban.md) |
 
 ## Nguồn và lịch sử
 

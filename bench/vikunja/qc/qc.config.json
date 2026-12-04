@@ -1,0 +1,89 @@
+{
+  "schema": "qc.config/1",
+  "note": "Vikunja 2.7.0 để đo. Mọi mật khẩu và token ở đây chỉ dùng cho app chạy cục bộ trên thư mục dữ liệu tạm. Dữ liệu seed: wiki/chay-va-du-lieu.md (D1, D2, DP1, DP2, DT1-DT3, DL1).",
+  "app": "vikunja",
+  "inputs": {
+    "openapi": "openapi.v2.json",
+    "scenarios": ["wiki/kich-ban.md"],
+    "wiki": "wiki/"
+  },
+  "apiBase": "/api/v2",
+  "target": {
+    "mode": "managed",
+    "command": ["../../external/vikunja/2.7.0/vikunja-v2.7.0-windows-4.0-amd64.exe", "web"],
+    "cwd": "{dataDir}",
+    "env": {
+      "VIKUNJA_SERVICE_TESTINGTOKEN": "qc-local-only-testing-token",
+      "VIKUNJA_SERVICE_ROOTPATH": "{dataDir}",
+      "VIKUNJA_DATABASE_TYPE": "sqlite",
+      "VIKUNJA_DATABASE_PATH": "{dataDir}/vikunja.db",
+      "VIKUNJA_FILES_BASEPATH": "{dataDir}/files",
+      "VIKUNJA_LOG_PATH": "{dataDir}/logs",
+      "VIKUNJA_SERVICE_INTERFACE": "127.0.0.1:{port}",
+      "VIKUNJA_SERVICE_PUBLICURL": "http://127.0.0.1:{port}/",
+      "VIKUNJA_RATELIMIT_NOAUTHLIMIT": "100000",
+      "VIKUNJA_SERVICE_JWTTTL": "86400",
+      "VIKUNJA_SERVICE_JWTTTLSHORT": "3600"
+    },
+    "host": "127.0.0.1",
+    "port": 3457,
+    "health": "/api/v1/info",
+    "healthExpect": { "version": "v2.7.0" }
+  },
+  "startUrl": "/login",
+  "reset": {
+    "method": "DELETE",
+    "path": "/api/v1/test/all",
+    "headers": { "Authorization": "qc-local-only-testing-token" }
+  },
+  "seed": [
+    { "method": "POST", "path": "/api/v1/register", "body": { "username": "qa_owner", "email": "qa_owner@example.test", "password": "Qa-Passw0rd!2026" }, "save": { "ownerId": "id" } },
+    { "method": "POST", "path": "/api/v1/register", "body": { "username": "qa_writer", "email": "qa_writer@example.test", "password": "Qa-Passw0rd!2026" }, "save": { "writerId": "id" } },
+    { "method": "POST", "path": "/api/v1/register", "body": { "username": "qa_reader", "email": "qa_reader@example.test", "password": "Qa-Passw0rd!2026" }, "save": { "readerId": "id" } },
+    { "method": "POST", "path": "/api/v1/login", "body": { "username": "qa_owner", "password": "Qa-Passw0rd!2026" }, "save": { "ownerToken": "token" } },
+    { "method": "PUT", "path": "/api/v1/projects", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "title": "QA Du an", "identifier": "QA", "description": "Du an mau" }, "save": { "dp1": "id", "dp1ListView": "views[view_kind=list].id", "dp1TableView": "views[view_kind=table].id", "dp1KanbanView": "views[view_kind=kanban].id", "dp1GanttView": "views[view_kind=gantt].id" } },
+    { "method": "PUT", "path": "/api/v1/projects", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "title": "QA Con", "parent_project_id": "{{dp1}}" }, "save": { "dp2": "id" } },
+    { "method": "PUT", "path": "/api/v1/projects/{{dp1}}/tasks", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "title": "QA viec co han", "due_date": "2030-01-15T09:00:00Z", "priority": 3, "description": "<p>mo ta mau</p>" }, "save": { "dt1": "id" } },
+    { "method": "PUT", "path": "/api/v1/projects/{{dp1}}/tasks", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "title": "QA viec qua han", "due_date": "2020-01-15T09:00:00Z", "priority": 5 }, "save": { "dt2": "id" } },
+    { "method": "PUT", "path": "/api/v1/projects/{{dp1}}/tasks", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "title": "QA viec da xong", "done": true }, "save": { "dt3": "id" } },
+    { "method": "PUT", "path": "/api/v1/labels", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "title": "qa-nhan", "hex_color": "e8445a" }, "save": { "dl1": "id" } },
+    { "method": "PUT", "path": "/api/v1/tasks/{{dt1}}/labels", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "label_id": "{{dl1}}" } },
+    { "method": "PUT", "path": "/api/v1/projects/{{dp1}}/users", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "username": "qa_writer", "permission": 1 } },
+    { "method": "PUT", "path": "/api/v1/projects/{{dp1}}/users", "headers": { "Authorization": "Bearer {{ownerToken}}" }, "body": { "username": "qa_reader", "permission": 0 } }
+  ],
+  "auth": {
+    "users": {
+      "owner": { "username": "qa_owner", "email": "qa_owner@example.test", "password": "Qa-Passw0rd!2026" },
+      "writer": { "username": "qa_writer", "email": "qa_writer@example.test", "password": "Qa-Passw0rd!2026" },
+      "reader": { "username": "qa_reader", "email": "qa_reader@example.test", "password": "Qa-Passw0rd!2026" }
+    },
+    "login": {
+      "method": "POST",
+      "path": "/api/v1/login",
+      "body": { "username": "{{username}}", "password": "{{password}}" },
+      "token": "token",
+      "headers": { "Authorization": "Bearer {{token}}" }
+    },
+    "ui": {
+      "path": "/login",
+      "steps": [
+        { "action": "fill", "by": "label", "name": "Username Or Email Address", "value": "{{username}}" },
+        { "action": "fill", "by": "label", "name": "Password", "exact": true, "value": "{{password}}" },
+        { "action": "click", "by": "role", "role": "button", "name": "Login", "exact": true }
+      ],
+      "done": { "url": "/" }
+    }
+  },
+  "browser": { "locale": "en-US", "timezoneId": "Asia/Ho_Chi_Minh" },
+  "guard": { "adminPaths": ["/test/"] },
+  "allowedHosts": ["127.0.0.1", "localhost"],
+  "maxRepair": 2,
+  "variants": {
+    "2.8.0": {
+      "target": {
+        "command": ["../../external/vikunja/2.8.0/vikunja-v2.8.0-windows-4.0-amd64.exe", "web"],
+        "healthExpect": { "version": "v2.8.0" }
+      }
+    }
+  }
+}
