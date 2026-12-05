@@ -49,6 +49,7 @@ SESSIONS = [
     session("qckit-001", "Vikunja", "001", True, "2.7.0", "2.8.0"),
     session("qckit-002", "Vikunja", "002", True, "2.7.0", "2.8.0"),
     session("qckit-004", "Gitea", "004", True, "1.27.0", "1.27.3"),
+    session("qckit-005", "InvenTree", "005", True, "1.7.0", "1.7.5"),
     session("b0-001", "Vikunja", "001", False, "2.7.0", "2.8.0"),
 ]
 
@@ -87,9 +88,9 @@ for ses in SESSIONS:
         plan[ses["pbi"]] = plan_counts(folder, run["beforeRepair"]["totals"]["declared"])
 
 # đối chiếu với số đã chép tay từ phiếu và báo cáo
-assert [plan[p]["cases"] for p in ("001", "002", "004")] == [56, 45, 45]
-assert [plan[p]["generated"] for p in ("001", "002", "004")] == [56, 43, 38]
-assert [plan[p]["assumption"] for p in ("001", "002", "004")] == [5, 5, 11]
+assert [plan[p]["cases"] for p in ("001", "002", "004", "005")] == [56, 45, 45, 64]
+assert [plan[p]["generated"] for p in ("001", "002", "004", "005")] == [56, 43, 38, 64]
+assert [plan[p]["assumption"] for p in ("001", "002", "004", "005")] == [5, 5, 11, 17]
 assert plan["001"] == {"cases": 56, "api": 45, "ui": 11, "happy": 12, "negative": 15, "boundary": 6, "business_rule": 15,
                        "state": 8, "assumption": 5, "generated": 56}
 
@@ -101,6 +102,8 @@ data = {
         "qckit-001": {"records": 5, "confirmed": 0, "rejected": 1, "undecided": 4},
         "qckit-002": {"records": 4, "confirmed": 1, "rejected": 0, "undecided": 3},
         "qckit-004": {"records": 3, "confirmed": 2, "rejected": 0, "undecided": 1},
+        # 005: 7 bản ghi engine đếm + 2 bản ghi chỉ đến từ test chập chờn (engine liệt kê riêng), cả 2 chưa quyết
+        "qckit-005": {"records": 9, "confirmed": 3, "rejected": 1, "undecided": 5, "flakyOnly": 2},
         "b0-001": {"records": 5, "confirmed": 0, "rejected": 1, "undecided": 4},
     },
     "rq6_delegated_claude": {
@@ -108,6 +111,9 @@ data = {
         "qckit-001": {"all": {"correct": 10, "contradict": 0, "unchecked": 0}, "runnable": {"correct": 10, "contradict": 0, "unchecked": 0}},
         "qckit-002": {"all": {"correct": 10, "contradict": 0, "unchecked": 0}, "runnable": {"correct": 9, "contradict": 0, "unchecked": 1}},
         "qckit-004": {"all": {"correct": 8, "contradict": 0, "unchecked": 2}, "runnable": {"correct": 8, "contradict": 0, "unchecked": 2}},
+        # 005: "runnable" suy ra từ phiếu chấm sau khi bỏ 3 ca không chạy được; "strict" là cách đọc chặt theo câu trích mà người chấm ghi thêm
+        "qckit-005": {"all": {"correct": 10, "contradict": 0, "unchecked": 0}, "runnable": {"correct": 10, "contradict": 0, "unchecked": 0},
+                      "strict": {"correct": 6, "contradict": 3, "unchecked": 1}},
         "b0-001": {"all": {"correct": 9, "contradict": 1, "unchecked": 0}, "runnable": {"correct": 9, "contradict": 1, "unchecked": 0}},
     },
 }

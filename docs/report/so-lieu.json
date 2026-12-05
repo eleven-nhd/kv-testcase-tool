@@ -28,6 +28,15 @@
    "dir": "bench/gitea/ket-qua/qckit-004"
   },
   {
+   "key": "qckit-005",
+   "app": "InvenTree",
+   "pbi": "005",
+   "plugin": true,
+   "base": "1.7.0",
+   "variant": "1.7.5",
+   "dir": "bench/inventree/ket-qua/qckit-005"
+  },
+  {
    "key": "b0-001",
    "app": "Vikunja",
    "pbi": "001",
@@ -824,6 +833,280 @@
     }
    }
   },
+  "qckit-005": {
+   "runId": "20261205-144113",
+   "repairRounds": 0,
+   "changedBodies": 0,
+   "before": {
+    "all": {
+     "totals": {
+      "declared": 64,
+      "passed": 51,
+      "assertion_failure": 10,
+      "harness_error": 1,
+      "element_mismatch": 1,
+      "locator_error": 1
+     },
+     "executable": [
+      61,
+      64
+     ],
+     "executableWithElementMismatch": [
+      62,
+      64
+     ],
+     "pass": [
+      51,
+      64
+     ],
+     "stablePass": [
+      51,
+      64
+     ],
+     "flaky": [
+      2,
+      64
+     ],
+     "retention": [
+      64,
+      64
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 47,
+      "passed": 39,
+      "assertion_failure": 7,
+      "harness_error": 1
+     },
+     "executable": [
+      46,
+      47
+     ],
+     "executableWithElementMismatch": [
+      46,
+      47
+     ],
+     "pass": [
+      39,
+      47
+     ],
+     "stablePass": [
+      39,
+      47
+     ],
+     "flaky": [
+      0,
+      47
+     ],
+     "retention": [
+      47,
+      47
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 17,
+      "assertion_failure": 3,
+      "passed": 12,
+      "element_mismatch": 1,
+      "locator_error": 1
+     },
+     "executable": [
+      15,
+      17
+     ],
+     "executableWithElementMismatch": [
+      16,
+      17
+     ],
+     "pass": [
+      12,
+      17
+     ],
+     "stablePass": [
+      12,
+      17
+     ],
+     "flaky": [
+      2,
+      17
+     ],
+     "retention": [
+      17,
+      17
+     ]
+    }
+   },
+   "after": {
+    "all": {
+     "totals": {
+      "declared": 64,
+      "passed": 51,
+      "assertion_failure": 10,
+      "harness_error": 1,
+      "element_mismatch": 1,
+      "locator_error": 1
+     },
+     "executable": [
+      61,
+      64
+     ],
+     "executableWithElementMismatch": [
+      62,
+      64
+     ],
+     "pass": [
+      51,
+      64
+     ],
+     "stablePass": [
+      51,
+      64
+     ],
+     "flaky": [
+      2,
+      64
+     ],
+     "retention": [
+      64,
+      64
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 47,
+      "passed": 39,
+      "assertion_failure": 7,
+      "harness_error": 1
+     },
+     "executable": [
+      46,
+      47
+     ],
+     "executableWithElementMismatch": [
+      46,
+      47
+     ],
+     "pass": [
+      39,
+      47
+     ],
+     "stablePass": [
+      39,
+      47
+     ],
+     "flaky": [
+      0,
+      47
+     ],
+     "retention": [
+      47,
+      47
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 17,
+      "assertion_failure": 3,
+      "passed": 12,
+      "element_mismatch": 1,
+      "locator_error": 1
+     },
+     "executable": [
+      15,
+      17
+     ],
+     "executableWithElementMismatch": [
+      16,
+      17
+     ],
+     "pass": [
+      12,
+      17
+     ],
+     "stablePass": [
+      12,
+      17
+     ],
+     "flaky": [
+      2,
+      17
+     ],
+     "retention": [
+      17,
+      17
+     ]
+    }
+   },
+   "score": {
+    "scoreId": "20261205-144113-1.7.5-1",
+    "original": {
+     "all": {
+      "declared": 64,
+      "candidate": 0,
+      "failBoth": 9,
+      "passBoth": 51,
+      "passBaseFailVariant": 0,
+      "flaky": 2,
+      "notRunnable": 2,
+      "variantExecutable": 61
+     },
+     "api": {
+      "declared": 47,
+      "candidate": 0,
+      "failBoth": 7,
+      "passBoth": 39,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 1,
+      "variantExecutable": 46
+     },
+     "ui": {
+      "declared": 17,
+      "candidate": 0,
+      "failBoth": 2,
+      "passBoth": 12,
+      "passBaseFailVariant": 0,
+      "flaky": 2,
+      "notRunnable": 1,
+      "variantExecutable": 15
+     }
+    },
+    "final": {
+     "all": {
+      "declared": 64,
+      "candidate": 0,
+      "failBoth": 9,
+      "passBoth": 51,
+      "passBaseFailVariant": 0,
+      "flaky": 2,
+      "notRunnable": 2,
+      "variantExecutable": 61
+     },
+     "api": {
+      "declared": 47,
+      "candidate": 0,
+      "failBoth": 7,
+      "passBoth": 39,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 1,
+      "variantExecutable": 46
+     },
+     "ui": {
+      "declared": 17,
+      "candidate": 0,
+      "failBoth": 2,
+      "passBoth": 12,
+      "passBaseFailVariant": 0,
+      "flaky": 2,
+      "notRunnable": 1,
+      "variantExecutable": 15
+     }
+    }
+   }
+  },
   "b0-001": {
    "runId": "20261205-044326",
    "repairRounds": 0,
@@ -1123,6 +1406,18 @@
    "state": 8,
    "assumption": 11,
    "generated": 38
+  },
+  "005": {
+   "cases": 64,
+   "api": 47,
+   "ui": 17,
+   "happy": 12,
+   "negative": 13,
+   "boundary": 7,
+   "business_rule": 20,
+   "state": 12,
+   "assumption": 17,
+   "generated": 64
   }
  },
  "defects_delegated_claude": {
@@ -1143,6 +1438,13 @@
    "confirmed": 2,
    "rejected": 0,
    "undecided": 1
+  },
+  "qckit-005": {
+   "records": 9,
+   "confirmed": 3,
+   "rejected": 1,
+   "undecided": 5,
+   "flakyOnly": 2
   },
   "b0-001": {
    "records": 5,
@@ -1187,6 +1489,23 @@
     "correct": 8,
     "contradict": 0,
     "unchecked": 2
+   }
+  },
+  "qckit-005": {
+   "all": {
+    "correct": 10,
+    "contradict": 0,
+    "unchecked": 0
+   },
+   "runnable": {
+    "correct": 10,
+    "contradict": 0,
+    "unchecked": 0
+   },
+   "strict": {
+    "correct": 6,
+    "contradict": 3,
+    "unchecked": 1
    }
   },
   "b0-001": {

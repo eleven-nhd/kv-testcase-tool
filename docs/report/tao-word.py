@@ -1,4 +1,4 @@
-"""Sinh docs/report/bao-cao-C2-v2.docx và các hình trong docs/report/hinh/.
+"""Sinh docs/report/bao-cao-C2-v3.docx và các hình trong docs/report/hinh/.
 
 Chạy từ gốc kho:  python docs/report/tao-word.py [--pdf <file.pdf>] [--no-word]
 
@@ -41,7 +41,7 @@ LINES = MD.split("\n")
 DATA = json.loads((HERE / "so-lieu.json").read_text(encoding="utf-8"))
 RUNS = DATA["runs"]
 FIG = HERE / "hinh"
-OUT = HERE / "bao-cao-C2-v2.docx"
+OUT = HERE / "bao-cao-C2-v3.docx"
 KQ = ROOT / "bench/vikunja/ket-qua"
 FROZEN_TEST = ROOT / "bench/vikunja/ket-qua/qckit-002/test-goc/api/task-done-repeat.spec.ts"
 
@@ -230,7 +230,7 @@ def fig_plan():
 
 
 FUNNEL = ["Ca trong plan", "Test sinh ra (mẫu số N)", "Chạy được, trước sửa", "Chạy được, sau sửa",
-          "Test fail do phép kiểm", "  trong đó ứng viên lỗi (a)", "Bản ghi nghi lỗi", "Lỗi được xác nhận"]
+          "Test fail (assert, lệch phần tử)", "  trong đó ứng viên lỗi (a)", "Bản ghi nghi lỗi", "Lỗi được xác nhận"]
 
 
 def funnel_values(s):
@@ -245,8 +245,8 @@ def funnel_values(s):
 
 def fig_funnel():
     series = [(session_label(s), funnel_values(s)) for s in PLUGIN_SESSIONS]
-    fig, ax = plt.subplots(figsize=(6.3, 5.4))
-    height = 0.8 / len(series)
+    fig, ax = plt.subplots(figsize=(6.3, 7.0))
+    height = 0.84 / len(series)
     top = max(max(v) for _, v in series)
     for n, (label, values) in enumerate(series):
         color, hatch = SERIES[n % len(SERIES)]
@@ -254,7 +254,7 @@ def fig_funnel():
             y = i + (n - (len(series) - 1) / 2) * height
             ax.barh(y, v, height * 0.92, color=color, hatch=hatch, edgecolor=INK, linewidth=0.7,
                     label=label if i == 0 else None)
-            ax.text(v + top * 0.012, y, str(v), va="center", fontsize=9.5)
+            ax.text(v + top * 0.012, y, str(v), va="center", fontsize=8.2)
     ax.set_yticks(range(len(FUNNEL)))
     ax.set_yticklabels(FUNNEL, fontsize=9.5)
     ax.invert_yaxis()
@@ -317,44 +317,38 @@ def fig_score():
     cats = [
         ("candidate", "(a) Ứng viên lỗi", "#000000", None, "(a)"),
         ("failBoth", "(c) Fail cả hai", DARK, "///", "(c)"),
-        ("passBaseFailVariant", "Pass cũ, fail mới", "#7fa8d1", "...", "cũ/mới"),
+        ("passBaseFailVariant", "Pass cũ, fail mới", "#7fa8d1", "...", "pass cũ, fail mới"),
         ("flaky", "Chập chờn", "#ffffff", "xxx", "chập chờn"),
-        ("notRunnable", "Không chạy được", "#f2b35e", "\\\\\\", "không chạy"),
+        ("notRunnable", "Không chạy được", "#f2b35e", "\\\\\\", "không chạy được"),
         ("passBoth", "Pass cả hai", "#e8e8e8", None, "pass cả hai"),
     ]
     count = len(CONFIGS)
-    fig, ax = plt.subplots(figsize=(6.3, 4.9))
-    top = max(RUNS[k]["score"]["final"]["all"]["declared"] for k, _ in CONFIGS) + 9
-    names = []
-    for i, (key, name) in enumerate(CONFIGS):
+    fig, ax = plt.subplots(figsize=(6.3, 1.3 + 0.86 * count))
+    top = max(RUNS[k]["score"]["final"]["all"]["declared"] for k, _ in CONFIGS)
+    for i, (key, _) in enumerate(CONFIGS):
         counts = RUNS[key]["score"]["final"]["all"]
         total = counts["declared"]
         assert sum(counts[c[0]] for c in cats) == total
-        base, marks = 0, []
-        for field, label, color, hatch, short in cats:
+        left, marks = 0, []
+        for field, _, color, hatch, short in cats:
             value = counts[field]
             if value:
-                ax.bar(i, value, 0.36, bottom=base, color=color, hatch=hatch, edgecolor=INK, linewidth=0.8)
-                marks.append((base + value / 2, f"{short} {value}/{total}", field))
-            base += value
-        ax.text(i, total + 1, f"N = {total}", ha="center", va="bottom", fontsize=10, fontweight="bold")
-        last = -10.0
-        for mid, text, field in marks:
-            y = max(mid, last + top * 0.062)
-            last = y
-            ax.annotate(text, xy=(i + 0.18, mid), xytext=(i + 0.30, y), fontsize=8.8, va="center",
-                        arrowprops=dict(arrowstyle="-", linewidth=0.6, color="#555555", shrinkA=0, shrinkB=1,
-                                        relpos=(0, 0.5)))
-        names.append(f"{name.replace(', ', chr(10))}\n(a): {counts['candidate']}/{total}")
-    ax.set_xticks(range(count))
-    ax.set_xticklabels(names)
-    ax.set_xlim(-0.35, count - 0.18)
-    ax.set_ylim(0, top)
-    ax.set_ylabel("Số test (bộ sau sửa)")
-    clean_axes(ax)
+                ax.barh(i, value, 0.42, left=left, color=color, hatch=hatch, edgecolor=INK, linewidth=0.8)
+            if value or field == "candidate":
+                marks.append(f"{short} {value}")
+            left += value
+        ax.text(total + top * 0.012, i, f"N = {total}", va="center", fontsize=9.5, fontweight="bold")
+        ax.text(0, i + 0.40, " · ".join(marks), va="center", fontsize=8.4)
+    ax.set_yticks(range(count))
+    ax.set_yticklabels([n.replace(", ", chr(10)) for _, n in CONFIGS], fontsize=9.5)
+    ax.set_ylim(count - 0.35, -0.45)
+    ax.set_xlim(0, top * 1.13)
+    ax.set_xlabel("Số test (bộ sau sửa)")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
     handles = [Patch(facecolor=c, hatch=h, edgecolor=INK, label=lb) for _, lb, c, h, _ in cats]
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=9.5)
-    fig.tight_layout(rect=(0, 0.11, 1, 1))
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(FIG / "hinh3-so-phien-ban.png")
     plt.close(fig)
 
@@ -419,10 +413,15 @@ def fig_rq6():
     grouped_bars(ax, [name for name, _ in rq6_columns()], [
         ("Toàn bộ test gốc", pairs["all"], DARK, None),
         ("Chỉ test chạy được", pairs["runnable"], LIGHT, "///"),
-    ])
+    ], size=7.8)
     percent_axis(ax)
     clean_axes(ax)
     ax.set_ylabel("Được kiểm đúng (mẫu quy tắc)")
+    strict = DATA["rq6_delegated_claude"]["qckit-005"]["strict"]
+    at = [s["key"] for s in PLUGIN_SESSIONS].index("qckit-005")
+    ax.annotate(f"005 đọc chặt:\n{strict['correct']}/{sum(strict.values())}", xy=(at, 100 * strict["correct"] / sum(strict.values())),
+                ha="center", va="center", fontsize=8.8, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=INK, lw=0.8))
+    ax.tick_params(axis="x", labelsize=8.4)
     legend_below(fig, ax, 2)
     fig.tight_layout(rect=(0, 0.09, 1, 1))
     fig.savefig(FIG / "hinh5-rq6.png")
@@ -520,7 +519,7 @@ def fig_arch():
     c.text(4.9, 9.3, "Thư mục dự án (mọi trao đổi giữa các bước qua file)", 9.5, True)
     c.box(0.45, 9.65, 4.35, 2.3, "Đầu vào", "qc.config.json\npbi.md (các AC)\nOpenAPI, kịch bản\nwiki và đồ thị wiki")
     c.box(5.0, 9.65, 4.35, 2.3, "Sản phẩm", "spec, plan\ntests/\nruns/, scores/\nreport.md")
-    c.box(11.0, 9.0, 4.8, 3.15, "Ứng dụng được kiểm thử", "chạy cục bộ trên dữ liệu tạm\n(Vikunja hoặc Gitea;\nbản đo và bản đối chiếu)")
+    c.box(11.0, 9.0, 4.8, 3.15, "Ứng dụng được kiểm thử", "chạy cục bộ trên dữ liệu tạm\n(Vikunja, Gitea, InvenTree;\nbản đo và bản đối chiếu)")
     c.arrow((4.9, 1.3), (4.9, 2.1))
     c.text(5.1, 1.7, "lệnh, quyết định", 8.4, ha="left")
     c.arrow((13.4, 1.3), (13.4, 2.1))
@@ -559,7 +558,7 @@ def fig_flow():
         c.box(rx, y, rw, h, body=out, size=8.6)
         c.arrow((left + width, y + h / 2), (rx, y + h / 2))
     c.box(left, 4.45, width, 1.15, "Cổng 1: người duyệt plan, đổi status thành approved",
-          "Lần đo này: PBI 001 người duyệt; PBI 002, 004 Claude làm thay", "replaced", title_size=9.2)
+          "Lần đo này: PBI 001 người duyệt; PBI 002, 004, 005 Claude làm thay", "replaced", title_size=9.2)
     c.box(left, 11.75, width, 1.45, "Cổng 2: người xác nhận hoặc bác từng nghi lỗi",
           "Lần đo này: phiên Claude làm thay", "replaced", title_size=9.2)
     c.box(rx, 11.55, rw, 1.85, "Ngoài phiên: score", "chạy lại trên bản đối chiếu;\nra nhóm (a), (c); scores/", "engine", size=8.6)
@@ -1319,7 +1318,7 @@ def cover(b):
     line_("BÁO CÁO ĐỀ TÀI MÔN HỌC C2", 16, before=96, after=30, bold=True)
     line_("SINH TEST API VÀ TEST GIAO DIỆN TỪ ĐẶC TẢ BẰNG CLAUDE CODE:", 18, after=4, bold=True)
     line_("THIẾT KẾ QC KIT VÀ CÁCH ĐO", 18, after=4, bold=True)
-    line_("TRÊN VIKUNJA VÀ GITEA", 18, after=24, bold=True)
+    line_("TRÊN VIKUNJA, GITEA VÀ INVENTREE", 18, after=24, bold=True)
     line_("*Đề bài: " + line("**Báo cáo đề tài C2.**").split('Đề bài: "')[1].rstrip('"') + "*", 13, after=84)
     for label, value in (("Người thực hiện", "[ĐIỀN: họ tên, mã học viên]"), ("Lớp, môn học", "[ĐIỀN: lớp, môn]"),
                          ("Giảng viên", "[ĐIỀN: họ tên giảng viên]")):
@@ -1331,19 +1330,19 @@ def front(b):
     b.add("section")
     b.add("headerfooter", text="QC Kit: sinh test API và giao diện từ đặc tả. Báo cáo đề tài C2")
     b.h(1, "TÓM TẮT", mode="front")
-    b.p(line("Đề tài xây dựng **QC Kit**"), size=12)
-    b.p(line("Hạng mục 001 (vòng đời dự án và phân quyền)"), size=12)
-    b.p(line("Một phiên đối chứng không plugin (B0) trên 001"), size=12)
-    b.p("**Lưu ý về người đánh giá:** " + sub(line("**Trạng thái bản này:**"), ("**Trạng thái bản này:** đ", "Đ")), size=12)
+    b.p(line("Đề tài xây dựng **QC Kit**"), size=11)
+    b.p(line("Hạng mục 001 (vòng đời dự án và phân quyền)"), size=11)
+    b.p(line("Một phiên đối chứng không plugin (B0) trên 001"), size=11)
+    b.p("**Lưu ý về người đánh giá:** " + sub(line("**Trạng thái bản này:**"), ("**Trạng thái bản này:** đ", "Đ")), size=11)
     b.p("**Từ khóa:** sinh test tự động; kiểm thử REST API; kiểm thử giao diện web; mô hình ngôn ngữ lớn; "
-        "Claude Code; Playwright; OpenAPI; độ khớp đặc tả.", indent=0, size=12)
+        "Claude Code; Playwright; OpenAPI; độ khớp đặc tả.", indent=0, size=11)
 
     b.h(1, "ABSTRACT", mode="front", brk=True)
     en = dict(lang="en-US", size=12)
-    b.p("This project builds **QC Kit**, a plugin (add-on package) for Claude Code (Anthropic's language-model-based coding tool), to generate REST API and web UI tests from specifications using Playwright (a test automation library). The user provides a requirement description, the API specification and documentation, and receives a test plan, a test suite, run results and a report per acceptance criterion. Claude reads the specification, writes a plan, and writes and repairs the tests; an **engine** written in Node, which calls no language model, freezes the suite, runs it, classifies the results and computes the metrics. The tool is evaluated on two open-source applications, Vikunja 2.7.0 (task management, two requirement items) and Gitea 1.27.0 (Git hosting and issues, one item); the suites are re-run on a newer release (2.8.0 and 1.27.3) to find defect candidates. Each item has only one generation session; the results are descriptive only.", **en)
-    b.p('Item 001 produced 56 tests (45 API, 11 UI), 55/56 executable before repair and 56/56 after one repair round. Item 002 had 45 planned cases and produced 43 tests (33 API, 10 UI), 41/43 before and 43/43 after one round. Item 004 had 45 planned cases and produced 38 tests (35 API, 3 UI), 38/38 executable without repair. Counted against planned cases, 137/146 were executable after repair. The two-release comparison gave 0, 2 and 0 defect candidates, none confirmed. After re-checking, **3 defects were confirmed** (one in 002, two in 004); all three fail on both releases, so the comparison did not catch them.', **en)
-    b.p('A control session without the plugin (B0) on 001 had 81/81 executable tests, exposed the same 5 failing behaviours and had no candidate and no confirmed defect: **no advantage of QC Kit in executability or number of defects could be measured**. On a sample of 30 rules (10 per item), the QC Kit suites correctly checked 28/30 (executable tests only: 27/30), with no wrong expectation found (0/28).', **en)
-    b.p('**Note on the evaluators:** approval of plan 002 and of requirement item and plan 004, suspected-defect decisions and conformance grading were done by **Claude sessions** under delegation from the project author, **not by a human**; being from the same model family that generated the tests, this is less reliable than a human.', **en)
+    b.p("This project builds **QC Kit**, a plugin (add-on package) for Claude Code (Anthropic's language-model-based coding tool), to generate REST API and web UI tests from specifications using Playwright (a test automation library). The user provides a requirement description, the API specification and documentation, and receives a test plan, a test suite, run results and a report per acceptance criterion. Claude reads the specification, writes a plan, and writes and repairs the tests; an **engine** written in Node, which calls no language model, freezes the suite, runs it, classifies the results and computes the metrics. The tool is evaluated on three open-source applications, Vikunja 2.7.0 (task management, two requirement items), Gitea 1.27.0 (Git hosting and issues, one item) and InvenTree 1.7.0 (inventory and purchase orders, one item, chosen as a harder application); the suites are re-run on a newer release (2.8.0, 1.27.3, 1.7.5) to find defect candidates. Each item has only one generation session; the results are descriptive only.", **en)
+    b.p('Item 001 produced 56 tests (45 API, 11 UI), 55/56 executable before repair and 56/56 after one repair round. Item 002 had 45 planned cases and produced 43 tests (33 API, 10 UI), 41/43 before and 43/43 after one round. Item 004 had 45 planned cases and produced 38 tests (35 API, 3 UI), 38/38 executable without repair. Item 005 produced 64 tests (47 API, 17 UI), 61/64 executable, 51/64 passing, 2 flaky, no repair round. Counted against planned cases, 198/210 were executable after repair. The two-release comparison gave 0, 2, 0 and 0 defect candidates, none confirmed. After re-checking, **6 defects were confirmed** (one in 002, two in 004, three in 005); all six fail on both releases, so the comparison did not catch them.', **en)
+    b.p('A control session without the plugin (B0) on 001 had 81/81 executable tests, exposed the same 5 failing behaviours and had no candidate and no confirmed defect: **no advantage of QC Kit in executability or number of defects could be measured**. On a sample of 40 rules (10 per item), the QC Kit suites correctly checked 38/40 (executable tests only: 37/40), with no wrong expectation found (0/38). This depends on the grader: on item 005 alone, a strict reading of the quoted sentences gives 6/10 correctly checked and 3/9 wrong expectations.', **en)
+    b.p('**Note on the evaluators:** approval of plan 002 and of requirement items and plans 004 and 005, suspected-defect decisions and conformance grading were done by **Claude sessions** under delegation from the project author, **not by a human**; being from the same model family that generated the tests, this is less reliable than a human.', **en)
     b.p("**Keywords:** automated test generation; REST API testing; web UI testing; large language models; "
         "Claude Code; Playwright; OpenAPI; specification conformance.", indent=0, **en)
 
@@ -1394,11 +1393,12 @@ def introduction(b):
     b.table("rq", "Câu hỏi nghiên cứu và trạng thái trong báo cáo", table("| Mã | Câu hỏi |"), [1.4, 8.4, 6.2], center=(0,))
     b.p(sub(line("RQ1–RQ5 cùng hai giả thuyết"), ("(xem 5.10)", "(xem mục {sec:roles})")))
     b.h(2, "Phạm vi")
-    b.p("Công cụ được đo trên hai ứng dụng: Vikunja 2.7.0 (API v2; bộ test được chạy lại trên 2.8.0) với PBI "
-        "001 và 002, và Gitea 1.27.0 (chạy lại trên 1.27.3) với PBI 004; **PBI 003 không thực hiện**. Cấu hình "
+    b.p("Công cụ được đo trên ba ứng dụng: Vikunja 2.7.0 (API v2; bộ test được chạy lại trên 2.8.0) với PBI "
+        "001 và 002, Gitea 1.27.0 (chạy lại trên 1.27.3) với PBI 004, và InvenTree 1.7.0 (chạy lại trên 1.7.5) "
+        "với PBI 005; **PBI 003 không thực hiện**. Cấu hình "
         "đối chứng B0 chỉ đo một phiên trên PBI 001. **RQ5 không thực hiện**. Vì hạn nộp, mỗi hạng mục yêu cầu "
         "chỉ một phiên sinh test, không lặp, không kiểm giả thuyết; kết quả chỉ mang tính mô tả. Các quyết định "
-        "nghi lỗi, việc chấm RQ6, duyệt plan PBI 002, duyệt PBI và plan PBI 004 do các phiên Claude làm theo uỷ "
+        "nghi lỗi, việc chấm RQ6, duyệt plan PBI 002, duyệt PBI và plan PBI 004 và 005 do các phiên Claude làm theo uỷ "
         "quyền, không phải người.")
     b.h(2, "Đóng góp")
     b.p("Trong phạm vi trên, đề tài tạo ra:")
@@ -1515,15 +1515,19 @@ def method(b):
     b.p(line("**Vikunja** (quản lý dự án"))
     b.h(3, "Gitea")
     b.p(line("**Gitea** (phần mềm mã nguồn mở"))
+    b.h(3, "InvenTree")
+    b.p(line("**InvenTree** (phần mềm mã nguồn mở"))
     b.h(2, "Dữ liệu đầu vào", "inputs")
     b.p("Trên Vikunja, đầu vào gồm ba PBI ở Bảng {tab:pbi}, trong đó PBI 003 cuối cùng không được đo.")
     b.table("pbi", "Ba hạng mục yêu cầu (PBI) trên Vikunja", table("| PBI | Nội dung"), [1.4, 8.4, 1.6, 4.6], center=(0, 2))
     b.p(line("Wiki có 80 kịch bản"))
     b.p(line("**PBI 004 (Gitea)** gồm"))
+    b.p(line("**PBI 005 (InvenTree)** là"))
     b.h(2, "Quy trình một phiên và đối chứng B0", "process")
     b.p(sub(line("Trong báo cáo, \"một phiên\""), ("(thực tế: 5.10)", "(thực tế: mục {sec:roles})")))
     b.p(line("Đối chứng **B0**"))
     b.p(line("Trên Gitea, PBI 004 đi cùng quy trình"))
+    b.p(line("Trên InvenTree, PBI 005 cũng không có"))
     b.h(2, "Độ đo khả năng chạy", "metrics")
     b.p(line("**N** là số test khai báo"))
     b.p("Định nghĩa của từng số đo được nêu ở Bảng {tab:metrics} và viết thành công thức từ ({eq:run}) đến ({eq:keep}).")
@@ -1571,24 +1575,26 @@ def results(b):
     b.p(line("Số đo tự động lấy nguyên từ đầu ra"))
     b.h(2, "Các phiên đã chạy", "sessions")
     b.p(sub(line("Mọi phiên chạy ngày 2026-12-05"), ("(bản sau khi thêm câu vào skill).",
-            "(bản sau khi thêm câu vào skill). Diễn biến từng bước ghi ở Bảng {tab:sessions} (Vikunja) và Bảng {tab:sessions4} (Gitea), cơ cấu plan ở Bảng {tab:plan}.")))
+            "(bản sau khi thêm câu vào skill). Diễn biến từng bước ghi ở Bảng {tab:sessions} (Vikunja) và Bảng {tab:sessions4} (Gitea, InvenTree), cơ cấu plan ở Bảng {tab:plan}.")))
     b.table("sessions", "Diễn biến các phiên đo QC Kit trên Vikunja", table("| Bước | PBI 001 | PBI 002"), [3.2, 6.6, 6.2], keep=False, bold_first=True)
-    b.table("sessions4", "Diễn biến phiên đo trên Gitea (PBI 004)", table("| Bước | PBI 004"), [4.6, 11.4], keep=False,
+    b.table("sessions4", "Diễn biến phiên đo trên Gitea (PBI 004) và InvenTree (PBI 005)", table("| Bước | PBI 004"), [3.2, 5.9, 6.9], keep=False,
             bold_first=True)
     plan = table("| Plan | Ca |")
     plan[0] = ["Plan", "Ca", "API", "Giao diện", "happy", "negative", "boundary", "business-rule", "state", "Giả định"]
     assert len(plan) == 1 + len(PLUGIN_SESSIONS)
-    for row, key in zip(plan[1:], ("001", "002", "004")):
+    for row, key in zip(plan[1:], ("001", "002", "004", "005")):
         d = DATA["plan"][key]
         assert [int(x) for x in row[1:]] == [d[k] for k in ("cases", "api", "ui", "happy", "negative", "boundary", "business_rule", "state", "assumption")]
-    b.table("plan", "Cơ cấu plan của ba PBI", plan, [1.9, 0.9, 1.0, 1.6, 1.5, 1.9, 2.0, 1.9, 1.4, 1.9], center=range(1, 10), size=11)
-    shares = " và ".join(f"{DATA['plan'][s['pbi']]['api']}/{DATA['plan'][s['pbi']]['cases']}" for s in PLUGIN_SESSIONS)
-    b.p("Hình {fig:plan} vẽ cơ cấu đó. Nhận xét: cả ba plan có đủ năm loại ca, gồm cả ca bị từ chối và ca biên chứ không "
+    b.table("plan", "Cơ cấu plan của bốn PBI", plan, [1.9, 0.9, 1.0, 1.6, 1.5, 1.9, 2.0, 1.9, 1.4, 1.9], center=range(1, 10), size=11)
+    shares = ", ".join(f"{DATA['plan'][s['pbi']]['api']}/{DATA['plan'][s['pbi']]['cases']}" for s in PLUGIN_SESSIONS)
+    b.p("Hình {fig:plan} vẽ cơ cấu đó. Nhận xét: cả bốn plan có đủ năm loại ca, gồm cả ca bị từ chối và ca biên chứ không "
         f"chỉ luồng đúng; phần lớn là ca API ({shares}).")
-    b.figure("plan", "Cơ cấu plan của QC Kit theo loại và theo lớp (nguồn: plan.json trong bench/vikunja/ket-qua/ và bench/gitea/ket-qua/)",
+    b.figure("plan", "Cơ cấu plan của QC Kit theo loại và theo lớp (nguồn: plan.json trong bench/<ứng dụng>/ket-qua/)",
              "hinh7-plan.png", 14.6)
     b.p(line("Hai plan trên Vikunja có ca cho mọi AC;"))
     b.p(line("**PBI 004:** plan có ca"))
+    b.p(line("**PBI 005:** plan có ca"))
+    b.p(line("**Khác biệt khi đo trên InvenTree.**"))
     b.p(sub(line("**Kiểm nhật ký:**"), ("Phiên chạy của B0: xem mục 11.", "Phiên chạy của B0: xem chương {sec:threats}.")))
 
     # RQ1
@@ -1597,7 +1603,7 @@ def results(b):
     rows = [["PBI, lớp", "Thời điểm", "N", "Chạy được", "Pass", "Pass ổn định", "Chập chờn", "Giữ lại", "Đổi thân"]]
     md_rows = table("| PBI, lớp | Thời điểm")[1:]
     i = 0
-    for key, name in (("qckit-001", "001"), ("qckit-002", "002"), ("qckit-004", "004")):
+    for key, name in (("qckit-001", "001"), ("qckit-002", "002"), ("qckit-004", "004"), ("qckit-005", "005")):
         total_changed = 0
         for layer, label in (("api", "API"), ("ui", "giao diện")):
             for when, wl in (("before", "Trước sửa"), ("after", "Sau sửa")):
@@ -1606,14 +1612,14 @@ def results(b):
                 row = [f"{name} {label}", wl, str(d["totals"]["declared"])] + \
                       [frac(d[m]) for m in ("executable", "pass", "stablePass", "flaky", "retention")] + [changed]
                 assert row == md_rows[i], (row, md_rows[i])
-                assert d["executable"] == d["executableWithElementMismatch"]
+                assert d["executable"] == d["executableWithElementMismatch"] or (key, layer) == ("qckit-005", "ui")
                 rows.append(row)
                 if when == "after":
                     total_changed += int(changed)
                 i += 1
         assert total_changed == RUNS[key]["changedBodies"]
     b.p(sub(line("Số đếm trên N, từ `run.json`"), ("nên lược.", "nên lược. Số theo từng lớp ghi ở Bảng {tab:rq1}; "
-            "Hình {fig:runnable} vẽ số gộp hai lớp của bốn phiên đã đo, kể cả B0 (mục {sec:rq3}).")))
+            "Hình {fig:runnable} vẽ số gộp hai lớp của năm phiên đã đo, kể cả B0 (mục {sec:rq3}).")))
     b.table("rq1", "Khả năng chạy và pass theo lớp, trước và sau sửa (QC Kit)", rows,
             [2.5, 2.0, 0.9, 1.7, 1.6, 1.8, 1.9, 1.7, 1.9], center=range(2, 9))
     whole = line("Gộp hai lớp: PBI 001 chạy được")
@@ -1628,17 +1634,17 @@ def results(b):
     b.h(2, "RQ2: Ứng viên lỗi và lỗi được xác nhận", "rq2")
     b.p(line("**Trả lời ngắn cho RQ2:**"))
     totals = [sum(x) for x in zip(*[funnel_values(s) for s in PLUGIN_SESSIONS])]
-    b.p("Hình {fig:funnel} đi từ ca trong plan đến lỗi được xác nhận. Gộp ba PBI: "
+    b.p("Hình {fig:funnel} đi từ ca trong plan đến lỗi được xác nhận. Gộp bốn PBI: "
         f"{totals[0]} ca trong plan, {totals[1]} test sinh ra, {totals[3]} chạy được sau sửa, {totals[4]} test fail do phép "
         f"kiểm (trong đó {totals[5]} ứng viên (a)), gom thành {totals[6]} bản ghi nghi lỗi, {totals[7]} được xác nhận. Nhận "
         "xét: số thu hẹp mạnh ở khâu đi từ test fail đến lỗi được xác nhận. Không phải bậc nào cũng là tập con của bậc "
-        "ngay trên: ứng viên (a) là một nhánh riêng, và cả ba lỗi được xác nhận thuộc nhóm (c).")
+        "ngay trên: ứng viên (a) là một nhánh riêng, và cả sáu lỗi được xác nhận thuộc nhóm (c).")
     b.figure("funnel", "Từ ca trong plan đến lỗi được xác nhận, QC Kit (nguồn: plan.json, run.json, score.json; quyết định do "
              "phiên Claude)", "hinh8-pheu.png", 15.0)
     rows = [table("| PBI, bộ | Lớp")[0]]
     md_rows = table("| PBI, bộ | Lớp")[1:]
     i = 0
-    for key, name in (("qckit-001", "001"), ("qckit-002", "002"), ("qckit-004", "004")):
+    for key, name in (("qckit-001", "001"), ("qckit-002", "002"), ("qckit-004", "004"), ("qckit-005", "005")):
         for suite, sl in (("original", "gốc"), ("final", "sau sửa")):
             for layer, label in (("api", "API"), ("ui", "Giao diện")):
                 d = RUNS[key]["score"][suite][layer]
@@ -1647,7 +1653,7 @@ def results(b):
                 rows.append(row)
                 i += 1
     b.p("Kết quả so bản đo với bản đối chiếu của QC Kit theo lớp và theo bộ ghi ở Bảng {tab:score}; Hình {fig:score} vẽ bộ sau sửa "
-        "của bốn phiên, gộp hai lớp. Nhận xét: đa số test pass ở cả hai bản; ứng viên (a) chỉ xuất hiện ở PBI 002.")
+        "của năm phiên, gộp hai lớp. Nhận xét: đa số test pass ở cả hai bản; ứng viên (a) chỉ xuất hiện ở PBI 002.")
     b.table("score", "So bản đo với bản đối chiếu, bộ test QC Kit (số test)", rows,
             [2.6, 2.0, 0.9, 1.7, 1.6, 1.6, 2.0, 1.6, 2.0], center=range(2, 9))
     b.figure("score", "Kết quả so bản đo với bản đối chiếu theo nhóm, bộ sau sửa; nhãn là số test/N (nguồn: score.json)",
@@ -1668,6 +1674,14 @@ def results(b):
     b.table("decide4", "Nghi lỗi trên Gitea và quyết định (do phiên Claude quản lý theo uỷ quyền, không phải người)", dec4,
             [2.9, 4.6, 3.9, 1.4, 3.2], center=(3,), keep=False)
     b.bullets([line(x) for x in ("**004-D1:**", "**004-D3:**", "**004-D2:**", "Cả ba nằm ở nhóm (c)")])
+    b.p(sub(line("**PBI 005 (InvenTree).**"), ("(hai bản cho đầu ra giống nhau),",
+            "(hai bản cho đầu ra giống nhau; quyết định ở Bảng {tab:decide5}),")))
+    dec5 = table("| Mã, test (InvenTree)")
+    assert len(dec5) == 1 + DATA["defects_delegated_claude"]["qckit-005"]["records"]
+    b.table("decide5", "Nghi lỗi trên InvenTree và quyết định (do phiên Claude quản lý theo uỷ quyền, không phải người)", dec5,
+            [2.9, 4.6, 3.9, 1.4, 3.2], center=(3,), keep=False)
+    b.bullets([line(x) for x in ("**005-D1:**", "**005-D4:**", "**005-D5:**", "**005-D2, D3, D6**", "**005-D8, D9**",
+                                 "Cả ba lỗi được xác nhận đều còn ở 1.7.5")])
     b.p(line("Engine ghi PBI 001"))
     b.p("Hình {fig:decide} đếm quyết định theo bản ghi nghi lỗi của engine, trong đó D2 của PBI 001 là một bản ghi. Quyết định "
         "của B0 được áp từ phiên kiểm của QC Kit, không kiểm riêng cho B0. Nhận xét: phần lớn nghi lỗi dừng ở mức chưa xác "
@@ -1701,7 +1715,7 @@ def results(b):
     # RQ4
     b.h(2, "RQ4: Tác dụng của vòng sửa test", "rq4")
     b.p(sub(line("**Trả lời ngắn cho RQ4:**"), ("(xem mục 10.1)", "(xem mục {sec:whyhigh})")))
-    b.p("Bảng {tab:repair} so lần chạy đầy đủ đầu tiên với lần chạy cuối của bốn phiên.")
+    b.p("Bảng {tab:repair} so lần chạy đầy đủ đầu tiên với lần chạy cuối của năm phiên.")
     rows = [["Cấu hình", "Vòng sửa", "Chạy được: trước, sau", "Pass: trước, sau", "Giữ lại sau sửa", "Test bị đổi thân"]]
     for key, name in CONFIGS:
         r = RUNS[key]
@@ -1711,7 +1725,8 @@ def results(b):
                      frac(r["after"]["all"]["retention"]), str(r["changedBodies"])])
     b.table("repair", "Trước và sau vòng sửa", rows, [3.6, 1.7, 3.2, 3.2, 2.2, 2.1], center=range(1, 6))
     b.p("ui-07 được thêm hai lệnh chờ;" + rest)
-    b.p("B0 và PBI 004 không có vòng sửa nào vì không test nào thuộc lớp được sửa.")
+    b.p("B0 và PBI 004 không có vòng sửa nào vì không test nào thuộc lớp được sửa. Ở PBI 005, phiên chạy test không "
+        "sửa test nào dù có test thuộc loại được phép sửa, và ghi lý do (mục {sec:rq1}).")
     b.h(2, "RQ5: So với Schemathesis", "rq5")
     b.p("**Không thực hiện.** Do hạn nộp và hạn mức gói Claude Pro, đề tài không chạy Schemathesis trên phần API nên không "
         "có số liệu cho câu hỏi này.")
@@ -1724,7 +1739,13 @@ def results(b):
     rows = table("| Bộ | Phạm vi")
     pairs = rq6_pairs()
     order = [(i, scope) for i in range(len(rq6_columns())) for scope in ("all", "runnable")]
-    assert len(rows) == 1 + len(order)
+    assert len(rows) == 1 + len(order) + 2
+    strict = DATA["rq6_delegated_claude"]["qckit-005"]["strict"]
+    others = [DATA["rq6_delegated_claude"][s["key"]]["all"] for s in PLUGIN_SESSIONS if s["key"] != "qckit-005"]
+    for row, parts in zip(rows[-2:], ([strict], [strict] + others)):
+        got = {k: sum(x[k] for x in parts) for k in strict}
+        assert row[2:] == [str(got["correct"]), str(got["contradict"]), str(got["unchecked"]),
+                           f"{got['correct']}/{sum(got.values())}", f"{got['contradict']}/{got['correct'] + got['contradict']}"], row
     for row, (idx, scope) in zip(rows[1:], order):
         assert row[5] == frac(pairs[scope][idx]), (row, pairs[scope][idx])
     b.table("rq6", "Độ khớp đặc tả (RQ6) trên mẫu quy tắc, phiên Claude chấm", rows,
@@ -1733,6 +1754,7 @@ def results(b):
              "hinh5-rq6.png", 15.0)
     b.bullets([line(x) for x in ("Bỏ 001-ui-07 không đổi", "B0 mâu thuẫn ở PRJ-R17", "Mẫu test có kỳ vọng trái",
                                  "**RQ6 của PBI 004:**", "Số của PBI 004 phụ thuộc diễn giải",
+                                 "**RQ6 của PBI 005:**", "**PBI 005 nếu đọc chặt:**", "**Chấm tĩnh không thấy hết:**",
                                  "Chênh lệch giữa QC Kit và B0", "**Hai phiên Claude đánh giá ngược nhau.**")])
 
 
@@ -1754,7 +1776,7 @@ def discussion(b):
     b.p("Với một phiên mỗi bên trên PBI 001, không đo được lợi thế nào của QC Kit về tỉ lệ chạy được và số lỗi, và số liệu "
         "không cho phép kết luận cấu hình nào tốt hơn. Prompt của B0 được viết sau khi đã thấy kết quả của QC Kit, và phiên "
         "chạy B0 có rò tên file (chương {sec:threats}). Plan có người duyệt và truy vết nguồn là đặc điểm thiết kế của QC "
-        "Kit, không phải kết quả đo. Trên Gitea chưa có phiên đối chứng.")
+        "Kit, không phải kết quả đo. Trên Gitea và InvenTree chưa có phiên đối chứng.")
     b.h(2, "Ý nghĩa")
     text = line("**Ý nghĩa:**")[len("**Ý nghĩa:**"):].strip()
     b.p(text[0].upper() + text[1:])
@@ -1787,10 +1809,10 @@ def discussion(b):
     b.h(2, "Tính hợp lệ nội tại")
     b.table("internal", "Mối đe dọa tính hợp lệ nội tại", [
         head, pick("Công cụ thay đổi giữa chừng"), pick("Người viết wiki đã chạy thử"), pick("`guard` và thư mục"),
-        pick("B0: prompt viết sau"), pick("**Rò thông tin ở B0:**"),
+        pick("B0: prompt viết sau"), pick("**Rò thông tin ở B0:**"), pick("**Riêng InvenTree, quy trình:**"),
     ], [8.0, 8.0], keep=False)
     b.h(2, "Tính hợp lệ ngoại tại")
-    b.table("external", "Mối đe dọa tính hợp lệ ngoại tại", [head, pick("Mỗi PBI một phiên"), pick("**Riêng Gitea:**")],
+    b.table("external", "Mối đe dọa tính hợp lệ ngoại tại", [head, pick("Mỗi PBI một phiên"), pick("**Riêng Gitea:**"), pick("**Riêng InvenTree, môi trường:**")],
             [8.0, 8.0], keep=False)
     b.h(2, "Độ tin cậy")
     b.table("reliab", "Mối đe dọa độ tin cậy", [
@@ -1822,7 +1844,7 @@ def discussion(b):
 
 def appendix(b):
     b.h(1, "Cách tái lập", "appA", mode="app", brk=True)
-    b.p(sub(line("Yêu cầu: Windows, Node 22"), ("xem 9.1", "xem mục {sec:sessions}")))
+    b.p(sub(line("Yêu cầu: Windows, Node 22"), ("xem 9.1", "xem mục {sec:sessions}")), align=WD_ALIGN_PARAGRAPH.LEFT)
     start = LINES.index("```bash")
     end = LINES.index("```", start + 1)
     b.add("code", lines=LINES[start + 1:end])
@@ -1834,8 +1856,8 @@ def appendix(b):
     b.p("**Mọi quyết định dưới đây do các phiên Claude đưa ra theo uỷ quyền, không có người kiểm.** Thang quyết định: Xác "
         "nhận (ứng dụng trái một nguồn rõ ràng áp dụng cho bản đo, thao tác đúng); Bác (kỳ vọng không đủ căn cứ hoặc lỗi của "
         "test); Chưa xác định (nguồn mâu thuẫn hoặc mơ hồ). Dấu \\* là ca chạm hành vi đã quan sát trước khi sinh test, "
-        "không tính cho công cụ. Bảng {tab:full} ghi bằng chứng của mười ba dòng nghi lỗi (12 bản ghi; D2 của PBI 001 tách làm hai), Bảng {tab:reason} ghi lý do và lý lẽ "
-        "ngược mạnh nhất. Chi tiết nằm ở `docs/team/nghi-loi-001.md`, `nghi-loi-002.md` và `nghi-loi-004.md`.")
+        "không tính cho công cụ. Bảng {tab:full} ghi bằng chứng của hai mươi hai dòng nghi lỗi (21 bản ghi; D2 của PBI 001 tách làm hai), Bảng {tab:reason} ghi lý do và lý lẽ "
+        "ngược mạnh nhất. Chi tiết nằm ở `docs/team/nghi-loi-001.md`, `nghi-loi-002.md`, `nghi-loi-004.md` và `nghi-loi-005.md`.")
     b.table("full", "Bằng chứng và quyết định của từng nghi lỗi (QC Kit, trên bản đo)", [
         ["Mã, test", "Nguồn của kỳ vọng", "Mong đợi / thực tế", "Nhóm", "Quyết định"],
         ["001-D1\\*, api-30", "PRJ-R21, bảng mã lỗi 3013: «This project cannot be archived because a user has set it as their default project.»", "Từ chối (3013) / 200, bị lưu trữ", "(c)", "Chưa xác định, nghiêng APP"],
@@ -1851,6 +1873,15 @@ def appendix(b):
         ["004-D1, api-16", "GIT-R17, đặc tả `labels`: «comma separated list of label names. Fetch only issues that have any of this label names.»", "Lọc `qa-bug,kb-feat` trả 3 issue / chỉ trả 1 issue mang cả hai", "(c)", "**Xác nhận**"],
         ["004-D2, api-06 (ca giả định)", "GIT-R10: «Return all users that have write access and can be assigned to issues»", "Người quyền đọc không thành người được gán / được gán (201)", "(c)", "Chưa xác định"],
         ["004-D3, api-22", "GIT-R29, tài liệu Labels: «Scoped labels are used to ensure at most a single label with the same scope is assigned to an issue or pull request.»", "Nhiều nhất một nhãn `kind/*` / issue vừa tạo mang cả hai", "(c)", "**Xác nhận**"],
+        ["005-D1, api-03, api-06", "OpenAPI 1.7.0 `order_po_line_partial_update`, schema `PatchedPurchaseOrderLineItem`: không trường nào bắt buộc", "PATCH một phần được / 400 `Supplier part must be specified` hoặc `Purchase order must be specified`", "(c)", "**Xác nhận**"],
+        ["005-D2, api-04 (ca giả định)", "INV-R11: «By disabling the part in the InvenTree system, it will no longer be available for selection in new purchase orders.»", "Từ chối thêm vào đơn mới / POST trả 201", "(c)", "Chưa xác định"],
+        ["005-D3, api-14, api-42 (ca giả định)", "INV-R09: thứ tự «Line item currency», «Purchase order currency», «Supplier currency», «Default (base) currency»", "Stock nhận về mang GBP / mang USD", "(c)", "Chưa xác định"],
+        ["005-D4, api-15", "INV-R15: «A destination specified at the line item level will override the destination specified at the order level.»", "Hàng vào kệ ghi ở dòng / vào kho ghi ở đơn", "(c)", "**Xác nhận**"],
+        ["005-D5, api-25", "INV-R23: «Count stock items (stocktake) to record the number of items in stock at a given point of time.»; «**Last Stocktake** - Date that this stock item was last counted»", "Có `stocktake_date` / đếm ra đúng số cũ thì `null`", "(c)", "**Xác nhận**"],
+        ["005-D6, ui-10 (ca giả định)", "INV-R20: «the order will be marked as *overdue*.»", "Trang đơn có chữ overdue / không thấy", "(c)", "Chưa xác định"],
+        ["005-D7, ui-06", "INV-R15, như D4", "Form điền sẵn vị trí của dòng / phép kiểm `toContainText` fail, ảnh cho thấy ô đã đúng", "(c)", "Bác (lỗi ở test)"],
+        ["005-D8, ui-01", "AC1; INV-R01: «A purchase order is linked to a specific supplier»", "Có một đơn mới / một lượt máy chủ trả 500, `database is locked`", "chập chờn", "Chưa xác định"],
+        ["005-D9, ui-07 (ca giả định)", "INV-R14: «Marking line items as received requires the \"Purchase order\" ADD permission.»", "Người chỉ xem không có thao tác nhận / một lượt đếm được 1", "chập chờn", "Chưa xác định"],
     ], [2.8, 5.0, 3.7, 1.4, 3.1], center=(3,), keep=False)
     b.table("reason", "Lý do quyết định và lý lẽ ngược mạnh nhất", [
         ["Mã", "Lý do quyết định", "Lý lẽ ngược mạnh nhất"],
@@ -1867,6 +1898,15 @@ def appendix(b):
         ["004-D1", "Câu trong đặc tả API nói “any”, hành vi là “all”.", "Tài liệu giao diện viết lọc nhiều nhãn lấy issue có mọi nhãn đã chọn: lỗi có thể nằm ở câu mô tả trong đặc tả chứ không ở mã; phép đo không phân định được."],
         ["004-D2", "Hành vi lặp lại được, không nhất quán với danh sách người gán được; nhưng không câu nào nói lời gọi gán phải bị từ chối hay bỏ qua.", "Phiếu không ghi riêng."],
         ["004-D3", "Tài liệu cam kết nhiều nhất một nhãn cùng phạm vi; đường tạo issue vi phạm, đường thêm nhãn giữ đúng.", "Phiếu không ghi riêng."],
+        ["005-D1", "Mọi lời gọi sửa một phần bị từ chối trừ khi gửi lại cả `order` và `part`, trái đặc tả; hai bản cho đầu ra giống nhau.", "Giới hạn chiết khấu và các quy tắc khác vẫn đúng khi gửi đủ; lỗi chỉ ở đường sửa một phần."],
+        ["005-D2", "Tài liệu chỉ nói không còn được chọn; ca giao diện về danh sách chọn đạt. Việc API phải từ chối là giả định.", "AC1 ghi dòng hàng chỉ nhận supplier part còn hoạt động, áp cho cả API."],
+        ["005-D3", "API điền sẵn tiền tệ cơ sở cho dòng ngay lúc tạo; tài liệu không nói API phải để trống.", "Thứ tự ưu tiên trong tài liệu không bao giờ tới bước đơn và nhà cung cấp qua đường API này."],
+        ["005-D4", "Vị trí đích của dòng chỉ có tác dụng khi đơn không khai, trái câu “override”.", "Câu tài liệu nằm ở phần mô tả thao tác trên giao diện, nơi form điền sẵn đúng; lỗi ở đường API không gửi `location`."],
+        ["005-D5", "Mặt hàng đã được đếm, lệnh báo thành công, nhưng ngày đếm gần nhất không được ghi.", "Có thể ứng dụng chủ ý bỏ qua mặt hàng không đổi; tài liệu không nói như vậy."],
+        ["005-D6", "Việc giao diện phải dùng chữ đó là giả định; ảnh chụp dạng cây không cho biết có đánh dấu bằng màu hay biểu tượng không.", "API trả đơn là quá hạn; tài liệu nói đơn được đánh dấu overdue."],
+        ["005-D7", "Ảnh chụp lúc fail cho thấy ô vị trí đã có đúng giá trị; phép kiểm không đọc giá trị ô nhập. Test không được sửa theo luật của bước chạy.", "Phiếu không ghi riêng."],
+        ["005-D8", "Nhật ký ghi `database is locked` trên SQLite; không phân định được lỗi ứng dụng hay môi trường.", "Phiếu không ghi riêng."],
+        ["005-D9", "Ảnh chụp lúc fail là trang của người quản lý nên không biết người xem thấy gì; API từ chối người xem nhận hàng.", "Phiếu không ghi riêng."],
     ], [2.0, 7.2, 6.8], keep=False, size=11)
 
     b.h(1, "Mã test của lỗi được xác nhận (002-api-16)", "appC", mode="app", brk=True)
