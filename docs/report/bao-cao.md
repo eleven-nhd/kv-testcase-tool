@@ -338,7 +338,7 @@ Hướng làm tiếp:
 
 ## 10. Cách tái lập
 
-Yêu cầu: Windows, Node 22 trở lên, Claude Code đã đăng nhập, Playwright và Chromium, lệnh `graphify`, hai file chạy Vikunja 2.7.0 và 2.8.0 đặt tại `external/vikunja/<phiên bản>/`. Mã: nhánh `qc-kit-v1`, commit `c3b6c58` (commit cục bộ, chưa đẩy lên remote); engine trong thư mục đo được dựng từ `1ad8601`; câu thêm vào skill sinh test giữa chừng xem 6.1. Bộ test engine 128/128 là của bản ở `c3b6c58`. Commit chứa prompt B0, các phiếu chấm RQ6 và nghi lỗi PBI 002: [CHỜ SỐ: mã commit cuối].
+Yêu cầu: Windows, Node 22 trở lên, Claude Code đã đăng nhập, Playwright và Chromium, lệnh `graphify`, hai file chạy Vikunja 2.7.0 và 2.8.0 đặt tại `external/vikunja/<phiên bản>/`. Mã: nhánh `qc-kit-v1`, commit `c3b6c58` (commit cục bộ, chưa đẩy lên remote); engine trong thư mục đo được dựng từ `1ad8601`; câu thêm vào skill sinh test giữa chừng xem 6.1. Bộ test engine 128/128 là của bản ở `c3b6c58`. Commit chứa prompt B0, các phiếu chấm RQ6 và nghi lỗi PBI 002: `51d775c`.
 
 ```bash
 npm install
