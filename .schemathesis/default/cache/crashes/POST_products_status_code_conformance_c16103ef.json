@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/products",
   "fingerprint": "c16103ef",
-  "case_id": "aKni2B",
-  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00c1o\": {}, \"stock\": 2766434799287, \"price\": 64747.794442261315, \"name\": \"H\"}' http://localhost:3199/products",
+  "case_id": "FbZplx",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00ac\\u008f\": [], \"price\": 1.1, \"stock\": 1351246617746499698688, \"name\": \"\\u0016\"}' http://localhost:3199/products",
   "sequence": [
     {
       "method": "POST",
@@ -15,22 +15,22 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "aKni2B",
+        "X-Schemathesis-TestCaseId": "FbZplx",
         "Content-Type": "application/json",
-        "Content-Length": "81"
+        "Content-Length": "85"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "68",
-          "etag": "W/\"44-6pxB01cEcFWorx3pS9wufdR9YjE\"",
-          "date": "Fri, 20 Nov 2026 18:33:47 GMT",
+          "content-length": "67",
+          "etag": "W/\"43-kHzGm4smDDfhZ5ZLKIVfygu+ngA\"",
+          "date": "Fri, 04 Dec 2026 15:40:27 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":1,\"name\":\"H\",\"price\":64747.794442261315,\"stock\":2766434799287}"
+        "body": "{\"id\":1,\"name\":\"\\u0016\",\"price\":1.1,\"stock\":1.3512466177464997e+21}"
       },
       "link": null,
       "checks": [
@@ -42,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.003592499999285792,
+          "time": 0.002701499965041876,
           "mode": "positive"
         },
         "components": {
@@ -74,10 +74,10 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u00c1o": {},
-          "stock": 2766434799287,
-          "price": 64747.794442261315,
-          "name": "H"
+          "\u00ac\u008f": [],
+          "price": 1.1,
+          "stock": 1351246617746499698688,
+          "name": "\u0016"
         }
       },
       "media_type": "application/json",
@@ -87,6 +87,8 @@
     }
   ],
   "aliases": [
-    "eCVHQs"
+    "eCVHQs",
+    "aKni2B",
+    "h3n6E8"
   ]
 }

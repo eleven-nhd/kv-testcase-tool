@@ -1,10 +1,10 @@
 {
-  "operation": "DELETE /articles/{slug}",
-  "method": "DELETE",
+  "operation": "GET /articles/{slug}",
+  "method": "GET",
   "path_template": "/articles/{slug}",
   "fingerprint": "fa0da529",
-  "case_id": "OsXpzS",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0089\\u008a\": {}, \"title\": \"\\u00a4\\u00b6#\\u009f\\u00c4\", \"article\": {\"\\u00b8\\u00f9P\\u00ae\\u00991O\": {}, \"description\": \"\\ud8f5\\udf1cTp\\u0097\\u00d8\\u00d5\\u0005\", \"body\": \"\\u0012C\\udb68\\udeb5\\u0092\\u00da)\\u00b6\", \"title\": \"\\b\\udacd\\uddab\\udb3e\\udd7e\"}, \"description\": \"f\\u00c43X\\u00ce\\u00d6\", \"body\": \"\\udb35\\udc03\\ud98c\\udfde\\u000b\\udb61\\udd6e,\\u00c9J#\\uba48+\"}' http://localhost:3199/api/articles\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/-220442d5",
+  "case_id": "xmxcQk",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"title\": \"\\u00ed\", \"description\": \"\\u00a4\\u001f\", \"article\": {\"\": [], \"\\u4a1d\\u00c2\\uda2d\\uddb2?\\u00c5\\u00b21\\u00a9\\u00a1\\uda9a\\udc24N\": [], \"description\": \"9\\fW\\udb4f\\udf69\\t\\ud81d\\udffa\\u00b9\", \"title\": \"\\ud83b\\udfb1\", \"body\": \"\\u0081\\ud9c5\\udda2\\u00ea!Y\"}, \"body\": \"\\u0081\\ud9c5\\udda2\\u00ea!Y\"}' http://localhost:3199/api/articles\ncurl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/-ec9d7cf9",
   "sequence": [
     {
       "method": "POST",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "G9Z5YG",
+        "X-Schemathesis-TestCaseId": "y04Rv8",
         "Content-Type": "application/json",
-        "Content-Length": "362"
+        "Content-Length": "298"
       },
       "response": {
         "status_code": 201,
@@ -28,18 +28,18 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:28:16 GMT",
+          "date": "Fri, 04 Dec 2026 15:59:18 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "427"
+          "content-length": "411"
         },
-        "body": "{\n  \"article\": {\n    \"slug\": \"-220442d5\",\n    \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n    \"description\": \"\ud8f5\udf1cTp\u0097\u00d8\u00d5\\u0005\",\n    \"body\": \"\\u0012C\udb68\udeb5\u0092\u00da)\u00b6\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:28:16.630Z\",\n    \"updatedAt\": \"2026-11-20T19:28:16.630Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+        "body": "{\n  \"article\": {\n    \"slug\": \"-ec9d7cf9\",\n    \"title\": \"\ud83b\udfb1\",\n    \"description\": \"9\\fW\udb4f\udf69\\t\ud81d\udffa\u00b9\",\n    \"body\": \"\u0081\ud9c5\udda2\u00ea!Y\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-12-04T15:59:18.973Z\",\n    \"updatedAt\": \"2026-12-04T15:59:18.973Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.0018012000000453554,
+          "time": 0.0021051999647170305,
           "mode": "positive"
         },
         "components": {
@@ -58,7 +58,54 @@
         },
         "pool_draws": [],
         "pool_misses": [],
-        "semantic_draws": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "9\fW\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\u0081\ud9c5\udda2\u00ea!Y",
+            "source_operation": "POST /articles/{slug}/comments"
+          },
+          {
+            "path": [
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "\u00ed",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\u0081\ud9c5\udda2\u00ea!Y",
+            "source_operation": "POST /articles/{slug}/comments"
+          }
+        ],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
@@ -73,16 +120,16 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u0089\u008a": {},
-          "title": "\u00a4\u00b6#\u009f\u00c4",
+          "title": "\u00ed",
+          "description": "\u00a4\u001f",
           "article": {
-            "\u00b8\u00f9P\u00ae\u00991O": {},
-            "description": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-            "body": "\u0012C\udb68\udeb5\u0092\u00da)\u00b6",
-            "title": "\b\udacd\uddab\udb3e\udd7e"
+            "": [],
+            "\u4a1d\u00c2\uda2d\uddb2?\u00c5\u00b21\u00a9\u00a1\uda9a\udc24N": [],
+            "description": "9\fW\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "title": "\ud83b\udfb1",
+            "body": "\u0081\ud9c5\udda2\u00ea!Y"
           },
-          "description": "f\u00c43X\u00ce\u00d6",
-          "body": "\udb35\udc03\ud98c\udfde\u000b\udb61\udd6e,\u00c9J#\uba48+"
+          "body": "\u0081\ud9c5\udda2\u00ea!Y"
         }
       },
       "media_type": "application/json",
@@ -91,8 +138,8 @@
       "operation": "POST /articles"
     },
     {
-      "method": "DELETE",
-      "url": "http://localhost:3199/api/articles/-220442d5",
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles/-ec9d7cf9",
       "url_template": "http://localhost:3199/api/articles/{slug}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -100,8 +147,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "OsXpzS",
-        "Content-Length": "0"
+        "X-Schemathesis-TestCaseId": "xmxcQk"
       },
       "response": {
         "status_code": 404,
@@ -111,7 +157,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:28:16 GMT",
+          "date": "Fri, 04 Dec 2026 15:59:18 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -119,7 +165,7 @@
         "body": "{\"errors\":{\"article\":[\"not found\"]}}"
       },
       "link": {
-        "operationId": "POST /articles -> [201] DeleteArticle -> DELETE /articles/{slug}",
+        "operationId": "POST /articles -> [201] GetArticle -> GET /articles/{slug}",
         "parameters": {
           "path.slug": "$response.body#/article/slug"
         }
@@ -128,12 +174,12 @@
         {
           "name": "ensure_resource_availability",
           "status": "failure",
-          "message": "Created resource not found\n\nThe API returned `404 Not Found` for a resource that was just created.\n\nCreated with      : `POST /articles`\nNot available with: `DELETE /articles/{slug}`"
+          "message": "Created resource not found\n\nThe API returned `404 Not Found` for a resource that was just created.\n\nCreated with      : `POST /articles`\nNot available with: `GET /articles/{slug}`"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.000440800000433228,
+          "time": 0.00022279995027929544,
           "mode": "positive"
         },
         "components": {},
@@ -157,7 +203,7 @@
       },
       "path": "/articles/{slug}",
       "path_parameters": {
-        "slug": "-220442d5"
+        "slug": "-ec9d7cf9"
       },
       "query": {},
       "case_headers": {
@@ -170,7 +216,7 @@
       "media_type": null,
       "parent_index": 0,
       "auth_identity": null,
-      "operation": "DELETE /articles/{slug}"
+      "operation": "GET /articles/{slug}"
     }
   ],
   "aliases": []

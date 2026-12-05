@@ -3,7 +3,7 @@
   "method": "GET",
   "path_template": "/articles/{slug}",
   "fingerprint": "6d4f6a20",
-  "case_id": "DUio9n",
+  "case_id": "GsZeNU",
   "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/0",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "DUio9n"
+        "X-Schemathesis-TestCaseId": "GsZeNU"
       },
       "response": {
         "status_code": 400,
@@ -26,7 +26,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:29:56 GMT",
+          "date": "Fri, 04 Dec 2026 15:59:31 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -43,7 +43,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 7.430000005115289e-05,
+          "time": 7.340009324252605e-05,
           "mode": "positive"
         },
         "components": {
@@ -94,5 +94,8 @@
       "operation": "GET /articles/{slug}"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "DUio9n",
+    "Tj9DmT"
+  ]
 }

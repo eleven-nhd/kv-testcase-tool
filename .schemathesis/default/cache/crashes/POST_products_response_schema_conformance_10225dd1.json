@@ -1,0 +1,138 @@
+{
+  "operation": "POST /products",
+  "method": "POST",
+  "path_template": "/products",
+  "fingerprint": "10225dd1",
+  "case_id": "ftNXK6",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"stock\": {\"\\u00e2b\\u00a1XU\\u0098\\u0098\\b\\ud845\\udc88\\ud965\\udee0\\ud88c\\ude99\\ud911\\udc7d\\u00ba\\u00e28+\\u00de\\u0003p\": null}, \"name\": \"\", \"price\": -5.822256159753667e+16}' http://localhost:3199/products",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "ftNXK6",
+        "Content-Type": "application/json",
+        "Content-Length": "170"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "108",
+          "etag": "W/\"6c-bN1vkOKW2AqT+YAbQLuh/N73/Jc\"",
+          "date": "Fri, 04 Dec 2026 15:05:30 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":62,\"name\":\"\",\"price\":-58222561597536670,\"stock\":{\"\u00e2b\u00a1XU\u0098\u0098\\b\ud845\udc88\ud965\udee0\ud88c\ude99\ud911\udc7d\u00ba\u00e28+\u00de\\u0003p\":null}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n-58222561597536670 is less than the minimum of 0.01\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/ProductInput/properties/price:\n\n    {\n        \"minimum\": 0.01,\n        \"type\": \"number\",\n        \"maximum\": 100000\n    }\n\nValue:\n\n    -58222561597536670"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.004340199986472726,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "- violates `minLength`, `maxLength` at /properties/name\n- violates `minimum` at /properties/price\n- violates `type` at /properties/stock (was integer, became object)",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "name"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/name",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "minLength",
+                  "maxLength"
+                ],
+                "parameter": "name",
+                "original_value": null,
+                "new_value": null
+              },
+              {
+                "path": [
+                  "price"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/price",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "minimum"
+                ],
+                "parameter": "price",
+                "original_value": null,
+                "new_value": null
+              },
+              {
+                "path": [
+                  "stock"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/stock",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "stock",
+                "original_value": "integer",
+                "new_value": "object"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "stock": {
+            "\u00e2b\u00a1XU\u0098\u0098\b\ud845\udc88\ud965\udee0\ud88c\ude99\ud911\udc7d\u00ba\u00e28+\u00de\u0003p": null
+          },
+          "name": "",
+          "price": -5.822256159753667e+16
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    }
+  ],
+  "aliases": []
+}

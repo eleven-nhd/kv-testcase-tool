@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/articles",
   "fingerprint": "40248e5a",
-  "case_id": "uhS7PI",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u00caqg\\u00f1\": null, \"\\ud865\\uddd15V\\u00c3\\u00c6\\u00cc\\udaaf\\ude4f\\u00e3d\\u00f5\\u0005\\ud8f4\\udc1f\\u0084\\u0004\\\"\\u00f7\\u00d2\": [], \"\\u00ef\\u00e1\\u0012\\u00ae\\ud8e9\\udc24\\u0092\": {\"\\u00d8\": -7822179491662076.0}, \"body\": \"\\u00d2\\u00e3n\\ud9cb\\udcfev\\u00a6\\u001f\", \"description\": \"D\\ud972\\udcde\", \"title\": \"\\u0006\\u00a1\\u0089\\u00fea\\u0019N\", \"article\": {\"description\": \"9\\fW\\udb4f\\udf69\\t\\ud81d\\udffa\\u00b9\", \"body\": \"\\u0093\\uda33\\udc79Y\\u008f\\u00afR\\u00e1\\u00a4\\uda58\\udf64\\ud996\\udfe6y\\u0094\\ud86b\\uddbe\", \"title\": \"j\\ud91b\\udebfD\\u00a4\"}}' http://localhost:3199/api/articles",
+  "case_id": "bromoM",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0086\\u00bc\\u0012J\\u0099\": -69234, \"W\\u00eb\\u00dc\\ud968\\uded9\\u00b3\": -5.377237290736738e+16, \"\\u009e\\u00f61\\u00f8W6\\ud976\\udfc9\\u0098O\": {}, \"\": [true, {\"\\ud8cf\\ude6c\\u0017\\u008b\\uecb5^\\u0019\\u0002\\u0000\\u00ee\\ud985\\uddd2q\\u00d4k\\u00a8\\ud8c2\\udf5d\\u0081\\u00cd\\u0096\\u00eb\\u00ba7\\u00a06\\u00c5&\\uda87\\udc89\\u0000\\u0083U\\u00a9\\u00fc\": \"\\u00aa\\u00bbP\\u0097\\u00b6\"}, \"q\\u008a\"], \"\\u008e\": {\"\\u00f6\\r\": []}, \"description\": \"\\u169b\\u1684\\u1693\\u1690\\u168b\\u1692\\u1684\\u1680\\u1691\\u1684\\u1682\\u1691\\u168f\\u1685\\u169c\", \"title\": \"@/\\udb7e\\udd3c\\u009c{\\u0dc1\\u00b9;a?\\u00c8\\u0001\\uda9b\\udc99\\u0089{Vw\\u00a7\\r\\u00b5\", \"body\": \"\\u008c\\ud9c9\\ude9a\", \"article\": {\"\\u00a9@\\u008b\\u00d7\\u6cc3\": {\"\\u00ce\\u0092\\udaf2\\udc4d\": \"__proto__\"}, \"\\ud90f\\uddb4_\\u00ed1G@\\u0002\\uda9e\\uddf6\\u00e5,\": [1319, true], \"description\": \"\\u00c4K$\\uda69\\uded6\\u00b5\", \"body\": \"Z\\u00cc\\ud549\\u0080h\\u00a5\\u00fc\", \"tagList\": [\"\\ud9b2\\udc82\\ud9aa\\ude5b\\r\\u0005\\u00d8\\u00d4\", \"\\u00edS\\uda59\\udd2a\\u00c8\", \"2\\uda22\\udf6fj\\ud85e\\udeef\\r[/\\u00c9\\u00bc\\u008cn\\u00df\\ud97e\\udd82\\ud855\\udf25\\u0091fh-\\u001d\\u00bc\\u00af\\ud88c\\uddee\\ud965\\udcafr4\", \"-2I\\uda9f\\ude02\", \"\", \"\\u00e7 \\u001e%\", \"\\u008ebz\\ud992\\udc89\\u00fe\\ud99b\\udcf8\\u00e7\\u0002F\\udb25\\udc52\\u0006\\ud801\\ude08\\ud9fa\\udfad\\u009f\\u00fb`\\u00db\\u0097\", \"\\udb73\\udebb\\u00ac\\u00aa\\ud9e7\\ude1a^\"], \"title\": \"\\udbe6\\udc1b\\u0001\"}}' http://localhost:3199/api/articles",
   "sequence": [
     {
       "method": "POST",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "uhS7PI",
+        "X-Schemathesis-TestCaseId": "bromoM",
         "Content-Type": "application/json",
-        "Content-Length": "539"
+        "Content-Length": "1340"
       },
       "response": {
         "status_code": 200,
@@ -28,12 +28,12 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:22:40 GMT",
+          "date": "Fri, 04 Dec 2026 15:52:09 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "446"
+          "content-length": "664"
         },
-        "body": "{\n  \"article\": {\n    \"slug\": \"jDcurrency-a8f8d7f1\",\n    \"title\": \"j\ud91b\udebfD\u00a4\",\n    \"description\": \"9\\fW\udb4f\udf69\\t\ud81d\udffa\u00b9\",\n    \"body\": \"\u0093\uda33\udc79Y\u008f\u00afR\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:22:40.639Z\",\n    \"updatedAt\": \"2026-11-20T19:22:40.639Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+        "body": "{\n  \"article\": {\n    \"slug\": \"-0833ce61\",\n    \"title\": \"\udbe6\udc1b\\u0001\",\n    \"description\": \"\u00c4K$\uda69\uded6\u00b5\",\n    \"body\": \"Z\u00cc\ud549\u0080h\u00a5\u00fc\",\n    \"tagList\": [\n      \"\ud9b2\udc82\ud9aa\ude5b\\r\\u0005\u00d8\u00d4\",\n      \"\u00edS\uda59\udd2a\u00c8\",\n      \"2\uda22\udf6fj\ud85e\udeef\\r[/\u00c9\u00bc\u008cn\u00df\ud97e\udd82\ud855\udf25\u0091fh-\\u001d\u00bc\u00af\ud88c\uddee\ud965\udcafr4\",\n      \"-2I\uda9f\ude02\",\n      \"\",\n      \"\u00e7 \\u001e%\",\n      \"\u008ebz\ud992\udc89\u00fe\ud99b\udcf8\u00e7\\u0002F\udb25\udc52\\u0006\ud801\ude08\ud9fa\udfad\u009f\u00fb`\u00db\u0097\",\n      \"\udb73\udebb\u00ac\u00aa\ud9e7\ude1a^\"\n    ],\n    \"createdAt\": \"2026-12-04T15:52:09.455Z\",\n    \"updatedAt\": \"2026-12-04T15:52:09.455Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": false\n    }\n  }\n}"
       },
       "link": null,
       "checks": [
@@ -45,7 +45,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.004184200000963756,
+          "time": 0.006206299993209541,
           "mode": "positive"
         },
         "components": {
@@ -79,18 +79,43 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u00caqg\u00f1": null,
-          "\ud865\uddd15V\u00c3\u00c6\u00cc\udaaf\ude4f\u00e3d\u00f5\u0005\ud8f4\udc1f\u0084\u0004\"\u00f7\u00d2": [],
-          "\u00ef\u00e1\u0012\u00ae\ud8e9\udc24\u0092": {
-            "\u00d8": -7822179491662076.0
+          "\u0086\u00bc\u0012J\u0099": -69234,
+          "W\u00eb\u00dc\ud968\uded9\u00b3": -5.377237290736738e+16,
+          "\u009e\u00f61\u00f8W6\ud976\udfc9\u0098O": {},
+          "": [
+            true,
+            {
+              "\ud8cf\ude6c\u0017\u008b\uecb5^\u0019\u0002\u0000\u00ee\ud985\uddd2q\u00d4k\u00a8\ud8c2\udf5d\u0081\u00cd\u0096\u00eb\u00ba7\u00a06\u00c5&\uda87\udc89\u0000\u0083U\u00a9\u00fc": "\u00aa\u00bbP\u0097\u00b6"
+            },
+            "q\u008a"
+          ],
+          "\u008e": {
+            "\u00f6\r": []
           },
-          "body": "\u00d2\u00e3n\ud9cb\udcfev\u00a6\u001f",
-          "description": "D\ud972\udcde",
-          "title": "\u0006\u00a1\u0089\u00fea\u0019N",
+          "description": "\u169b\u1684\u1693\u1690\u168b\u1692\u1684\u1680\u1691\u1684\u1682\u1691\u168f\u1685\u169c",
+          "title": "@/\udb7e\udd3c\u009c{\u0dc1\u00b9;a?\u00c8\u0001\uda9b\udc99\u0089{Vw\u00a7\r\u00b5",
+          "body": "\u008c\ud9c9\ude9a",
           "article": {
-            "description": "9\fW\udb4f\udf69\t\ud81d\udffa\u00b9",
-            "body": "\u0093\uda33\udc79Y\u008f\u00afR\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe",
-            "title": "j\ud91b\udebfD\u00a4"
+            "\u00a9@\u008b\u00d7\u6cc3": {
+              "\u00ce\u0092\udaf2\udc4d": "__proto__"
+            },
+            "\ud90f\uddb4_\u00ed1G@\u0002\uda9e\uddf6\u00e5,": [
+              1319,
+              true
+            ],
+            "description": "\u00c4K$\uda69\uded6\u00b5",
+            "body": "Z\u00cc\ud549\u0080h\u00a5\u00fc",
+            "tagList": [
+              "\ud9b2\udc82\ud9aa\ude5b\r\u0005\u00d8\u00d4",
+              "\u00edS\uda59\udd2a\u00c8",
+              "2\uda22\udf6fj\ud85e\udeef\r[/\u00c9\u00bc\u008cn\u00df\ud97e\udd82\ud855\udf25\u0091fh-\u001d\u00bc\u00af\ud88c\uddee\ud965\udcafr4",
+              "-2I\uda9f\ude02",
+              "",
+              "\u00e7 \u001e%",
+              "\u008ebz\ud992\udc89\u00fe\ud99b\udcf8\u00e7\u0002F\udb25\udc52\u0006\ud801\ude08\ud9fa\udfad\u009f\u00fb`\u00db\u0097",
+              "\udb73\udebb\u00ac\u00aa\ud9e7\ude1a^"
+            ],
+            "title": "\udbe6\udc1b\u0001"
           }
         }
       },
@@ -100,5 +125,8 @@
       "operation": "POST /articles"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "uhS7PI",
+    "uCL8W6"
+  ]
 }

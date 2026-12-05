@@ -3,7 +3,7 @@
   "method": "GET",
   "path_template": "/articles/{slug}/comments",
   "fingerprint": "624ba1d4",
-  "case_id": "za8zvz",
+  "case_id": "A7OkOk",
   "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%3F%F2%B4%AE%91/comments",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "za8zvz"
+        "X-Schemathesis-TestCaseId": "A7OkOk"
       },
       "response": {
         "status_code": 200,
@@ -26,7 +26,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:31 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "42"
@@ -43,7 +43,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0019713000001502223,
+          "time": 0.0019003000343218446,
           "mode": "positive"
         },
         "components": {
@@ -98,25 +98,25 @@
     }
   ],
   "aliases": [
-    "f6OZmV",
-    "CND1rP",
-    "U6dlkC",
-    "4xmGxr",
-    "tYrY23",
-    "9CVlmZ",
-    "SNBN5g",
-    "GM4Wif",
-    "PaCcUA",
-    "ragGEP",
-    "GliNkW",
-    "Fco03n",
-    "0wiVx1",
-    "7ZLRcJ",
-    "Qw4RtZ",
-    "sSSj3q",
-    "cN8G03",
-    "eqoIKp",
-    "SGXrBY",
-    "NEbqzK"
+    "cg4uAP",
+    "4nAQrZ",
+    "W4uwqz",
+    "X3hqvr",
+    "zwXpn5",
+    "fz439H",
+    "pQ5WDr",
+    "h8Oq9L",
+    "eVwWgY",
+    "B1M8qx",
+    "OlgBqG",
+    "wRhEbj",
+    "59V3GK",
+    "ttZhTf",
+    "1S6FHA",
+    "A6AEFB",
+    "vFtOPY",
+    "MlLCGd",
+    "kHghyL",
+    "LAuVzk"
   ]
 }

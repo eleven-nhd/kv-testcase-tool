@@ -3,7 +3,7 @@
   "method": "TRACE",
   "path_template": "/orders",
   "fingerprint": "005502fb",
-  "case_id": "wK4rWd",
+  "case_id": "syFS5R",
   "code_sample": "curl -X TRACE 'http://localhost:3199/orders?status=created'",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "wK4rWd",
+        "X-Schemathesis-TestCaseId": "syFS5R",
         "Content-Length": "0"
       },
       "response": {
@@ -26,7 +26,7 @@
           "x-content-type-options": "nosniff",
           "content-type": "text/html; charset=utf-8",
           "content-length": "147",
-          "date": "Fri, 20 Nov 2026 18:43:59 GMT",
+          "date": "Fri, 04 Dec 2026 15:49:04 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -42,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 2.5000008463393897e-06,
+          "time": 2.500019036233425e-06,
           "mode": "negative"
         },
         "components": {
@@ -87,25 +87,25 @@
     }
   ],
   "aliases": [
-    "4LwZA9",
-    "1uxTvw",
-    "HrEuHk",
-    "uTCD7T",
-    "bQDD0V",
-    "MEeKoD",
-    "VehHPr",
-    "blTjlw",
-    "yxyGRz",
-    "I3jvok",
-    "TYuOgM",
-    "De2ktn",
-    "ZOjxvd",
-    "f0oyWS",
-    "RmsYEB",
-    "aUz1iA",
-    "8MOaKH",
-    "NeWMGR",
-    "mz0U6K",
-    "VoABHV"
+    "cEr1oT",
+    "VEeXtU",
+    "Ui1Slq",
+    "VtLuQt",
+    "TXjOOI",
+    "3tbN9c",
+    "g20quP",
+    "EDbb91",
+    "tpbwwz",
+    "H9Jm7d",
+    "MR8Zk2",
+    "2NetH1",
+    "6cTVB0",
+    "Xz7giK",
+    "79EuDg",
+    "opjBMu",
+    "QdsQqi",
+    "n9v56T",
+    "1RJPOX",
+    "MtcokN"
   ]
 }

@@ -1,0 +1,95 @@
+{
+  "operation": "DELETE /books/{id}",
+  "method": "DELETE",
+  "path_template": "/books/{id}",
+  "fingerprint": "0def4f3c",
+  "case_id": "OpoSuF",
+  "code_sample": "curl -X DELETE http://localhost:3199/books/0",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/books/0",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "OpoSuF",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 204,
+        "headers": {
+          "x-powered-by": "Express",
+          "date": "Fri, 04 Dec 2026 15:34:18 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": ""
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "negative_data_rejection",
+          "status": "failure",
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `id` in path - value smaller than minimum"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 2.0900042727589607e-05,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Value smaller than minimum",
+            "location": "/minimum",
+            "parameter": "id",
+            "parameter_location": "PATH",
+            "scenario": "value_below_minimum"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "id": 0
+          }
+        }
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /books/{id}"
+    }
+  ],
+  "aliases": [
+    "71zjJm",
+    "Bh1Dcq",
+    "SWYgV8"
+  ]
+}

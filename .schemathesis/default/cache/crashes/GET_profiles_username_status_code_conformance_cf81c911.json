@@ -3,12 +3,12 @@
   "method": "GET",
   "path_template": "/profiles/{username}",
   "fingerprint": "cf81c911",
-  "case_id": "PBMbJM",
-  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/S%C2%88n",
+  "case_id": "b3lGxz",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/%3Ed%C3%92%C2%95%F0%97%B5%AC%F1%A4%B1%BE%F3%AB%8E%B1",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/api/profiles/S%C2%88n",
+      "url": "http://localhost:3199/api/profiles/%3Ed%C3%92%C2%95%F0%97%B5%AC%F1%A4%B1%BE%F3%AB%8E%B1",
       "url_template": "http://localhost:3199/api/profiles/{username}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "PBMbJM"
+        "X-Schemathesis-TestCaseId": "b3lGxz"
       },
       "response": {
         "status_code": 500,
@@ -31,12 +31,12 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:33:07 GMT",
+          "date": "Fri, 04 Dec 2026 16:02:36 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "906"
+          "content-length": "950"
         },
-        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/profiles/S%C2%88n\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Cannot read properties of null (reading 'username')\",\n  \"stack\": [\n    \"Cannot read properties of null (reading 'username')\",\n    \"at profileMapper (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\utils\\\\profile.utils.ts:5:17)\",\n    \"at definePrivateEventHandler.requireAuth (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\routes\\\\api\\\\profiles\\\\[username]\\\\index.get.ts:24:21)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/profiles/%3Ed%C3%92%C2%95%F0%97%B5%AC%F1%A4%B1%BE%F3%AB%8E%B1\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Cannot read properties of null (reading 'username')\",\n  \"stack\": [\n    \"Cannot read properties of null (reading 'username')\",\n    \"at profileMapper (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\utils\\\\profile.utils.ts:5:17)\",\n    \"at definePrivateEventHandler.requireAuth (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\routes\\\\api\\\\profiles\\\\[username]\\\\index.get.ts:24:21)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
       },
       "link": null,
       "checks": [
@@ -48,7 +48,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0011991000010311836,
+          "time": 0.0007242000428959727,
           "mode": "positive"
         },
         "components": {
@@ -74,7 +74,7 @@
       },
       "path": "/profiles/{username}",
       "path_parameters": {
-        "username": "S%C2%88n"
+        "username": "%3Ed%C3%92%C2%95%F0%97%B5%AC%F1%A4%B1%BE%F3%AB%8E%B1"
       },
       "query": {},
       "case_headers": {
@@ -91,6 +91,10 @@
     }
   ],
   "aliases": [
-    "qveAdE"
+    "qveAdE",
+    "PBMbJM",
+    "F6uk9O",
+    "xEgJkX",
+    "WWryzh"
   ]
 }

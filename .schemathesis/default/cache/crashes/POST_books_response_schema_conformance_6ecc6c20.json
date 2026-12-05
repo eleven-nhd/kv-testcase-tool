@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/books",
   "fingerprint": "6ecc6c20",
-  "case_id": "amD7pZ",
-  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\ud8a3\\udde8\\u000f\\u00c8\\udac2\\udd44\\u00b00\\ud92e\\udf0e\\u00de\": [{\"\\u023a\": {\"!\\uda04\\ude64\": false, \"\": true, \"D-\\u0092\": null}, \"4k\": 3.3889439903212445e-93}], \"\\u00ff\": {}, \"author\": \"[Filtered]\", \"year\": -9999999999999999999, \"title\": \"r\\ud8db\\uddc9\\u00f0\\t^\\ud880\\ude7d\"}' http://localhost:3199/books",
+  "case_id": "IGA0jd",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\uda47\\udedaZ\\uda62\\ude91DEm\": [-1.563185630901172e-127], \".)\\u00b9eZ=\": {\"\\uda23\\udce3\\f\\u00ed\\u00f3O\\u0098R3\\u00bf\\ud936\\udcfaQ&\\u00e2\\u000e\\ud933\\udfcf\": \"C\\ud964\\udeae\\u00b4\\u008e\\u009f\\u00ea\\u00c9\\udabc\\udf3b\\ud888\\udcb6\\udb00\\udcdc\\f\\udbf4\\ude97mo\\udbd6\\udc68\\u00dc\\ud935\\udf25y\\t\\u00c7\", \"\\u0627\\u0644\\u0643\\u0644 \\u0641\\u064a \\u0627\\u0644\\u0645\\u062c\\u0645\\u0648 \\u0639\\u0629\": 2963928644223665.0}, \"author\": \"[Filtered]\", \"title\": \"8\", \"year\": 999}' http://localhost:3199/books",
   "sequence": [
     {
       "method": "POST",
@@ -15,34 +15,34 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "amD7pZ",
+        "X-Schemathesis-TestCaseId": "IGA0jd",
         "Content-Type": "application/json",
-        "Content-Length": "287"
+        "Content-Length": "481"
       },
       "response": {
         "status_code": 201,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "120",
-          "etag": "W/\"78-6imQSH65rHnv48vmP5Jx86Gda48\"",
-          "date": "Fri, 20 Nov 2026 18:24:21 GMT",
+          "content-length": "94",
+          "etag": "W/\"5e-VU8GYEms8rgg0M741VGU3WRTzsM\"",
+          "date": "Fri, 04 Dec 2026 15:30:12 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":8,\"title\":\"r\ud8db\uddc9\u00f0\\t^\ud880\ude7d\",\"author\":\"0\u00fd\uda83\ude0f\",\"year\":-10000000000000000000,\"createdAt\":\"2026-11-20T18:24:21.839Z\"}"
+        "body": "{\"id\":7,\"title\":\"8\",\"author\":\"\u0092%\ud8ba\udf224\ud8e1\udff4\",\"year\":999,\"createdAt\":\"2026-12-04T15:30:12.119Z\"}"
       },
       "link": null,
       "checks": [
         {
           "name": "response_schema_conformance",
           "status": "failure",
-          "message": "Response violates schema\n\n-10000000000000000000 is less than the minimum of 1000\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/year:\n\n    {\n        \"minimum\": 1000,\n        \"type\": \"integer\",\n        \"maximum\": 2100\n    }\n\nValue:\n\n    -10000000000000000000"
+          "message": "Response violates schema\n\n999 is less than the minimum of 1000\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/year:\n\n    {\n        \"minimum\": 1000,\n        \"type\": \"integer\",\n        \"maximum\": 2100\n    }\n\nValue:\n\n    999"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.0035095999992336147,
+          "time": 0.001783299958333373,
           "mode": "negative"
         },
         "components": {
@@ -52,7 +52,7 @@
           "name": "stateful",
           "data": {
             "type": "StatefulPhaseData",
-            "description": "violates `minimum` at /properties/year",
+            "description": "violates `minimum` at /properties/year (was 1058, became 999)",
             "location": "/properties/year",
             "parameter": "year",
             "parameter_location": "BODY",
@@ -63,14 +63,14 @@
                 ],
                 "parameter_location": "body",
                 "schema_pointer": "/properties/year",
-                "channel": "schema",
-                "operator": "negate_constraints",
+                "channel": "value",
+                "operator": "value_violator",
                 "keywords": [
                   "minimum"
                 ],
                 "parameter": "year",
-                "original_value": null,
-                "new_value": null
+                "original_value": 1058,
+                "new_value": 999
               }
             ]
           }
@@ -90,20 +90,16 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\ud8a3\udde8\u000f\u00c8\udac2\udd44\u00b00\ud92e\udf0e\u00de": [
-            {
-              "\u023a": {
-                "!\uda04\ude64": false,
-                "": true,
-                "D-\u0092": null
-              },
-              "4k": 3.3889439903212445e-93
-            }
+          "\uda47\udedaZ\uda62\ude91DEm": [
+            -1.563185630901172e-127
           ],
-          "\u00ff": {},
+          ".)\u00b9eZ=": {
+            "\uda23\udce3\f\u00ed\u00f3O\u0098R3\u00bf\ud936\udcfaQ&\u00e2\u000e\ud933\udfcf": "C\ud964\udeae\u00b4\u008e\u009f\u00ea\u00c9\udabc\udf3b\ud888\udcb6\udb00\udcdc\f\udbf4\ude97mo\udbd6\udc68\u00dc\ud935\udf25y\t\u00c7",
+            "\u0627\u0644\u0643\u0644 \u0641\u064a \u0627\u0644\u0645\u062c\u0645\u0648 \u0639\u0629": 2963928644223665.0
+          },
           "author": "[Filtered]",
-          "year": -9999999999999999999,
-          "title": "r\ud8db\uddc9\u00f0\t^\ud880\ude7d"
+          "title": "8",
+          "year": 999
         }
       },
       "media_type": "application/json",
@@ -115,6 +111,7 @@
   "aliases": [
     "1FrsON",
     "nk6ajj",
-    "mnRyAc"
+    "mnRyAc",
+    "amD7pZ"
   ]
 }

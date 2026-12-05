@@ -3,78 +3,9 @@
   "method": "POST",
   "path_template": "/orders",
   "fingerprint": "4c2a4c60",
-  "case_id": "1KTmEb",
-  "code_sample": "curl -X GET 'http://localhost:3199/products?offset=4372959488223017&limit=79&maxPrice=1.0881326945447116e%2B308'\ncurl -X POST -H 'Content-Type: application/json' -d '{\"\\u00ae\\u00c2\\u0013\\u0011\\ud860\\udedb\\u0099I\\udaf4\\udc49{4!\\u001a\\u00cf\\u00f3\\u00c9\\u009a\\udbd3\\udedc\\u00de\\ud9ed\\udc7e\": -2.220446049250313e-16, \"\\u009d\\ud85a\\ude0c\": {\"\": {\"\\u001e\": 6.058702155203439e-210, \"\\u00eb\\u00d8\\u00cf\\udb86\\udd7f0\\u0013\\u008a\\u00b6}\": \"\\u00d8\", \"\": true}}, \"L\\udbdc\\udfda\\u00f9\": 1922, \"productId\": 3259500486686, \"quantity\": 1}' http://localhost:3199/orders",
+  "case_id": "j3aAu9",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"productId\": 1, \"quantity\": 1}' http://localhost:3199/orders",
   "sequence": [
-    {
-      "method": "GET",
-      "url": "http://localhost:3199/products?offset=4372959488223017&limit=79&maxPrice=1.0881326945447116e%2B308",
-      "url_template": "http://localhost:3199/products",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "BZdmCD"
-      },
-      "response": {
-        "status_code": 200,
-        "headers": {
-          "x-powered-by": "Express",
-          "content-type": "application/json; charset=utf-8",
-          "content-length": "22",
-          "etag": "W/\"16-cjO43EDf10BUED0K0makGhjp06o\"",
-          "date": "Fri, 20 Nov 2026 18:39:14 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5"
-        },
-        "body": "{\"items\":[],\"total\":1}"
-      },
-      "link": null,
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.0012105999994673766,
-          "mode": "positive"
-        },
-        "components": {
-          "QUERY": "positive"
-        },
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/products",
-      "path_parameters": {},
-      "query": {
-        "offset": 4372959488223017,
-        "limit": 79,
-        "maxPrice": 1.0881326945447116e+308
-      },
-      "case_headers": {},
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": null,
-      "auth_identity": null,
-      "operation": "GET /products"
-    },
     {
       "method": "POST",
       "url": "http://localhost:3199/orders",
@@ -84,9 +15,9 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "1KTmEb",
+        "X-Schemathesis-TestCaseId": "j3aAu9",
         "Content-Type": "application/json",
-        "Content-Length": "356"
+        "Content-Length": "31"
       },
       "response": {
         "status_code": 400,
@@ -95,29 +26,23 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "49",
           "etag": "W/\"31-LwQq+YoMv9q62u++iDgwaEAc8VQ\"",
-          "date": "Fri, 20 Nov 2026 18:39:14 GMT",
+          "date": "Fri, 04 Dec 2026 15:46:04 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
         "body": "{\"error\":\"quantity must be an integer in 1..100\"}"
       },
-      "link": {
-        "operationId": "GET /products -> [200] PostProduct -> POST /orders",
-        "parameters": {},
-        "requestBody": {
-          "productId": "$response.body#/items/*/id"
-        }
-      },
+      "link": null,
       "checks": [
         {
           "name": "positive_data_acceptance",
           "status": "failure",
-          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 3 additional properties not defined in the schema (`L\udbdc\udfda\u00f9`, `\u009d\ud85a\ude0c`, `\u00ae\u00c2\u0013\u0011\ud860\udedb\u0099I\udaf4\udc49{4!\u001a\u00cf\u00f3\u00c9\u009a\udbd3\udedc\u00de\ud9ed\udc7e`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.0019290000000182772,
+          "time": 0.003001400036737323,
           "mode": "positive"
         },
         "components": {
@@ -149,29 +74,17 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u00ae\u00c2\u0013\u0011\ud860\udedb\u0099I\udaf4\udc49{4!\u001a\u00cf\u00f3\u00c9\u009a\udbd3\udedc\u00de\ud9ed\udc7e": -2.220446049250313e-16,
-          "\u009d\ud85a\ude0c": {
-            "": {
-              "\u001e": 6.058702155203439e-210,
-              "\u00eb\u00d8\u00cf\udb86\udd7f0\u0013\u008a\u00b6}": "\u00d8",
-              "": true
-            }
-          },
-          "L\udbdc\udfda\u00f9": 1922,
-          "productId": 3259500486686,
+          "productId": 1,
           "quantity": 1
         }
       },
       "media_type": "application/json",
-      "parent_index": 0,
+      "parent_index": null,
       "auth_identity": null,
       "operation": "POST /orders"
     }
   ],
   "aliases": [
-    "6vaJHR",
-    "VQLQEY",
-    "3bTWzd",
     "lTWp0I",
     "divBGI",
     "8dtFbN",
@@ -179,6 +92,18 @@
     "eNEDaT",
     "JNd3HO",
     "r3b83Q",
-    "S5kP4T"
+    "S5kP4T",
+    "1KTmEb",
+    "G1YFZz",
+    "A6Ohyl",
+    "O5OcoX",
+    "5mc3N8",
+    "SGx9GK",
+    "P8LvyU",
+    "dmXvZU",
+    "DYNUsn",
+    "1g9P0w",
+    "k7iIO3",
+    "ZWx9do"
   ]
 }

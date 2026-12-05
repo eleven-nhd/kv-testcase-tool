@@ -1,0 +1,347 @@
+{
+  "operation": "POST /articles/{slug}/comments",
+  "method": "POST",
+  "path_template": "/articles/{slug}/comments",
+  "fingerprint": "fa0da529",
+  "case_id": "fCnH1c",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"\\uda2a\\udc29u\\uda9c\\udc43\\u0004\\\"\\u0082\\u0093\\u009dF\": {}, \"description\": \"d\\u008fA\\u00df\\u0097\\udaff\\udc69\\u00dc\\u00d7\", \"title\": \"V\\u00a3\", \"body\": \"\\u009d\\ud95e\\udca7z\\u00c4\\u00c2\\udae5\\ude1b\", \"tagList\": []}, \"title\": \"\\ud86c\\udd08\\u00a7\", \"description\": \"\\ud8f5\\udf1cTp\\u0097\\u00d8\\u00d5\\u0005\", \"body\": \"2\\u0018\\u0010\\u0097\\u00c0\\uda95\\uddd6\\u0087\\u0004\\u00ad\\u00f9#\"}' http://localhost:3199/api/articles\ncurl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/harness_user/follow\ncurl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\udba8\\udc43O\": [{\"\": 5461437, \"xj\\u00d7\\ud96b\\udffdUcW\": \"\\udb31\\udde65\", \"\\u0004\\u0080\\n\\udba2\\udfa2\": -60696}, {}], \"\\ud886\\ude9e\\ud848\\udd37\\u00e7\\u00f6\\u0019#,\": [-1152, null, -6.264572725763002e+16], \"\\udb24\\ude54&\\u0003\\u00b3\\u00f8\\u00aa\\udbc8\\udd9b\\u0006\\u00a6.\": [], \"\\u00fd\\u0012p\": {}, \"\\u008d\\u00b4\\u0010C\\u00ef\\u00acZ\\u00a4\": {}, \"comment\": {\"\": [], \"COM1\": {\"Q\\u001b\\ud939\\udfbckr\": [], \"!\\rg\\u00f1\\u001d\": {}}, \"\\u00fe\": 270880497, \"0..0\": {\"\\u00f0\\u0094u\\ucfd9\\udb31\\udfd5\\u0095\\u00df\\u00ce\\udb50\\udd43\\u00c3\\u0080\": [], \"\": {}, \"\\u00d8\\u008eeV\": {\"\\u00fc\\u00bf\\u00faB\\udb54\\udedf%\\u00a4\\ud979\\udf23K\\u00e5/\": \"\\uda3a\\udf64\\ud924\\udcce\\u00ed\\u00f2\\ud9e3\\udd27\", \"n~\\udbc6\\udc471_\\r\\u0003\": \"\\u00dd\\ud89d\\udf3d\\u00b4i\", \"\\u0018\\u00ee\": -2639}}, \"?\\u00ca\\ud855\\ude7c\\u0083\\udb2e\\ude0d\\uda9d\\udda7\\u00f6\": [\"\\u00ec\\u00b7\\u0093\\u00da\\u00e9\\ud9f3\\uddcd\\ud9f1\\udd4a\", \"\\t\"], \"body\": \"COM1\"}, \"body\": \"2\\u0018\\u0010\\u0097\\u00c0\\uda95\\uddd6\\u0087\\u0004\\u00ad\\u00f9#\"}' http://localhost:3199/api/articles/Vpound-e78fecdc/comments",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "yGarom",
+        "Content-Type": "application/json",
+        "Content-Length": "388"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 04 Dec 2026 15:27:26 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "422"
+        },
+        "body": "{\n  \"article\": {\n    \"slug\": \"Vpound-e78fecdc\",\n    \"title\": \"V\u00a3\",\n    \"description\": \"d\u008fA\u00df\u0097\udaff\udc69\u00dc\u00d7\",\n    \"body\": \"\u009d\ud95e\udca7z\u00c4\u00c2\udae5\ude1b\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-12-04T15:27:26.596Z\",\n    \"updatedAt\": \"2026-12-04T15:27:26.596Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": false\n    }\n  }\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0020903999684378505,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "d\u008fA\u00df\u0097\udaff\udc69\u00dc\u00d7",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "2\u0018\u0010\u0097\u00c0\uda95\uddd6\u0087\u0004\u00ad\u00f9#",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "article": {
+            "\uda2a\udc29u\uda9c\udc43\u0004\"\u0082\u0093\u009dF": {},
+            "description": "d\u008fA\u00df\u0097\udaff\udc69\u00dc\u00d7",
+            "title": "V\u00a3",
+            "body": "\u009d\ud95e\udca7z\u00c4\u00c2\udae5\ude1b",
+            "tagList": []
+          },
+          "title": "\ud86c\udd08\u00a7",
+          "description": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
+          "body": "2\u0018\u0010\u0097\u00c0\uda95\uddd6\u0087\u0004\u00ad\u00f9#"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /articles"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/profiles/harness_user/follow",
+      "url_template": "http://localhost:3199/api/profiles/{username}/follow",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "B7gMnb",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 04 Dec 2026 15:27:26 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "112"
+        },
+        "body": "{\n  \"profile\": {\n    \"username\": \"harness_user\",\n    \"bio\": null,\n    \"image\": null,\n    \"following\": true\n  }\n}"
+      },
+      "link": {
+        "operationId": "POST /articles -> [201] PostProfile -> POST /profiles/{username}/follow",
+        "parameters": {
+          "path.username": "$response.body#/article/author/username"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0003301999531686306,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/profiles/{username}/follow",
+      "path_parameters": {
+        "username": "harness_user"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "POST /profiles/{username}/follow"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles/Vpound-e78fecdc/comments",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "fCnH1c",
+        "Content-Type": "application/json",
+        "Content-Length": "977"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 04 Dec 2026 15:27:26 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "36"
+        },
+        "body": "{\"errors\":{\"article\":[\"not found\"]}}"
+      },
+      "link": {
+        "operationId": "POST /articles -> [201] PostArticle -> POST /articles/{slug}/comments",
+        "parameters": {
+          "path.slug": "$response.body#/article/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "ensure_resource_availability",
+          "status": "failure",
+          "message": "Created resource not found\n\nThe API returned `404 Not Found` for a resource that was just created.\n\nCreated with      : `POST /articles`\nNot available with: `POST /articles/{slug}/comments`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.006403399980627,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "2\u0018\u0010\u0097\u00c0\uda95\uddd6\u0087\u0004\u00ad\u00f9#",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}/comments",
+      "path_parameters": {
+        "slug": "Vpound-e78fecdc"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\udba8\udc43O": [
+            {
+              "": 5461437,
+              "xj\u00d7\ud96b\udffdUcW": "\udb31\udde65",
+              "\u0004\u0080\n\udba2\udfa2": -60696
+            },
+            {}
+          ],
+          "\ud886\ude9e\ud848\udd37\u00e7\u00f6\u0019#,": [
+            -1152,
+            null,
+            -6.264572725763002e+16
+          ],
+          "\udb24\ude54&\u0003\u00b3\u00f8\u00aa\udbc8\udd9b\u0006\u00a6.": [],
+          "\u00fd\u0012p": {},
+          "\u008d\u00b4\u0010C\u00ef\u00acZ\u00a4": {},
+          "comment": {
+            "": [],
+            "COM1": {
+              "Q\u001b\ud939\udfbckr": [],
+              "!\rg\u00f1\u001d": {}
+            },
+            "\u00fe": 270880497,
+            "0..0": {
+              "\u00f0\u0094u\ucfd9\udb31\udfd5\u0095\u00df\u00ce\udb50\udd43\u00c3\u0080": [],
+              "": {},
+              "\u00d8\u008eeV": {
+                "\u00fc\u00bf\u00faB\udb54\udedf%\u00a4\ud979\udf23K\u00e5/": "\uda3a\udf64\ud924\udcce\u00ed\u00f2\ud9e3\udd27",
+                "n~\udbc6\udc471_\r\u0003": "\u00dd\ud89d\udf3d\u00b4i",
+                "\u0018\u00ee": -2639
+              }
+            },
+            "?\u00ca\ud855\ude7c\u0083\udb2e\ude0d\uda9d\udda7\u00f6": [
+              "\u00ec\u00b7\u0093\u00da\u00e9\ud9f3\uddcd\ud9f1\udd4a",
+              "\t"
+            ],
+            "body": "COM1"
+          },
+          "body": "2\u0018\u0010\u0097\u00c0\uda95\uddd6\u0087\u0004\u00ad\u00f9#"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "POST /articles/{slug}/comments"
+    }
+  ],
+  "aliases": [
+    "VAk5vQ",
+    "QYzRE4"
+  ]
+}

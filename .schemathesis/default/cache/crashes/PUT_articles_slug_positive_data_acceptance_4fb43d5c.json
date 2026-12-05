@@ -3,12 +3,12 @@
   "method": "PUT",
   "path_template": "/articles/{slug}",
   "fingerprint": "4fb43d5c",
-  "case_id": "ssQTdB",
-  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles\ncurl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/harness_user/follow\ncurl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u00dc\\u008e\\ud9ef\\uddae\\u0012\\u00f9\\u00c3\": {}, \"\\\"x\\udb7c\\udcb0\\ud9cd\\udf48F\": [{\"\\\\\\uda76\\udcc9\\u00b9)Z\\u0001\\uda81\\uddfch\\u00d2\\udac5\\udf87\\t\\\"\\ud990\\udec5^\\u00bd\\u0094g\\u6890\\udbe3\\udcbd\\ud947\\udcf3\": null, \"\": -6.02054846229632e+16, \"__proto__\": \"\\udba4\\ude64xZ\\u00d8.y\\u00df\\ud93f\\uddbe\\u00bc\\r\"}], \"article\": {\"\\u00fc\\u00cd\": {\"+6\\u00e7#^\\uda8e\\udeef\\uda0a\\udf36T\\u0080\\u00a2\\u00fd\": \"\", \"\\u0084\": [], \"\\u00fbz\\udace\\udf73E`\\u00f4\\udb44\\udcd7\\u00ef\\u00c1\\b`L\\u00ac\": {}}, \"\": {\"\\u009f\\u00df\\u000bE\\u00b5S\\udbe7\\udc1c\\u00bd\\u0006\\u00a62\": []}, \"S\\u000e\\uda45\\ude9a\\udb9d\\ude6e\\u00eb\\u00bf\\u00dc\\r\\u008b\": null, \"\\udafe\\udec0\\u0016\\u0002\\u6231Z\\u008c\\uda5d\\ude05\\u000e\\u009a5\": [], \"i\\u00e8\": {}, \"tagList\": [\",./;'\"'\"'[]\\\\-=<>?:\\\"{}|_+!@#$%^&*()`~\", \"\\u00e8\\u0090>\\u00f8\\u00a3<4K\\ud909\\udd2e\\uda1d\\udcb9S0Vpa\\u00c2\\u00c5\", \"i\\u00e2\\u00e9\\u00de\\ud8e7\\udfad\\ud8cc\\uddbdWwY\\u0011\\u00f6u;\\u0003\", \"E\", \"\\u00a5\", \"\", \"\\udb5a\\udf3f\\u00b2\\uda0b\\udf89\\uda02\\udf41\\ud91f\\udebf\\u0099\", \"\", \"\\udb65\\udf82\", \"\\u001dG\\u00e9\"]}}' http://localhost:3199/api/articles/-1a51d0da",
+  "case_id": "saic3R",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' 'http://localhost:3199/api/articles?limit=43&favorited=%C3%95j%02%14%C2%85%F3%AE%90%96G'\ncurl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"__proto__\": [false], \"\": [{\"\\u00d1\\u00a3\\u00de\\udb6e\\udc7a\": true, \".\\u00f4*\\u00bb\": true}, {}, [null, \"O\\uda7b\\udd8e\\u00c1\\ud887\\udd46\\udb37\\udc48\", null]], \"\\u0086\\u0085\\u00d3\\u00ca\": {}, \"*\\u00f7\\u001a\\u0016\\u00db\": [], \"\\udaea\\udcb1\\ud9bd\\uddb5\\u0082q\\u00ba\\ud966\\udea5\\u0016\\u0088\\u00c2\": {\"\": \"\\ud801\\udedc\\u009e\\u00bd\"}, \"title\": \"\\udafa\\udda1\", \"tagList\": [\"NaN\", \"\\udb61\\ude90\\u0097X\\u008c\\uda49\\ude8c\\udb5a\\udfb0\\u0082_\\ud943\\uded0\\u0093E\\u00c5\\bH\\u00dd\\udba4\\udfb9\\u00den8\\n\", \"\\u00d8\\u000f\", \"\"]}}' http://localhost:3199/api/articles/d0-9c3d2b37",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/api/articles",
+      "url": "http://localhost:3199/api/articles?limit=43&favorited=%C3%95j%02%14%C2%85%F3%AE%90%96G",
       "url_template": "http://localhost:3199/api/articles",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "JHeNSo"
+        "X-Schemathesis-TestCaseId": "bdBy07"
       },
       "response": {
         "status_code": 200,
@@ -26,18 +26,18 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:31:33 GMT",
+          "date": "Fri, 04 Dec 2026 16:00:36 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "2767"
+          "content-length": "42"
         },
-        "body": "{\n  \"articles\": [\n    {\n      \"slug\": \"-f49896f9\",\n      \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n      \"description\": \"\ud8f5\udf1cTp\u0097\u00d8\u00d5\\u0005\",\n      \"tagList\": [\n        \"\u00c0\ud99e\ude9bUu\",\n        \"\u00d3\\u0012\uda0e\uddde\u00b9\ud8a5\udee4l\u00a7\uda7f\udc19\ud9df\udcda\"\n      ],\n      \"createdAt\": \"2026-11-20T19:31:33.446Z\",\n      \"updatedAt\": \"2026-11-20T19:31:33.446Z\",\n      \"favorited\": false,\n      \"favoritesCount\": 0,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    },\n    {\n      \"slug\": \"-1a51d0da\",\n      \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n      \"description\": \"\u00ea7\u00ef\\n\udaf5\ude03S\u00da\ud97f\uddf2\u00d5\",\n      \"tagList\": [],\n      \"createdAt\": \"2026-11-20T19:31:33.357Z\",\n      \"updatedAt\": \"2026-11-20T19:31:33.357Z\",\n      \"favorited\": false,\n      \"favoritesCount\": 0,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    },\n    {\n      \"slug\": \"-a383c056\",\n      \"title\": \"\ud8b9\udec9\u00b2\",\n      \"description\": \"E\u00f3j\",\n      \"tagList\": [\n        \"\u0082\",\n        \"\u009a\",\n        \"\u00a1\u00ce\u00942\",\n        \"\u00bfMS\u00bb=\ud9a8\udfdfz\udb5d\udee6[\\u0003\u00e1\uda3f\uddea\u00de\u00ef\udaa5\udea7\u00fd\ud86d\ude7el\u68ca$\\u0019\",\n        \"\u00c6\",\n        \"\u00fa;\u00c1\u00bf\u00e9\udaf6\udd57\u00a8!\u00b6\ud850\ude9b\u00e9\"\n      ],\n      \"createdAt\": \"2026-11-20T19:31:33.236Z\",\n      \"updatedAt\": \"2026-11-20T19:31:33.281Z\",\n      \"favorited\": false,\n      \"favoritesCount\": 0,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    },\n    {\n      \"slug\": \"-0f8d31f8\",\n      \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n      \"description\": \"\ud8f5\udf1cTp\u0097\u00d8\u00d5\\u0005\",\n      \"tagList\": [\n        \"i\\u0006&t\"\n      ],\n      \"createdAt\": \"2026-11-20T19:31:33.174Z\",\n      \"updatedAt\": \"2026-11-20T19:31:33.174Z\",\n      \"favorited\": false,\n      \"favoritesCount\": 0,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    },\n    {\n      \"slug\": \"za-cb327242\",\n      \"title\": \"\ud96a\udfcfz\u00e3^\",\n      \"description\": \"\ud8f5\udf1cTp\u0097\u00d8\u00d5\\u0005\",\n      \"tagList\": [],\n      \"createdAt\": \"2026-11-20T19:31:33.159Z\",\n      \"updatedAt\": \"2026-11-20T19:31:33.159Z\",\n      \"favorited\": false,\n      \"favoritesCount\": 0,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    },\n    {\n      \"slug\": \"-2f7948ce\",\n      \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n      \"description\": \"\u00e1\u009f\u00a4\u009d\\u0016\udaad\udd52\u0090\u00a4@\",\n      \"tagList\": [],\n      \"createdAt\": \"2026-11-20T19:31:33.074Z\",\n      \"updatedAt\": \"2026-11-20T19:31:33.074Z\",\n      \"favorited\": true,\n      \"favoritesCount\": 1,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    }\n  ],\n  \"articlesCount\": 6\n}"
+        "body": "{\n  \"articles\": [],\n  \"articlesCount\": 0\n}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.0005215000001044245,
+          "time": 0.0006815999513491988,
           "mode": "positive"
         },
         "components": {
@@ -63,7 +63,10 @@
       },
       "path": "/articles",
       "path_parameters": {},
-      "query": {},
+      "query": {
+        "limit": 43,
+        "favorited": "\u00d5j\u0002\u0014\u0085\udb79\udc16G"
+      },
       "case_headers": {
         "Authorization": "[Filtered]"
       },
@@ -77,84 +80,8 @@
       "operation": "GET /articles"
     },
     {
-      "method": "POST",
-      "url": "http://localhost:3199/api/profiles/harness_user/follow",
-      "url_template": "http://localhost:3199/api/profiles/{username}/follow",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "kJvvaR",
-        "Content-Length": "0"
-      },
-      "response": {
-        "status_code": 200,
-        "headers": {
-          "access-control-allow-origin": "*",
-          "access-control-allow-methods": "*",
-          "access-control-allow-headers": "*",
-          "access-control-max-age": "0",
-          "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:31:33 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5",
-          "content-length": "112"
-        },
-        "body": "{\n  \"profile\": {\n    \"username\": \"harness_user\",\n    \"bio\": null,\n    \"image\": null,\n    \"following\": true\n  }\n}"
-      },
-      "link": {
-        "operationId": "GET /articles -> [200] PostProfile -> POST /profiles/{username}/follow",
-        "parameters": {
-          "path.username": "$response.body#/articles/*/author/username"
-        }
-      },
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.0003304999991087243,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/profiles/{username}/follow",
-      "path_parameters": {
-        "username": "harness_user"
-      },
-      "query": {},
-      "case_headers": {
-        "Authorization": "[Filtered]"
-      },
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": 0,
-      "auth_identity": null,
-      "operation": "POST /profiles/{username}/follow"
-    },
-    {
       "method": "PUT",
-      "url": "http://localhost:3199/api/articles/-1a51d0da",
+      "url": "http://localhost:3199/api/articles/d0-9c3d2b37",
       "url_template": "http://localhost:3199/api/articles/{slug}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -162,9 +89,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "ssQTdB",
+        "X-Schemathesis-TestCaseId": "saic3R",
         "Content-Type": "application/json",
-        "Content-Length": "1019"
+        "Content-Length": "523"
       },
       "response": {
         "status_code": 400,
@@ -179,12 +106,12 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:31:33 GMT",
+          "date": "Fri, 04 Dec 2026 16:00:36 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "994"
+          "content-length": "996"
         },
-        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/-1a51d0da\",\n  \"statusCode\": 400,\n  \"statusMessage\": \"Bad Request\",\n  \"message\": \"Invalid JSON body\",\n  \"stack\": [\n    \"Invalid JSON body\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at _parseJSON (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:517:11)\",\n    \"at readBody (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:443:14)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2223:57)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/d0-9c3d2b37\",\n  \"statusCode\": 400,\n  \"statusMessage\": \"Bad Request\",\n  \"message\": \"Invalid JSON body\",\n  \"stack\": [\n    \"Invalid JSON body\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at _parseJSON (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:517:11)\",\n    \"at readBody (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:443:14)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2223:57)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
       },
       "link": {
         "operationId": "GET /articles -> [200] PutArticle -> PUT /articles/{slug}",
@@ -196,15 +123,16 @@
         {
           "name": "positive_data_acceptance",
           "status": "failure",
-          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 2 additional properties not defined in the schema (`\"x\udb7c\udcb0\ud9cd\udf48F`, `\u00dc\u008e\ud9ef\uddae\u0012\u00f9\u00c3`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.006037999999534804,
+          "time": 0.004996500094421208,
           "mode": "positive"
         },
         "components": {
+          "PATH": "positive",
           "BODY": "positive"
         },
         "phase": {
@@ -218,16 +146,52 @@
             "mutations": []
           }
         },
-        "pool_draws": [],
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "GET /articles/{slug}",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
         "pool_misses": [],
-        "semantic_draws": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "d0-fcabac0e",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "\udafa\udda1",
+            "source_operation": "POST /articles"
+          }
+        ],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
       "path": "/articles/{slug}",
       "path_parameters": {
-        "slug": "-1a51d0da"
+        "slug": "d0-9c3d2b37"
       },
       "query": {},
       "case_headers": {
@@ -237,37 +201,33 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u00dc\u008e\ud9ef\uddae\u0012\u00f9\u00c3": {},
-          "\"x\udb7c\udcb0\ud9cd\udf48F": [
-            {
-              "\\\uda76\udcc9\u00b9)Z\u0001\uda81\uddfch\u00d2\udac5\udf87\t\"\ud990\udec5^\u00bd\u0094g\u6890\udbe3\udcbd\ud947\udcf3": null,
-              "": -6.02054846229632e+16,
-              "__proto__": "\udba4\ude64xZ\u00d8.y\u00df\ud93f\uddbe\u00bc\r"
-            }
-          ],
           "article": {
-            "\u00fc\u00cd": {
-              "+6\u00e7#^\uda8e\udeef\uda0a\udf36T\u0080\u00a2\u00fd": "",
-              "\u0084": [],
-              "\u00fbz\udace\udf73E`\u00f4\udb44\udcd7\u00ef\u00c1\b`L\u00ac": {}
+            "__proto__": [
+              false
+            ],
+            "": [
+              {
+                "\u00d1\u00a3\u00de\udb6e\udc7a": true,
+                ".\u00f4*\u00bb": true
+              },
+              {},
+              [
+                null,
+                "O\uda7b\udd8e\u00c1\ud887\udd46\udb37\udc48",
+                null
+              ]
+            ],
+            "\u0086\u0085\u00d3\u00ca": {},
+            "*\u00f7\u001a\u0016\u00db": [],
+            "\udaea\udcb1\ud9bd\uddb5\u0082q\u00ba\ud966\udea5\u0016\u0088\u00c2": {
+              "": "\ud801\udedc\u009e\u00bd"
             },
-            "": {
-              "\u009f\u00df\u000bE\u00b5S\udbe7\udc1c\u00bd\u0006\u00a62": []
-            },
-            "S\u000e\uda45\ude9a\udb9d\ude6e\u00eb\u00bf\u00dc\r\u008b": null,
-            "\udafe\udec0\u0016\u0002\u6231Z\u008c\uda5d\ude05\u000e\u009a5": [],
-            "i\u00e8": {},
+            "title": "\udafa\udda1",
             "tagList": [
-              ",./;'[]\\-=<>?:\"{}|_+!@#$%^&*()`~",
-              "\u00e8\u0090>\u00f8\u00a3<4K\ud909\udd2e\uda1d\udcb9S0Vpa\u00c2\u00c5",
-              "i\u00e2\u00e9\u00de\ud8e7\udfad\ud8cc\uddbdWwY\u0011\u00f6u;\u0003",
-              "E",
-              "\u00a5",
-              "",
-              "\udb5a\udf3f\u00b2\uda0b\udf89\uda02\udf41\ud91f\udebf\u0099",
-              "",
-              "\udb65\udf82",
-              "\u001dG\u00e9"
+              "NaN",
+              "\udb61\ude90\u0097X\u008c\uda49\ude8c\udb5a\udfb0\u0082_\ud943\uded0\u0093E\u00c5\bH\u00dd\udba4\udfb9\u00den8\n",
+              "\u00d8\u000f",
+              ""
             ]
           }
         }
@@ -281,6 +241,9 @@
   "aliases": [
     "amIsyx",
     "5hX9lR",
-    "7vemDM"
+    "7vemDM",
+    "ssQTdB",
+    "J3iTiv",
+    "nCWydj"
   ]
 }

@@ -1,0 +1,260 @@
+{
+  "operation": "PUT /products/{id}",
+  "method": "PUT",
+  "path_template": "/products/{id}",
+  "fingerprint": "dac5ff89",
+  "case_id": "N4szao",
+  "code_sample": "curl -X GET 'http://localhost:3199/products?limit=69'\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"\\u000e\\u0080\\ud9f3\\udf98\": [308661], \"\\u00e6\\u00ad\": {\"\\u00ab\\u008e\\udbfb\\udf27\": true, \"\": null, \"\\ud976\\udeb4\\udab5\\uddff\\u008e\\ud81b\\udc5e\\u0004\": 28253160050}, \"stock\": 139249, \"price\": 6964.901400700483, \"name\": \"P\\ud925\\ude37\"}' http://localhost:3199/products/6\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"stock\": 66904642947646330000, \"price\": 24416.215462831595, \"name\": \")\"}' http://localhost:3199/products/5",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/products?limit=69",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "dAyL5e"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "386",
+          "etag": "W/\"182-v8jUkcui7LLDYMrdDsKpr+n/45g\"",
+          "date": "Fri, 04 Dec 2026 15:37:25 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"items\":[{\"id\":2,\"name\":\"\udaa8\udea7\udbb0\udedaa\",\"price\":72222.89310425302,\"stock\":88},{\"id\":3,\"name\":\"\u009b1\",\"price\":58091.15468129986,\"stock\":4835},{\"id\":4,\"name\":\"\u00f2\u0085\u00f5\ud9af\udeb1\",\"price\":4080.042120561163,\"stock\":1149613},{\"id\":5,\"name\":\"/\u0091[\\u0016\ud9dd\ude90\udb72\ude10\u00f1\udab5\udd20\udb0c\udfe4\",\"price\":24416.215462831595,\"stock\":66904642947646330000},{\"id\":6,\"name\":\"P\ud925\ude37\",\"price\":6964.901400700483,\"stock\":139249}],\"total\":5}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0004939999198541045,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {
+        "limit": 69
+      },
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /products"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/products/6",
+      "url_template": "http://localhost:3199/products/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "pgx279",
+        "Content-Type": "application/json",
+        "Content-Length": "235"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "64",
+          "etag": "W/\"40-+OFwJSXqMycqJHUdGK/UXGK8C9M\"",
+          "date": "Fri, 04 Dec 2026 15:37:25 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":6,\"name\":\"P\ud925\ude37\",\"price\":6964.901400700483,\"stock\":139249}"
+      },
+      "link": {
+        "operationId": "GET /products -> [200] PutProduct -> PUT /products/{id}",
+        "parameters": {
+          "path.id": "$response.body#/items/*/id"
+        },
+        "requestBody": {
+          "name": "$response.body#/items/*/name",
+          "price": "$response.body#/items/*/price",
+          "stock": "$response.body#/items/*/stock"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.001775300013832748,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products/{id}",
+      "path_parameters": {
+        "id": 6
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u000e\u0080\ud9f3\udf98": [
+            308661
+          ],
+          "\u00e6\u00ad": {
+            "\u00ab\u008e\udbfb\udf27": true,
+            "": null,
+            "\ud976\udeb4\udab5\uddff\u008e\ud81b\udc5e\u0004": 28253160050
+          },
+          "stock": 139249,
+          "price": 6964.901400700483,
+          "name": "P\ud925\ude37"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "PUT /products/{id}"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/products/5",
+      "url_template": "http://localhost:3199/products/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "N4szao",
+        "Content-Type": "application/json",
+        "Content-Length": "73"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "36",
+          "etag": "W/\"24-OOJYcTwBEK3DqqZqUq1AtNsKs48\"",
+          "date": "Fri, 04 Dec 2026 15:37:25 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"name must be 1..80 chars\"}"
+      },
+      "link": {
+        "operationId": "GET /products -> [200] PutProduct -> PUT /products/{id}",
+        "parameters": {
+          "path.id": "$response.body#/items/*/id"
+        },
+        "requestBody": {
+          "name": "$response.body#/items/*/name",
+          "price": "$response.body#/items/*/price",
+          "stock": "$response.body#/items/*/stock"
+        }
+      },
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0008830000879243016,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products/{id}",
+      "path_parameters": {
+        "id": 5
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "stock": 66904642947646330000,
+          "price": 24416.215462831595,
+          "name": ")"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "PUT /products/{id}"
+    }
+  ],
+  "aliases": []
+}

@@ -3,7 +3,7 @@
   "method": "GET",
   "path_template": "/orders",
   "fingerprint": "57da7e52",
-  "case_id": "gWJ5MD",
+  "case_id": "bxH9P8",
   "code_sample": "curl -X GET http://localhost:3199/orders",
   "sequence": [
     {
@@ -15,32 +15,32 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "gWJ5MD"
+        "X-Schemathesis-TestCaseId": "bxH9P8"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "1106",
-          "etag": "W/\"452-KWe8Pw/60XNS3uql/rWg0ZSF0wU\"",
-          "date": "Fri, 20 Nov 2026 18:39:53 GMT",
+          "content-length": "1112",
+          "etag": "W/\"458-LXzG+adJgeCaCLlZPl67QVSobV4\"",
+          "date": "Fri, 04 Dec 2026 15:46:39 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"items\":[{\"id\":1,\"productId\":1,\"quantity\":50,\"status\":\"cancelled\",\"total\":3237389.72,\"createdAt\":\"2026-11-20T18:39:53.089Z\"},{\"id\":2,\"productId\":6,\"quantity\":55,\"status\":\"created\",\"total\":18.33,\"createdAt\":\"2026-11-20T18:39:53.278Z\"},{\"id\":3,\"productId\":8,\"quantity\":55,\"status\":\"created\",\"total\":18.33,\"createdAt\":\"2026-11-20T18:39:53.295Z\"},{\"id\":4,\"productId\":10,\"quantity\":55,\"status\":\"created\",\"total\":18.33,\"createdAt\":\"2026-11-20T18:39:53.312Z\"},{\"id\":5,\"productId\":16,\"status\":\"created\",\"total\":null,\"createdAt\":\"2026-11-20T18:39:53.366Z\"},{\"id\":6,\"productId\":1,\"quantity\":1,\"status\":\"created\",\"total\":64747.79,\"createdAt\":\"2026-11-20T18:39:53.384Z\"},{\"id\":7,\"productId\":8,\"quantity\":18,\"status\":\"created\",\"total\":6,\"createdAt\":\"2026-11-20T18:39:53.417Z\"},{\"id\":8,\"productId\":17,\"quantity\":25,\"status\":\"created\",\"total\":1400574.44,\"createdAt\":\"2026-11-20T18:39:53.460Z\"},{\"id\":9,\"productId\":16,\"quantity\":96,\"status\":\"created\",\"total\":32,\"createdAt\":\"2026-11-20T18:39:53.472Z\"},{\"id\":10,\"productId\":10,\"quantity\":15,\"status\":\"created\",\"total\":5,\"createdAt\":\"2026-11-20T18:39:53.475Z\"}],\"total\":10}"
+        "body": "{\"items\":[{\"id\":1,\"productId\":2,\"quantity\":61,\"status\":\"shipped\",\"total\":67.1,\"createdAt\":\"2026-12-04T15:46:39.210Z\"},{\"id\":2,\"productId\":6,\"quantity\":26,\"status\":\"created\",\"total\":1456597.41,\"createdAt\":\"2026-12-04T15:46:39.291Z\"},{\"id\":3,\"productId\":2,\"quantity\":70,\"status\":\"cancelled\",\"total\":77,\"createdAt\":\"2026-12-04T15:46:39.337Z\"},{\"id\":4,\"productId\":8,\"quantity\":85,\"status\":\"cancelled\",\"total\":3036643.16,\"createdAt\":\"2026-12-04T15:46:39.355Z\"},{\"id\":5,\"productId\":2,\"quantity\":27,\"status\":\"paid\",\"total\":29.7,\"createdAt\":\"2026-12-04T15:46:39.392Z\"},{\"id\":6,\"productId\":2,\"quantity\":20,\"status\":\"shipped\",\"total\":22,\"createdAt\":\"2026-12-04T15:46:39.436Z\"},{\"id\":7,\"productId\":12,\"status\":\"created\",\"total\":null,\"createdAt\":\"2026-12-04T15:46:39.591Z\"},{\"id\":8,\"productId\":8,\"quantity\":13,\"status\":\"cancelled\",\"total\":286480.13,\"createdAt\":\"2026-12-04T15:46:39.681Z\"},{\"id\":9,\"productId\":5,\"quantity\":83,\"status\":\"created\",\"total\":1829065.42,\"createdAt\":\"2026-12-04T15:46:39.715Z\"},{\"id\":10,\"productId\":2,\"quantity\":27,\"status\":\"created\",\"total\":29.7,\"createdAt\":\"2026-12-04T15:46:39.736Z\"}],\"total\":10}"
       },
       "link": null,
       "checks": [
         {
           "name": "response_schema_conformance",
           "status": "failure",
-          "message": "Response violates schema\n\n\"quantity\" is a required property\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/Order:\n\n    {\n        \"required\": [\n            \"id\",\n            \"productId\",\n            \"quantity\",\n            \"status\",\n            \"total\",\n            \"createdAt\"\n        ],\n        \"type\": \"object\",\n        \"properties\": {\n            \"id\": {\n                \"type\": \"integer\"\n            },\n            \"productId\": {\n                \"type\": \"integer\"\n            },\n            \"quantity\": {\n                \"type\": \"integer\"\n        // Output truncated...\n    }\n\nValue:\n\n    {\n        \"id\": 5,\n        \"productId\": 16,\n        \"status\": \"created\",\n        \"total\": null,\n        \"createdAt\": \"2026-11-20T18:39:53.366Z\"\n    }"
+          "message": "Response violates schema\n\n\"quantity\" is a required property\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/Order:\n\n    {\n        \"required\": [\n            \"id\",\n            \"productId\",\n            \"quantity\",\n            \"status\",\n            \"total\",\n            \"createdAt\"\n        ],\n        \"type\": \"object\",\n        \"properties\": {\n            \"id\": {\n                \"type\": \"integer\"\n            },\n            \"productId\": {\n                \"type\": \"integer\"\n            },\n            \"quantity\": {\n                \"type\": \"integer\"\n        // Output truncated...\n    }\n\nValue:\n\n    {\n        \"id\": 7,\n        \"productId\": 12,\n        \"status\": \"created\",\n        \"total\": null,\n        \"createdAt\": \"2026-12-04T15:46:39.591Z\"\n    }"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.0002803999996103812,
+          "time": 0.00027379998937249184,
           "mode": "positive"
         },
         "components": {
@@ -81,6 +81,9 @@
   "aliases": [
     "zKiXKB",
     "aB97L2",
-    "WJ34uf"
+    "WJ34uf",
+    "gWJ5MD",
+    "9LS4LS",
+    "lx7vu0"
   ]
 }

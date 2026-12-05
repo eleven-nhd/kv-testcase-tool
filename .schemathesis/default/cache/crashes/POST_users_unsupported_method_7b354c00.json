@@ -3,7 +3,7 @@
   "method": "TRACE",
   "path_template": "/users",
   "fingerprint": "7b354c00",
-  "case_id": "euedH0",
+  "case_id": "CKpA2v",
   "code_sample": "curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"user\": {\"username\": \"\", \"email\": \"0@0.com\", \"password\": \"[Filtered]\"}}' http://localhost:3199/api/users",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "euedH0",
+        "X-Schemathesis-TestCaseId": "CKpA2v",
         "Content-Type": "application/json",
         "Content-Length": "62"
       },
@@ -33,7 +33,7 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:30 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "873"
@@ -50,7 +50,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 1.6000012692529708e-06,
+          "time": 1.700012944638729e-06,
           "mode": "negative"
         },
         "components": {
@@ -98,25 +98,25 @@
     }
   ],
   "aliases": [
-    "HiWw2u",
-    "raOVhg",
-    "jlpngF",
-    "GmeLDY",
-    "qAWt64",
-    "d3lN9U",
-    "LDPLiu",
-    "oSnstL",
-    "L13wXo",
-    "lA5B0o",
-    "Ktz1hl",
-    "2t3C6p",
-    "whBG4l",
-    "uR7AxU",
-    "4swX8f",
-    "K12EEA",
-    "Atxm59",
-    "B1xodQ",
-    "WNrOZY",
-    "PJjYh9"
+    "wfcJID",
+    "6lGUqQ",
+    "qVW8mg",
+    "x1jdcP",
+    "uhTRX9",
+    "yirt2a",
+    "YoBI53",
+    "OLDL1A",
+    "aDe3JJ",
+    "jV83lM",
+    "0qvB5x",
+    "yLzO11",
+    "eoikiL",
+    "wTHEJJ",
+    "WXF4z7",
+    "ubljOC",
+    "2Ai3JF",
+    "LNJVic",
+    "Q5WNph",
+    "Lf3DoC"
   ]
 }

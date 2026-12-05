@@ -3,12 +3,12 @@
   "method": "POST",
   "path_template": "/articles/{slug}/comments",
   "fingerprint": "fd6b0cad",
-  "case_id": "x1sw5c",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0090\": {}, \"\\u0014V\\u00a3\\u00a7\\u00b2\\udadf\\ude15Q\\u0096\": [], \"\\uda5f\\uddd5\\u00f5Z\": 136220, \"\\u00d4\\u00be\\u00fa\": [{}], \"\\u0094\\u00c8\\u00f3A\": {\"\\ud835\\udd4b\\ud835\\udd59\\ud835\\udd56 \\ud835\\udd62\\ud835\\udd66\\ud835\\udd5a\\ud835\\udd54\\ud835\\udd5c \\ud835\\udd53\\ud835\\udd63\\ud835\\udd60\\ud835\\udd68\\ud835\\udd5f \\ud835\\udd57\\ud835\\udd60\\ud835\\udd69 \\ud835\\udd5b\\ud835\\udd66\\ud835\\udd5e\\ud835\\udd61\\ud835\\udd64 \\ud835\\udd60\\ud835\\udd67\\ud835\\udd56\\ud835\\udd63 \\ud835\\udd65\\ud835\\udd59\\ud835\\udd56 \\ud835\\udd5d\\ud835\\udd52\\ud835\\udd6b\\ud835\\udd6a \\ud835\\udd55\\ud835\\udd60\\ud835\\udd58\": null, \"\\u00d9#\\u00bc\": \"\\ud9a5\\udc63\\u00beC\\u00a0\\u00b8\\u0002;\\u0085\\u00ce\", \"\\u00ae#\\u00e9h\\u0002A\\u009f\\u0081\": \"\\u092e\\u0928\\u0940\\u0937 \\u0645\\u0646\\u0634\"}, \"comment\": {\"body\": \"\\u0095\\u0089\\u00d2~\\u007fd!\\u00da\"}, \"body\": \"\\u00b9\\udbfd\\ude06\\ud910\\udff5\\u008a\"}' http://localhost:3199/api/articles/n-yE%28c%29oi-31776871/comments",
+  "case_id": "l0wUpy",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\udae8\\udeef\\u0082t\": {\"\\ud87c\\udef9\": [null, 6.195111322611245e+16, 2.4148963780463553e-197], \"\\uda6b\\udcf1\\u00d4\\n\\u00cb%\\u00cai\\ud9ec\\udc46\\u00bb\\u00fe\": [\".\\u0084\"], \"\\u00d8:\": {}}, \"comment\": {\"\\b\\ud9cb\\udd00\\u009c%\\u00d7\\u00f41'\"'\"'\\u0089\\u0013\\u0013\\udb3f\\udf1e\\u00b2\\ud909\\udf41M\\u001b\\f:\\u00db\\ud9b2\\ude5bI\\u00e7F\\ud9b0\\udce9\": [null], \"\\u00c9aC\\udbf4\\udf52\\u00cd\": {\"Y\": {\" h\\ud817\\ude69\\u00ff\\ud900\\udc668\\ud91c\\udc80\\u00fcR\\ud848\\udf9db\\ue9e3\\u00e6\\u0011\\u0001\": 14988}}, \"\\u00d3\\u00e7\\udb4c\\udd61^\\u00ed\": {}, \"\\u0019\\u00e1'\"'\"'\\u00e2V\\u0000\\u00ef\\udbd9\\udfc6\\u00adX\": {}, \"V\\u00fd\\u00d5&Ge\\u00da\\u009c\\uda57\\udf87:C\\u00dc\\u00d8\\udaad\\udc65\\u007f\\u00f5\\ud91c\\udc85\\u00b6\\u00cc\": null, \"body\": \"\\u0088\\u008eP\\u00b0\"}, \"body\": \"\\u0dc1\\u00b9;a?\\u00c8\\u0001\\uda9b\\udc99\\u0089{Vw\\u00a7\\r\\u00b5\"}' http://localhost:3199/api/articles/uK-e4db42cf/comments",
   "sequence": [
     {
       "method": "POST",
-      "url": "http://localhost:3199/api/articles/n-yE%28c%29oi-31776871/comments",
+      "url": "http://localhost:3199/api/articles/uK-e4db42cf/comments",
       "url_template": "http://localhost:3199/api/articles/{slug}/comments",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "x1sw5c",
+        "X-Schemathesis-TestCaseId": "l0wUpy",
         "Content-Type": "application/json",
-        "Content-Length": "849"
+        "Content-Length": "797"
       },
       "response": {
         "status_code": 202,
@@ -28,12 +28,12 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:26:28 GMT",
+          "date": "Fri, 04 Dec 2026 15:55:58 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "273"
+          "content-length": "268"
         },
-        "body": "{\n  \"comment\": {\n    \"id\": 1,\n    \"createdAt\": \"2026-11-20T19:26:28.615Z\",\n    \"updatedAt\": \"2026-11-20T19:26:28.615Z\",\n    \"body\": \"\u0095\u0089\u00d2~\u007fd!\u00da\",\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+        "body": "{\n  \"comment\": {\n    \"id\": 1,\n    \"createdAt\": \"2026-12-04T15:55:58.103Z\",\n    \"updatedAt\": \"2026-12-04T15:55:58.103Z\",\n    \"body\": \"\u0088\u008eP\u00b0\",\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
       },
       "link": null,
       "checks": [
@@ -45,7 +45,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0033202000013261568,
+          "time": 0.004709000000730157,
           "mode": "positive"
         },
         "components": {
@@ -86,7 +86,30 @@
             "format_token": null,
             "pattern_hash": null,
             "normalized_name": "slug",
-            "value": "n-yE(c)oi-31776871",
+            "value": "za-998e1306",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "comment",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\u0088\u008eP\u00b0",
+            "source_operation": "PUT /articles/{slug}"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\u0dc1\u00b9;a?\u00c8\u0001\uda9b\udc99\u0089{Vw\u00a7\r\u00b5",
             "source_operation": "POST /articles"
           }
         ],
@@ -96,7 +119,7 @@
       },
       "path": "/articles/{slug}/comments",
       "path_parameters": {
-        "slug": "n-yE%28c%29oi-31776871"
+        "slug": "uK-e4db42cf"
       },
       "query": {},
       "case_headers": {
@@ -106,21 +129,32 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u0090": {},
-          "\u0014V\u00a3\u00a7\u00b2\udadf\ude15Q\u0096": [],
-          "\uda5f\uddd5\u00f5Z": 136220,
-          "\u00d4\u00be\u00fa": [
-            {}
-          ],
-          "\u0094\u00c8\u00f3A": {
-            "\ud835\udd4b\ud835\udd59\ud835\udd56 \ud835\udd62\ud835\udd66\ud835\udd5a\ud835\udd54\ud835\udd5c \ud835\udd53\ud835\udd63\ud835\udd60\ud835\udd68\ud835\udd5f \ud835\udd57\ud835\udd60\ud835\udd69 \ud835\udd5b\ud835\udd66\ud835\udd5e\ud835\udd61\ud835\udd64 \ud835\udd60\ud835\udd67\ud835\udd56\ud835\udd63 \ud835\udd65\ud835\udd59\ud835\udd56 \ud835\udd5d\ud835\udd52\ud835\udd6b\ud835\udd6a \ud835\udd55\ud835\udd60\ud835\udd58": null,
-            "\u00d9#\u00bc": "\ud9a5\udc63\u00beC\u00a0\u00b8\u0002;\u0085\u00ce",
-            "\u00ae#\u00e9h\u0002A\u009f\u0081": "\u092e\u0928\u0940\u0937 \u0645\u0646\u0634"
+          "\udae8\udeef\u0082t": {
+            "\ud87c\udef9": [
+              null,
+              6.195111322611245e+16,
+              2.4148963780463553e-197
+            ],
+            "\uda6b\udcf1\u00d4\n\u00cb%\u00cai\ud9ec\udc46\u00bb\u00fe": [
+              ".\u0084"
+            ],
+            "\u00d8:": {}
           },
           "comment": {
-            "body": "\u0095\u0089\u00d2~\u007fd!\u00da"
+            "\b\ud9cb\udd00\u009c%\u00d7\u00f41'\u0089\u0013\u0013\udb3f\udf1e\u00b2\ud909\udf41M\u001b\f:\u00db\ud9b2\ude5bI\u00e7F\ud9b0\udce9": [
+              null
+            ],
+            "\u00c9aC\udbf4\udf52\u00cd": {
+              "Y": {
+                " h\ud817\ude69\u00ff\ud900\udc668\ud91c\udc80\u00fcR\ud848\udf9db\ue9e3\u00e6\u0011\u0001": 14988
+              }
+            },
+            "\u00d3\u00e7\udb4c\udd61^\u00ed": {},
+            "\u0019\u00e1'\u00e2V\u0000\u00ef\udbd9\udfc6\u00adX": {},
+            "V\u00fd\u00d5&Ge\u00da\u009c\uda57\udf87:C\u00dc\u00d8\udaad\udc65\u007f\u00f5\ud91c\udc85\u00b6\u00cc": null,
+            "body": "\u0088\u008eP\u00b0"
           },
-          "body": "\u00b9\udbfd\ude06\ud910\udff5\u008a"
+          "body": "\u0dc1\u00b9;a?\u00c8\u0001\uda9b\udc99\u0089{Vw\u00a7\r\u00b5"
         }
       },
       "media_type": "application/json",
@@ -129,5 +163,7 @@
       "operation": "POST /articles/{slug}/comments"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "x1sw5c"
+  ]
 }

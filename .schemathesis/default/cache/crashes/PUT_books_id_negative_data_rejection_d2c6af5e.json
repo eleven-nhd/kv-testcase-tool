@@ -3,38 +3,38 @@
   "method": "PUT",
   "path_template": "/books/{id}",
   "fingerprint": "d2c6af5e",
-  "case_id": "CTczSC",
-  "code_sample": "curl -X GET http://localhost:3199/books\ncurl -X DELETE http://localhost:3199/books/19\ncurl -X DELETE http://localhost:3199/books/20\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"title\": \"0\"}' http://localhost:3199/books/18",
+  "case_id": "80JP66",
+  "code_sample": "curl -X GET 'http://localhost:3199/books?limit=39'\ncurl -X GET http://localhost:3199/books/5\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"\": {\"2\\u008c\\u00a6\\ud8b0\\udde2\": false, \"\\u31ed[\\u0016\\ud9dd\\ude90\\udb72\\ude10\\u00f1\\udab5\\udd20\\udb0c\\udfe4\": {\"\": \"\", \"\\u0083y\\u008f\\ud9b3\\udf7d\\uda75\\udfd5\\u0001\": -1.175494351e-38}}, \"}\\u009d\\ud8c6\\uddeac9\\u000f(\\u00bb\\u00f9ux\": [null, null], \"\\u00cc*\\udaee\\udf36\\u00a3\": [], \"T\": -24181367, \"=\\u00a4\\udb45\\udc12\": null, \"year\": [], \"author\": \"[Filtered]\", \"title\": \"q\\udba9\\udfb4\\udab4\\ude1bx\"}' http://localhost:3199/books/5",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/books",
+      "url": "http://localhost:3199/books?limit=39",
       "url_template": "http://localhost:3199/books",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "UIdLG4"
+        "X-Schemathesis-TestCaseId": "nAo6NP"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "1229",
-          "etag": "W/\"4cd-Zge8VxoAWkeRYJHcpJYHjEyr+Ds\"",
-          "date": "Fri, 20 Nov 2026 18:27:22 GMT",
+          "content-length": "457",
+          "etag": "W/\"1c9-+lZxAeAptzwXXOdE7yZx+gQKxJA\"",
+          "date": "Fri, 04 Dec 2026 15:33:40 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"items\":[{\"id\":17,\"title\":\"$\",\"author\":\"$\",\"createdAt\":\"2026-11-20T18:27:21.653Z\"},{\"id\":18,\"title\":\"0\",\"author\":\"0\",\"year\":1000,\"createdAt\":\"2026-11-20T18:27:21.686Z\"},{\"id\":19,\"title\":\"w\u0085\u00ae\u00e7\",\"author\":\"None\",\"createdAt\":\"2026-11-20T18:27:21.716Z\"},{\"id\":20,\"title\":\"w\u0085\u00ae\u00e7\",\"author\":\"None\",\"createdAt\":\"2026-11-20T18:27:21.739Z\"},{\"id\":34,\"title\":\"\u00a7SBd>\u00e7h\ud863\udf00\uda1d\udd30\\u00166\uda08\udd88\u00dax\u00b4B2\u0085\",\"author\":\"n\u009c\",\"year\":1048,\"createdAt\":\"2026-11-20T18:27:21.928Z\"},{\"id\":39,\"title\":\"_\",\"author\":\"\u00cc\u00abpM\u00da\",\"year\":1770,\"createdAt\":\"2026-11-20T18:27:22.013Z\"},{\"id\":40,\"title\":\"\\u001fp\u00d0\\u0006\u00d4\ud9ba\ude3be\",\"author\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"createdAt\":\"2026-11-20T18:27:22.018Z\"},{\"id\":41,\"title\":\"\\u001fp\u00d0\\u0006\u00d4\ud9ba\ude3be\",\"author\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"createdAt\":\"2026-11-20T18:27:22.027Z\"},{\"id\":42,\"title\":\"\\u001fp\u00d0\\u0006\u00d4\ud9ba\ude3be\",\"author\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"createdAt\":\"2026-11-20T18:27:22.035Z\"},{\"id\":43,\"title\":\"\\u001fp\u00d0\\u0006\u00d4\ud9ba\ude3be\",\"author\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"createdAt\":\"2026-11-20T18:27:22.044Z\"},{\"id\":44,\"title\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"author\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"createdAt\":\"2026-11-20T18:27:22.050Z\"},{\"id\":45,\"title\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"author\":\"\u00a5\u00d0\udaca\udf58\u00d6\\u001b\u00cd\",\"createdAt\":\"2026-11-20T18:27:22.058Z\"}],\"total\":12}"
+        "body": "{\"items\":[{\"id\":3,\"title\":\"C\u00b4\",\"author\":\"\u009d\u00ad\ud9a5\ude99\",\"createdAt\":\"2026-12-04T15:33:39.920Z\"},{\"id\":4,\"title\":\"\u00fb\",\"author\":\"\\b\\u0018`\ud854\udd16\udbcd\udd81\udbff\udc4fd\ud9cd\ude0e\u008b\\u0007\u00af\",\"createdAt\":\"2026-12-04T15:33:39.951Z\"},{\"id\":5,\"title\":\"q\udba9\udfb4\udab4\ude1bx\",\"author\":\"\\u0006\ud84a\ude70\u0087\ud873\udd36\u0092l\u00f7\u00b6\",\"year\":2096,\"createdAt\":\"2026-12-04T15:33:39.969Z\"},{\"id\":7,\"title\":\"\u00a7\ud9d1\udd48\udadc\udc251\\u0013\u009d\",\"author\":\"\u00dc\u00dd\ud9f3\udd5d+l\udaf3\udd9f\\u0012m\ud806\ude5eNF\",\"year\":1892,\"createdAt\":\"2026-12-04T15:33:39.995Z\"}],\"total\":4}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.00036410000029718503,
+          "time": 0.00045549997594207525,
           "mode": "positive"
         },
         "components": {
@@ -60,7 +60,9 @@
       },
       "path": "/books",
       "path_parameters": {},
-      "query": {},
+      "query": {
+        "limit": 39
+      },
       "case_headers": {},
       "cookies": {},
       "case_body": {
@@ -72,187 +74,121 @@
       "operation": "GET /books"
     },
     {
-      "method": "DELETE",
-      "url": "http://localhost:3199/books/19",
+      "method": "GET",
+      "url": "http://localhost:3199/books/5",
       "url_template": "http://localhost:3199/books/{id}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "IfaraR",
-        "Content-Length": "0"
-      },
-      "response": {
-        "status_code": 204,
-        "headers": {
-          "x-powered-by": "Express",
-          "date": "Fri, 20 Nov 2026 18:27:22 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5"
-        },
-        "body": ""
-      },
-      "link": {
-        "operationId": "GET /books -> [200] DeleteBook -> DELETE /books/{id}",
-        "parameters": {
-          "path.id": "$response.body#/items/*/id"
-        }
-      },
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.0001536999989184551,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/books/{id}",
-      "path_parameters": {
-        "id": 19
-      },
-      "query": {},
-      "case_headers": {},
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": 0,
-      "auth_identity": null,
-      "operation": "DELETE /books/{id}"
-    },
-    {
-      "method": "DELETE",
-      "url": "http://localhost:3199/books/20",
-      "url_template": "http://localhost:3199/books/{id}",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "a6AhuW",
-        "Content-Length": "0"
-      },
-      "response": {
-        "status_code": 204,
-        "headers": {
-          "x-powered-by": "Express",
-          "date": "Fri, 20 Nov 2026 18:27:22 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5"
-        },
-        "body": ""
-      },
-      "link": {
-        "operationId": "GET /books -> [200] DeleteBook -> DELETE /books/{id}",
-        "parameters": {
-          "path.id": "$response.body#/items/*/id"
-        }
-      },
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.00014560000090568792,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/books/{id}",
-      "path_parameters": {
-        "id": 20
-      },
-      "query": {},
-      "case_headers": {},
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": 0,
-      "auth_identity": null,
-      "operation": "DELETE /books/{id}"
-    },
-    {
-      "method": "PUT",
-      "url": "http://localhost:3199/books/18",
-      "url_template": "http://localhost:3199/books/{id}",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "CTczSC",
-        "Content-Type": "application/json",
-        "Content-Length": "14"
+        "X-Schemathesis-TestCaseId": "BFdTtR"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "60",
-          "etag": "W/\"3c-X/78gcofMvYpXixclRqazrnhJqA\"",
-          "date": "Fri, 20 Nov 2026 18:27:22 GMT",
+          "content-length": "115",
+          "etag": "W/\"73-SjUztALT/Q2sCF6Oz1VGKIROjiA\"",
+          "date": "Fri, 04 Dec 2026 15:33:40 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":18,\"title\":\"0\",\"createdAt\":\"2026-11-20T18:27:21.686Z\"}"
+        "body": "{\"id\":5,\"title\":\"q\udba9\udfb4\udab4\ude1bx\",\"author\":\"\\u0006\ud84a\ude70\u0087\ud873\udd36\u0092l\u00f7\u00b6\",\"year\":2096,\"createdAt\":\"2026-12-04T15:33:39.969Z\"}"
       },
       "link": {
-        "operationId": "GET /books -> [200] PutBook -> PUT /books/{id}",
+        "operationId": "GET /books -> [200] GetBook -> GET /books/{id}",
         "parameters": {
           "path.id": "$response.body#/items/*/id"
+        }
+      },
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.00023120001424103975,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": 5
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "GET /books/{id}"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/books/5",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "80JP66",
+        "Content-Type": "application/json",
+        "Content-Length": "446"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "113",
+          "etag": "W/\"71-dRJmwBERIkfd6U0ptqvWrsREaP4\"",
+          "date": "Fri, 04 Dec 2026 15:33:40 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":5,\"title\":\"q\udba9\udfb4\udab4\ude1bx\",\"author\":\"\\u0006\ud84a\ude70\u0087\ud873\udd36\u0092l\u00f7\u00b6\",\"year\":[],\"createdAt\":\"2026-12-04T15:33:39.969Z\"}"
+      },
+      "link": {
+        "operationId": "GET /books/{id} -> [200] PutBook -> PUT /books/{id}",
+        "parameters": {
+          "path.id": "$response.body#/id"
         },
         "requestBody": {
-          "title": "$response.body#/items/*/title",
-          "author": "$response.body#/items/*/author"
+          "title": "$response.body#/title",
+          "author": "$response.body#/author"
         }
       },
       "checks": [
         {
           "name": "negative_data_rejection",
           "status": "failure",
-          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: in body - invalid syntax: random bytes"
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: in body\n  - violates `minLength` at /properties/author\n  - violates `type` at /properties/year (was integer, became array)"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.0007991000002220972,
+          "time": 0.004793600062839687,
           "mode": "negative"
         },
         "components": {
@@ -262,21 +198,40 @@
           "name": "stateful",
           "data": {
             "type": "StatefulPhaseData",
-            "description": "Invalid syntax: random bytes",
+            "description": "- violates `minLength` at /properties/author\n- violates `type` at /properties/year (was integer, became array)",
             "location": null,
             "parameter": null,
             "parameter_location": "BODY",
             "mutations": [
               {
-                "path": [],
+                "path": [
+                  "author"
+                ],
                 "parameter_location": "body",
-                "schema_pointer": "",
+                "schema_pointer": "/properties/author",
                 "channel": "schema",
-                "operator": "syntax_fuzzing",
-                "keywords": [],
-                "parameter": null,
+                "operator": "negate_constraints",
+                "keywords": [
+                  "minLength"
+                ],
+                "parameter": "author",
                 "original_value": null,
                 "new_value": null
+              },
+              {
+                "path": [
+                  "year"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/year",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": "year",
+                "original_value": "integer",
+                "new_value": "array"
               }
             ]
           }
@@ -290,7 +245,7 @@
       },
       "path": "/books/{id}",
       "path_parameters": {
-        "id": 18
+        "id": 5
       },
       "query": {},
       "case_headers": {},
@@ -298,11 +253,27 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "title": "0"
+          "": {
+            "2\u008c\u00a6\ud8b0\udde2": false,
+            "\u31ed[\u0016\ud9dd\ude90\udb72\ude10\u00f1\udab5\udd20\udb0c\udfe4": {
+              "": "",
+              "\u0083y\u008f\ud9b3\udf7d\uda75\udfd5\u0001": -1.175494351e-38
+            }
+          },
+          "}\u009d\ud8c6\uddeac9\u000f(\u00bb\u00f9ux": [
+            null,
+            null
+          ],
+          "\u00cc*\udaee\udf36\u00a3": [],
+          "T": -24181367,
+          "=\u00a4\udb45\udc12": null,
+          "year": [],
+          "author": "[Filtered]",
+          "title": "q\udba9\udfb4\udab4\ude1bx"
         }
       },
       "media_type": "application/json",
-      "parent_index": 0,
+      "parent_index": 1,
       "auth_identity": null,
       "operation": "PUT /books/{id}"
     }
@@ -314,6 +285,10 @@
     "R7UnRG",
     "EytrPh",
     "A1v7XL",
-    "gEkGiQ"
+    "gEkGiQ",
+    "CTczSC",
+    "yCyL9E",
+    "T624Lk",
+    "4ITkrH"
   ]
 }

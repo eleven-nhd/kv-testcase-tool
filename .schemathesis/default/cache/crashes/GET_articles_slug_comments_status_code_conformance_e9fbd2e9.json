@@ -3,7 +3,7 @@
   "method": "GET",
   "path_template": "/articles/{slug}/comments",
   "fingerprint": "e9fbd2e9",
-  "case_id": "Id78bd",
+  "case_id": "8YYX8v",
   "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/0/comments",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "Id78bd"
+        "X-Schemathesis-TestCaseId": "8YYX8v"
       },
       "response": {
         "status_code": 400,
@@ -26,7 +26,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:25:15 GMT",
+          "date": "Fri, 04 Dec 2026 15:54:46 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -43,7 +43,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 7.63000007282244e-05,
+          "time": 8.040003012865782e-05,
           "mode": "positive"
         },
         "components": {
@@ -94,5 +94,8 @@
       "operation": "GET /articles/{slug}/comments"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "Id78bd",
+    "HRzU5U"
+  ]
 }

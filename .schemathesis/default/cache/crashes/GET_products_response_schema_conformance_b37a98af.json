@@ -3,44 +3,44 @@
   "method": "GET",
   "path_template": "/products",
   "fingerprint": "b37a98af",
-  "case_id": "z6IyVe",
-  "code_sample": "curl -X GET http://localhost:3199/products",
+  "case_id": "LWfEBk",
+  "code_sample": "curl -X GET 'http://localhost:3199/products?limit=5'",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/products",
+      "url": "http://localhost:3199/products?limit=5",
       "url_template": "http://localhost:3199/products",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "z6IyVe"
+        "X-Schemathesis-TestCaseId": "LWfEBk"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "840",
-          "etag": "W/\"348-m5y2Fe7tK+jKavGHN6neYUkKxeg\"",
-          "date": "Fri, 20 Nov 2026 18:42:25 GMT",
+          "content-length": "225",
+          "etag": "W/\"e1-tgJkYrU3ZwoLOfB4eZNZ9qf3iKA\"",
+          "date": "Fri, 04 Dec 2026 15:49:09 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"items\":[{\"id\":1,\"name\":\"\u00dc\\u001e\u00c1\ud947\udc28?\u0085f\u0080\\u0004\\u001c\u00c4<\u0097\",\"price\":97595.69843464853,\"stock\":2905331255},{\"id\":2,\"name\":\"9\",\"price\":66410.66867332408,\"stock\":1630668061599091},{\"id\":3,\"name\":\"\u092e\u0928\u0940\u0937 \u0645\u0646\u0634\",\"price\":40896.80583351935,\"stock\":11392837},{\"id\":4,\"name\":\"t\",\"price\":29748.71783065718,\"stock\":9223372036854776000},{\"id\":5,\"name\":\"\u00c4\u009ew\",\"price\":62679.52209337428,\"stock\":5375798},{\"id\":6,\"name\":\"\u00b2A\u00be|\u0095\udb95\ude14\",\"price\":36267.6069928907,\"stock\":6.074161267088135e+27},{\"id\":7,\"name\":\"\u00dc\\u001e\u00c1\ud947\udc28?\u0085f\u0080\\u0004\\u001c\u00c4<\u0097\",\"price\":2496.8399588755638,\"stock\":6555},{\"id\":8,\"name\":\"\u092e\u0928\u0940\u0937 \u0645\u0646\u0634\",\"price\":76612.10127157335,\"stock\":517395},{\"id\":9,\"name\":\"\u00be\u00c6\udb8c\udca1\u0099\u009f\",\"price\":56022.97744534634,\"stock\":11392930},{\"id\":10,\"name\":\"\u092e\u0928\u0940\u0937 \u0645\u0646\u0634\",\"price\":31307.60703956418,\"stock\":1630668061599009}],\"total\":10}"
+        "body": "{\"items\":[{\"id\":1,\"name\":\"\\u0016\",\"price\":1.1,\"stock\":1.3512466177464997e+21},{\"id\":3,\"name\":\"\u00da\u00e8\\\\\u0099\u00e5\\u001e\uda7e\udf1fD\",\"price\":0.99999,\"stock\":690383},{\"id\":4,\"name\":\"n\u00c4\u009f\",\"price\":56022.97744534634,\"stock\":532926}],\"total\":3}"
       },
       "link": null,
       "checks": [
         {
           "name": "response_schema_conformance",
           "status": "failure",
-          "message": "Response violates schema\n\n6074161267088134727920517120.0 is not of type \"integer\"\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 0\n    }\n\nValue:\n\n    6.074161267088135e+27"
+          "message": "Response violates schema\n\n1351246617746499698688.0 is not of type \"integer\"\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 0\n    }\n\nValue:\n\n    1.3512466177464997e+21"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.00042809999831661116,
+          "time": 0.0011921999976038933,
           "mode": "positive"
         },
         "components": {
@@ -66,7 +66,9 @@
       },
       "path": "/products",
       "path_parameters": {},
-      "query": {},
+      "query": {
+        "limit": 5
+      },
       "case_headers": {},
       "cookies": {},
       "case_body": {
@@ -79,7 +81,19 @@
     }
   ],
   "aliases": [
-    "43CYlO",
-    "EXgNGa"
+    "G7rLUo",
+    "wbMamu",
+    "pXKSjI",
+    "LJmuCi",
+    "fS1q4I",
+    "DrZlI4",
+    "zqaUJj",
+    "KwbZgM",
+    "mMtSTK",
+    "zdHM4H",
+    "8W6XhK",
+    "OaWSqT",
+    "AFbxom",
+    "hrFYhx"
   ]
 }

@@ -3,12 +3,12 @@
   "method": "GET",
   "path_template": "/profiles/{username}",
   "fingerprint": "966ccb5d",
-  "case_id": "Ll7uds",
-  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/S%C2%88n",
+  "case_id": "wAqA2b",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/%3Ed%C3%92%C2%95%F0%97%B5%AC%F1%A4%B1%BE%F3%AB%8E%B1",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/api/profiles/S%C2%88n",
+      "url": "http://localhost:3199/api/profiles/%3Ed%C3%92%C2%95%F0%97%B5%AC%F1%A4%B1%BE%F3%AB%8E%B1",
       "url_template": "http://localhost:3199/api/profiles/{username}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "Ll7uds"
+        "X-Schemathesis-TestCaseId": "wAqA2b"
       },
       "response": {
         "status_code": 400,
@@ -26,7 +26,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:32:55 GMT",
+          "date": "Fri, 04 Dec 2026 16:02:24 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -43,7 +43,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0008809000009932788,
+          "time": 0.0008011000463739038,
           "mode": "positive"
         },
         "components": {
@@ -69,7 +69,7 @@
       },
       "path": "/profiles/{username}",
       "path_parameters": {
-        "username": "S%C2%88n"
+        "username": "%3Ed%C3%92%C2%95%F0%97%B5%AC%F1%A4%B1%BE%F3%AB%8E%B1"
       },
       "query": {},
       "case_headers": {
@@ -85,5 +85,8 @@
       "operation": "GET /profiles/{username}"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "Ll7uds",
+    "Z0l01I"
+  ]
 }

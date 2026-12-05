@@ -3,12 +3,12 @@
   "method": "POST",
   "path_template": "/articles/{slug}/comments",
   "fingerprint": "befb3ccd",
-  "case_id": "BGopJu",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\": [true, null, 10287], \"\\udae5\\udf5e\\u00f6\\ud84c\\udcb6\": null, \"\\u001f\": -6233, \"\\u00ea\\u00d7\\u00189\": {}, \"\\ud840\\udee6\\u00f7\\ud836\\ude7d(Pf\\u00f4\\u0084\": [true, true, \"\\u0014\"], \"body\": \"\\u00d7\\u00a0\\u00fe+\", \"comment\": {\"body\": \"\\uda3c\\udd4d\\u00e4\\u00b1\\u0004o\\ud9bd\\udd75\\u00fe\\u008e\"}}' http://localhost:3199/api/articles/%C3%BE%C2%A0%C2%B9%7C%C3%BD/comments",
+  "case_id": "m2DYLL",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0006j\": [null, -15115], \"^\\u00af\\u00cb\\u0086\\u00af4\": [\"\\u00f0Z\\u00ce\\udb0a\\udcc2H%I\\ud905\\udf34\"], \"\\u00b3\": [[\"\\u00a7\\ud815\\ude41\\u00f5\\u0085O\", -1696, 4812], [null, true]], \"0..0\": {\"\\uda1e\\udffd\\u00dd\\ud87d\\udf16\\u00b5\\u00beF\\u00c2I\\u00ad6\\uda01\\udf2c\": {\"@\\uda7f\\uddea\\u00f1\\ud876\\ude990\": 1.2205571901622145e-141, \"\": 6.440778190479007e+16, \"\\u00ec\\f\\uda95\\udd0e\\ud8f9\\udf53,\": 194813667919}}, \"body\": \"a(\\u00e4\\u0005\\ud83a\\udf16\\uda74\\udf75\\u00db7!\\u00bd\\u0083\\udaed\\udc8fM\\\\\", \"comment\": {\"\\ud9a0\\udf10\\u00f7\\u0096\\ud8c5\\ude52\\u00ba\": [], \"\\u00cf\": {\"\\u0011qM@\\ud8ce\\ude2d\\ud989\\udc50\": 10000000000000000000, \"\\ud8e9\\udfba\": 16013123, \"\\u0080\\u00e1t;\\u00ed\\u00e5\\ud91f\\udd3e%\\t\\b\\u00ef\\u00ee|\\ud920\\udfec\\u00ed*OW\": []}, \"body\": \"a(\\u00e4\\u0005\\ud83a\\udf16\\uda74\\udf75\\u00db7!\\u00bd\\u0083\\udaed\\udc8fM\\\\\"}}' http://localhost:3199/api/articles/i-d859be65/comments",
   "sequence": [
     {
       "method": "POST",
-      "url": "http://localhost:3199/api/articles/%C3%BE%C2%A0%C2%B9%7C%C3%BD/comments",
+      "url": "http://localhost:3199/api/articles/i-d859be65/comments",
       "url_template": "http://localhost:3199/api/articles/{slug}/comments",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "BGopJu",
+        "X-Schemathesis-TestCaseId": "m2DYLL",
         "Content-Type": "application/json",
-        "Content-Length": "293"
+        "Content-Length": "818"
       },
       "response": {
         "status_code": 500,
@@ -33,12 +33,12 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:26:15 GMT",
+          "date": "Fri, 04 Dec 2026 15:55:44 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "4054"
+          "content-length": "4061"
         },
-        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/%C3%BE%C2%A0%C2%B9%7C%C3%BD/comments\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.comment.create()` invocation:\\n\\n{\\n  data: {\\n    body: \\\"\uda3c\udd4d\u00e4\u00b1\\\\u0004o\ud9bd\udd75\u00fe\u008e\\\",\\n    article: {\\n      connect: {\\n        id: undefined,\\n?       slug?: String,\\n?       AND?: ArticleWhereInput | ArticleWhereInput[],\\n?       OR?: ArticleWhereInput[],\\n?       NOT?: ArticleWhereInput | ArticleWhereInput[],\\n?       title?: StringFilter | String,\\n?       description?: StringFilter | String,\\n?       body?: StringFilter | String,\\n?       createdAt?: DateTimeFilter | DateTime,\\n?       updatedAt?: DateTimeFilter | DateTime,\\n?       authorId?: IntFilter | Int,\\n?       tagList?: TagListRelationFilter,\\n?       author?: UserScalarRelationFilter | UserWhereInput,\\n?       favoritedBy?: UserListRelationFilter,\\n?       comments?: CommentListRelationFilter\\n      }\\n    },\\n    author: {\\n      connect: {\\n        id: 1\\n      }\\n    }\\n  },\\n  include: {\\n    author: {\\n      select: {\\n        username: true,\\n        bio: true,\\n        image: true,\\n        followedBy: {\\n          where: {\\n            id: 1\\n          },\\n          select: {\\n            id: true\\n          }\\n        }\\n      }\\n    }\\n  }\\n}\\n\\nArgument `connect` of type ArticleWhereUniqueInput needs at least one of `id` or `slug` arguments. Available options are marked with ?.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.comment.create()` invocation:\",\n    \"\",\n    \"{\",\n    \"data: {\",\n    \"body: \\\"\uda3c\udd4d\u00e4\u00b1\\\\u0004o\ud9bd\udd75\u00fe\u008e\\\",\",\n    \"article: {\",\n    \"connect: {\",\n    \"id: undefined,\",\n    \"?       slug?: String,\",\n    \"?       AND?: ArticleWhereInput | ArticleWhereInput[],\",\n    \"?       OR?: ArticleWhereInput[],\",\n    \"?       NOT?: ArticleWhereInput | ArticleWhereInput[],\",\n    \"?       title?: StringFilter | String,\",\n    \"?       description?: StringFilter | String,\",\n    \"?       body?: StringFilter | String,\",\n    \"?       createdAt?: DateTimeFilter | DateTime,\",\n    \"?       updatedAt?: DateTimeFilter | DateTime,\",\n    \"?       authorId?: IntFilter | Int,\",\n    \"?       tagList?: TagListRelationFilter,\",\n    \"?       author?: UserScalarRelationFilter | UserWhereInput,\",\n    \"?       favoritedBy?: UserListRelationFilter,\",\n    \"?       comments?: CommentListRelationFilter\",\n    \"}\",\n    \"},\",\n    \"author: {\",\n    \"connect: {\",\n    \"id: 1\",\n    \"}\",\n    \"}\",\n    \"},\",\n    \"include: {\",\n    \"author: {\",\n    \"select: {\",\n    \"username: true,\",\n    \"bio: true,\",\n    \"image: true,\",\n    \"followedBy: {\",\n    \"where: {\",\n    \"id: 1\",\n    \"},\",\n    \"select: {\",\n    \"id: true\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"\",\n    \"Argument `connect` of type ArticleWhereUniqueInput needs at least one of `id` or `slug` arguments. Available options are marked with ?.\",\n    \"at Fr (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:10:1373)\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8276)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:1948:26)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/i-d859be65/comments\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.comment.create()` invocation:\\n\\n{\\n  data: {\\n    body: \\\"a(\u00e4\\\\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\\\\\\\\\\",\\n    article: {\\n      connect: {\\n        id: undefined,\\n?       slug?: String,\\n?       AND?: ArticleWhereInput | ArticleWhereInput[],\\n?       OR?: ArticleWhereInput[],\\n?       NOT?: ArticleWhereInput | ArticleWhereInput[],\\n?       title?: StringFilter | String,\\n?       description?: StringFilter | String,\\n?       body?: StringFilter | String,\\n?       createdAt?: DateTimeFilter | DateTime,\\n?       updatedAt?: DateTimeFilter | DateTime,\\n?       authorId?: IntFilter | Int,\\n?       tagList?: TagListRelationFilter,\\n?       author?: UserScalarRelationFilter | UserWhereInput,\\n?       favoritedBy?: UserListRelationFilter,\\n?       comments?: CommentListRelationFilter\\n      }\\n    },\\n    author: {\\n      connect: {\\n        id: 1\\n      }\\n    }\\n  },\\n  include: {\\n    author: {\\n      select: {\\n        username: true,\\n        bio: true,\\n        image: true,\\n        followedBy: {\\n          where: {\\n            id: 1\\n          },\\n          select: {\\n            id: true\\n          }\\n        }\\n      }\\n    }\\n  }\\n}\\n\\nArgument `connect` of type ArticleWhereUniqueInput needs at least one of `id` or `slug` arguments. Available options are marked with ?.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.comment.create()` invocation:\",\n    \"\",\n    \"{\",\n    \"data: {\",\n    \"body: \\\"a(\u00e4\\\\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\\\\\\\\\\",\",\n    \"article: {\",\n    \"connect: {\",\n    \"id: undefined,\",\n    \"?       slug?: String,\",\n    \"?       AND?: ArticleWhereInput | ArticleWhereInput[],\",\n    \"?       OR?: ArticleWhereInput[],\",\n    \"?       NOT?: ArticleWhereInput | ArticleWhereInput[],\",\n    \"?       title?: StringFilter | String,\",\n    \"?       description?: StringFilter | String,\",\n    \"?       body?: StringFilter | String,\",\n    \"?       createdAt?: DateTimeFilter | DateTime,\",\n    \"?       updatedAt?: DateTimeFilter | DateTime,\",\n    \"?       authorId?: IntFilter | Int,\",\n    \"?       tagList?: TagListRelationFilter,\",\n    \"?       author?: UserScalarRelationFilter | UserWhereInput,\",\n    \"?       favoritedBy?: UserListRelationFilter,\",\n    \"?       comments?: CommentListRelationFilter\",\n    \"}\",\n    \"},\",\n    \"author: {\",\n    \"connect: {\",\n    \"id: 1\",\n    \"}\",\n    \"}\",\n    \"},\",\n    \"include: {\",\n    \"author: {\",\n    \"select: {\",\n    \"username: true,\",\n    \"bio: true,\",\n    \"image: true,\",\n    \"followedBy: {\",\n    \"where: {\",\n    \"id: 1\",\n    \"},\",\n    \"select: {\",\n    \"id: true\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"}\",\n    \"\",\n    \"Argument `connect` of type ArticleWhereUniqueInput needs at least one of `id` or `slug` arguments. Available options are marked with ?.\",\n    \"at Fr (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:10:1373)\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8276)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:1948:26)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
       },
       "link": null,
       "checks": [
@@ -50,7 +50,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.004339500001151464,
+          "time": 0.005005400045774877,
           "mode": "positive"
         },
         "components": {
@@ -68,16 +68,63 @@
             "mutations": []
           }
         },
-        "pool_draws": [],
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "POST /articles",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
         "pool_misses": [],
-        "semantic_draws": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "i-d859be65",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "comment",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "a(\u00e4\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "a(\u00e4\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\",
+            "source_operation": "POST /articles"
+          }
+        ],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
       "path": "/articles/{slug}/comments",
       "path_parameters": {
-        "slug": "%C3%BE%C2%A0%C2%B9%7C%C3%BD"
+        "slug": "i-d859be65"
       },
       "query": {},
       "case_headers": {
@@ -87,22 +134,40 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "": [
-            true,
+          "\u0006j": [
             null,
-            10287
+            -15115
           ],
-          "\udae5\udf5e\u00f6\ud84c\udcb6": null,
-          "\u001f": -6233,
-          "\u00ea\u00d7\u00189": {},
-          "\ud840\udee6\u00f7\ud836\ude7d(Pf\u00f4\u0084": [
-            true,
-            true,
-            "\u0014"
+          "^\u00af\u00cb\u0086\u00af4": [
+            "\u00f0Z\u00ce\udb0a\udcc2H%I\ud905\udf34"
           ],
-          "body": "\u00d7\u00a0\u00fe+",
+          "\u00b3": [
+            [
+              "\u00a7\ud815\ude41\u00f5\u0085O",
+              -1696,
+              4812
+            ],
+            [
+              null,
+              true
+            ]
+          ],
+          "0..0": {
+            "\uda1e\udffd\u00dd\ud87d\udf16\u00b5\u00beF\u00c2I\u00ad6\uda01\udf2c": {
+              "@\uda7f\uddea\u00f1\ud876\ude990": 1.2205571901622145e-141,
+              "": 6.440778190479007e+16,
+              "\u00ec\f\uda95\udd0e\ud8f9\udf53,": 194813667919
+            }
+          },
+          "body": "a(\u00e4\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\",
           "comment": {
-            "body": "\uda3c\udd4d\u00e4\u00b1\u0004o\ud9bd\udd75\u00fe\u008e"
+            "\ud9a0\udf10\u00f7\u0096\ud8c5\ude52\u00ba": [],
+            "\u00cf": {
+              "\u0011qM@\ud8ce\ude2d\ud989\udc50": 10000000000000000000,
+              "\ud8e9\udfba": 16013123,
+              "\u0080\u00e1t;\u00ed\u00e5\ud91f\udd3e%\t\b\u00ef\u00ee|\ud920\udfec\u00ed*OW": []
+            },
+            "body": "a(\u00e4\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\"
           }
         }
       },
@@ -113,6 +178,8 @@
     }
   ],
   "aliases": [
-    "dYO3Md"
+    "dYO3Md",
+    "BGopJu",
+    "UlJGFF"
   ]
 }

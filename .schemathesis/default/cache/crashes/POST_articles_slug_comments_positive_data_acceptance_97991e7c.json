@@ -3,12 +3,88 @@
   "method": "POST",
   "path_template": "/articles/{slug}/comments",
   "fingerprint": "97991e7c",
-  "case_id": "1stgP0",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud8c1\\udc2f\\uda21\\udce2\": [{\"T\\u00b3\": 3.402823466e+38, \"p \\u00c3X\\\"d\\u0089)\\u00998\\u00ec\\u00a5M\": 4.5387146809378426e-145}, {\"\": -6.085670928866375e+16}, [true, null]], \"body\": \"\\udbf3\\ude0c\\n\\u00dc\\u00fb\\u00be\\ud8c3\\udcda\\udb08\\udd1a\\u00e5\\u0085\\u00f7\", \"comment\": {\"\": {\"\\u0018\\u00b2\\u008b\\uda8a\\udfd9\\u00f2\\u009e\\u00f8\\u0014\\u00c8\\rI\": \"\\udb1c\\udd6d\\u0080V{\\u0007\\udba7\\udcfaq\\u00e3o`\", \"K\": 315, \"\": true}, \"\\ud930\\udd55\\u00146\\u4410\\u00a87\\u009a(=q\": {\"\\ud9db\\ude13\\u00d5\\uda79\\udc3bA\\u00a6|\": -108709687779, \"\\udbcc\\udcbd\": null, \"\\f\\uda4b\\udeae\\u0090\": -2.312054244038824e+16}, \"\\u0019\\u0080\\u001c\\ud873\\ude3c\": [], \"\\u000e\\u00a6\": [\"y\\u00bd\", null, true], \"\\u00fb\\u009a\\u0007j\": {\"\": [null, \"\\u00c9\\u00f8zm\", -102]}, \"body\": \"\\udb69\\udff2\\u008dnD\"}}' http://localhost:3199/api/articles/%F1%A8%82%A0Vil%3Fg/comments",
+  "case_id": "cE1aqa",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' 'http://localhost:3199/api/articles?offset=2863&tag=Q%C3%A7%1E%F2%83%9A%9D%F3%B2%A6%BD%C2%BDI&favorited=%C3%A5%C3%A3%F3%8A%A9%9C%C3%9B%EF%9C%8F%C2%88%C3%ACs%F1%BA%83%94%F1%BD%B5%B8%1A%C3%8F%C2%9C%25%F1%8E%AE%8A%F2%96%BB%8F%C2%8F%F4%84%AE%94_-%F1%87%8A%88m%F1%B3%AC%A8.%23%7C&limit=13906932&author=%5BFiltered%5D'\ncurl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0004\\u00d5@`\\u00fe\": null, \"Inf\": -50311382061, \"\\u00df\\u00a0\\uda51\\udfaf\\u00f9\": \"\\u00a7\\udb4f\\udd36}\\udaa2\\udffe\", \"\": [], \"comment\": {\"\\ud93b\\uddcdLo\\ud9df\\udc7d\\u00cd\\t\\udbe1\\udc1c\\u009f\": {\"\": \"\\u0097\\u0011\\u00b2\\u0099(\\u00a9\\u0019^!\\udbac\\udc82\", \"\\u001d\\u00bd_\": []}, \"\\u0010\\ud97f\\ude46\\ud819\\udce5\": {\"\\ud963\\udc59\\u00b8\": {\"\\u00c2?\\ud8fc\\udc2eL3\\ud962\\udd31:\\udafb\\udf6d\\ud987\\udd82\\u0011\": null, \"&\\u0080\": [-2.220446049250313e-16, 2.0201649331555153e+126, \"b\\ud821\\udf5e\\u0084\\u0091\\u5fdc\\u0002\\u00f3\\u0085\\u00dec\"], \"+\": \"\\ud8df\\uddda\\u0097\\ud942\\udeaa\\u00b9\\u0006-o\\u00adr\\u009c\\u00a3io\\u00b2\\u0003\\u0012\"}}, \"body\": \"Z\\u00cc\\ud549\\u0080h\\u00a5\\u00fc\"}, \"body\": \"Z\\u00cc\\ud549\\u0080h\\u00a5\\u00fc\"}' http://localhost:3199/api/articles/R%F3%B5%86%8C%19t%C3%A2%C3%A4%24%C3%95%3F_%C2%9D%C3%A0%C3%99%F0%B4%BE%A3h/comments",
   "sequence": [
     {
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles?offset=2863&tag=Q%C3%A7%1E%F2%83%9A%9D%F3%B2%A6%BD%C2%BDI&favorited=%C3%A5%C3%A3%F3%8A%A9%9C%C3%9B%EF%9C%8F%C2%88%C3%ACs%F1%BA%83%94%F1%BD%B5%B8%1A%C3%8F%C2%9C%25%F1%8E%AE%8A%F2%96%BB%8F%C2%8F%F4%84%AE%94_-%F1%87%8A%88m%F1%B3%AC%A8.%23%7C&limit=13906932&author=%5BFiltered%5D",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "RmW4bh"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 04 Dec 2026 15:52:10 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "42"
+        },
+        "body": "{\n  \"articles\": [],\n  \"articlesCount\": 0\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0009536000434309244,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {
+        "offset": 2863,
+        "tag": "Q\u00e7\u001e\ud9cd\ude9d\udb8a\uddbd\u00bdI",
+        "favorited": "\u00e5\u00e3\udaea\ude5c\u00db\uf70f\u0088\u00ecs\ud9a8\udcd4\ud9b7\udd78\u001a\u00cf\u009c%\ud8fa\udf8a\uda1b\udecf\u008f\udbd2\udf94_-\ud8dc\ude88m\ud98e\udf28.#|",
+        "limit": 13906932,
+        "author": "[Filtered]"
+      },
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles"
+    },
+    {
       "method": "POST",
-      "url": "http://localhost:3199/api/articles/%F1%A8%82%A0Vil%3Fg/comments",
+      "url": "http://localhost:3199/api/articles/R%F3%B5%86%8C%19t%C3%A2%C3%A4%24%C3%95%3F_%C2%9D%C3%A0%C3%99%F0%B4%BE%A3h/comments",
       "url_template": "http://localhost:3199/api/articles/{slug}/comments",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,9 +92,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "1stgP0",
+        "X-Schemathesis-TestCaseId": "cE1aqa",
         "Content-Type": "application/json",
-        "Content-Length": "761"
+        "Content-Length": "715"
       },
       "response": {
         "status_code": 405,
@@ -33,24 +109,29 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:26:05 GMT",
+          "date": "Fri, 04 Dec 2026 15:52:10 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "902"
+          "content-length": "956"
         },
-        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/%F1%A8%82%A0Vil%3Fg/comments\",\n  \"statusCode\": 405,\n  \"statusMessage\": \"Method post is not allowed on this route.\",\n  \"message\": \"Method post is not allowed on this route.\",\n  \"stack\": [\n    \"Method post is not allowed on this route.\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at matchHandler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2238:16)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2249:19)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:31)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/R%F3%B5%86%8C%19t%C3%A2%C3%A4%24%C3%95%3F_%C2%9D%C3%A0%C3%99%F0%B4%BE%A3h/comments\",\n  \"statusCode\": 405,\n  \"statusMessage\": \"Method post is not allowed on this route.\",\n  \"message\": \"Method post is not allowed on this route.\",\n  \"stack\": [\n    \"Method post is not allowed on this route.\",\n    \"at createError (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:71:15)\",\n    \"at matchHandler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2238:16)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2249:19)\",\n    \"at Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:31)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
       },
-      "link": null,
+      "link": {
+        "operationId": "GET /articles -> [200] PostArticle -> POST /articles/{slug}/comments",
+        "parameters": {
+          "path.slug": "$response.body#/articles/*/slug"
+        }
+      },
       "checks": [
         {
           "name": "positive_data_acceptance",
           "status": "failure",
-          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 2 additional properties not defined in the schema (`body`, `\ud8c1\udc2f\uda21\udce2`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 5 additional properties not defined in the schema (``, `\u0004\u00d5@`\u00fe`, `Inf` and 2 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.005029899999499321,
+          "time": 0.006801399984396994,
           "mode": "positive"
         },
         "components": {
@@ -80,7 +161,7 @@
             "format_token": null,
             "pattern_hash": null,
             "normalized_name": "body",
-            "value": "\udb69\udff2\u008dnD",
+            "value": "Z\u00cc\ud549\u0080h\u00a5\u00fc",
             "source_operation": "POST /articles"
           },
           {
@@ -91,7 +172,7 @@
             "format_token": null,
             "pattern_hash": null,
             "normalized_name": "body",
-            "value": "\udbf3\ude0c\n\u00dc\u00fb\u00be\ud8c3\udcda\udb08\udd1a\u00e5\u0085\u00f7",
+            "value": "Z\u00cc\ud549\u0080h\u00a5\u00fc",
             "source_operation": "POST /articles"
           }
         ],
@@ -101,7 +182,7 @@
       },
       "path": "/articles/{slug}/comments",
       "path_parameters": {
-        "slug": "%F1%A8%82%A0Vil%3Fg"
+        "slug": "R%F3%B5%86%8C%19t%C3%A2%C3%A4%24%C3%95%3F_%C2%9D%C3%A0%C3%99%F0%B4%BE%A3h"
       },
       "query": {},
       "case_headers": {
@@ -111,53 +192,38 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\ud8c1\udc2f\uda21\udce2": [
-            {
-              "T\u00b3": 3.402823466e+38,
-              "p \u00c3X\"d\u0089)\u00998\u00ec\u00a5M": 4.5387146809378426e-145
-            },
-            {
-              "": -6.085670928866375e+16
-            },
-            [
-              true,
-              null
-            ]
-          ],
-          "body": "\udbf3\ude0c\n\u00dc\u00fb\u00be\ud8c3\udcda\udb08\udd1a\u00e5\u0085\u00f7",
+          "\u0004\u00d5@`\u00fe": null,
+          "Inf": -50311382061,
+          "\u00df\u00a0\uda51\udfaf\u00f9": "\u00a7\udb4f\udd36}\udaa2\udffe",
+          "": [],
           "comment": {
-            "": {
-              "\u0018\u00b2\u008b\uda8a\udfd9\u00f2\u009e\u00f8\u0014\u00c8\rI": "\udb1c\udd6d\u0080V{\u0007\udba7\udcfaq\u00e3o`",
-              "K": 315,
-              "": true
+            "\ud93b\uddcdLo\ud9df\udc7d\u00cd\t\udbe1\udc1c\u009f": {
+              "": "\u0097\u0011\u00b2\u0099(\u00a9\u0019^!\udbac\udc82",
+              "\u001d\u00bd_": []
             },
-            "\ud930\udd55\u00146\u4410\u00a87\u009a(=q": {
-              "\ud9db\ude13\u00d5\uda79\udc3bA\u00a6|": -108709687779,
-              "\udbcc\udcbd": null,
-              "\f\uda4b\udeae\u0090": -2.312054244038824e+16
+            "\u0010\ud97f\ude46\ud819\udce5": {
+              "\ud963\udc59\u00b8": {
+                "\u00c2?\ud8fc\udc2eL3\ud962\udd31:\udafb\udf6d\ud987\udd82\u0011": null,
+                "&\u0080": [
+                  -2.220446049250313e-16,
+                  2.0201649331555153e+126,
+                  "b\ud821\udf5e\u0084\u0091\u5fdc\u0002\u00f3\u0085\u00dec"
+                ],
+                "+": "\ud8df\uddda\u0097\ud942\udeaa\u00b9\u0006-o\u00adr\u009c\u00a3io\u00b2\u0003\u0012"
+              }
             },
-            "\u0019\u0080\u001c\ud873\ude3c": [],
-            "\u000e\u00a6": [
-              "y\u00bd",
-              null,
-              true
-            ],
-            "\u00fb\u009a\u0007j": {
-              "": [
-                null,
-                "\u00c9\u00f8zm",
-                -102
-              ]
-            },
-            "body": "\udb69\udff2\u008dnD"
-          }
+            "body": "Z\u00cc\ud549\u0080h\u00a5\u00fc"
+          },
+          "body": "Z\u00cc\ud549\u0080h\u00a5\u00fc"
         }
       },
       "media_type": "application/json",
-      "parent_index": null,
+      "parent_index": 0,
       "auth_identity": null,
       "operation": "POST /articles/{slug}/comments"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "1stgP0"
+  ]
 }

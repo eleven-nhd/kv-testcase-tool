@@ -3,7 +3,7 @@
   "method": "DELETE",
   "path_template": "/articles/{slug}",
   "fingerprint": "ab6759e5",
-  "case_id": "IhF95b",
+  "case_id": "4Erjym",
   "code_sample": "curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/0",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "IhF95b",
+        "X-Schemathesis-TestCaseId": "4Erjym",
         "Content-Length": "0"
       },
       "response": {
@@ -32,7 +32,7 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:28:41 GMT",
+          "date": "Fri, 04 Dec 2026 15:58:10 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "734"
@@ -49,7 +49,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.00010470000052009709,
+          "time": 0.00011789996642619371,
           "mode": "positive"
         },
         "components": {
@@ -105,6 +105,8 @@
     }
   ],
   "aliases": [
-    "1saSGn"
+    "J5T1LH",
+    "78E15f",
+    "hW1elU"
   ]
 }

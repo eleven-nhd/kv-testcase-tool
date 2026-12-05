@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/articles",
   "fingerprint": "a395eb97",
-  "case_id": "nZlyJZ",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud97f\\udf93\\u00ba\\u00db\": {}, \"\\u00a7\\u00bd\": {}, \"\\ud85d\\udf5a\\u00c5\\u00e4\\u00b9\\u00afO\\udbd3\\udc80\\u0015\": [{\"\\u1f89\\u008f\\u00a6\\u00b8\": 3.486581874365045e+63, \"4\\u00d0\\u00d1\\ud908\\uddc4\\u0017c\\ud89c\\ude46\\u0002\\ud85c\\udd04\\u000e\\u00ff\\ud824\\udead\\u008c\": null, \"A\": -9.094021699967257e-231}], \"article\": {\"__proto__\": {}, \"\\u00fb\\u001e\\u00fb\\u00cf\\uda9d\\ude96\\ud819\\uddd3\\u00bb\": [], \"\\u009ed~\\udb9f\\ude8d\\udb4e\\ude9f\\u0018\\udb89\\ude75\\udb58\\udc67ae2\\u0013\\uc6d8\": {\"\": [null]}, \"\\u00b7\\uda13\\udfdf\\ud8a8\\ude0e\\u00b7\\u00dfu\\u00c6n\\ud9f6\\uddc8P\\u0013\\ud9f3\\udfd2\\rN+8\\u007ft\": [{\"\\u0011\\u001f\\ud9e7\\udc40\": \"M@\\u00a27\\u00f7\\u0092\\u00f1*=,\\u00eb\\uda74\\udfec\", \"\\u00a5\\u008d\\udba1\\udc6c\\u00c5u\\u00fd\\u00e8\\\"\\u00a9\\u0090\\ud81f\\udd2c\\u00ca\\u0003T\\udb3f\\udc79\\udb36\\ude6eT\\u0017\\uac67\": null}], \"\\uda29\\udc1a1\\uda1f\\udd02\\u00c9\\u00da\\r\": [{}], \"title\": \"\\u00d3lO\\u00c2\\u00b9t\\u00a6\", \"description\": \"\\u008f\\u00f4\\u00e5\\uda40\\ude84\\u00cd\\u00d7\\udbfa\\udc18\\u0010e\", \"body\": \"\"}, \"description\": \"\\u00c3\", \"body\": \"\\u00c6\\u009e\\ud80e\\uddee84\\u00f9\\udb94\\udee6\\udb27\\udd29\\u00f8\\u00f5\\u00c02\", \"title\": \"AP\"}' http://localhost:3199/api/articles",
+  "case_id": "rbmxJX",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\": -9007199254740993, \"\\u00f9\\u00b4\\uda12\\udea0h\\u938bU\\u00b2\\ud6cb\": true, \"MG\": [true], \",\": [{\"&Y\": {}, \"\\u0082\\u00d7\\ud88b\\udf5c\\u00f5\\u00859\": []}], \"\\udbc2\\ude965^\\udbe8\\udfe2.i\": {}, \"body\": \"\\u00cf\\ud8c3\\udc2e\", \"title\": \"d0/\", \"article\": {\"\\udac4\\udd54\\u00c7)\\u00bd\\u00bc\\ud888\\udd87\\u00a9\\udba0\\udc71M\\u00a4A\": {\"w\\u00dd\\u000f\": [177899, false], \"Y!\\u00ba\\ud8de\\udec0Z\\u0094\\u00cd`\\udb96\\uddb6\\ud923\\udece\\u0088\": {\"__proto__\": -4.824581760986683e+16, \"\\u00fdvW\\u00cd\": \"\\udb8d\\udc62\\u00be\"}, \"\\u001fa:\": null}, \"description\": \"\\u00e1\\u009f\\u00a4\\u009d\\u0016\\udaad\\udd52\\u0090\\u00a4@\", \"body\": \"+\\u00eaY\\u00fc\\u00cc\\udb64\\ude4fb\", \"title\": \"+0.0\", \"tagList\": []}, \"description\": \"\\u00e1\\u009f\\u00a4\\u009d\\u0016\\udaad\\udd52\\u0090\\u00a4@\"}' http://localhost:3199/api/articles",
   "sequence": [
     {
       "method": "POST",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "nZlyJZ",
+        "X-Schemathesis-TestCaseId": "rbmxJX",
         "Content-Type": "application/json",
-        "Content-Length": "1103"
+        "Content-Length": "749"
       },
       "response": {
         "status_code": 400,
@@ -33,7 +33,7 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:26:28 GMT",
+          "date": "Fri, 04 Dec 2026 16:00:35 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "984"
@@ -45,12 +45,12 @@
         {
           "name": "positive_data_acceptance",
           "status": "failure",
-          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 6 additional properties not defined in the schema (`body`, `description`, `title` and 3 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 8 additional properties not defined in the schema (``, `,`, `MG` and 5 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.004075000000739237,
+          "time": 0.004928099922835827,
           "mode": "positive"
         },
         "components": {
@@ -69,7 +69,42 @@
         },
         "pool_draws": [],
         "pool_misses": [],
-        "semantic_draws": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "\u00e1\u009f\u00a4\u009d\u0016\udaad\udd52\u0090\u00a4@",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "d0/",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "\u00e1\u009f\u00a4\u009d\u0016\udaad\udd52\u0090\u00a4@",
+            "source_operation": "POST /articles"
+          }
+        ],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
@@ -84,39 +119,38 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\ud97f\udf93\u00ba\u00db": {},
-          "\u00a7\u00bd": {},
-          "\ud85d\udf5a\u00c5\u00e4\u00b9\u00afO\udbd3\udc80\u0015": [
+          "": -9007199254740993,
+          "\u00f9\u00b4\uda12\udea0h\u938bU\u00b2\ud6cb": true,
+          "MG": [
+            true
+          ],
+          ",": [
             {
-              "\u1f89\u008f\u00a6\u00b8": 3.486581874365045e+63,
-              "4\u00d0\u00d1\ud908\uddc4\u0017c\ud89c\ude46\u0002\ud85c\udd04\u000e\u00ff\ud824\udead\u008c": null,
-              "A": -9.094021699967257e-231
+              "&Y": {},
+              "\u0082\u00d7\ud88b\udf5c\u00f5\u00859": []
             }
           ],
+          "\udbc2\ude965^\udbe8\udfe2.i": {},
+          "body": "\u00cf\ud8c3\udc2e",
+          "title": "d0/",
           "article": {
-            "__proto__": {},
-            "\u00fb\u001e\u00fb\u00cf\uda9d\ude96\ud819\uddd3\u00bb": [],
-            "\u009ed~\udb9f\ude8d\udb4e\ude9f\u0018\udb89\ude75\udb58\udc67ae2\u0013\uc6d8": {
-              "": [
-                null
-              ]
+            "\udac4\udd54\u00c7)\u00bd\u00bc\ud888\udd87\u00a9\udba0\udc71M\u00a4A": {
+              "w\u00dd\u000f": [
+                177899,
+                false
+              ],
+              "Y!\u00ba\ud8de\udec0Z\u0094\u00cd`\udb96\uddb6\ud923\udece\u0088": {
+                "__proto__": -4.824581760986683e+16,
+                "\u00fdvW\u00cd": "\udb8d\udc62\u00be"
+              },
+              "\u001fa:": null
             },
-            "\u00b7\uda13\udfdf\ud8a8\ude0e\u00b7\u00dfu\u00c6n\ud9f6\uddc8P\u0013\ud9f3\udfd2\rN+8\u007ft": [
-              {
-                "\u0011\u001f\ud9e7\udc40": "M@\u00a27\u00f7\u0092\u00f1*=,\u00eb\uda74\udfec",
-                "\u00a5\u008d\udba1\udc6c\u00c5u\u00fd\u00e8\"\u00a9\u0090\ud81f\udd2c\u00ca\u0003T\udb3f\udc79\udb36\ude6eT\u0017\uac67": null
-              }
-            ],
-            "\uda29\udc1a1\uda1f\udd02\u00c9\u00da\r": [
-              {}
-            ],
-            "title": "\u00d3lO\u00c2\u00b9t\u00a6",
-            "description": "\u008f\u00f4\u00e5\uda40\ude84\u00cd\u00d7\udbfa\udc18\u0010e",
-            "body": ""
+            "description": "\u00e1\u009f\u00a4\u009d\u0016\udaad\udd52\u0090\u00a4@",
+            "body": "+\u00eaY\u00fc\u00cc\udb64\ude4fb",
+            "title": "+0.0",
+            "tagList": []
           },
-          "description": "\u00c3",
-          "body": "\u00c6\u009e\ud80e\uddee84\u00f9\udb94\udee6\udb27\udd29\u00f8\u00f5\u00c02",
-          "title": "AP"
+          "description": "\u00e1\u009f\u00a4\u009d\u0016\udaad\udd52\u0090\u00a4@"
         }
       },
       "media_type": "application/json",
@@ -128,6 +162,20 @@
   "aliases": [
     "Nzi53R",
     "dpoUib",
-    "xhYZ7z"
+    "xhYZ7z",
+    "nZlyJZ",
+    "VsrwgZ",
+    "U9aK8x",
+    "bHE41B",
+    "6pSq5N",
+    "g2hhS2",
+    "AdGQoX",
+    "YOhh6q",
+    "WnKs6u",
+    "20FCUA",
+    "tkR2Td",
+    "qCzpbD",
+    "RqBRRP",
+    "2UwND2"
   ]
 }

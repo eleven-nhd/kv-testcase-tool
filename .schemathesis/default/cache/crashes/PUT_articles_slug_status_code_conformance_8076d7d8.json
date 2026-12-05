@@ -1,0 +1,278 @@
+{
+  "operation": "PUT /articles/{slug}",
+  "method": "PUT",
+  "path_template": "/articles/{slug}",
+  "fingerprint": "8076d7d8",
+  "case_id": "sEKczJ",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' 'http://localhost:3199/api/articles?author=%5BFiltered%5D&tag=YdD%C2%B5%7C%F1%A3%B1%97oD%C2%88%F3%A1%85%88&offset=1550&favorited=%7D&limit=13279006131163'\ncurl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud8d8\\udd7f\\ud882\\udd9b\\u00d1\\u00b0\\u00ce\\r\": {\"\\u00ad\\u00a7\\r\\u00bc\\u00a7\\u00b6`6\\u00b8\\u00c6\\u0005\\u0011\\u009e\\udacd\\udfd5\\uda8c\\udd28,\": {}, \"\\u00a7\\u001c\\u00b7\\udb58\\udf7b\\uda5b\\udcde9\\u00c09\\u00c9s\\uda8e\\udc90S\\ud8ad\\udc0d\\u00b5\": []}, \"article\": {\"\\u00ae\\ud8bc\\udf72'\"'\"'(\\uda51\\udd47\\u0012\\u0004\\u00ba\\u0018\\u00c8\\udad4\\udc18\\u00dd\\u00eb)\\u00ee\\udb17\\udfaf\\ud844\\udffa\\u00ce\\udbc9\\udd30\\r\": [false, \"\\u00b4\", -3.402823466e+38], \"\\u008d\\u0096\\udbce\\udfdd\\ud9f2\\udfaa:\\u00a2\": {\"\\uda05\\udd46\\u00adB\\u0001\": 6643, \"\\u00a7\": null, \"L\\n]0\": true}, \"\\u0087\": {}, \"tagList\": [\"\\u00a1\\r\\u0093\\u00f2p\\u00e6\\u0010\\udac0\\udfc0\\udac4\\udfc6\\u001e6G\", \"@\\u0091\", \"\\ud988\\udc3d\", \"(\\u256f\\u00b0\\u25a1\\u00b0\\uff09\\u256f\\ufe35 \\u253b\\u2501\\u253b)\", \"\\u00e5\\u00df\\u0015\\u00c9\\u00d3\\ud9cb\\udec4\\u008d?!\\u0019\\u00fb\\udbe7\\ude5e\", \"\\u00e6\\u0153\\u00c6\\u0152\\ufb00\\u02a4\\u02a8\\u00df\", \"\\u00fd\\n\\u00a9i\", \"\\u00107\\ud972\\uddb1\\u00fb\\u0085\\u00d5\", \"\\u0099\\u00e2\\u00f4\", \"\\u00f3\\udbdc\\udcfe\\udb02\\udd36\\u00ae\\u008e\\ud924\\udc6fk\\u00aa\\uda5e\\udc918B\\u0004\\u0099C$\\u00a4\\u00c6#XA\\u00f5\\ud8ff\\uddf0\\uda4c\\udd92\\ud9bc\\udd5c\\udb3d\\udee7X\\u00d6\\u00f0\\u00b0\", \"\\uda21\\udf61\\u00a9W\\udaf3\\udebe\", \"\\u008c\\u0092\\u0017\\u00bcH\\uda8b\\udeaa@V\\ud8ad\\udccd\\u00c2\\u00e2\\ud8a2\\udd10\\u009e\\u000b:w\\u00cb7\\u009f\\ud8d6\\udde7v\", \"\", \"\\u00e1\\u000f\", \"\\udbcd\\udfe9\\u00afX\", \"\"], \"body\": \"\\ud8b3\\uddf4\\\\`P\\u00fe\\u00a0\\u00b9|\\u00fd\", \"description\": \"\\u001e\\uda7e\\udf1fD\", \"title\": \"\\u00fe+\"}}' http://localhost:3199/api/articles/th%2B-6b6b1e4e",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles?author=%5BFiltered%5D&tag=YdD%C2%B5%7C%F1%A3%B1%97oD%C2%88%F3%A1%85%88&offset=1550&favorited=%7D&limit=13279006131163",
+      "url_template": "http://localhost:3199/api/articles",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "JpoZ0y"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "date": "Fri, 04 Dec 2026 16:00:23 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "42"
+        },
+        "body": "{\n  \"articles\": [],\n  \"articlesCount\": 0\n}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.000964700011536479,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {
+        "author": "[Filtered]",
+        "tag": "YdD\u00b5|\ud94f\udc57oD\u0088\udb44\udd48",
+        "offset": 1550,
+        "favorited": "}",
+        "limit": 13279006131163
+      },
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3199/api/articles/th%2B-6b6b1e4e",
+      "url_template": "http://localhost:3199/api/articles/{slug}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "sEKczJ",
+        "Content-Type": "application/json",
+        "Content-Length": "1444"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
+          "cache-control": "no-cache",
+          "date": "Fri, 04 Dec 2026 16:00:23 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "content-length": "744"
+        },
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/th%2B-6b6b1e4e\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"Cannot read properties of null (reading 'author')\",\n  \"stack\": [\n    \"Cannot read properties of null (reading 'author')\",\n    \"at D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\server\\\\routes\\\\api\\\\articles\\\\[slug]\\\\index.put.ts:31:24)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+      },
+      "link": {
+        "operationId": "GET /articles -> [200] PutArticle -> PUT /articles/{slug}",
+        "parameters": {
+          "path.slug": "$response.body#/articles/*/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 500\nDocumented: 200, 401, 403, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.007554400013759732,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "POST /articles/{slug}/comments",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": true,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "th+-6b6b1e4e",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "\u00fe+",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "\u001e\uda7e\udf1fD",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\ud8b3\uddf4\\`P\u00fe\u00a0\u00b9|\u00fd",
+            "source_operation": "POST /articles"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles/{slug}",
+      "path_parameters": {
+        "slug": "th%2B-6b6b1e4e"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\ud8d8\udd7f\ud882\udd9b\u00d1\u00b0\u00ce\r": {
+            "\u00ad\u00a7\r\u00bc\u00a7\u00b6`6\u00b8\u00c6\u0005\u0011\u009e\udacd\udfd5\uda8c\udd28,": {},
+            "\u00a7\u001c\u00b7\udb58\udf7b\uda5b\udcde9\u00c09\u00c9s\uda8e\udc90S\ud8ad\udc0d\u00b5": []
+          },
+          "article": {
+            "\u00ae\ud8bc\udf72'(\uda51\udd47\u0012\u0004\u00ba\u0018\u00c8\udad4\udc18\u00dd\u00eb)\u00ee\udb17\udfaf\ud844\udffa\u00ce\udbc9\udd30\r": [
+              false,
+              "\u00b4",
+              -3.402823466e+38
+            ],
+            "\u008d\u0096\udbce\udfdd\ud9f2\udfaa:\u00a2": {
+              "\uda05\udd46\u00adB\u0001": 6643,
+              "\u00a7": null,
+              "L\n]0": true
+            },
+            "\u0087": {},
+            "tagList": [
+              "\u00a1\r\u0093\u00f2p\u00e6\u0010\udac0\udfc0\udac4\udfc6\u001e6G",
+              "@\u0091",
+              "\ud988\udc3d",
+              "(\u256f\u00b0\u25a1\u00b0\uff09\u256f\ufe35 \u253b\u2501\u253b)",
+              "\u00e5\u00df\u0015\u00c9\u00d3\ud9cb\udec4\u008d?!\u0019\u00fb\udbe7\ude5e",
+              "\u00e6\u0153\u00c6\u0152\ufb00\u02a4\u02a8\u00df",
+              "\u00fd\n\u00a9i",
+              "\u00107\ud972\uddb1\u00fb\u0085\u00d5",
+              "\u0099\u00e2\u00f4",
+              "\u00f3\udbdc\udcfe\udb02\udd36\u00ae\u008e\ud924\udc6fk\u00aa\uda5e\udc918B\u0004\u0099C$\u00a4\u00c6#XA\u00f5\ud8ff\uddf0\uda4c\udd92\ud9bc\udd5c\udb3d\udee7X\u00d6\u00f0\u00b0",
+              "\uda21\udf61\u00a9W\udaf3\udebe",
+              "\u008c\u0092\u0017\u00bcH\uda8b\udeaa@V\ud8ad\udccd\u00c2\u00e2\ud8a2\udd10\u009e\u000b:w\u00cb7\u009f\ud8d6\udde7v",
+              "",
+              "\u00e1\u000f",
+              "\udbcd\udfe9\u00afX",
+              ""
+            ],
+            "body": "\ud8b3\uddf4\\`P\u00fe\u00a0\u00b9|\u00fd",
+            "description": "\u001e\uda7e\udf1fD",
+            "title": "\u00fe+"
+          }
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "PUT /articles/{slug}"
+    }
+  ],
+  "aliases": []
+}

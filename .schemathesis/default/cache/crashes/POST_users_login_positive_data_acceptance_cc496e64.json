@@ -3,7 +3,7 @@
   "method": "POST",
   "path_template": "/users/login",
   "fingerprint": "cc496e64",
-  "case_id": "MMKaKk",
+  "case_id": "8IXhtU",
   "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"user\": {\"email\": \"harness_user@example.com\", \"password\": \"[Filtered]\"}}' http://localhost:3199/api/users/login",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "MMKaKk",
+        "X-Schemathesis-TestCaseId": "8IXhtU",
         "Content-Type": "application/json",
         "Content-Length": "63"
       },
@@ -28,7 +28,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:31 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "42"
@@ -45,7 +45,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.002669199999218108,
+          "time": 0.0024094999535009265,
           "mode": "positive"
         },
         "components": {
@@ -105,25 +105,25 @@
     }
   ],
   "aliases": [
-    "l1JQiN",
-    "vnvnMi",
-    "z7LsG7",
-    "YTj2S8",
-    "A6KjPF",
-    "MYga7y",
-    "8ZTdJC",
-    "KuuUI5",
-    "DSgdXR",
-    "QvSMLw",
-    "Xdywui",
-    "BgkCBS",
-    "RTSkDx",
-    "87PgX9",
-    "tnJQ2I",
-    "ePJFdz",
-    "zgKFSP",
-    "Rv2wMY",
-    "rVJzMa",
-    "UlXpey"
+    "iuEKSn",
+    "C6qz8j",
+    "XE62jC",
+    "2C0Mve",
+    "p1ujao",
+    "SMNSLu",
+    "wUxZ2K",
+    "vFC1o1",
+    "KAegnn",
+    "a0MxtD",
+    "JIn6Yz",
+    "VpxTz4",
+    "3J7zrI",
+    "vtSNhJ",
+    "PXqq9w",
+    "JE4hCQ",
+    "W3gmm0",
+    "L0u2wi",
+    "bd5vJX",
+    "jNneRl"
   ]
 }

@@ -3,7 +3,7 @@
   "method": "GET",
   "path_template": "/articles/{slug}/comments",
   "fingerprint": "aecd63f1",
-  "case_id": "FzWABY",
+  "case_id": "gL9AKx",
   "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/0/comments",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "FzWABY"
+        "X-Schemathesis-TestCaseId": "gL9AKx"
       },
       "response": {
         "status_code": 500,
@@ -31,7 +31,7 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:25:25 GMT",
+          "date": "Fri, 04 Dec 2026 15:54:56 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "793"
@@ -48,7 +48,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 8.290000005217735e-05,
+          "time": 8.729996625334024e-05,
           "mode": "positive"
         },
         "components": {
@@ -102,6 +102,14 @@
   "aliases": [
     "t8vaRe",
     "fbakTy",
-    "XExkOv"
+    "XExkOv",
+    "FzWABY",
+    "imVdSJ",
+    "NwRWRC",
+    "1c6bub",
+    "wdVtcM",
+    "ZzngjG",
+    "qDMP2p",
+    "QwBPiQ"
   ]
 }

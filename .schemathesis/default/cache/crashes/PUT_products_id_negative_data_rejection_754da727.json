@@ -3,38 +3,38 @@
   "method": "PUT",
   "path_template": "/products/{id}",
   "fingerprint": "754da727",
-  "case_id": "Y8OMQK",
-  "code_sample": "curl -X GET 'http://localhost:3199/orders?status=shipped'\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"price\": 1.5, \"name\": \"Infinity\", \"stock\": 22500}' http://localhost:3199/products/1.1754943508222875e-38",
+  "case_id": "WY5UVi",
+  "code_sample": "curl -X GET http://localhost:3199/products\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"e\\u009fr6\\uda6c\\udc37\\u009c\\u0094K\\u00cb-\": [], \"kW\\u00cc\\u00fd\\uda8f\\udf7d\\udbf6\\udd43\\ud8f7\\ude01r\": [[], {\"\": -51605122, \"^\": [null], \"@\\u00d0\\u0096\\ud83a\\udec2\\u001d\": null}], \"price\": 1.1, \"name\": \"\\u00be\\u00c6\\udb8c\\udca1\\u0099\\u009f\", \"stock\": 1.3512466177464997e+21}' http://localhost:3199/products/1",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/orders?status=shipped",
-      "url_template": "http://localhost:3199/orders",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "tjowgP"
+        "X-Schemathesis-TestCaseId": "exl9xm"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "22",
-          "etag": "W/\"16-IfdoExwkJFY0ev5dtvGKgtFEuV8\"",
-          "date": "Fri, 20 Nov 2026 18:36:42 GMT",
+          "content-length": "89",
+          "etag": "W/\"59-X97wUgy2lHkJB3yOPgHFgXkSiyA\"",
+          "date": "Fri, 04 Dec 2026 15:47:14 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"items\":[],\"total\":0}"
+        "body": "{\"items\":[{\"id\":1,\"name\":\"\\u0016\",\"price\":1.1,\"stock\":1.3512466177464997e+21}],\"total\":1}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.0005295999999361811,
+          "time": 0.0004244000883772969,
           "mode": "positive"
         },
         "components": {
@@ -58,11 +58,9 @@
         "constants_draws": [],
         "raw_containers": {}
       },
-      "path": "/orders",
+      "path": "/products",
       "path_parameters": {},
-      "query": {
-        "status": "shipped"
-      },
+      "query": {},
       "case_headers": {},
       "cookies": {},
       "case_body": {
@@ -71,93 +69,93 @@
       "media_type": null,
       "parent_index": null,
       "auth_identity": null,
-      "operation": "GET /orders"
+      "operation": "GET /products"
     },
     {
       "method": "PUT",
-      "url": "http://localhost:3199/products/1.1754943508222875e-38",
+      "url": "http://localhost:3199/products/1",
       "url_template": "http://localhost:3199/products/{id}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "Y8OMQK",
+        "X-Schemathesis-TestCaseId": "WY5UVi",
         "Content-Type": "application/json",
-        "Content-Length": "50"
+        "Content-Length": "276"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "52",
-          "etag": "W/\"34-RDg0xA+rlunDqdqc4IiDrwJJCnY\"",
-          "date": "Fri, 20 Nov 2026 18:36:42 GMT",
+          "content-length": "73",
+          "etag": "W/\"49-1AEVNeV+12xxhUQAai3HbBw4XoY\"",
+          "date": "Fri, 04 Dec 2026 15:47:14 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":1,\"name\":\"Infinity\",\"price\":1.5,\"stock\":22500}"
+        "body": "{\"id\":1,\"name\":\"\u00be\u00c6\udb8c\udca1\u0099\u009f\",\"price\":1.1,\"stock\":1.3512466177464997e+21}"
       },
       "link": {
-        "operationId": "GET /orders -> [200] PutProduct -> PUT /products/{id}",
+        "operationId": "GET /products -> [200] PutProduct -> PUT /products/{id}",
         "parameters": {
-          "path.id": "$response.body#/items/*/productId"
+          "path.id": "$response.body#/items/*/id"
+        },
+        "requestBody": {
+          "name": "$response.body#/items/*/name",
+          "price": "$response.body#/items/*/price",
+          "stock": "$response.body#/items/*/stock"
         }
       },
       "checks": [
         {
           "name": "negative_data_rejection",
           "status": "failure",
-          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `id` in path - violates `type` at /properties/id (was integer, became number)"
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: positive test case"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.0029626999985339353,
+          "time": 0.0028400999726727605,
           "mode": "negative"
         },
         "components": {
-          "PATH": "negative",
-          "BODY": "positive"
+          "BODY": "negative"
         },
         "phase": {
           "name": "stateful",
           "data": {
             "type": "StatefulPhaseData",
-            "description": "violates `type` at /properties/id (was integer, became number)",
-            "location": "/properties/id",
-            "parameter": "id",
-            "parameter_location": "PATH",
-            "mutations": [
-              {
-                "path": [
-                  "id"
-                ],
-                "parameter_location": "path",
-                "schema_pointer": "/properties/id",
-                "channel": "schema",
-                "operator": "change_type",
-                "keywords": [
-                  "type"
-                ],
-                "parameter": "id",
-                "original_value": "integer",
-                "new_value": "number"
-              }
-            ]
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
           }
         },
         "pool_draws": [],
         "pool_misses": [],
-        "semantic_draws": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "name"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "name",
+            "value": "\u00be\u00c6\udb8c\udca1\u0099\u009f",
+            "source_operation": "POST /products"
+          }
+        ],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
       "path": "/products/{id}",
       "path_parameters": {
-        "id": 1.1754943508222875e-38
+        "id": 1
       },
       "query": {},
       "case_headers": {},
@@ -165,9 +163,20 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "price": 1.5,
-          "name": "Infinity",
-          "stock": 22500
+          "e\u009fr6\uda6c\udc37\u009c\u0094K\u00cb-": [],
+          "kW\u00cc\u00fd\uda8f\udf7d\udbf6\udd43\ud8f7\ude01r": [
+            [],
+            {
+              "": -51605122,
+              "^": [
+                null
+              ],
+              "@\u00d0\u0096\ud83a\udec2\u001d": null
+            }
+          ],
+          "price": 1.1,
+          "name": "\u00be\u00c6\udb8c\udca1\u0099\u009f",
+          "stock": 1.3512466177464997e+21
         }
       },
       "media_type": "application/json",
@@ -178,6 +187,10 @@
   ],
   "aliases": [
     "2HhRiW",
-    "lpKyeD"
+    "lpKyeD",
+    "Y8OMQK",
+    "kHufls",
+    "izbHdy",
+    "7Ca6Ll"
   ]
 }

@@ -1,0 +1,500 @@
+{
+  "label": "naive-repair0",
+  "app": "shop",
+  "layer": "api",
+  "timestamp": "2026-11-24T09:04:34.394Z",
+  "tests": 37,
+  "compile": {
+    "rate": 1,
+    "files": 2,
+    "compiled": 2,
+    "failedFiles": []
+  },
+  "clean": {
+    "passed": 24,
+    "assertionFailures": 13,
+    "scriptErrors": 0,
+    "flaky": 0
+  },
+  "metrics": {
+    "executableRate": 1,
+    "passRate": 0.6486486486486487,
+    "stablePassRate": 0.6486486486486487,
+    "bugsDetected": 3,
+    "bugsTotal": 11,
+    "bugDetectionRate": 0.2727272727272727,
+    "mutationScore": 0.5625
+  },
+  "mutation": {
+    "sampled": 80,
+    "stillborn": 0,
+    "valid": 80,
+    "killed": 45,
+    "score": 0.5625,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "L42-3",
+        "operator": "LOGIC",
+        "line": 42,
+        "change": "if (typeof b !== 'object' || b === null) return 'body must be an object';   =>   if (typeof b !== 'object' && b === null) return 'body must be an object';"
+      },
+      {
+        "id": "L43-1",
+        "operator": "ROR",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length <= 1 || b.name.length > 80) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L43-4",
+        "operator": "LOGIC",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' && b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L43-6",
+        "operator": "CONST+",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length < 2 || b.name.length > 80) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L43-8",
+        "operator": "CONST-",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length < 0 || b.name.length > 80) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L43-9",
+        "operator": "CONST-",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 79) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L45-1",
+        "operator": "ROR",
+        "line": 45,
+        "change": "if (typeof b.price !== 'number' || b.price < minPrice || b.price > 100000) return 'price must be a number in 0.01..100000';   =>   if (typeof b.price !== 'number' || b.price <= minPrice || b.price > 100000) return 'price must be a number in 0.01..100000';"
+      },
+      {
+        "id": "L45-2",
+        "operator": "ROR",
+        "line": 45,
+        "change": "if (typeof b.price !== 'number' || b.price < minPrice || b.price > 100000) return 'price must be a number in 0.01..100000';   =>   if (typeof b.price !== 'number' || b.price < minPrice || b.price >= 100000) return 'price must be a number in 0.01..100000';"
+      },
+      {
+        "id": "L46-3",
+        "operator": "CONST+",
+        "line": 46,
+        "change": "if (!Number.isInteger(b.stock) || b.stock < 0) return 'stock must be an integer >= 0';   =>   if (!Number.isInteger(b.stock) || b.stock < 1) return 'stock must be an integer >= 0';"
+      },
+      {
+        "id": "L60-2",
+        "operator": "CONST+",
+        "line": 60,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 21 : Number(req.query.limit);"
+      },
+      {
+        "id": "L60-3",
+        "operator": "CONST-",
+        "line": 60,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 19 : Number(req.query.limit);"
+      },
+      {
+        "id": "L61-2",
+        "operator": "CONST+",
+        "line": 61,
+        "change": "const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);   =>   const offset = req.query.offset === undefined ? 1 : Number(req.query.offset);"
+      },
+      {
+        "id": "L62-1",
+        "operator": "ROR",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit <= 1 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-3",
+        "operator": "LOGIC",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) && limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-5",
+        "operator": "CONST+",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 2 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-6",
+        "operator": "CONST+",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 1 || limit > 101) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-7",
+        "operator": "CONST-",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 0 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-8",
+        "operator": "CONST-",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 1 || limit > 99) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L63-2",
+        "operator": "LOGIC",
+        "line": 63,
+        "change": "if (!Number.isInteger(offset) || offset < 0) return bad(res, 'offset must be >= 0');   =>   if (!Number.isInteger(offset) && offset < 0) return bad(res, 'offset must be >= 0');"
+      },
+      {
+        "id": "L67-1",
+        "operator": "ROR",
+        "line": 67,
+        "change": "if (Number.isNaN(max) || max < 0) return bad(res, 'maxPrice must be a number >= 0');   =>   if (Number.isNaN(max) || max <= 0) return bad(res, 'maxPrice must be a number >= 0');"
+      },
+      {
+        "id": "L67-2",
+        "operator": "LOGIC",
+        "line": 67,
+        "change": "if (Number.isNaN(max) || max < 0) return bad(res, 'maxPrice must be a number >= 0');   =>   if (Number.isNaN(max) && max < 0) return bad(res, 'maxPrice must be a number >= 0');"
+      },
+      {
+        "id": "L91-1",
+        "operator": "EQ",
+        "line": 91,
+        "change": "const active = orders.some((o) => o.productId === products[idx].id && o.status !== 'cancelled');   =>   const active = orders.some((o) => o.productId !== products[idx].id && o.status !== 'cancelled');"
+      },
+      {
+        "id": "L91-3",
+        "operator": "LOGIC",
+        "line": 91,
+        "change": "const active = orders.some((o) => o.productId === products[idx].id && o.status !== 'cancelled');   =>   const active = orders.some((o) => o.productId === products[idx].id || o.status !== 'cancelled');"
+      },
+      {
+        "id": "L101-1",
+        "operator": "ROR",
+        "line": 101,
+        "change": "if (!Number.isInteger(b.productId) || b.productId < 1) return bad(res, 'productId must be an integer >= 1');   =>   if (!Number.isInteger(b.productId) || b.productId <= 1) return bad(res, 'productId must be an integer >= 1');"
+      },
+      {
+        "id": "L101-3",
+        "operator": "CONST+",
+        "line": 101,
+        "change": "if (!Number.isInteger(b.productId) || b.productId < 1) return bad(res, 'productId must be an integer >= 1');   =>   if (!Number.isInteger(b.productId) || b.productId < 2) return bad(res, 'productId must be an integer >= 1');"
+      },
+      {
+        "id": "L103-1",
+        "operator": "EQ",
+        "line": 103,
+        "change": "const p = products.find((x) => x.id === b.productId);   =>   const p = products.find((x) => x.id !== b.productId);"
+      },
+      {
+        "id": "L110-1",
+        "operator": "STATUS",
+        "line": 110,
+        "change": "res.status(201).json(o);   =>   res.status(200).json(o);"
+      },
+      {
+        "id": "L124-1",
+        "operator": "EQ",
+        "line": 124,
+        "change": "const o = orders.find((x) => x.id === Number(req.params.id));   =>   const o = orders.find((x) => x.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L141-1",
+        "operator": "EQ",
+        "line": 141,
+        "change": "const o = orders.find((x) => x.id === Number(req.params.id));   =>   const o = orders.find((x) => x.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L149-1",
+        "operator": "EQ",
+        "line": 149,
+        "change": "const o = orders.find((x) => x.id === Number(req.params.id));   =>   const o = orders.find((x) => x.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L151-1",
+        "operator": "EQ",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status === 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-2",
+        "operator": "EQ",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status !== 'created' && o.status === 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-3",
+        "operator": "LOGIC",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status !== 'created' || o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-4",
+        "operator": "STMT-DEL",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   /* removed */"
+      },
+      {
+        "id": "L152-1",
+        "operator": "EQ",
+        "line": 152,
+        "change": "const p = products.find((x) => x.id === o.productId);   =>   const p = products.find((x) => x.id !== o.productId);"
+      }
+    ],
+    "killedBy": {
+      "L42-1": "should successfully create a product with valid payload",
+      "L42-2": "should successfully create a product with valid payload",
+      "L43-10": "should return 400 validation error when name is empty or exceeds length",
+      "L43-3": "should successfully create a product with valid payload",
+      "L43-5": "should return 400 validation error when name is empty or exceeds length",
+      "L45-3": "should successfully create a product with valid payload",
+      "L45-5": "should return 400 validation error for price out of bounds",
+      "L45-8": "should return 400 validation error for price out of bounds",
+      "L46-2": "should return 400 validation error when updating with invalid stock value",
+      "L46-5": "should return 400 validation error when updating with invalid stock value",
+      "L52-1": "should return 400 validation error when required fields are missing",
+      "L56-1": "should successfully create a product with valid payload",
+      "L60-1": "should return paginated list of products with default parameters",
+      "L61-1": "should return paginated list of products with default parameters",
+      "L62-4": "should return 400 for invalid query parameters",
+      "L62-9": "should return paginated list of products with default parameters",
+      "L63-1": "should return paginated list of products with default parameters",
+      "L63-3": "should return paginated list of products with default parameters",
+      "L74-1": "should retrieve an existing product by ID",
+      "L75-2": "should return 404 for a non-existent product ID",
+      "L80-1": "should successfully update an existing product",
+      "L81-1": "should successfully update an existing product",
+      "L81-2": "should return 404 when attempting to update a non-existent product",
+      "L84-1": "should successfully update an existing product",
+      "L90-1": "should delete an existing product and return 204",
+      "L99-1": "should return 404 when product does not exist",
+      "L99-2": "should return 404 when product does not exist",
+      "L101-2": "should return 400 when productId is invalid (0)",
+      "L101-4": "should return 400 when productId is invalid (0)",
+      "L101-5": "should return 404 when product does not exist",
+      "L101-6": "should return 400 when productId is invalid (0)",
+      "L102-1": "should return 404 when product does not exist",
+      "L102-3": "should return 400 for missing required fields",
+      "L102-4": "should return 400 when quantity is below minimum (0)",
+      "L102-6": "should return 400 when quantity is below minimum (0)",
+      "L102-8": "should return 400 for missing required fields",
+      "L104-1": "should return 404 when product does not exist",
+      "L116-1": "should return 400 for an invalid status query parameter",
+      "L117-2": "should return 400 for an invalid status query parameter",
+      "L125-1": "should return 404 when retrieving a non-existent order ID",
+      "L125-2": "should return 404 when retrieving a non-existent order ID",
+      "L142-1": "should return 404 when shipping a non-existent order",
+      "L142-2": "should return 404 when shipping a non-existent order",
+      "L150-1": "should return 404 when cancelling a non-existent order",
+      "L150-2": "should return 404 when cancelling a non-existent order"
+    }
+  },
+  "perBug": [
+    {
+      "id": "S1",
+      "description": "Order total ignores quantity (total = unit price)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S2",
+      "description": "Product stock is not decreased when an order is placed",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S3",
+      "description": "Cancelling an order does not return the quantity to stock",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S4",
+      "description": "A cancelled order can still be paid (200 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S5",
+      "description": "An unpaid (created) order can be shipped (200 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S6",
+      "description": "Order with quantity above stock is accepted (oversell instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S7",
+      "description": "Negative price is accepted",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "should return 400 validation error for price out of bounds"
+      ],
+      "files": [
+        "llm_products.spec.ts"
+      ],
+      "failureClusters": 1
+    },
+    {
+      "id": "S8",
+      "description": "maxPrice filter is inverted (returns price >= maxPrice)",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "should respect limit, offset, and maxPrice filter query parameters"
+      ],
+      "files": [
+        "llm_products.spec.ts"
+      ],
+      "failureClusters": 1
+    },
+    {
+      "id": "S9",
+      "description": "Product with an active order can be deleted (204 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S10",
+      "description": "Unknown order id returns 500 instead of 404",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "should return 404 when attempting to pay a non-existent order"
+      ],
+      "files": [
+        "llm_orders.spec.ts"
+      ],
+      "failureClusters": 1
+    },
+    {
+      "id": "S11",
+      "description": "quantity = 100 rejected (off-by-one upper bound)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    }
+  ],
+  "failingOnClean": [
+    {
+      "id": "llm_orders.spec.ts::should successfully create an order with valid productId and quantity",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should retrieve an existing order by ID",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should list all orders with correct structure and total count",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should filter orders by valid status query parameter",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should transition order status from created to paid",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should return 409 when paying an order that is already paid",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should transition order status from paid to shipped",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should return 409 when shipping an order in created (unpaid) status",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should return 409 when shipping an order that is already shipped",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should cancel an order when status is created",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should cancel an order when status is paid",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should return 409 when cancelling an order that is shipped",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "llm_orders.spec.ts::should return 409 when cancelling an already cancelled order",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    }
+  ],
+  "generation": {
+    "mode": "llm",
+    "app": "shop",
+    "spec": "benchmarks/shop/openapi.yaml",
+    "createdAt": "2026-11-24T08:51:24.955Z",
+    "deterministicFiles": [],
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "calls": 2,
+      "cacheHits": 0,
+      "promptTokens": 5698,
+      "outputTokens": 11182,
+      "temperature": 0.2,
+      "salt": null,
+      "cache": true,
+      "promptStyle": "naive"
+    },
+    "llmFiles": [
+      "llm_products.spec.ts",
+      "llm_orders.spec.ts"
+    ],
+    "rejected": [],
+    "repair": null
+  }
+}

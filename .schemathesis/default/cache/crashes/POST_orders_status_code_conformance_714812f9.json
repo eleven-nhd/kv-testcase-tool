@@ -3,152 +3,9 @@
   "method": "POST",
   "path_template": "/orders",
   "fingerprint": "714812f9",
-  "case_id": "8XyfSI",
-  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00c1o\": {}, \"stock\": 2766434799287, \"price\": 64747.794442261315, \"name\": \"H\"}' http://localhost:3199/products\ncurl -X GET http://localhost:3199/products/1\ncurl -X POST -H 'Content-Type: application/json' -d '{\"\\ud835\\udd7f\\ud835\\udd8d\\ud835\\udd8a \\ud835\\udd96\\ud835\\udd9a\\ud835\\udd8e\\ud835\\udd88\\ud835\\udd90 \\ud835\\udd87\\ud835\\udd97\\ud835\\udd94\\ud835\\udd9c\\ud835\\udd93 \\ud835\\udd8b\\ud835\\udd94\\ud835\\udd9d \\ud835\\udd8f\\ud835\\udd9a\\ud835\\udd92\\ud835\\udd95\\ud835\\udd98 \\ud835\\udd94\\ud835\\udd9b\\ud835\\udd8a\\ud835\\udd97 \\ud835\\udd99\\ud835\\udd8d\\ud835\\udd8a \\ud835\\udd91\\ud835\\udd86\\ud835\\udd9f\\ud835\\udd9e \\ud835\\udd89\\ud835\\udd94\\ud835\\udd8c\": {}, \"\\r\\udadb\\udd87MX7\\ud8ca\\udd27\\u001e\\udbc1\\ude3bb\\u0089\": [991, null, null], \"productId\": 1, \"quantity\": 50}' http://localhost:3199/orders",
+  "case_id": "CkUXDH",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u91a1\\u009c\\ud99e\\udeb1\\uda62\\udc4d\": [2289, null, null], \"\\udb9e\\ude53\\u00cf\\u00ad\\u0080\\uda75\\udf17\": [false], \"\\u00e4\\u00c0\": [\"\", false, false], \"productId\": 1, \"quantity\": 75}' http://localhost:3199/orders",
   "sequence": [
-    {
-      "method": "POST",
-      "url": "http://localhost:3199/products",
-      "url_template": "http://localhost:3199/products",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "r7j69i",
-        "Content-Type": "application/json",
-        "Content-Length": "81"
-      },
-      "response": {
-        "status_code": 201,
-        "headers": {
-          "x-powered-by": "Express",
-          "content-type": "application/json; charset=utf-8",
-          "content-length": "68",
-          "etag": "W/\"44-6pxB01cEcFWorx3pS9wufdR9YjE\"",
-          "date": "Fri, 20 Nov 2026 18:40:27 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5"
-        },
-        "body": "{\"id\":1,\"name\":\"H\",\"price\":64747.794442261315,\"stock\":2766434799287}"
-      },
-      "link": null,
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.0037101999987498857,
-          "mode": "positive"
-        },
-        "components": {
-          "BODY": "positive"
-        },
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/products",
-      "path_parameters": {},
-      "query": {},
-      "case_headers": {},
-      "cookies": {},
-      "case_body": {
-        "encoding": "json",
-        "value": {
-          "\u00c1o": {},
-          "stock": 2766434799287,
-          "price": 64747.794442261315,
-          "name": "H"
-        }
-      },
-      "media_type": "application/json",
-      "parent_index": null,
-      "auth_identity": null,
-      "operation": "POST /products"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:3199/products/1",
-      "url_template": "http://localhost:3199/products/{id}",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "fxUdZA"
-      },
-      "response": {
-        "status_code": 200,
-        "headers": {
-          "x-powered-by": "Express",
-          "content-type": "application/json; charset=utf-8",
-          "content-length": "68",
-          "etag": "W/\"44-6pxB01cEcFWorx3pS9wufdR9YjE\"",
-          "date": "Fri, 20 Nov 2026 18:40:27 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5"
-        },
-        "body": "{\"id\":1,\"name\":\"H\",\"price\":64747.794442261315,\"stock\":2766434799287}"
-      },
-      "link": {
-        "operationId": "POST /products -> [201] GetProduct -> GET /products/{id}",
-        "parameters": {
-          "path.id": "$response.body#/id"
-        }
-      },
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.0004394999996293336,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/products/{id}",
-      "path_parameters": {
-        "id": 1
-      },
-      "query": {},
-      "case_headers": {},
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": 0,
-      "auth_identity": null,
-      "operation": "GET /products/{id}"
-    },
     {
       "method": "POST",
       "url": "http://localhost:3199/orders",
@@ -158,30 +15,24 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "8XyfSI",
+        "X-Schemathesis-TestCaseId": "CkUXDH",
         "Content-Type": "application/json",
-        "Content-Length": "545"
+        "Content-Length": "183"
       },
       "response": {
         "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "113",
-          "etag": "W/\"71-RI2QxiF1/+5SBvNlTPaylIvx73c\"",
-          "date": "Fri, 20 Nov 2026 18:40:27 GMT",
+          "content-length": "107",
+          "etag": "W/\"6b-bt+jDILm710SqdYBpa2Cs2Z/yGE\"",
+          "date": "Fri, 04 Dec 2026 15:47:06 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":1,\"productId\":1,\"quantity\":50,\"status\":\"created\",\"total\":3237389.72,\"createdAt\":\"2026-11-20T18:40:27.161Z\"}"
+        "body": "{\"id\":1,\"productId\":1,\"quantity\":75,\"status\":\"created\",\"total\":82.5,\"createdAt\":\"2026-12-04T15:47:06.737Z\"}"
       },
-      "link": {
-        "operationId": "GET /products/{id} -> [200] PostProduct -> POST /orders",
-        "parameters": {},
-        "requestBody": {
-          "productId": "$response.body#/id"
-        }
-      },
+      "link": null,
       "checks": [
         {
           "name": "status_code_conformance",
@@ -191,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.002056299999821931,
+          "time": 0.003722999943420291,
           "mode": "positive"
         },
         "components": {
@@ -208,7 +59,19 @@
             "mutations": []
           }
         },
-        "pool_draws": [],
+        "pool_draws": [
+          {
+            "location": "body",
+            "parameter_name": "productId",
+            "resource_name": "Product",
+            "resource_field": "id",
+            "source_operation": "POST /products",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
         "pool_misses": [],
         "semantic_draws": [],
         "dictionary_draws": [],
@@ -223,23 +86,32 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\ud835\udd7f\ud835\udd8d\ud835\udd8a \ud835\udd96\ud835\udd9a\ud835\udd8e\ud835\udd88\ud835\udd90 \ud835\udd87\ud835\udd97\ud835\udd94\ud835\udd9c\ud835\udd93 \ud835\udd8b\ud835\udd94\ud835\udd9d \ud835\udd8f\ud835\udd9a\ud835\udd92\ud835\udd95\ud835\udd98 \ud835\udd94\ud835\udd9b\ud835\udd8a\ud835\udd97 \ud835\udd99\ud835\udd8d\ud835\udd8a \ud835\udd91\ud835\udd86\ud835\udd9f\ud835\udd9e \ud835\udd89\ud835\udd94\ud835\udd8c": {},
-          "\r\udadb\udd87MX7\ud8ca\udd27\u001e\udbc1\ude3bb\u0089": [
-            991,
+          "\u91a1\u009c\ud99e\udeb1\uda62\udc4d": [
+            2289,
             null,
             null
           ],
+          "\udb9e\ude53\u00cf\u00ad\u0080\uda75\udf17": [
+            false
+          ],
+          "\u00e4\u00c0": [
+            "",
+            false,
+            false
+          ],
           "productId": 1,
-          "quantity": 50
+          "quantity": 75
         }
       },
       "media_type": "application/json",
-      "parent_index": 1,
+      "parent_index": null,
       "auth_identity": null,
       "operation": "POST /orders"
     }
   ],
   "aliases": [
-    "IfvWp4"
+    "IfvWp4",
+    "8XyfSI",
+    "IuwULE"
   ]
 }

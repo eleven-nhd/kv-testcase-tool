@@ -3,7 +3,7 @@
   "method": "PUT",
   "path_template": "/books/{id}",
   "fingerprint": "b694dd45",
-  "case_id": "XLonl5",
+  "case_id": "VHXhsm",
   "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"title\": \"0\", \"author\": \"[Filtered]\", \"year\": 1000}' http://localhost:3199/books/9223372036854775808",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "XLonl5",
+        "X-Schemathesis-TestCaseId": "VHXhsm",
         "Content-Type": "application/json",
         "Content-Length": "43"
       },
@@ -26,7 +26,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "21",
           "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
-          "date": "Fri, 20 Nov 2026 18:27:14 GMT",
+          "date": "Fri, 04 Dec 2026 15:33:31 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -42,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 2.119999953720253e-05,
+          "time": 2.150004729628563e-05,
           "mode": "positive"
         },
         "components": {
@@ -110,6 +110,14 @@
     "9rnFaX",
     "HUpnQb",
     "j4oA78",
-    "woImB2"
+    "woImB2",
+    "XLonl5",
+    "Cv610Q",
+    "qdfmFn",
+    "BHvwZy",
+    "PW4Hb7",
+    "MTbxBw",
+    "YK1pmi",
+    "xJSHQk"
   ]
 }

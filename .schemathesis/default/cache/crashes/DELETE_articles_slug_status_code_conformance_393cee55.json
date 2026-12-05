@@ -3,20 +3,21 @@
   "method": "DELETE",
   "path_template": "/articles/{slug}",
   "fingerprint": "393cee55",
-  "case_id": "AMbpdI",
-  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/a-4c7b15b9",
+  "case_id": "oACvnJ",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/INF-a902cff6/favorite\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/INF-a902cff6",
   "sequence": [
     {
-      "method": "GET",
-      "url": "http://localhost:3199/api/articles",
-      "url_template": "http://localhost:3199/api/articles",
+      "method": "POST",
+      "url": "http://localhost:3199/api/articles/INF-a902cff6/favorite",
+      "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "rLjgze"
+        "X-Schemathesis-TestCaseId": "0wCWhZ",
+        "Content-Length": "0"
       },
       "response": {
         "status_code": 200,
@@ -26,22 +27,22 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:29:38 GMT",
+          "date": "Fri, 04 Dec 2026 15:59:06 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "567"
+          "content-length": "401"
         },
-        "body": "{\n  \"articles\": [\n    {\n      \"slug\": \"a-4c7b15b9\",\n      \"title\": \"\u00e1\",\n      \"description\": \"5\u00c1\",\n      \"tagList\": [\n        \"\",\n        \"?\",\n        \"Q\udaaf\ude0c\u00b1\",\n        \"id\u00c1\u00a1\",\n        \"\u00b2\u00daz\u00fb\",\n        \"\u00cd\u00fb\ud8e5\udf25\u0080\",\n        \"\udb62\uddbe\u00c4E\udb5f\udd16K\"\n      ],\n      \"createdAt\": \"2026-11-20T19:29:38.719Z\",\n      \"updatedAt\": \"2026-11-20T19:29:38.719Z\",\n      \"favorited\": false,\n      \"favoritesCount\": 0,\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    }\n  ],\n  \"articlesCount\": 1\n}"
+        "body": "{\n  \"article\": {\n    \"slug\": \"INF-a902cff6\",\n    \"title\": \"INF\",\n    \"description\": \"\u00d64d\u00ec\u0080\udab2\udde6\",\n    \"body\": \"\u00a1\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-12-04T15:59:06.139Z\",\n    \"updatedAt\": \"2026-12-04T15:59:06.139Z\",\n    \"favorited\": true,\n    \"favoritesCount\": 1,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": false\n    }\n  }\n}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.00048040000001492444,
+          "time": 0.0011409999569877982,
           "mode": "positive"
         },
         "components": {
-          "QUERY": "positive"
+          "PATH": "positive"
         },
         "phase": {
           "name": "stateful",
@@ -54,15 +55,41 @@
             "mutations": []
           }
         },
-        "pool_draws": [],
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "POST /articles",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
         "pool_misses": [],
-        "semantic_draws": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "INF-a902cff6",
+            "source_operation": "POST /articles"
+          }
+        ],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
-      "path": "/articles",
-      "path_parameters": {},
+      "path": "/articles/{slug}/favorite",
+      "path_parameters": {
+        "slug": "INF-a902cff6"
+      },
       "query": {},
       "case_headers": {
         "Authorization": "[Filtered]"
@@ -74,11 +101,11 @@
       "media_type": null,
       "parent_index": null,
       "auth_identity": null,
-      "operation": "GET /articles"
+      "operation": "POST /articles/{slug}/favorite"
     },
     {
       "method": "DELETE",
-      "url": "http://localhost:3199/api/articles/a-4c7b15b9",
+      "url": "http://localhost:3199/api/articles/INF-a902cff6",
       "url_template": "http://localhost:3199/api/articles/{slug}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -86,7 +113,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "AMbpdI",
+        "X-Schemathesis-TestCaseId": "oACvnJ",
         "Content-Length": "0"
       },
       "response": {
@@ -96,7 +123,7 @@
           "access-control-allow-methods": "*",
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
-          "date": "Fri, 20 Nov 2026 19:29:38 GMT",
+          "date": "Fri, 04 Dec 2026 15:59:06 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "transfer-encoding": "chunked"
@@ -104,9 +131,9 @@
         "body": ""
       },
       "link": {
-        "operationId": "GET /articles -> [200] DeleteArticle -> DELETE /articles/{slug}",
+        "operationId": "POST /articles/{slug}/favorite -> [200] DeleteArticle -> DELETE /articles/{slug}",
         "parameters": {
-          "path.slug": "$response.body#/articles/*/slug"
+          "path.slug": "$response.body#/article/slug"
         }
       },
       "checks": [
@@ -118,7 +145,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.00040810000064084306,
+          "time": 0.0004510000580921769,
           "mode": "positive"
         },
         "components": {},
@@ -142,7 +169,7 @@
       },
       "path": "/articles/{slug}",
       "path_parameters": {
-        "slug": "a-4c7b15b9"
+        "slug": "INF-a902cff6"
       },
       "query": {},
       "case_headers": {

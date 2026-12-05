@@ -3,19 +3,19 @@
   "method": "GET",
   "path_template": "/orders",
   "fingerprint": "b7169046",
-  "case_id": "uPrMXM",
-  "code_sample": "curl -X GET 'http://localhost:3199/orders?status=z%F2%84%B7%B4%C2%80'",
+  "case_id": "jBnlz7",
+  "code_sample": "curl -X GET 'http://localhost:3199/orders?status=Y%C3%86g%C3%BD%C3%A5%F0%AA%B3%A4U%C3%97v%C3%B5%06%C3%84%C3%A3%09%40'",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/orders?status=z%F2%84%B7%B4%C2%80",
+      "url": "http://localhost:3199/orders?status=Y%C3%86g%C3%BD%C3%A5%F0%AA%B3%A4U%C3%97v%C3%B5%06%C3%84%C3%A3%09%40",
       "url_template": "http://localhost:3199/orders",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "uPrMXM"
+        "X-Schemathesis-TestCaseId": "jBnlz7"
       },
       "response": {
         "status_code": 200,
@@ -24,7 +24,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "22",
           "etag": "W/\"16-IfdoExwkJFY0ev5dtvGKgtFEuV8\"",
-          "date": "Fri, 20 Nov 2026 18:40:37 GMT",
+          "date": "Fri, 04 Dec 2026 15:47:18 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -40,7 +40,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.002122899999449146,
+          "time": 0.001639900030568242,
           "mode": "negative"
         },
         "components": {
@@ -83,7 +83,7 @@
       "path": "/orders",
       "path_parameters": {},
       "query": {
-        "status": "z\ud9d3\uddf4\u0080"
+        "status": "Y\u00c6g\u00fd\u00e5\ud86b\udce4U\u00d7v\u00f5\u0006\u00c4\u00e3\t@"
       },
       "case_headers": {},
       "cookies": {},
@@ -99,6 +99,10 @@
   "aliases": [
     "sY0OyC",
     "Du4DL2",
-    "C19gES"
+    "C19gES",
+    "uPrMXM",
+    "ouiFSU",
+    "54Moxy",
+    "3T5J5n"
   ]
 }

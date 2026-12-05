@@ -1,0 +1,199 @@
+{
+  "label": "schemathesis-allchecks",
+  "app": "bookshelf",
+  "layer": "api",
+  "timestamp": "2026-12-04T15:00:43.608Z",
+  "tests": 6,
+  "compile": {
+    "rate": null
+  },
+  "clean": {
+    "passed": 0,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0,
+    "noiseSignatures": [
+      "POST /books | ST204",
+      "POST /books | ST105",
+      "PUT /books/{id} | ST105"
+    ]
+  },
+  "metrics": {
+    "executableRate": null,
+    "passRate": null,
+    "stablePassRate": null,
+    "bugsDetected": 3,
+    "bugsTotal": 5,
+    "bugDetectionRate": 0.6,
+    "mutationScore": 0.9253731343283582
+  },
+  "mutation": {
+    "sampled": 67,
+    "stillborn": 0,
+    "valid": 67,
+    "killed": 62,
+    "score": 0.9253731343283582,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "L94-1",
+        "operator": "EQ",
+        "line": 94,
+        "change": "const book = books.find((b) => b.id === Number(req.params.id));   =>   const book = books.find((b) => b.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L100-1",
+        "operator": "STMT-DEL",
+        "line": 100,
+        "change": "if (err) return bad(res, err);   =>   /* removed */"
+      },
+      {
+        "id": "L101-1",
+        "operator": "STMT-DEL",
+        "line": 101,
+        "change": "Object.assign(book, { title: req.body.title, author: req.body.author, year: req.body.year });   =>   /* removed */"
+      },
+      {
+        "id": "L106-1",
+        "operator": "EQ",
+        "line": 106,
+        "change": "const idx = books.findIndex((b) => b.id === Number(req.params.id));   =>   const idx = books.findIndex((b) => b.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L109-1",
+        "operator": "STATUS",
+        "line": 109,
+        "change": "res.status(204).end();   =>   res.status(200).end();"
+      }
+    ],
+    "killedBy": {
+      "L55-1": "GET /books | ST201",
+      "L55-2": "GET /books | ST201",
+      "L55-3": "GET /books | ST201",
+      "L55-4": "GET /books | ST201",
+      "L58-1": "GET /books | ST201",
+      "L58-2": "GET /books | ST201",
+      "L58-3": "POST /books | ST101, ST103",
+      "L58-4": "POST /books | ST101, ST103",
+      "L58-5": "GET /books | ST201",
+      "L58-6": "GET /books | ST201",
+      "L58-7": "GET /books | ST201",
+      "L58-8": "GET /books | ST201",
+      "L58-9": "GET /books | ST201",
+      "L61-1": "GET /books | ST201",
+      "L61-2": "GET /books | ST201",
+      "L61-3": "GET /books | ST201",
+      "L61-4": "GET /books | ST201",
+      "L61-5": "GET /books | ST201",
+      "L61-6": "GET /books | ST201",
+      "L62-1": "GET /books | ST201",
+      "L64-1": "GET /books | ST201",
+      "L64-2": "GET /books | ST201",
+      "L64-3": "GET /books | ST201",
+      "L64-4": "GET /books | ST201",
+      "L64-5": "GET /books | ST201",
+      "L64-6": "GET /books | ST201",
+      "L64-7": "GET /books | ST201",
+      "L64-8": "GET /books | ST201",
+      "L71-1": "POST /books | ST108, ST201",
+      "L74-1": "GET /books | ST201",
+      "L75-1": "GET /books | ST201",
+      "L79-1": "GET /books | ST202",
+      "L79-2": "GET /books | ST201",
+      "L79-3": "GET /books | ST201",
+      "L80-1": "GET /books | ST201",
+      "L80-2": "GET /books | ST201",
+      "L81-1": "GET /books | ST202",
+      "L81-10": "GET /books | ST201",
+      "L81-2": "GET /books | ST202",
+      "L81-3": "GET /books | ST201",
+      "L81-4": "GET /books | ST201",
+      "L81-5": "GET /books | ST202",
+      "L81-6": "GET /books | ST201",
+      "L81-7": "GET /books | ST201",
+      "L81-8": "GET /books | ST202",
+      "L81-9": "GET /books | ST202",
+      "L82-1": "GET /books | ST202",
+      "L82-2": "GET /books | ST201",
+      "L82-3": "GET /books | ST202",
+      "L82-4": "GET /books | ST201",
+      "L82-5": "GET /books | ST201",
+      "L88-1": "Stateful tests | ST301",
+      "L89-1": "GET /books/{id} | ST103",
+      "L89-2": "GET /books/{id} | ST109, ST201",
+      "L89-3": "GET /books/{id} | ST109, ST201",
+      "L95-1": "PUT /books/{id} | ST101, ST103",
+      "L97-1": "PUT /books/{id} | ST202",
+      "L107-1": "DELETE /books/{id} | ST201",
+      "L107-2": "DELETE /books/{id} | ST103",
+      "L107-3": "DELETE /books/{id} | ST201",
+      "L107-4": "DELETE /books/{id} | ST201",
+      "L107-5": "DELETE /books/{id} | ST201"
+    }
+  },
+  "perBug": [
+    {
+      "id": "B1",
+      "description": "Empty/missing title is accepted (201 instead of 400)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "B2",
+      "description": "Delete returns 204 but the book still exists (GET returns 200)",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "Stateful tests | ST301"
+      ],
+      "files": [],
+      "failureClusters": 1
+    },
+    {
+      "id": "B3",
+      "description": "year=2100 rejected (off-by-one upper bound)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "B4",
+      "description": "limit parameter ignored; items exceeds limit",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "GET /books | ST201"
+      ],
+      "files": [],
+      "failureClusters": 1
+    },
+    {
+      "id": "B5",
+      "description": "Unknown id returns 500 instead of 404",
+      "detected": true,
+      "detectedByCount": 2,
+      "examples": [
+        "GET /books | ST201",
+        "PUT /books/{id} | ST101, ST103"
+      ],
+      "files": [],
+      "failureClusters": 2
+    }
+  ],
+  "generation": {
+    "tool": "schemathesis",
+    "maxExamples": 100,
+    "checks": "all",
+    "cleanSeeds": [
+      2,
+      3
+    ],
+    "variantSeed": 2,
+    "note": "external tool; detection = failure signature absent from all clean runs"
+  }
+}

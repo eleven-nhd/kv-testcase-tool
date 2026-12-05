@@ -3,12 +3,12 @@
   "method": "POST",
   "path_template": "/profiles/{username}/follow",
   "fingerprint": "1677b93e",
-  "case_id": "00w08X",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/%F2%97%89%AC/follow",
+  "case_id": "6Befom",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/%C3%ABb/follow",
   "sequence": [
     {
       "method": "POST",
-      "url": "http://localhost:3199/api/profiles/%F2%97%89%AC/follow",
+      "url": "http://localhost:3199/api/profiles/%C3%ABb/follow",
       "url_template": "http://localhost:3199/api/profiles/{username}/follow",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "00w08X",
+        "X-Schemathesis-TestCaseId": "6Befom",
         "Content-Length": "0"
       },
       "response": {
@@ -32,12 +32,12 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:32:14 GMT",
+          "date": "Fri, 04 Dec 2026 16:02:00 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "1688"
+          "content-length": "1683"
         },
-        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/profiles/%F2%97%89%AC/follow\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.user.update()` invocation:\\n\\n\\nAn operation failed because it depends on one or more records that were required but not found. No 'User' record was found for a connect on many-to-many relation 'UserFollows'.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.user.update()` invocation:\",\n    \"\",\n    \"\",\n    \"An operation failed because it depends on one or more records that were required but not found. No 'User' record was found for a connect on many-to-many relation 'UserFollows'.\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8639)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2564:19)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/profiles/%C3%ABb/follow\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.user.update()` invocation:\\n\\n\\nAn operation failed because it depends on one or more records that were required but not found. No 'User' record was found for a connect on many-to-many relation 'UserFollows'.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.user.update()` invocation:\",\n    \"\",\n    \"\",\n    \"An operation failed because it depends on one or more records that were required but not found. No 'User' record was found for a connect on many-to-many relation 'UserFollows'.\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8639)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2561:19)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
       },
       "link": null,
       "checks": [
@@ -49,7 +49,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0012081999993824866,
+          "time": 0.0009690000442788005,
           "mode": "positive"
         },
         "components": {
@@ -75,7 +75,7 @@
       },
       "path": "/profiles/{username}/follow",
       "path_parameters": {
-        "username": "%F2%97%89%AC"
+        "username": "%C3%ABb"
       },
       "query": {},
       "case_headers": {
@@ -91,5 +91,10 @@
       "operation": "POST /profiles/{username}/follow"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "00w08X",
+    "KjOEr3",
+    "z0VvK4",
+    "c4EKb4"
+  ]
 }

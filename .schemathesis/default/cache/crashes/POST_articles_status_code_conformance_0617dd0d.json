@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/articles",
   "fingerprint": "0617dd0d",
-  "case_id": "GEh3IF",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0089\\u008a\": {}, \"title\": \"\\u00a4\\u00b6#\\u009f\\u00c4\", \"article\": {\"\\u00b8\\u00f9P\\u00ae\\u00991O\": {}, \"description\": \"\\ud8f5\\udf1cTp\\u0097\\u00d8\\u00d5\\u0005\", \"body\": \"\\u0012C\\udb68\\udeb5\\u0092\\u00da)\\u00b6\", \"title\": \"\\b\\udacd\\uddab\\udb3e\\udd7e\"}, \"description\": \"f\\u00c43X\\u00ce\\u00d6\", \"body\": \"\\udb35\\udc03\\ud98c\\udfde\\u000b\\udb61\\udd6e,\\u00c9J#\\uba48+\"}' http://localhost:3199/api/articles",
+  "case_id": "DpZo9k",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u00caqg\\u00f1\": null, \"\\ud865\\uddd15V\\u00c3\\u00c6\\u00cc\\udaaf\\ude4f\\u00e3d\\u00f5\\u0005\\ud8f4\\udc1f\\u0084\\u0004\\\"\\u00f7\\u00d2\": [], \"\\u00ef\\u00e1\\u0012\\u00ae\\ud8e9\\udc24\\u0092\": {\"\\u00d8\": -7822179491662076.0}, \"body\": \"\\u00d2\\u00e3n\\ud9cb\\udcfev\\u00a6\\u001f\", \"description\": \"D\\ud972\\udcde\", \"title\": \"\\u0006\\u00a1\\u0089\\u00fea\\u0019N\", \"article\": {\"description\": \"9\\fW\\udb4f\\udf69\\t\\ud81d\\udffa\\u00b9\", \"body\": \"\\u0093\\uda33\\udc79Y\\u008f\\u00afR\\u00e1\\u00a4\\uda58\\udf64\\ud996\\udfe6y\\u0094\\ud86b\\uddbe\", \"title\": \"j\\ud91b\\udebfD\\u00a4\"}}' http://localhost:3199/api/articles",
   "sequence": [
     {
       "method": "POST",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "GEh3IF",
+        "X-Schemathesis-TestCaseId": "DpZo9k",
         "Content-Type": "application/json",
-        "Content-Length": "362"
+        "Content-Length": "539"
       },
       "response": {
         "status_code": 202,
@@ -28,12 +28,12 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:22:29 GMT",
+          "date": "Fri, 04 Dec 2026 15:51:54 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "427"
+          "content-length": "446"
         },
-        "body": "{\n  \"article\": {\n    \"slug\": \"-76ce41b7\",\n    \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n    \"description\": \"\ud8f5\udf1cTp\u0097\u00d8\u00d5\\u0005\",\n    \"body\": \"\\u0012C\udb68\udeb5\u0092\u00da)\u00b6\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:22:29.109Z\",\n    \"updatedAt\": \"2026-11-20T19:22:29.109Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+        "body": "{\n  \"article\": {\n    \"slug\": \"jDcurrency-45fa51fc\",\n    \"title\": \"j\ud91b\udebfD\u00a4\",\n    \"description\": \"9\\fW\udb4f\udf69\\t\ud81d\udffa\u00b9\",\n    \"body\": \"\u0093\uda33\udc79Y\u008f\u00afR\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-12-04T15:51:54.791Z\",\n    \"updatedAt\": \"2026-12-04T15:51:54.791Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
       },
       "link": null,
       "checks": [
@@ -45,7 +45,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0018289999989065109,
+          "time": 0.005160699947737157,
           "mode": "positive"
         },
         "components": {
@@ -79,16 +79,19 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u0089\u008a": {},
-          "title": "\u00a4\u00b6#\u009f\u00c4",
-          "article": {
-            "\u00b8\u00f9P\u00ae\u00991O": {},
-            "description": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-            "body": "\u0012C\udb68\udeb5\u0092\u00da)\u00b6",
-            "title": "\b\udacd\uddab\udb3e\udd7e"
+          "\u00caqg\u00f1": null,
+          "\ud865\uddd15V\u00c3\u00c6\u00cc\udaaf\ude4f\u00e3d\u00f5\u0005\ud8f4\udc1f\u0084\u0004\"\u00f7\u00d2": [],
+          "\u00ef\u00e1\u0012\u00ae\ud8e9\udc24\u0092": {
+            "\u00d8": -7822179491662076.0
           },
-          "description": "f\u00c43X\u00ce\u00d6",
-          "body": "\udb35\udc03\ud98c\udfde\u000b\udb61\udd6e,\u00c9J#\uba48+"
+          "body": "\u00d2\u00e3n\ud9cb\udcfev\u00a6\u001f",
+          "description": "D\ud972\udcde",
+          "title": "\u0006\u00a1\u0089\u00fea\u0019N",
+          "article": {
+            "description": "9\fW\udb4f\udf69\t\ud81d\udffa\u00b9",
+            "body": "\u0093\uda33\udc79Y\u008f\u00afR\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe",
+            "title": "j\ud91b\udebfD\u00a4"
+          }
         }
       },
       "media_type": "application/json",
@@ -97,5 +100,8 @@
       "operation": "POST /articles"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "GEh3IF",
+    "2Z6VYf"
+  ]
 }

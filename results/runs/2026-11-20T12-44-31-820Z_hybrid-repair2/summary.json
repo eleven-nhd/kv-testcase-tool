@@ -1,0 +1,259 @@
+{
+  "label": "hybrid-repair2",
+  "app": "bookshelf",
+  "layer": "api",
+  "timestamp": "2026-11-20T12:53:37.185Z",
+  "tests": 55,
+  "compile": {
+    "rate": 1,
+    "files": 6,
+    "compiled": 6,
+    "failedFiles": []
+  },
+  "clean": {
+    "passed": 55,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0
+  },
+  "metrics": {
+    "executableRate": 1,
+    "passRate": 1,
+    "stablePassRate": 1,
+    "bugsDetected": 5,
+    "bugsTotal": 5,
+    "bugDetectionRate": 1,
+    "mutationScore": 0.9253731343283582
+  },
+  "mutation": {
+    "sampled": 67,
+    "stillborn": 0,
+    "valid": 67,
+    "killed": 62,
+    "score": 0.9253731343283582,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "L55-3",
+        "operator": "LOGIC",
+        "line": 55,
+        "change": "if (typeof body !== 'object' || body === null) return 'body must be an object';   =>   if (typeof body !== 'object' && body === null) return 'body must be an object';"
+      },
+      {
+        "id": "L55-4",
+        "operator": "STMT-DEL",
+        "line": 55,
+        "change": "if (typeof body !== 'object' || body === null) return 'body must be an object';   =>   /* removed */"
+      },
+      {
+        "id": "L79-2",
+        "operator": "CONST+",
+        "line": 79,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 21 : Number(req.query.limit);"
+      },
+      {
+        "id": "L79-3",
+        "operator": "CONST-",
+        "line": 79,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 19 : Number(req.query.limit);"
+      },
+      {
+        "id": "L80-2",
+        "operator": "CONST+",
+        "line": 80,
+        "change": "const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);   =>   const offset = req.query.offset === undefined ? 1 : Number(req.query.offset);"
+      }
+    ],
+    "killedBy": {
+      "L55-1": "valid payload returns 201 and matches response schema",
+      "L55-2": "valid payload returns 201 and matches response schema",
+      "L58-1": "accepts: title length = minLength (1)",
+      "L58-2": "accepts: title length = maxLength (100)",
+      "L58-3": "valid payload returns 201 and matches response schema",
+      "L58-4": "rejects: missing required \"title\"",
+      "L58-5": "rejects: title length = minLength-1 (0)",
+      "L58-6": "accepts: title length = minLength (1)",
+      "L58-7": "rejects: title length = maxLength+1 (101)",
+      "L58-8": "rejects: title length = minLength-1 (0)",
+      "L58-9": "accepts: title length = maxLength (100)",
+      "L61-1": "accepts: author length = minLength (1)",
+      "L61-2": "valid payload returns 201 and matches response schema",
+      "L61-3": "rejects: missing required \"author\"",
+      "L61-4": "accepts: author length = minLength (1)",
+      "L61-5": "rejects: author length = minLength-1 (0)",
+      "L61-6": "rejects: missing required \"author\"",
+      "L62-1": "rejects: \"year\" has wrong type",
+      "L64-1": "valid payload returns 201 and matches response schema",
+      "L64-2": "accepts: year = maximum (2100)",
+      "L64-3": "rejects: \"year\" has wrong type",
+      "L64-4": "rejects: year = minimum-1 (999)",
+      "L64-5": "valid payload returns 201 and matches response schema",
+      "L64-6": "rejects: year = minimum-1 (999)",
+      "L64-7": "valid payload returns 201 and matches response schema",
+      "L64-8": "rejects: \"year\" has wrong type",
+      "L71-1": "rejects: missing required \"title\"",
+      "L74-1": "delete returns 204 and resource is gone afterwards",
+      "L75-1": "valid payload returns 201 and matches response schema",
+      "L79-1": "returns 200 and matches response schema",
+      "L80-1": "returns 200 and matches response schema",
+      "L81-1": "query accepts: limit = minimum (1)",
+      "L81-10": "query rejects: limit = minimum-1 (0)",
+      "L81-2": "query accepts: limit = maximum (100)",
+      "L81-3": "query rejects: limit = minimum-1 (0)",
+      "L81-4": "query rejects: limit = minimum-1 (0)",
+      "L81-5": "query accepts: limit = minimum (1)",
+      "L81-6": "query rejects: limit = maximum+1 (101)",
+      "L81-7": "query rejects: limit = minimum-1 (0)",
+      "L81-8": "query accepts: limit = maximum (100)",
+      "L81-9": "returns 200 and matches response schema",
+      "L82-1": "returns 200 and matches response schema",
+      "L82-2": "query rejects: offset = minimum-1 (-1)",
+      "L82-3": "returns 200 and matches response schema",
+      "L82-4": "returns 200 and matches response schema",
+      "L82-5": "query rejects: offset = minimum-1 (-1)",
+      "L88-1": "delete returns 204 and resource is gone afterwards",
+      "L89-1": "delete returns 204 and resource is gone afterwards",
+      "L89-2": "delete returns 204 and resource is gone afterwards",
+      "L89-3": "delete returns 204 and resource is gone afterwards",
+      "L94-1": "PUT full replacement removes omitted optional year field from book",
+      "L95-1": "PUT full replacement removes omitted optional year field from book",
+      "L97-1": "update of unknown id returns 404",
+      "L100-1": "rejects update: missing required \"title\"",
+      "L101-1": "PUT full replacement removes omitted optional year field from book",
+      "L106-1": "delete returns 204 and resource is gone afterwards",
+      "L107-1": "delete returns 204 and resource is gone afterwards",
+      "L107-2": "delete of unknown id returns 404",
+      "L107-3": "delete of unknown id returns 404",
+      "L107-4": "delete of unknown id returns 404",
+      "L107-5": "delete of unknown id returns 404",
+      "L109-1": "delete returns 204 and resource is gone afterwards"
+    }
+  },
+  "perBug": [
+    {
+      "id": "B1",
+      "description": "Empty/missing title is accepted (201 instead of 400)",
+      "detected": true,
+      "detectedByCount": 11,
+      "examples": [
+        "rejects: missing required \"title\"",
+        "rejects: \"title\" has wrong type",
+        "rejects: title length = minLength-1 (0)"
+      ],
+      "files": [
+        "createBook.spec.ts",
+        "listBooks.spec.ts",
+        "updateBook.spec.ts"
+      ],
+      "failureClusters": 3
+    },
+    {
+      "id": "B2",
+      "description": "Delete returns 204 but the book still exists (GET returns 200)",
+      "detected": true,
+      "detectedByCount": 2,
+      "examples": [
+        "delete returns 204 and resource is gone afterwards",
+        "deleting a book twice yields 404 with error schema on second attempt"
+      ],
+      "files": [
+        "deleteBook.spec.ts",
+        "llm_books.spec.ts"
+      ],
+      "failureClusters": 2
+    },
+    {
+      "id": "B3",
+      "description": "year=2100 rejected (off-by-one upper bound)",
+      "detected": true,
+      "detectedByCount": 2,
+      "examples": [
+        "accepts: year = maximum (2100)",
+        "accepts update: year = maximum (2100)"
+      ],
+      "files": [
+        "createBook.spec.ts",
+        "updateBook.spec.ts"
+      ],
+      "failureClusters": 2
+    },
+    {
+      "id": "B4",
+      "description": "limit parameter ignored; items exceeds limit",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "listBooks respects limit parameter while total reflects all books"
+      ],
+      "files": [
+        "llm_books.spec.ts"
+      ],
+      "failureClusters": 1
+    },
+    {
+      "id": "B5",
+      "description": "Unknown id returns 500 instead of 404",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "update of unknown id returns 404"
+      ],
+      "files": [
+        "updateBook.spec.ts"
+      ],
+      "failureClusters": 1
+    }
+  ],
+  "failingOnClean": [],
+  "generation": {
+    "mode": "hybrid",
+    "spec": "benchmarks/bookshelf/openapi.yaml",
+    "createdAt": "2026-11-20T12:39:24.388Z",
+    "deterministicFiles": [
+      "listBooks.spec.ts",
+      "createBook.spec.ts",
+      "getBook.spec.ts",
+      "updateBook.spec.ts",
+      "deleteBook.spec.ts"
+    ],
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "calls": 2,
+      "cacheHits": 0,
+      "promptTokens": 8981,
+      "outputTokens": 15899,
+      "temperature": 0.2,
+      "salt": "s2",
+      "cache": true
+    },
+    "llmFiles": [
+      "llm_books.spec.ts"
+    ],
+    "rejected": [],
+    "repair": [
+      {
+        "iteration": 0,
+        "llmTests": 11,
+        "passed": 7,
+        "assertionFailures": 4,
+        "scriptErrors": 0,
+        "filesWithCompileErrors": 0,
+        "filesRepaired": [
+          "llm_books.spec.ts"
+        ],
+        "repairRejected": []
+      },
+      {
+        "iteration": 1,
+        "llmTests": 11,
+        "passed": 11,
+        "assertionFailures": 0,
+        "scriptErrors": 0,
+        "filesWithCompileErrors": 0,
+        "filesRepaired": [],
+        "repairRejected": []
+      }
+    ]
+  }
+}

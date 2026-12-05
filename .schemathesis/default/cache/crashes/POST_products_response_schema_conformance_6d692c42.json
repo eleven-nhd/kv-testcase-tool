@@ -3,7 +3,7 @@
   "method": "POST",
   "path_template": "/products",
   "fingerprint": "6d692c42",
-  "case_id": "QrcY76",
+  "case_id": "VCtgkB",
   "code_sample": "curl -X POST http://localhost:3199/products",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "QrcY76",
+        "X-Schemathesis-TestCaseId": "VCtgkB",
         "Content-Length": "0"
       },
       "response": {
@@ -25,7 +25,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "8",
           "etag": "W/\"8-h5EdGu1QmHe4OkjsU292jNzSLfE\"",
-          "date": "Fri, 20 Nov 2026 18:33:33 GMT",
+          "date": "Fri, 04 Dec 2026 15:40:11 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -41,7 +41,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 4.600000465870835e-06,
+          "time": 5.199923180043697e-06,
           "mode": "negative"
         },
         "components": {
@@ -80,6 +80,8 @@
     }
   ],
   "aliases": [
-    "lcint7"
+    "lcint7",
+    "QrcY76",
+    "nKotnl"
   ]
 }

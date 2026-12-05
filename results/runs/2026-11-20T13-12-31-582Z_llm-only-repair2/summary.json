@@ -1,0 +1,315 @@
+{
+  "label": "llm-only-repair2",
+  "app": "bookshelf",
+  "layer": "api",
+  "timestamp": "2026-11-20T13:17:13.954Z",
+  "tests": 12,
+  "compile": {
+    "rate": 1,
+    "files": 1,
+    "compiled": 1,
+    "failedFiles": []
+  },
+  "clean": {
+    "passed": 12,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0
+  },
+  "metrics": {
+    "executableRate": 1,
+    "passRate": 1,
+    "stablePassRate": 1,
+    "bugsDetected": 4,
+    "bugsTotal": 5,
+    "bugDetectionRate": 0.8,
+    "mutationScore": 0.6716417910447762
+  },
+  "mutation": {
+    "sampled": 67,
+    "stillborn": 0,
+    "valid": 67,
+    "killed": 45,
+    "score": 0.6716417910447762,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "L55-3",
+        "operator": "LOGIC",
+        "line": 55,
+        "change": "if (typeof body !== 'object' || body === null) return 'body must be an object';   =>   if (typeof body !== 'object' && body === null) return 'body must be an object';"
+      },
+      {
+        "id": "L55-4",
+        "operator": "STMT-DEL",
+        "line": 55,
+        "change": "if (typeof body !== 'object' || body === null) return 'body must be an object';   =>   /* removed */"
+      },
+      {
+        "id": "L58-1",
+        "operator": "ROR",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length <= 1 || title.length > 100)"
+      },
+      {
+        "id": "L58-2",
+        "operator": "ROR",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length < 1 || title.length >= 100)"
+      },
+      {
+        "id": "L58-6",
+        "operator": "CONST+",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length < 2 || title.length > 100)"
+      },
+      {
+        "id": "L58-7",
+        "operator": "CONST+",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length < 1 || title.length > 101)"
+      },
+      {
+        "id": "L58-9",
+        "operator": "CONST-",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length < 1 || title.length > 99)"
+      },
+      {
+        "id": "L61-1",
+        "operator": "ROR",
+        "line": 61,
+        "change": "if (typeof author !== 'string' || author.length < 1) return 'author is required';   =>   if (typeof author !== 'string' || author.length <= 1) return 'author is required';"
+      },
+      {
+        "id": "L61-4",
+        "operator": "CONST+",
+        "line": 61,
+        "change": "if (typeof author !== 'string' || author.length < 1) return 'author is required';   =>   if (typeof author !== 'string' || author.length < 2) return 'author is required';"
+      },
+      {
+        "id": "L64-1",
+        "operator": "ROR",
+        "line": 64,
+        "change": "if (!Number.isInteger(year) || year < 1000 || year > max) return 'year must be an integer in 1000..2100';   =>   if (!Number.isInteger(year) || year <= 1000 || year > max) return 'year must be an integer in 1000..2100';"
+      },
+      {
+        "id": "L64-2",
+        "operator": "ROR",
+        "line": 64,
+        "change": "if (!Number.isInteger(year) || year < 1000 || year > max) return 'year must be an integer in 1000..2100';   =>   if (!Number.isInteger(year) || year < 1000 || year >= max) return 'year must be an integer in 1000..2100';"
+      },
+      {
+        "id": "L64-5",
+        "operator": "CONST+",
+        "line": 64,
+        "change": "if (!Number.isInteger(year) || year < 1000 || year > max) return 'year must be an integer in 1000..2100';   =>   if (!Number.isInteger(year) || year < 1001 || year > max) return 'year must be an integer in 1000..2100';"
+      },
+      {
+        "id": "L79-2",
+        "operator": "CONST+",
+        "line": 79,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 21 : Number(req.query.limit);"
+      },
+      {
+        "id": "L79-3",
+        "operator": "CONST-",
+        "line": 79,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 19 : Number(req.query.limit);"
+      },
+      {
+        "id": "L80-2",
+        "operator": "CONST+",
+        "line": 80,
+        "change": "const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);   =>   const offset = req.query.offset === undefined ? 1 : Number(req.query.offset);"
+      },
+      {
+        "id": "L81-1",
+        "operator": "ROR",
+        "line": 81,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit <= 1 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L81-2",
+        "operator": "ROR",
+        "line": 81,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 1 || limit >= 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L81-5",
+        "operator": "CONST+",
+        "line": 81,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 2 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L81-6",
+        "operator": "CONST+",
+        "line": 81,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 1 || limit > 101) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L81-8",
+        "operator": "CONST-",
+        "line": 81,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 1 || limit > 99) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L82-2",
+        "operator": "LOGIC",
+        "line": 82,
+        "change": "if (!Number.isInteger(offset) || offset < 0) return bad(res, 'offset must be >= 0');   =>   if (!Number.isInteger(offset) && offset < 0) return bad(res, 'offset must be >= 0');"
+      },
+      {
+        "id": "L82-5",
+        "operator": "STMT-DEL",
+        "line": 82,
+        "change": "if (!Number.isInteger(offset) || offset < 0) return bad(res, 'offset must be >= 0');   =>   /* removed */"
+      }
+    ],
+    "killedBy": {
+      "L55-1": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L55-2": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L58-3": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L58-4": "POST /books returns 400 when title is empty",
+      "L58-5": "POST /books returns 400 when title is empty",
+      "L58-8": "POST /books returns 400 when title is empty",
+      "L61-2": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L61-3": "PUT /books/{id} returns 400 when body violates schema",
+      "L61-5": "PUT /books/{id} returns 400 when body violates schema",
+      "L61-6": "PUT /books/{id} returns 400 when body violates schema",
+      "L62-1": "POST /books creates a book with only required fields",
+      "L64-3": "POST /books returns 400 when year is out of bounds",
+      "L64-4": "POST /books returns 400 when year is out of bounds",
+      "L64-6": "POST /books returns 400 when year is out of bounds",
+      "L64-7": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L64-8": "POST /books returns 400 when year is out of bounds",
+      "L71-1": "POST /books returns 400 when title is empty",
+      "L74-1": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L75-1": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L79-1": "GET /books returns a paginated list of books with default parameters",
+      "L80-1": "GET /books returns a paginated list of books with default parameters",
+      "L81-10": "GET /books returns 400 for invalid query parameter limit",
+      "L81-3": "GET /books returns 400 for invalid query parameter limit",
+      "L81-4": "GET /books returns 400 for invalid query parameter limit",
+      "L81-7": "GET /books returns 400 for invalid query parameter limit",
+      "L81-9": "GET /books returns a paginated list of books with default parameters",
+      "L82-1": "GET /books returns a paginated list of books with default parameters",
+      "L82-3": "GET /books returns a paginated list of books with default parameters",
+      "L82-4": "GET /books returns a paginated list of books with default parameters",
+      "L88-1": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L89-1": "GET /books/{id} returns 404 for non-existent book",
+      "L89-2": "POST /books creates a book with all fields and GET /books/{id} retrieves it",
+      "L89-3": "GET /books/{id} returns 404 for non-existent book",
+      "L94-1": "PUT /books/{id} replaces an existing book",
+      "L95-1": "PUT /books/{id} replaces an existing book",
+      "L97-1": "PUT /books/{id} returns 404 when updating non-existent book",
+      "L100-1": "PUT /books/{id} returns 400 when body violates schema",
+      "L101-1": "PUT /books/{id} replaces an existing book",
+      "L106-1": "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404",
+      "L107-1": "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404",
+      "L107-2": "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404",
+      "L107-3": "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404",
+      "L107-4": "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404",
+      "L107-5": "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404",
+      "L109-1": "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404"
+    }
+  },
+  "perBug": [
+    {
+      "id": "B1",
+      "description": "Empty/missing title is accepted (201 instead of 400)",
+      "detected": true,
+      "detectedByCount": 2,
+      "examples": [
+        "POST /books returns 400 when title is empty",
+        "GET /books returns a paginated list of books with default parameters"
+      ],
+      "files": [
+        "llm_books.spec.ts"
+      ],
+      "failureClusters": 2
+    },
+    {
+      "id": "B2",
+      "description": "Delete returns 204 but the book still exists (GET returns 200)",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "DELETE /books/{id} deletes a book and subsequent GET and DELETE return 404"
+      ],
+      "files": [
+        "llm_books.spec.ts"
+      ],
+      "failureClusters": 1
+    },
+    {
+      "id": "B3",
+      "description": "year=2100 rejected (off-by-one upper bound)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "B4",
+      "description": "limit parameter ignored; items exceeds limit",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "GET /books respects custom limit and offset parameters"
+      ],
+      "files": [
+        "llm_books.spec.ts"
+      ],
+      "failureClusters": 1
+    },
+    {
+      "id": "B5",
+      "description": "Unknown id returns 500 instead of 404",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "PUT /books/{id} returns 404 when updating non-existent book"
+      ],
+      "files": [
+        "llm_books.spec.ts"
+      ],
+      "failureClusters": 1
+    }
+  ],
+  "failingOnClean": [],
+  "generation": {
+    "mode": "llm",
+    "spec": "benchmarks/bookshelf/openapi.yaml",
+    "createdAt": "2026-11-20T12:43:48.480Z",
+    "deterministicFiles": [],
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "calls": 1,
+      "cacheHits": 0,
+      "promptTokens": 2694,
+      "outputTokens": 6438,
+      "temperature": 0.2,
+      "salt": "s3",
+      "cache": true
+    },
+    "llmFiles": [
+      "llm_books.spec.ts"
+    ],
+    "rejected": [],
+    "repair": [
+      {
+        "iteration": 0,
+        "llmTests": 12,
+        "passed": 12,
+        "assertionFailures": 0,
+        "scriptErrors": 0,
+        "filesWithCompileErrors": 0,
+        "filesRepaired": [],
+        "repairRejected": []
+      }
+    ]
+  }
+}

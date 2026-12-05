@@ -3,19 +3,19 @@
   "method": "GET",
   "path_template": "/products",
   "fingerprint": "49aab89d",
-  "case_id": "9vIkrb",
-  "code_sample": "curl -X GET 'http://localhost:3199/products?offset=0.0'",
+  "case_id": "wbtPe4",
+  "code_sample": "curl -X GET 'http://localhost:3199/products?offset=%09'",
   "sequence": [
     {
       "method": "GET",
-      "url": "http://localhost:3199/products?offset=0.0",
+      "url": "http://localhost:3199/products?offset=%09",
       "url_template": "http://localhost:3199/products",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "9vIkrb"
+        "X-Schemathesis-TestCaseId": "wbtPe4"
       },
       "response": {
         "status_code": 200,
@@ -24,7 +24,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "22",
           "etag": "W/\"16-IfdoExwkJFY0ev5dtvGKgtFEuV8\"",
-          "date": "Fri, 20 Nov 2026 18:44:02 GMT",
+          "date": "Fri, 04 Dec 2026 15:49:07 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -35,12 +35,12 @@
         {
           "name": "negative_data_rejection",
           "status": "failure",
-          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `offset` in query - violates `type` at /properties/offset (was integer, became array)"
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `offset` in query - violates `type` at /properties/offset (was integer, became string)"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.002464999999574502,
+          "time": 0.001960700028575957,
           "mode": "negative"
         },
         "components": {
@@ -50,7 +50,7 @@
           "name": "fuzzing",
           "data": {
             "type": "FuzzingPhaseData",
-            "description": "violates `type` at /properties/offset (was integer, became array)",
+            "description": "violates `type` at /properties/offset (was integer, became string)",
             "location": "/properties/offset",
             "parameter": "offset",
             "parameter_location": "QUERY",
@@ -68,7 +68,7 @@
                 ],
                 "parameter": "offset",
                 "original_value": "integer",
-                "new_value": "array"
+                "new_value": "string"
               }
             ]
           }
@@ -83,9 +83,7 @@
       "path": "/products",
       "path_parameters": {},
       "query": {
-        "offset": [
-          0.0
-        ]
+        "offset": "\t"
       },
       "case_headers": {},
       "cookies": {},
@@ -99,25 +97,25 @@
     }
   ],
   "aliases": [
-    "Be0QDX",
-    "wcbL3Y",
-    "KSAjBQ",
-    "gTA9zP",
-    "qo3jTH",
-    "ViBzns",
-    "dgsrO2",
-    "OadYVH",
-    "TC91YE",
-    "5dhUn8",
-    "LzpWS1",
-    "uuLixv",
-    "PmhN37",
-    "hZFzF7",
-    "92WOvg",
-    "BpES1n",
-    "zPDGos",
-    "WG1BvB",
-    "0skt1T",
-    "Td6vDR"
+    "zem9V6",
+    "Ayx8Hw",
+    "adRTN9",
+    "cW6Jh4",
+    "1ql9aB",
+    "VzrqsS",
+    "MdLUb4",
+    "WdQ9H5",
+    "3fHpXO",
+    "dTbkKB",
+    "5sfSHg",
+    "vvJczL",
+    "hRZK6n",
+    "IZOpfV",
+    "dgXuQN",
+    "DlDQ6p",
+    "fvYD0j",
+    "WfRn7r",
+    "SanwAz",
+    "uf1GX0"
   ]
 }

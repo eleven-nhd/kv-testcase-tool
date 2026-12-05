@@ -1,0 +1,6 @@
+bookshelf-seed2.done
+bookshelf-seed3.done
+realworld-seed2.done
+realworld-seed3.done
+shop-seed2.done
+shop-seed3.done

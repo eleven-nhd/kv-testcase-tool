@@ -1,0 +1,183 @@
+{
+  "operation": "GET /products/{id}",
+  "method": "GET",
+  "path_template": "/products/{id}",
+  "fingerprint": "9ad9936f",
+  "case_id": "XK0dWo",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u91a1\\u009c\\ud99e\\udeb1\\uda62\\udc4d\": [2289, null, null], \"\\udb9e\\ude53\\u00cf\\u00ad\\u0080\\uda75\\udf17\": [false], \"\\u00e4\\u00c0\": [\"\", false, false], \"productId\": 1, \"quantity\": 75}' http://localhost:3199/orders\ncurl -X GET http://localhost:3199/products/1",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/orders",
+      "url_template": "http://localhost:3199/orders",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "Gjtfc9",
+        "Content-Type": "application/json",
+        "Content-Length": "183"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "107",
+          "etag": "W/\"6b-cEWDkAEeb8cgJ+uw/X226+qNXBA\"",
+          "date": "Fri, 04 Dec 2026 15:49:09 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":1,\"productId\":1,\"quantity\":75,\"status\":\"created\",\"total\":82.5,\"createdAt\":\"2026-12-04T15:49:09.774Z\"}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.0021097999997437,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "body",
+            "parameter_name": "productId",
+            "resource_name": "Product",
+            "resource_field": "id",
+            "source_operation": "POST /products",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/orders",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u91a1\u009c\ud99e\udeb1\uda62\udc4d": [
+            2289,
+            null,
+            null
+          ],
+          "\udb9e\ude53\u00cf\u00ad\u0080\uda75\udf17": [
+            false
+          ],
+          "\u00e4\u00c0": [
+            "",
+            false,
+            false
+          ],
+          "productId": 1,
+          "quantity": 75
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /orders"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3199/products/1",
+      "url_template": "http://localhost:3199/products/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "XK0dWo"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "67",
+          "etag": "W/\"43-kHzGm4smDDfhZ5ZLKIVfygu+ngA\"",
+          "date": "Fri, 04 Dec 2026 15:49:09 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":1,\"name\":\"\\u0016\",\"price\":1.1,\"stock\":1.3512466177464997e+21}"
+      },
+      "link": {
+        "operationId": "POST /orders -> [201] GetProduct -> GET /products/{id}",
+        "parameters": {
+          "path.id": "$response.body#/productId"
+        }
+      },
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n1351246617746499698688.0 is not of type \"integer\"\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 0\n    }\n\nValue:\n\n    1.3512466177464997e+21"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00022829999215900898,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products/{id}",
+      "path_parameters": {
+        "id": 1
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "GET /products/{id}"
+    }
+  ],
+  "aliases": []
+}

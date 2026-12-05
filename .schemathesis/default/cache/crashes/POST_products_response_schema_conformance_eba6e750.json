@@ -3,7 +3,7 @@
   "method": "POST",
   "path_template": "/products",
   "fingerprint": "eba6e750",
-  "case_id": "cVuQpn",
+  "case_id": "cVQ1cY",
   "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"name\": {}, \"price\": 6.235818572772166e+16, \"stock\": \"\\udbd0\\ude90y\"}' http://localhost:3199/products",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "cVuQpn",
+        "X-Schemathesis-TestCaseId": "cVQ1cY",
         "Content-Type": "application/json",
         "Content-Length": "70"
       },
@@ -25,12 +25,12 @@
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
           "content-length": "60",
-          "etag": "W/\"3c-oF8w27Z/WxEMB6rU8jBYXUUusGs\"",
-          "date": "Fri, 20 Nov 2026 18:33:39 GMT",
+          "etag": "W/\"3c-w7e0w/jKLAWNjkRJinO6BIuehZo\"",
+          "date": "Fri, 04 Dec 2026 15:05:27 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":4,\"name\":{},\"price\":62358185727721660,\"stock\":\"\udbd0\ude90y\"}"
+        "body": "{\"id\":3,\"name\":{},\"price\":62358185727721660,\"stock\":\"\udbd0\ude90y\"}"
       },
       "link": null,
       "checks": [
@@ -42,7 +42,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0038943999988987343,
+          "time": 0.003818900091573596,
           "mode": "negative"
         },
         "components": {
@@ -132,6 +132,7 @@
     }
   ],
   "aliases": [
-    "VHNinB"
+    "VHNinB",
+    "cVuQpn"
   ]
 }

@@ -3,11 +3,11 @@
   "method": "PUT",
   "path_template": "/products/{id}",
   "fingerprint": "c1a54b15",
-  "case_id": "fgBHJV",
-  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00feA\\udb64\\udeb2\": [], \"\\ud852\\udea6\": [], \"\\u0012\\u0098M\\uda83\\ude41\\ud819\\udea4\": 1997, \"\\u00a4\\u0087v\\ud848\\udf3fo \\u0088\\u00ae}\\u00cd\\u0006\\u001e\\u001e*\\u00fd2&W\\u00b4\\u3196e\\u0007\\u00ab\\u00ff\\u00ce+7:\": {\"\": true, \";\": null}, \"\\u009a=\\u00ad\\u00a8\": {\"\\udac9\\udd69\": null, \"\\u00d4\": \"E\"}, \"productId\": 3, \"quantity\": 92}' http://localhost:3199/orders\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"stock\": 60431407016021872413723590656, \"name\": \"*\\u00c71u\\uda4c\\udd62\\u4c68\", \"price\": 9225.513200810707}' http://localhost:3199/products/3",
+  "case_id": "c5a7pL",
+  "code_sample": "curl -X GET http://localhost:3199/orders\ncurl -X PUT -H 'Content-Type: application/json' -d '{\"\\uda3b\\ude31W\\u00fd\\u009e\\ud82a\\uddd0\\u00c26\\u0015\\ud9d1\\udc69\\ud9f6\\udf3b\\f\\ud97f\\udf2a\\u00f3\\u00a5\": [{\"\\u008cb=\\u001d\": 2.324241439359352e+16}, {\"%\\u00bb\\u00ef\\udb38\\udeea\": \"=\\u00b3\", \" w\\u00871\\u0001C3\\u00f3\\u00f7g\\\"\\u0089\\u00bd\\u008f\": \"G<\"}, 9.592694798024051e+84], \"4\\u0097\\uda18\\udf27n\\u00ff\\u0003\": [], \"\\udb44\\udc1f\\u00dc\\uda47\\udcc5\\u00dc\\u0092\\u0083\\u0002\\ud848\\udc986\": -147653578, \"\\ud9eb\\ude2d\\u0089\\udbfe\\ude2f0j=g\": {}, \"x\\u0004\\u00b4\\t\\u00e7\\ud813\\ude93\\u008d\\u00d8\\u00c3~\\u00d9\\u00e6\\u0002\\ud943\\udc57|\\ud940\\udd68\": -6259097119067634.0, \"price\": 77951.7155457819, \"name\": \"K\\u00e0L\\u0081\\u00b8\\u00bd\\u00d4\", \"stock\": 78824876330558462466457600}' http://localhost:3199/products/14",
   "sequence": [
     {
-      "method": "POST",
+      "method": "GET",
       "url": "http://localhost:3199/orders",
       "url_template": "http://localhost:3199/orders",
       "headers": {
@@ -15,32 +15,30 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "ibjHWv",
-        "Content-Type": "application/json",
-        "Content-Length": "329"
+        "X-Schemathesis-TestCaseId": "Stj9Bs"
       },
       "response": {
-        "status_code": 201,
+        "status_code": 200,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "113",
-          "etag": "W/\"71-xF2m67YzTJHq2Cwy0hOpf/nRlCk\"",
-          "date": "Fri, 20 Nov 2026 18:41:54 GMT",
+          "content-length": "787",
+          "etag": "W/\"313-EOptMKZQxGBeod5HOQyE+XORbyo\"",
+          "date": "Fri, 04 Dec 2026 15:48:02 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":43,\"productId\":3,\"quantity\":92,\"status\":\"created\",\"total\":848747.21,\"createdAt\":\"2026-11-20T18:41:54.761Z\"}"
+        "body": "{\"items\":[{\"id\":1,\"productId\":2,\"quantity\":39,\"status\":\"cancelled\",\"total\":2184896.12,\"createdAt\":\"2026-12-04T15:48:01.552Z\"},{\"id\":2,\"productId\":4,\"quantity\":13,\"status\":\"created\",\"total\":0.13,\"createdAt\":\"2026-12-04T15:48:01.632Z\"},{\"id\":3,\"productId\":7,\"quantity\":48,\"status\":\"cancelled\",\"total\":0.48,\"createdAt\":\"2026-12-04T15:48:01.676Z\"},{\"id\":4,\"productId\":13,\"quantity\":29,\"status\":\"created\",\"total\":0.29,\"createdAt\":\"2026-12-04T15:48:01.915Z\"},{\"id\":5,\"productId\":14,\"quantity\":29,\"status\":\"paid\",\"total\":0.29,\"createdAt\":\"2026-12-04T15:48:01.932Z\"},{\"id\":6,\"productId\":15,\"quantity\":29,\"status\":\"created\",\"total\":0.29,\"createdAt\":\"2026-12-04T15:48:01.949Z\"},{\"id\":7,\"productId\":3,\"quantity\":1,\"status\":\"paid\",\"total\":72222.89,\"createdAt\":\"2026-12-04T15:48:02.507Z\"}],\"total\":7}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.002420999999230844,
+          "time": 0.00027269998099654913,
           "mode": "positive"
         },
         "components": {
-          "BODY": "positive"
+          "QUERY": "positive"
         },
         "phase": {
           "name": "stateful",
@@ -53,19 +51,7 @@
             "mutations": []
           }
         },
-        "pool_draws": [
-          {
-            "location": "body",
-            "parameter_name": "productId",
-            "resource_name": "Product",
-            "resource_field": "id",
-            "source_operation": "POST /products",
-            "source_status": 201,
-            "source_identity": null,
-            "source_input": false,
-            "source_query": null
-          }
-        ],
+        "pool_draws": [],
         "pool_misses": [],
         "semantic_draws": [],
         "dictionary_draws": [],
@@ -78,40 +64,25 @@
       "case_headers": {},
       "cookies": {},
       "case_body": {
-        "encoding": "json",
-        "value": {
-          "\u00feA\udb64\udeb2": [],
-          "\ud852\udea6": [],
-          "\u0012\u0098M\uda83\ude41\ud819\udea4": 1997,
-          "\u00a4\u0087v\ud848\udf3fo \u0088\u00ae}\u00cd\u0006\u001e\u001e*\u00fd2&W\u00b4\u3196e\u0007\u00ab\u00ff\u00ce+7:": {
-            "": true,
-            ";": null
-          },
-          "\u009a=\u00ad\u00a8": {
-            "\udac9\udd69": null,
-            "\u00d4": "E"
-          },
-          "productId": 3,
-          "quantity": 92
-        }
+        "encoding": "none"
       },
-      "media_type": "application/json",
+      "media_type": null,
       "parent_index": null,
       "auth_identity": null,
-      "operation": "POST /orders"
+      "operation": "GET /orders"
     },
     {
       "method": "PUT",
-      "url": "http://localhost:3199/products/3",
+      "url": "http://localhost:3199/products/14",
       "url_template": "http://localhost:3199/products/{id}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "fgBHJV",
+        "X-Schemathesis-TestCaseId": "c5a7pL",
         "Content-Type": "application/json",
-        "Content-Length": "107"
+        "Content-Length": "667"
       },
       "response": {
         "status_code": 200,
@@ -119,29 +90,29 @@
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
           "content-length": "86",
-          "etag": "W/\"56-dT+AYHh1i5picwOSL14kIdVktSE\"",
-          "date": "Fri, 20 Nov 2026 18:41:54 GMT",
+          "etag": "W/\"56-Pm6cMQWVv0AMww1/Cctp/8NspUo\"",
+          "date": "Fri, 04 Dec 2026 15:48:02 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":3,\"name\":\"*\u00c71u\uda4c\udd62\u4c68\",\"price\":9225.513200810707,\"stock\":6.043140701602187e+28}"
+        "body": "{\"id\":14,\"name\":\"K\u00e0L\u0081\u00b8\u00bd\u00d4\",\"price\":77951.7155457819,\"stock\":7.882487633055846e+25}"
       },
       "link": {
-        "operationId": "POST /orders -> [201] PutProduct -> PUT /products/{id}",
+        "operationId": "GET /orders -> [200] PutProduct -> PUT /products/{id}",
         "parameters": {
-          "path.id": "$response.body#/productId"
+          "path.id": "$response.body#/items/*/productId"
         }
       },
       "checks": [
         {
           "name": "response_schema_conformance",
           "status": "failure",
-          "message": "Response violates schema\n\n60431407016021872413723590656.0 is not of type \"integer\"\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 0\n    }\n\nValue:\n\n    6.043140701602187e+28"
+          "message": "Response violates schema\n\n78824876330558462466457600.0 is not of type \"integer\"\n\nValidated against the response schema for status code 200.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 0\n    }\n\nValue:\n\n    7.882487633055846e+25"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.0012928000014653662,
+          "time": 0.006139099947176874,
           "mode": "positive"
         },
         "components": {
@@ -160,37 +131,14 @@
         },
         "pool_draws": [],
         "pool_misses": [],
-        "semantic_draws": [
-          {
-            "path": [
-              "name"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "name",
-            "value": "*\u00c71u\uda4c\udd62\u4c68",
-            "source_operation": "POST /products"
-          },
-          {
-            "path": [
-              "price"
-            ],
-            "type_token": "number",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "price",
-            "value": 9225.513200810707,
-            "source_operation": "POST /products"
-          }
-        ],
+        "semantic_draws": [],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
       "path": "/products/{id}",
       "path_parameters": {
-        "id": 3
+        "id": 14
       },
       "query": {},
       "case_headers": {},
@@ -198,9 +146,23 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "stock": 60431407016021872413723590656,
-          "name": "*\u00c71u\uda4c\udd62\u4c68",
-          "price": 9225.513200810707
+          "\uda3b\ude31W\u00fd\u009e\ud82a\uddd0\u00c26\u0015\ud9d1\udc69\ud9f6\udf3b\f\ud97f\udf2a\u00f3\u00a5": [
+            {
+              "\u008cb=\u001d": 2.324241439359352e+16
+            },
+            {
+              "%\u00bb\u00ef\udb38\udeea": "=\u00b3",
+              " w\u00871\u0001C3\u00f3\u00f7g\"\u0089\u00bd\u008f": "G<"
+            },
+            9.592694798024051e+84
+          ],
+          "4\u0097\uda18\udf27n\u00ff\u0003": [],
+          "\udb44\udc1f\u00dc\uda47\udcc5\u00dc\u0092\u0083\u0002\ud848\udc986": -147653578,
+          "\ud9eb\ude2d\u0089\udbfe\ude2f0j=g": {},
+          "x\u0004\u00b4\t\u00e7\ud813\ude93\u008d\u00d8\u00c3~\u00d9\u00e6\u0002\ud943\udc57|\ud940\udd68": -6259097119067634.0,
+          "price": 77951.7155457819,
+          "name": "K\u00e0L\u0081\u00b8\u00bd\u00d4",
+          "stock": 78824876330558462466457600
         }
       },
       "media_type": "application/json",
@@ -210,6 +172,17 @@
     }
   ],
   "aliases": [
-    "lpKyeD"
+    "lpKyeD",
+    "fgBHJV",
+    "i9O9pM",
+    "cTQW2i",
+    "C7B8Cn",
+    "UndDSI",
+    "xyqzZx",
+    "IasRnp",
+    "cCK99N",
+    "izbHdy",
+    "zicR8C",
+    "WY5UVi"
   ]
 }

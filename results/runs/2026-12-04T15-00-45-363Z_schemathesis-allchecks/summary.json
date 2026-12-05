@@ -1,0 +1,425 @@
+{
+  "label": "schemathesis-allchecks",
+  "app": "shop",
+  "layer": "api",
+  "timestamp": "2026-12-04T15:14:40.701Z",
+  "tests": 12,
+  "compile": {
+    "rate": null
+  },
+  "clean": {
+    "passed": 0,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0,
+    "noiseSignatures": [
+      "POST /products | ST204",
+      "POST /products | ST105",
+      "GET /orders | ST204",
+      "GET /products | ST201",
+      "POST /orders | ST105",
+      "PUT /products/{id} | ST105",
+      "Stateful tests | ST108"
+    ]
+  },
+  "metrics": {
+    "executableRate": null,
+    "passRate": null,
+    "stablePassRate": null,
+    "bugsDetected": 1,
+    "bugsTotal": 11,
+    "bugDetectionRate": 0.09090909090909091,
+    "mutationScore": 0.5375
+  },
+  "mutation": {
+    "sampled": 80,
+    "stillborn": 0,
+    "valid": 80,
+    "killed": 43,
+    "score": 0.5375,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "L42-3",
+        "operator": "LOGIC",
+        "line": 42,
+        "change": "if (typeof b !== 'object' || b === null) return 'body must be an object';   =>   if (typeof b !== 'object' && b === null) return 'body must be an object';"
+      },
+      {
+        "id": "L43-10",
+        "operator": "STMT-DEL",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   /* removed */"
+      },
+      {
+        "id": "L43-5",
+        "operator": "LOGIC",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length < 1 && b.name.length > 80) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L43-6",
+        "operator": "CONST+",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length < 2 || b.name.length > 80) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L43-8",
+        "operator": "CONST-",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length < 0 || b.name.length > 80) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L43-9",
+        "operator": "CONST-",
+        "line": 43,
+        "change": "if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 80) return 'name must be 1..80 chars';   =>   if (typeof b.name !== 'string' || b.name.length < 1 || b.name.length > 79) return 'name must be 1..80 chars';"
+      },
+      {
+        "id": "L45-2",
+        "operator": "ROR",
+        "line": 45,
+        "change": "if (typeof b.price !== 'number' || b.price < minPrice || b.price > 100000) return 'price must be a number in 0.01..100000';   =>   if (typeof b.price !== 'number' || b.price < minPrice || b.price >= 100000) return 'price must be a number in 0.01..100000';"
+      },
+      {
+        "id": "L45-5",
+        "operator": "LOGIC",
+        "line": 45,
+        "change": "if (typeof b.price !== 'number' || b.price < minPrice || b.price > 100000) return 'price must be a number in 0.01..100000';   =>   if (typeof b.price !== 'number' || b.price < minPrice && b.price > 100000) return 'price must be a number in 0.01..100000';"
+      },
+      {
+        "id": "L45-8",
+        "operator": "STMT-DEL",
+        "line": 45,
+        "change": "if (typeof b.price !== 'number' || b.price < minPrice || b.price > 100000) return 'price must be a number in 0.01..100000';   =>   /* removed */"
+      },
+      {
+        "id": "L46-2",
+        "operator": "LOGIC",
+        "line": 46,
+        "change": "if (!Number.isInteger(b.stock) || b.stock < 0) return 'stock must be an integer >= 0';   =>   if (!Number.isInteger(b.stock) && b.stock < 0) return 'stock must be an integer >= 0';"
+      },
+      {
+        "id": "L46-3",
+        "operator": "CONST+",
+        "line": 46,
+        "change": "if (!Number.isInteger(b.stock) || b.stock < 0) return 'stock must be an integer >= 0';   =>   if (!Number.isInteger(b.stock) || b.stock < 1) return 'stock must be an integer >= 0';"
+      },
+      {
+        "id": "L46-5",
+        "operator": "STMT-DEL",
+        "line": 46,
+        "change": "if (!Number.isInteger(b.stock) || b.stock < 0) return 'stock must be an integer >= 0';   =>   /* removed */"
+      },
+      {
+        "id": "L60-2",
+        "operator": "CONST+",
+        "line": 60,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 21 : Number(req.query.limit);"
+      },
+      {
+        "id": "L60-3",
+        "operator": "CONST-",
+        "line": 60,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 19 : Number(req.query.limit);"
+      },
+      {
+        "id": "L61-2",
+        "operator": "CONST+",
+        "line": 61,
+        "change": "const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);   =>   const offset = req.query.offset === undefined ? 1 : Number(req.query.offset);"
+      },
+      {
+        "id": "L62-3",
+        "operator": "LOGIC",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) && limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-4",
+        "operator": "LOGIC",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 1 && limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-6",
+        "operator": "CONST+",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 1 || limit > 101) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L62-7",
+        "operator": "CONST-",
+        "line": 62,
+        "change": "if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad(res, 'limit must be 1..100');   =>   if (!Number.isInteger(limit) || limit < 0 || limit > 100) return bad(res, 'limit must be 1..100');"
+      },
+      {
+        "id": "L63-2",
+        "operator": "LOGIC",
+        "line": 63,
+        "change": "if (!Number.isInteger(offset) || offset < 0) return bad(res, 'offset must be >= 0');   =>   if (!Number.isInteger(offset) && offset < 0) return bad(res, 'offset must be >= 0');"
+      },
+      {
+        "id": "L67-2",
+        "operator": "LOGIC",
+        "line": 67,
+        "change": "if (Number.isNaN(max) || max < 0) return bad(res, 'maxPrice must be a number >= 0');   =>   if (Number.isNaN(max) && max < 0) return bad(res, 'maxPrice must be a number >= 0');"
+      },
+      {
+        "id": "L84-1",
+        "operator": "STMT-DEL",
+        "line": 84,
+        "change": "Object.assign(p, { name: req.body.name, price: req.body.price, stock: req.body.stock });   =>   /* removed */"
+      },
+      {
+        "id": "L91-1",
+        "operator": "EQ",
+        "line": 91,
+        "change": "const active = orders.some((o) => o.productId === products[idx].id && o.status !== 'cancelled');   =>   const active = orders.some((o) => o.productId !== products[idx].id && o.status !== 'cancelled');"
+      },
+      {
+        "id": "L91-3",
+        "operator": "LOGIC",
+        "line": 91,
+        "change": "const active = orders.some((o) => o.productId === products[idx].id && o.status !== 'cancelled');   =>   const active = orders.some((o) => o.productId === products[idx].id || o.status !== 'cancelled');"
+      },
+      {
+        "id": "L101-2",
+        "operator": "LOGIC",
+        "line": 101,
+        "change": "if (!Number.isInteger(b.productId) || b.productId < 1) return bad(res, 'productId must be an integer >= 1');   =>   if (!Number.isInteger(b.productId) && b.productId < 1) return bad(res, 'productId must be an integer >= 1');"
+      },
+      {
+        "id": "L101-4",
+        "operator": "CONST-",
+        "line": 101,
+        "change": "if (!Number.isInteger(b.productId) || b.productId < 1) return bad(res, 'productId must be an integer >= 1');   =>   if (!Number.isInteger(b.productId) || b.productId < 0) return bad(res, 'productId must be an integer >= 1');"
+      },
+      {
+        "id": "L101-6",
+        "operator": "STMT-DEL",
+        "line": 101,
+        "change": "if (!Number.isInteger(b.productId) || b.productId < 1) return bad(res, 'productId must be an integer >= 1');   =>   /* removed */"
+      },
+      {
+        "id": "L102-4",
+        "operator": "LOGIC",
+        "line": 102,
+        "change": "if (!Number.isInteger(b.quantity) || b.quantity < 1 || b.quantity > maxQty) return bad(res, 'quantity must be an integer in 1..100');   =>   if (!Number.isInteger(b.quantity) || b.quantity < 1 && b.quantity > maxQty) return bad(res, 'quantity must be an integer in 1..100');"
+      },
+      {
+        "id": "L102-6",
+        "operator": "CONST-",
+        "line": 102,
+        "change": "if (!Number.isInteger(b.quantity) || b.quantity < 1 || b.quantity > maxQty) return bad(res, 'quantity must be an integer in 1..100');   =>   if (!Number.isInteger(b.quantity) || b.quantity < 0 || b.quantity > maxQty) return bad(res, 'quantity must be an integer in 1..100');"
+      },
+      {
+        "id": "L103-1",
+        "operator": "EQ",
+        "line": 103,
+        "change": "const p = products.find((x) => x.id === b.productId);   =>   const p = products.find((x) => x.id !== b.productId);"
+      },
+      {
+        "id": "L141-1",
+        "operator": "EQ",
+        "line": 141,
+        "change": "const o = orders.find((x) => x.id === Number(req.params.id));   =>   const o = orders.find((x) => x.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L149-1",
+        "operator": "EQ",
+        "line": 149,
+        "change": "const o = orders.find((x) => x.id === Number(req.params.id));   =>   const o = orders.find((x) => x.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L151-1",
+        "operator": "EQ",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status === 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-2",
+        "operator": "EQ",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status !== 'created' && o.status === 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-3",
+        "operator": "LOGIC",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status !== 'created' || o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-4",
+        "operator": "STMT-DEL",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   /* removed */"
+      },
+      {
+        "id": "L152-1",
+        "operator": "EQ",
+        "line": 152,
+        "change": "const p = products.find((x) => x.id === o.productId);   =>   const p = products.find((x) => x.id !== o.productId);"
+      }
+    ],
+    "killedBy": {
+      "L42-1": "Stateful tests | ST202",
+      "L42-2": "Stateful tests | ST202",
+      "L43-1": "Stateful tests | ST202",
+      "L43-3": "POST /products | ST101, ST103",
+      "L43-4": "POST /products | ST101, ST103",
+      "L45-1": "Stateful tests | ST202",
+      "L45-3": "Stateful tests | ST202",
+      "L52-1": "POST /products | ST108, ST201",
+      "L56-1": "Stateful tests | ST103",
+      "L60-1": "GET /products | ST202",
+      "L61-1": "GET /products | ST202",
+      "L62-1": "GET /products | ST202",
+      "L62-5": "GET /products | ST202",
+      "L62-8": "GET /products | ST202",
+      "L62-9": "GET /products | ST202",
+      "L63-1": "GET /products | ST202",
+      "L63-3": "GET /products | ST202",
+      "L67-1": "GET /products | ST202",
+      "L74-1": "Stateful tests | ST301",
+      "L75-2": "GET /products/{id} | ST109, ST201",
+      "L80-1": "Stateful tests | ST201",
+      "L81-1": "PUT /products/{id} | ST101, ST103",
+      "L81-2": "PUT /products/{id} | ST101, ST103",
+      "L90-1": "DELETE /products/{id} | ST201",
+      "L99-1": "Stateful tests | ST202",
+      "L99-2": "Stateful tests | ST202",
+      "L101-1": "Stateful tests | ST202",
+      "L101-3": "Stateful tests | ST202",
+      "L101-5": "Stateful tests | ST202",
+      "L102-1": "Stateful tests | ST202",
+      "L102-3": "Stateful tests | ST201",
+      "L102-8": "Stateful tests | ST201",
+      "L104-1": "Stateful tests | ST101, ST103",
+      "L110-1": "Stateful tests | ST103",
+      "L116-1": "GET /orders | ST202",
+      "L117-2": "GET /orders | ST201",
+      "L124-1": "Stateful tests | ST302",
+      "L125-1": "GET /orders/{id} | ST109, ST201",
+      "L125-2": "GET /orders/{id} | ST109, ST201",
+      "L142-1": "POST /orders/{id}/ship | ST101, ST103",
+      "L142-2": "POST /orders/{id}/ship | ST101, ST103",
+      "L150-1": "POST /orders/{id}/cancel | ST101, ST103",
+      "L150-2": "POST /orders/{id}/cancel | ST101, ST103"
+    }
+  },
+  "perBug": [
+    {
+      "id": "S1",
+      "description": "Order total ignores quantity (total = unit price)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S2",
+      "description": "Product stock is not decreased when an order is placed",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S3",
+      "description": "Cancelling an order does not return the quantity to stock",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S4",
+      "description": "A cancelled order can still be paid (200 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S5",
+      "description": "An unpaid (created) order can be shipped (200 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S6",
+      "description": "Order with quantity above stock is accepted (oversell instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S7",
+      "description": "Negative price is accepted",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S8",
+      "description": "maxPrice filter is inverted (returns price >= maxPrice)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S9",
+      "description": "Product with an active order can be deleted (204 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S10",
+      "description": "Unknown order id returns 500 instead of 404",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "POST /orders/{id}/pay | ST101, ST103"
+      ],
+      "files": [],
+      "failureClusters": 1
+    },
+    {
+      "id": "S11",
+      "description": "quantity = 100 rejected (off-by-one upper bound)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    }
+  ],
+  "generation": {
+    "tool": "schemathesis",
+    "maxExamples": 100,
+    "checks": "all",
+    "cleanSeeds": [
+      2,
+      3
+    ],
+    "variantSeed": 2,
+    "note": "external tool; detection = failure signature absent from all clean runs"
+  }
+}

@@ -3,8 +3,8 @@
   "method": "PUT",
   "path_template": "/articles/{slug}",
   "fingerprint": "63bf3f98",
-  "case_id": "Jnved2",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"body\": \"\\u0012C\\udb68\\udeb5\\u0092\\u00da)\\u00b6\", \"description\": \"\\ud8f5\\udf1cTp\\u0097\\u00d8\\u00d5\\u0005\", \"title\": \"\\b\\udacd\\uddab\\udb3e\\udd7e\"}, \"body\": \"\\u0012C\\udb68\\udeb5\\u0092\\u00da)\\u00b6\", \"description\": \"\\ud8f5\\udf1cTp\\u0097\\u00d8\\u00d5\\u0005\", \"title\": \"\\b\\udacd\\uddab\\udb3e\\udd7e\"}' http://localhost:3199/api/articles\ncurl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"body\": \"\", \"description\": \"\\ud8f5\\udf1cTp\\u0097\\u00d8\\u00d5\\u0005\", \"tagList\": []}}' http://localhost:3199/api/articles/-4f94ad41",
+  "case_id": "QPU77O",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\udb57\\udf04\\u00a2\": [\"\", true, -5.028187628922556e+16], \"p\\u00e6\\u0010\\udac0\\udfc0\\udac4\\udfc6\\u001e6G\": {\"\\u0019\\u00fa\\ud988\\udc3d\": true}, \"\\ud9d4\\udf7c\\u00df\\u0015\\u00c9\\u00d3\\ud9cb\\udec4\\u008d?!\\u0019\\u00fb\\udbe7\\ude5e\": 530, \"description\": \":\\u001f\\udae0\\uddce\\udb25\\udcf2\\u00f8WE\\u00f3\\u00a0\", \"title\": \"n\\udba3\\udf17\\u0098\\udb6f\\ude64\\u00b0\\u00d6\\ud85f\\udff9\", \"body\": \"p\", \"article\": {\"\\u0002\\u00cd\\udb51\\udf82\\u0019\\ud8a5\\udca9\\u00e2\": {\"\": {\"\\u00d4d\\u00a5\\u0093\\u0013\\u00c5\\u00c9\\u00de\\u00e3\\u00e9E\\u0002\\u00c2\\u00f7\": null}, \"r\\u00d6W\": {\"\\fu\": null, \"\\u00a7J\": 301}, \"\\ud835\\udce3\\ud835\\udcf1\\ud835\\udcee \\ud835\\udcfa\\ud835\\udcfe\\ud835\\udcf2\\ud835\\udcec\\ud835\\udcf4 \\ud835\\udceb\\ud835\\udcfb\\ud835\\udcf8\\ud835\\udd00\\ud835\\udcf7 \\ud835\\udcef\\ud835\\udcf8\\ud835\\udd01 \\ud835\\udcf3\\ud835\\udcfe\\ud835\\udcf6\\ud835\\udcf9\\ud835\\udcfc \\ud835\\udcf8\\ud835\\udcff\\ud835\\udcee\\ud835\\udcfb \\ud835\\udcfd\\ud835\\udcf1\\ud835\\udcee \\ud835\\udcf5\\ud835\\udcea\\ud835\\udd03\\ud835\\udd02 \\ud835\\udced\\ud835\\udcf8\\ud835\\udcf0\": -1.03481794336212e+184}, \"\\u00f2\\u3479\": -3.3237498024652012e+16, \"\": {\"\\u009c7_\\ud887\\udfae\": true, \"\": 2.225073858507e-311}, \"|\\ud94f\\udc57oD\\u0088\\udb44\\udd48\": \"\\u00ff\\\"\\udaae\\udeccc\\u0005\\u00b6@\\u009b\\ud881\\udfb62\\udaf4\\ude8c!\\ud844\\udf0c\\u0095s\\u00b3&N\\u008b\", \"title\": \"\\ud951\\udfeb\\u0085\\u00ec\", \"body\": \"a(\\u00e4\\u0005\\ud83a\\udf16\\uda74\\udf75\\u00db7!\\u00bd\\u0083\\udaed\\udc8fM\\\\\", \"description\": \"\\u0084\"}}' http://localhost:3199/api/articles\ncurl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\ud8d8\\udd7f\\ud882\\udd9b\\u00d1\\u00b0\\u00ce\\r\": {\"\\u00ad\\u00a7\\r\\u00bc\\u00a7\\u00b6`6\\u00b8\\u00c6\\u0005\\u0011\\u009e\\udacd\\udfd5\\uda8c\\udd28,\": {}, \"\\u00a7\\u001c\\u00b7\\udb58\\udf7b\\uda5b\\udcde9\\u00c09\\u00c9s\\uda8e\\udc90S\\ud8ad\\udc0d\\u00b5\": []}, \"article\": {\"\\ud85f\\udf05\\udaf3\\udebe\": {\"\\uda0d\\ude58\\u0017\\u00bcH\\uda8b\\udeaa@V\\ud8ad\\udccd\\u00c2\\u00e2\\ud8a2\\udd10\\u009e\\u000b:w\\u00cb7\\u009f\\ud8d6\\udde7v\": [], \"\\u00e1\\u000f\": [-172, 3.2656513188789436e+16], \"Q\\u00ba\\u00f3f\": {}}, \"\\u00ae\\ud8bc\\udf72'\"'\"'(\\uda51\\udd47\\u0012\\u0004\\u00ba\\u0018\\u00c8\\udad4\\udc18\\u00dd\\u00eb)\\u00ee\\udb17\\udfaf\\ud844\\udffa\\u00ce\\udbc9\\udd30\\r\": [false, \"\\u00b4\", -3.402823466e+38], \"\\u008d\\u0096\\udbce\\udfdd\\ud9f2\\udfaa:\\u00a2\": {\"\\uda05\\udd46\\u00adB\\u0001\": 6643, \"\\u00a7\": null, \"L\\n]0\": true}, \"\\u0087\": {}, \"tagList\": [], \"description\": \"\", \"title\": \"\\udbdc\\udcfe\\udb02\\udd36\\u00ae\\u008e\\ud924\\udc6fk\\u00aa\\uda5e\\udc918B\\u0004\\u0099C$\\u00a4\\u00c6#XA\\u00f5\\ud8ff\\uddf0\\uda4c\\udd92\\ud9bc\\udd5c\\udb3d\\udee7X\\u00d6\\u00f0\\u00b0\", \"body\": \"\"}}' http://localhost:3199/api/articles/i-5744aa6e",
   "sequence": [
     {
       "method": "POST",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "3LKSvM",
+        "X-Schemathesis-TestCaseId": "0SR2Sf",
         "Content-Type": "application/json",
-        "Content-Length": "305"
+        "Content-Length": "1428"
       },
       "response": {
         "status_code": 201,
@@ -28,18 +28,18 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:34:58 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:32 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "427"
+          "content-length": "425"
         },
-        "body": "{\n  \"article\": {\n    \"slug\": \"-4f94ad41\",\n    \"title\": \"\\b\udacd\uddab\udb3e\udd7e\",\n    \"description\": \"\ud8f5\udf1cTp\u0097\u00d8\u00d5\\u0005\",\n    \"body\": \"\\u0012C\udb68\udeb5\u0092\u00da)\u00b6\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:34:58.899Z\",\n    \"updatedAt\": \"2026-11-20T19:34:58.899Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+        "body": "{\n  \"article\": {\n    \"slug\": \"i-5744aa6e\",\n    \"title\": \"\ud951\udfeb\u0085\u00ec\",\n    \"description\": \"\u0084\",\n    \"body\": \"a(\u00e4\\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\\\\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-12-04T16:04:32.506Z\",\n    \"updatedAt\": \"2026-12-04T16:04:32.506Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.0015149000028031878,
+          "time": 0.004070600029081106,
           "mode": "positive"
         },
         "components": {
@@ -58,77 +58,7 @@
         },
         "pool_draws": [],
         "pool_misses": [],
-        "semantic_draws": [
-          {
-            "path": [
-              "article",
-              "title"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "title",
-            "value": "\b\udacd\uddab\udb3e\udd7e",
-            "source_operation": "POST /articles"
-          },
-          {
-            "path": [
-              "article",
-              "description"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "description",
-            "value": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-            "source_operation": "POST /articles"
-          },
-          {
-            "path": [
-              "article",
-              "body"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "body",
-            "value": "\u0012C\udb68\udeb5\u0092\u00da)\u00b6",
-            "source_operation": "POST /articles"
-          },
-          {
-            "path": [
-              "title"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "title",
-            "value": "\b\udacd\uddab\udb3e\udd7e",
-            "source_operation": "POST /articles"
-          },
-          {
-            "path": [
-              "description"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "description",
-            "value": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-            "source_operation": "POST /articles"
-          },
-          {
-            "path": [
-              "body"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "body",
-            "value": "\u0012C\udb68\udeb5\u0092\u00da)\u00b6",
-            "source_operation": "POST /articles"
-          }
-        ],
+        "semantic_draws": [],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
@@ -143,14 +73,39 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "article": {
-            "body": "\u0012C\udb68\udeb5\u0092\u00da)\u00b6",
-            "description": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-            "title": "\b\udacd\uddab\udb3e\udd7e"
+          "\udb57\udf04\u00a2": [
+            "",
+            true,
+            -5.028187628922556e+16
+          ],
+          "p\u00e6\u0010\udac0\udfc0\udac4\udfc6\u001e6G": {
+            "\u0019\u00fa\ud988\udc3d": true
           },
-          "body": "\u0012C\udb68\udeb5\u0092\u00da)\u00b6",
-          "description": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-          "title": "\b\udacd\uddab\udb3e\udd7e"
+          "\ud9d4\udf7c\u00df\u0015\u00c9\u00d3\ud9cb\udec4\u008d?!\u0019\u00fb\udbe7\ude5e": 530,
+          "description": ":\u001f\udae0\uddce\udb25\udcf2\u00f8WE\u00f3\u00a0",
+          "title": "n\udba3\udf17\u0098\udb6f\ude64\u00b0\u00d6\ud85f\udff9",
+          "body": "p",
+          "article": {
+            "\u0002\u00cd\udb51\udf82\u0019\ud8a5\udca9\u00e2": {
+              "": {
+                "\u00d4d\u00a5\u0093\u0013\u00c5\u00c9\u00de\u00e3\u00e9E\u0002\u00c2\u00f7": null
+              },
+              "r\u00d6W": {
+                "\fu": null,
+                "\u00a7J": 301
+              },
+              "\ud835\udce3\ud835\udcf1\ud835\udcee \ud835\udcfa\ud835\udcfe\ud835\udcf2\ud835\udcec\ud835\udcf4 \ud835\udceb\ud835\udcfb\ud835\udcf8\ud835\udd00\ud835\udcf7 \ud835\udcef\ud835\udcf8\ud835\udd01 \ud835\udcf3\ud835\udcfe\ud835\udcf6\ud835\udcf9\ud835\udcfc \ud835\udcf8\ud835\udcff\ud835\udcee\ud835\udcfb \ud835\udcfd\ud835\udcf1\ud835\udcee \ud835\udcf5\ud835\udcea\ud835\udd03\ud835\udd02 \ud835\udced\ud835\udcf8\ud835\udcf0": -1.03481794336212e+184
+            },
+            "\u00f2\u3479": -3.3237498024652012e+16,
+            "": {
+              "\u009c7_\ud887\udfae": true,
+              "": 2.225073858507e-311
+            },
+            "|\ud94f\udc57oD\u0088\udb44\udd48": "\u00ff\"\udaae\udeccc\u0005\u00b6@\u009b\ud881\udfb62\udaf4\ude8c!\ud844\udf0c\u0095s\u00b3&N\u008b",
+            "title": "\ud951\udfeb\u0085\u00ec",
+            "body": "a(\u00e4\u0005\ud83a\udf16\uda74\udf75\u00db7!\u00bd\u0083\udaed\udc8fM\\",
+            "description": "\u0084"
+          }
         }
       },
       "media_type": "application/json",
@@ -160,7 +115,7 @@
     },
     {
       "method": "PUT",
-      "url": "http://localhost:3199/api/articles/-4f94ad41",
+      "url": "http://localhost:3199/api/articles/i-5744aa6e",
       "url_template": "http://localhost:3199/api/articles/{slug}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -168,9 +123,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "Jnved2",
+        "X-Schemathesis-TestCaseId": "QPU77O",
         "Content-Type": "application/json",
-        "Content-Length": "97"
+        "Content-Length": "1016"
       },
       "response": {
         "status_code": 422,
@@ -180,12 +135,12 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:34:58 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:32 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "67"
+          "content-length": "129"
         },
-        "body": "{\"errors\":{\"body\":[\"String must contain at least 1 character(s)\"]}}"
+        "body": "{\"errors\":{\"description\":[\"String must contain at least 1 character(s)\"],\"body\":[\"String must contain at least 1 character(s)\"]}}"
       },
       "link": {
         "operationId": "POST /articles -> [201] PutArticle -> PUT /articles/{slug}",
@@ -197,12 +152,12 @@
         {
           "name": "positive_data_acceptance",
           "status": "failure",
-          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 1 additional property not defined in the schema (`\ud8d8\udd7f\ud882\udd9b\u00d1\u00b0\u00ce\r`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.001588799997989554,
+          "time": 0.006209000013768673,
           "mode": "positive"
         },
         "components": {
@@ -221,27 +176,14 @@
         },
         "pool_draws": [],
         "pool_misses": [],
-        "semantic_draws": [
-          {
-            "path": [
-              "article",
-              "description"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "description",
-            "value": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-            "source_operation": "POST /articles"
-          }
-        ],
+        "semantic_draws": [],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
       "path": "/articles/{slug}",
       "path_parameters": {
-        "slug": "-4f94ad41"
+        "slug": "i-5744aa6e"
       },
       "query": {},
       "case_headers": {
@@ -251,10 +193,34 @@
       "case_body": {
         "encoding": "json",
         "value": {
+          "\ud8d8\udd7f\ud882\udd9b\u00d1\u00b0\u00ce\r": {
+            "\u00ad\u00a7\r\u00bc\u00a7\u00b6`6\u00b8\u00c6\u0005\u0011\u009e\udacd\udfd5\uda8c\udd28,": {},
+            "\u00a7\u001c\u00b7\udb58\udf7b\uda5b\udcde9\u00c09\u00c9s\uda8e\udc90S\ud8ad\udc0d\u00b5": []
+          },
           "article": {
-            "body": "",
-            "description": "\ud8f5\udf1cTp\u0097\u00d8\u00d5\u0005",
-            "tagList": []
+            "\ud85f\udf05\udaf3\udebe": {
+              "\uda0d\ude58\u0017\u00bcH\uda8b\udeaa@V\ud8ad\udccd\u00c2\u00e2\ud8a2\udd10\u009e\u000b:w\u00cb7\u009f\ud8d6\udde7v": [],
+              "\u00e1\u000f": [
+                -172,
+                3.2656513188789436e+16
+              ],
+              "Q\u00ba\u00f3f": {}
+            },
+            "\u00ae\ud8bc\udf72'(\uda51\udd47\u0012\u0004\u00ba\u0018\u00c8\udad4\udc18\u00dd\u00eb)\u00ee\udb17\udfaf\ud844\udffa\u00ce\udbc9\udd30\r": [
+              false,
+              "\u00b4",
+              -3.402823466e+38
+            ],
+            "\u008d\u0096\udbce\udfdd\ud9f2\udfaa:\u00a2": {
+              "\uda05\udd46\u00adB\u0001": 6643,
+              "\u00a7": null,
+              "L\n]0": true
+            },
+            "\u0087": {},
+            "tagList": [],
+            "description": "",
+            "title": "\udbdc\udcfe\udb02\udd36\u00ae\u008e\ud924\udc6fk\u00aa\uda5e\udc918B\u0004\u0099C$\u00a4\u00c6#XA\u00f5\ud8ff\uddf0\uda4c\udd92\ud9bc\udd5c\udb3d\udee7X\u00d6\u00f0\u00b0",
+            "body": ""
           }
         }
       },
@@ -265,25 +231,25 @@
     }
   ],
   "aliases": [
-    "8U6SJK",
-    "zCtK4D",
-    "1wD5Cb",
-    "d2WPPT",
-    "QoNuCB",
-    "VTKjN6",
-    "JAGNq5",
-    "4ExYmZ",
-    "UY5xye",
-    "DhCpUB",
-    "wzt6a6",
-    "euzSd1",
-    "aU4Q7I",
-    "rD2NNm",
-    "FqEsSZ",
-    "7fWoZp",
-    "IkNqWT",
-    "bLnRJC",
-    "xSQruv",
-    "uZuZgO"
+    "xfP3Bc",
+    "pNtsM1",
+    "y27IvH",
+    "pavvsO",
+    "UMoKjL",
+    "Ez6jIp",
+    "qfaCGZ",
+    "71uOMq",
+    "sVGZmB",
+    "aofeaq",
+    "InVQpl",
+    "iGfzPa",
+    "MWhI1p",
+    "kLeSrt",
+    "yUMiu1",
+    "J3rxlx",
+    "sGzFOe",
+    "TtQLvv",
+    "C150WT",
+    "34fEWR"
   ]
 }

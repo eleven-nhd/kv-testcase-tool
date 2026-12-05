@@ -3,7 +3,7 @@
   "method": "POST",
   "path_template": "/orders",
   "fingerprint": "dd91b9c0",
-  "case_id": "OBq0n3",
+  "case_id": "qfJQ81",
   "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '\"AAA\"' http://localhost:3199/orders",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "OBq0n3",
+        "X-Schemathesis-TestCaseId": "qfJQ81",
         "Content-Type": "application/json",
         "Content-Length": "5"
       },
@@ -27,7 +27,7 @@
           "x-content-type-options": "nosniff",
           "content-type": "text/html; charset=utf-8",
           "content-length": "1109",
-          "date": "Fri, 20 Nov 2026 18:43:59 GMT",
+          "date": "Fri, 04 Dec 2026 15:49:05 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -43,7 +43,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 3.6999990697950125e-06,
+          "time": 3.8000289350748062e-06,
           "mode": "negative"
         },
         "components": {
@@ -83,25 +83,25 @@
     }
   ],
   "aliases": [
-    "vF80Jk",
-    "4ZlmWB",
-    "mr00IQ",
-    "3qrkIQ",
-    "Ay3L4E",
-    "0O6Rqy",
-    "aySrjX",
-    "nFfPPl",
-    "56Ku48",
-    "zRQZq7",
-    "CLvpbG",
-    "X5NL9i",
-    "zhzfwK",
-    "VTn2wQ",
-    "NIsX5I",
-    "Qw0sSb",
-    "je52XD",
-    "cSjyKV",
-    "ctjeTa",
-    "LMH5XG"
+    "eLRHPI",
+    "8bKQq0",
+    "lrzQVI",
+    "stdNQH",
+    "4002da",
+    "4f2Rqq",
+    "NGCOLP",
+    "tHLbTn",
+    "t6rGHU",
+    "c0M2Vv",
+    "vfkz9z",
+    "ifnTzM",
+    "STEMlf",
+    "PSKf3c",
+    "feaC3s",
+    "P9oueu",
+    "1Adpjo",
+    "N0diXv",
+    "F6B6sz",
+    "QFssjV"
   ]
 }

@@ -3,7 +3,7 @@
   "method": "DELETE",
   "path_template": "/articles/{slug}/favorite",
   "fingerprint": "a3f4d594",
-  "case_id": "HncQL9",
+  "case_id": "ZcwtyD",
   "code_sample": "curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/0/favorite",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "HncQL9",
+        "X-Schemathesis-TestCaseId": "ZcwtyD",
         "Content-Length": "0"
       },
       "response": {
@@ -27,7 +27,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:27:03 GMT",
+          "date": "Fri, 04 Dec 2026 15:56:29 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -44,7 +44,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.00011209999865968712,
+          "time": 0.00010279996786266565,
           "mode": "positive"
         },
         "components": {
@@ -99,5 +99,7 @@
       "operation": "DELETE /articles/{slug}/favorite"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "FrHmll"
+  ]
 }

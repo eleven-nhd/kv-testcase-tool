@@ -1,0 +1,106 @@
+{
+  "operation": "POST /products",
+  "method": "POST",
+  "path_template": "/products",
+  "fingerprint": "b7f4d0bb",
+  "case_id": "xGC16i",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u009f\\u00cc\\u00ac\": [], \"price\": 97967.83603973287, \"name\": \"\\u00c0\\ud9e0\\udff0\\udb55\\udd48\", \"stock\": -1}' http://localhost:3199/products",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/products",
+      "url_template": "http://localhost:3199/products",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "xGC16i",
+        "Content-Type": "application/json",
+        "Content-Length": "109"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "65",
+          "etag": "W/\"41-qCb5qFd8WO7ghg08NaUe6/koTP0\"",
+          "date": "Fri, 04 Dec 2026 15:05:28 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":9,\"name\":\"\u00c0\ud9e0\udff0\udb55\udd48\",\"price\":97967.83603973287,\"stock\":-1}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n-1 is less than the minimum of 0\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"minimum\": 0,\n        \"type\": \"integer\"\n    }\n\nValue:\n\n    -1"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0014519999967887998,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "violates `minimum` at /properties/stock (was 2615767, became -1)",
+            "location": "/properties/stock",
+            "parameter": "stock",
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [
+                  "stock"
+                ],
+                "parameter_location": "body",
+                "schema_pointer": "/properties/stock",
+                "channel": "value",
+                "operator": "value_violator",
+                "keywords": [
+                  "minimum"
+                ],
+                "parameter": "stock",
+                "original_value": 2615767,
+                "new_value": -1
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/products",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u009f\u00cc\u00ac": [],
+          "price": 97967.83603973287,
+          "name": "\u00c0\ud9e0\udff0\udb55\udd48",
+          "stock": -1
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /products"
+    }
+  ],
+  "aliases": []
+}

@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/products",
   "fingerprint": "de716b5a",
-  "case_id": "wQzgD9",
-  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\udb39\\uddf9f^\": -2.001448677788607e+16, \"name\": \"\\u00b2A\\u00be|\\u0095\\udb95\\ude14\", \"price\": 36267.6069928907, \"stock\": 6074161267088134727920517120}' http://localhost:3199/products",
+  "case_id": "88Rz31",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00ac\\u008f\": [], \"price\": 1.1, \"stock\": 1351246617746499698688, \"name\": \"\\u0016\"}' http://localhost:3199/products",
   "sequence": [
     {
       "method": "POST",
@@ -15,34 +15,34 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "wQzgD9",
+        "X-Schemathesis-TestCaseId": "88Rz31",
         "Content-Type": "application/json",
-        "Content-Length": "152"
+        "Content-Length": "85"
       },
       "response": {
         "status_code": 201,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "85",
-          "etag": "W/\"55-djnIovrJj134LtD5YgDSaQrN3fo\"",
-          "date": "Fri, 20 Nov 2026 18:42:25 GMT",
+          "content-length": "67",
+          "etag": "W/\"43-kHzGm4smDDfhZ5ZLKIVfygu+ngA\"",
+          "date": "Fri, 04 Dec 2026 15:49:09 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":6,\"name\":\"\u00b2A\u00be|\u0095\udb95\ude14\",\"price\":36267.6069928907,\"stock\":6.074161267088135e+27}"
+        "body": "{\"id\":1,\"name\":\"\\u0016\",\"price\":1.1,\"stock\":1.3512466177464997e+21}"
       },
       "link": null,
       "checks": [
         {
           "name": "response_schema_conformance",
           "status": "failure",
-          "message": "Response violates schema\n\n6074161267088134727920517120.0 is not of type \"integer\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 0\n    }\n\nValue:\n\n    6.074161267088135e+27"
+          "message": "Response violates schema\n\n1351246617746499698688.0 is not of type \"integer\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/ProductInput/properties/stock:\n\n    {\n        \"type\": \"integer\",\n        \"minimum\": 0\n    }\n\nValue:\n\n    1.3512466177464997e+21"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.0010218999996141065,
+          "time": 0.0028004999039694667,
           "mode": "positive"
         },
         "components": {
@@ -74,10 +74,10 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\udb39\uddf9f^": -2.001448677788607e+16,
-          "name": "\u00b2A\u00be|\u0095\udb95\ude14",
-          "price": 36267.6069928907,
-          "stock": 6074161267088134727920517120
+          "\u00ac\u008f": [],
+          "price": 1.1,
+          "stock": 1351246617746499698688,
+          "name": "\u0016"
         }
       },
       "media_type": "application/json",
@@ -87,24 +87,25 @@
     }
   ],
   "aliases": [
-    "Dsu6lM",
-    "8QK6vJ",
-    "DwerkW",
-    "R9JjFh",
-    "LDzk8c",
-    "4KVzx4",
-    "rwzmbB",
-    "MD6Jzk",
-    "0n2Y2G",
-    "Uuuu0u",
-    "htQhxR",
-    "z26jwD",
-    "dfFFG8",
-    "7JSdXf",
-    "8Qj37c",
-    "fF1R5N",
-    "irSEpg",
-    "5ltxgb",
-    "AIIi6P"
+    "2uV5pN",
+    "l7GvXU",
+    "b0MgnH",
+    "Z8LaAw",
+    "TBG5ww",
+    "m3OpJm",
+    "bH56bk",
+    "3x4eFi",
+    "wGSdWW",
+    "js1x8p",
+    "Mgczws",
+    "JfJIEu",
+    "vHehfa",
+    "RM7QDg",
+    "AkBRFW",
+    "r2SSW2",
+    "VoCIp1",
+    "drVWKF",
+    "Dif8d2",
+    "9TyxIK"
   ]
 }

@@ -1,0 +1,342 @@
+{
+  "label": "llm-only-repair2",
+  "app": "realworld",
+  "layer": "api",
+  "timestamp": "2026-11-26T16:00:09.666Z",
+  "tests": 44,
+  "compile": {
+    "rate": 1,
+    "files": 5,
+    "compiled": 5,
+    "failedFiles": []
+  },
+  "clean": {
+    "passed": 44,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0
+  },
+  "metrics": {
+    "executableRate": 1,
+    "passRate": 1,
+    "stablePassRate": 1,
+    "bugsDetected": 0,
+    "bugsTotal": 0,
+    "bugDetectionRate": 0,
+    "mutationScore": 0.5131578947368421
+  },
+  "mutation": {
+    "sampled": 76,
+    "stillborn": 0,
+    "valid": 76,
+    "killed": 39,
+    "score": 0.5131578947368421,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "_options:L2-1",
+        "operator": "CONST+",
+        "line": 2,
+        "change": "setResponseStatus(event, 200);   =>   setResponseStatus(event, 201);"
+      },
+      {
+        "id": "_options:L2-2",
+        "operator": "CONST-",
+        "line": 2,
+        "change": "setResponseStatus(event, 200);   =>   setResponseStatus(event, 199);"
+      },
+      {
+        "id": "articles_feed_get:L23-1",
+        "operator": "LOGIC",
+        "line": 23,
+        "change": "skip: Number(query.offset) || 0,   =>   skip: Number(query.offset) && 0,"
+      },
+      {
+        "id": "articles_feed_get:L23-2",
+        "operator": "CONST+",
+        "line": 23,
+        "change": "skip: Number(query.offset) || 0,   =>   skip: Number(query.offset) || 1,"
+      },
+      {
+        "id": "articles_feed_get:L24-1",
+        "operator": "LOGIC",
+        "line": 24,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) && 10,"
+      },
+      {
+        "id": "articles_feed_get:L24-2",
+        "operator": "CONST+",
+        "line": 24,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 11,"
+      },
+      {
+        "id": "articles_feed_get:L24-3",
+        "operator": "CONST-",
+        "line": 24,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 9,"
+      },
+      {
+        "id": "articles_index_get:L22-1",
+        "operator": "LOGIC",
+        "line": 22,
+        "change": "skip: Number(query.offset) || 0,   =>   skip: Number(query.offset) && 0,"
+      },
+      {
+        "id": "articles_index_get:L23-1",
+        "operator": "LOGIC",
+        "line": 23,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) && 10,"
+      },
+      {
+        "id": "articles_index_get:L23-2",
+        "operator": "CONST+",
+        "line": 23,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 11,"
+      },
+      {
+        "id": "articles_index_get:L23-3",
+        "operator": "CONST-",
+        "line": 23,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 9,"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L14-1",
+        "operator": "STATUS-EX",
+        "line": 14,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L14-2",
+        "operator": "THROW-DEL",
+        "line": 14,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L32-1",
+        "operator": "STATUS-EX",
+        "line": 32,
+        "change": "throw new HttpException(404, {errors: {comment: ['not found']}});   =>   throw new HttpException(400, {errors: {comment: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L32-2",
+        "operator": "THROW-DEL",
+        "line": 32,
+        "change": "throw new HttpException(404, {errors: {comment: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L36-1",
+        "operator": "STATUS-EX",
+        "line": 36,
+        "change": "throw new HttpException(403, {errors: {comment: ['forbidden']}});   =>   throw new HttpException(404, {errors: {comment: ['forbidden']}});"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L36-2",
+        "operator": "THROW-DEL",
+        "line": 36,
+        "change": "throw new HttpException(403, {errors: {comment: ['forbidden']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_index_get:L32-1",
+        "operator": "STATUS-EX",
+        "line": 32,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_comments_index_get:L32-2",
+        "operator": "THROW-DEL",
+        "line": 32,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_index_get:L41-1",
+        "operator": "EQ",
+        "line": 41,
+        "change": "following: comment.author.followedBy.some((follow: any) => follow.id === auth?.id),   =>   following: comment.author.followedBy.some((follow: any) => follow.id !== auth?.id),"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L20-1",
+        "operator": "STATUS-EX",
+        "line": 20,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L20-2",
+        "operator": "THROW-DEL",
+        "line": 20,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L60-1",
+        "operator": "EQ",
+        "line": 60,
+        "change": "following: createdComment.author.followedBy.some((follow: any) => follow.id === auth.id),   =>   following: createdComment.author.followedBy.some((follow: any) => follow.id !== auth.id),"
+      },
+      {
+        "id": "articles_slug_favorite_index_delete:L10-1",
+        "operator": "STATUS-EX",
+        "line": 10,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_favorite_index_delete:L10-2",
+        "operator": "THROW-DEL",
+        "line": 10,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_favorite_index_post:L10-1",
+        "operator": "STATUS-EX",
+        "line": 10,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_favorite_index_post:L10-2",
+        "operator": "THROW-DEL",
+        "line": 10,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_index_delete:L22-1",
+        "operator": "STATUS-EX",
+        "line": 22,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_index_delete:L22-2",
+        "operator": "THROW-DEL",
+        "line": 22,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_index_delete:L26-1",
+        "operator": "STATUS-EX",
+        "line": 26,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   throw new HttpException(404, {errors: {article: ['forbidden']}});"
+      },
+      {
+        "id": "articles_slug_index_delete:L26-2",
+        "operator": "THROW-DEL",
+        "line": 26,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_index_put:L28-1",
+        "operator": "STATUS-EX",
+        "line": 28,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_index_put:L28-2",
+        "operator": "THROW-DEL",
+        "line": 28,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_index_put:L32-1",
+        "operator": "STATUS-EX",
+        "line": 32,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   throw new HttpException(404, {errors: {article: ['forbidden']}});"
+      },
+      {
+        "id": "articles_slug_index_put:L32-2",
+        "operator": "THROW-DEL",
+        "line": 32,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   /* removed */"
+      },
+      {
+        "id": "tags_index_get:L19-1",
+        "operator": "CONST+",
+        "line": 19,
+        "change": "take: 10,   =>   take: 11,"
+      },
+      {
+        "id": "tags_index_get:L19-2",
+        "operator": "CONST-",
+        "line": 19,
+        "change": "take: 10,   =>   take: 9,"
+      }
+    ],
+    "killedBy": {
+      "articles_index_get:L22-2": "GET /articles - list articles filtered by tag, limit, and offset",
+      "articles_index_post:L62-1": "POST /articles - successfully create a new article",
+      "articles_index_post:L62-2": "POST /articles - successfully create a new article",
+      "articles_slug_comments_id_delete:L13-1": "DELETE /articles/{slug}/comments/{id} - delete a comment",
+      "articles_slug_comments_id_delete:L31-1": "DELETE /articles/{slug}/comments/{id} - delete a comment",
+      "articles_slug_comments_id_delete:L35-1": "DELETE /articles/{slug}/comments/{id} - delete a comment",
+      "articles_slug_comments_id_delete:L45-1": "DELETE /articles/{slug}/comments/{id} - delete a comment",
+      "articles_slug_comments_id_delete:L45-2": "DELETE /articles/{slug}/comments/{id} - delete a comment",
+      "articles_slug_comments_index_get:L31-1": "POST /articles/{slug}/comments & GET /articles/{slug}/comments - add and list comments",
+      "articles_slug_comments_index_post:L19-1": "POST /articles/{slug}/comments & GET /articles/{slug}/comments - add and list comments",
+      "articles_slug_comments_index_post:L49-1": "POST /articles/{slug}/comments & GET /articles/{slug}/comments - add and list comments",
+      "articles_slug_comments_index_post:L49-2": "POST /articles/{slug}/comments & GET /articles/{slug}/comments - add and list comments",
+      "articles_slug_favorite_index_delete:L9-1": "POST /articles/{slug}/favorite & DELETE /articles/{slug}/favorite - favorite and unfavorite an article",
+      "articles_slug_favorite_index_post:L9-1": "POST /articles/{slug}/favorite & DELETE /articles/{slug}/favorite - favorite and unfavorite an article",
+      "articles_slug_index_delete:L21-1": "DELETE /articles/{slug} - delete an article",
+      "articles_slug_index_delete:L25-1": "DELETE /articles/{slug} - delete an article",
+      "articles_slug_index_delete:L34-1": "DELETE /articles/{slug} - delete an article",
+      "articles_slug_index_delete:L34-2": "DELETE /articles/{slug} - delete an article",
+      "articles_slug_index_get:L35-1": "GET /articles/{slug} - fetch created article by slug",
+      "articles_slug_index_get:L36-1": "GET /articles/{slug} - return 404 for non-existent slug",
+      "articles_slug_index_get:L36-2": "GET /articles/{slug} - return 404 for non-existent slug",
+      "articles_slug_index_put:L27-1": "PUT /articles/{slug} - update article details",
+      "articles_slug_index_put:L31-1": "PUT /articles/{slug} - update article details",
+      "profiles_username_follow_index_delete:L13-1": "DELETE /profiles/:username/follow unfollows user and sets following to false",
+      "profiles_username_follow_index_delete:L14-1": "DELETE /profiles/:username/follow returns 404 for non-existent user",
+      "profiles_username_follow_index_delete:L14-2": "DELETE /profiles/:username/follow returns 404 for non-existent user",
+      "profiles_username_follow_index_post:L13-1": "POST /profiles/:username/follow follows user and sets following to true",
+      "profiles_username_follow_index_post:L14-1": "POST /profiles/:username/follow returns 404 for non-existent user",
+      "profiles_username_follow_index_post:L14-2": "POST /profiles/:username/follow returns 404 for non-existent user",
+      "profiles_username_index_get:L20-1": "GET /profiles/:username returns existing user profile with correct schema",
+      "profiles_username_index_get:L21-1": "GET /profiles/:username returns 404 for non-existent user",
+      "profiles_username_index_get:L21-2": "GET /profiles/:username returns 404 for non-existent user",
+      "user_index_put:L12-1": "PUT /user updates email successfully",
+      "user_index_put:L13-1": "PUT /user updates username successfully",
+      "user_index_put:L15-1": "PUT /user updates bio and image and persists changes",
+      "user_index_put:L16-1": "PUT /user updates bio and image and persists changes",
+      "users_index_post:L30-1": "GET /profiles/:username returns existing user profile with correct schema",
+      "users_index_post:L30-2": "GET /profiles/:username returns existing user profile with correct schema",
+      "users_login_post:L41-1": "POST /users/login - Fail login with incorrect password"
+    }
+  },
+  "perBug": [],
+  "failingOnClean": [],
+  "generation": {
+    "mode": "llm",
+    "app": "realworld",
+    "spec": "benchmarks/realworld/openapi.yaml",
+    "createdAt": "2026-11-26T15:43:42.698Z",
+    "deterministicFiles": [],
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "calls": 5,
+      "cacheHits": 5,
+      "promptTokens": 0,
+      "outputTokens": 0,
+      "temperature": 0.2,
+      "salt": null,
+      "cache": true,
+      "promptStyle": "structured"
+    },
+    "llmFiles": [
+      "llm_users.spec.ts",
+      "llm_user.spec.ts",
+      "llm_profiles.spec.ts",
+      "llm_articles.spec.ts",
+      "llm_tags.spec.ts"
+    ],
+    "rejected": [],
+    "repair": [
+      {
+        "iteration": 0,
+        "llmTests": 44,
+        "passed": 44,
+        "assertionFailures": 0,
+        "scriptErrors": 0,
+        "filesWithCompileErrors": 0,
+        "filesRepaired": [],
+        "repairRejected": []
+      }
+    ]
+  }
+}

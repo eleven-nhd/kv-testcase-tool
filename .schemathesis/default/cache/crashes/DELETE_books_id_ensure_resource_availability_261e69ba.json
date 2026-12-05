@@ -1,0 +1,193 @@
+{
+  "operation": "DELETE /books/{id}",
+  "method": "DELETE",
+  "path_template": "/books/{id}",
+  "fingerprint": "261e69ba",
+  "case_id": "SpluiS",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\": [null], \"\\u00e5\": [null, 2.4152484714274612e+16], \"^j\\u0007]\\uda49\\udf76JG\": [], \"author\": \"[Filtered]\", \"title\": \"\\ud97e\\ude8e\\u009a\\u00b3v\", \"year\": 1981}' http://localhost:3199/books\ncurl -X DELETE http://localhost:3199/books/48",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3199/books",
+      "url_template": "http://localhost:3199/books",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "dk3VqC",
+        "Content-Type": "application/json",
+        "Content-Length": "164"
+      },
+      "response": {
+        "status_code": 201,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "97",
+          "etag": "W/\"61-ZZbYC8PjTsR2tyYJ3sekhc2Na0o\"",
+          "date": "Fri, 04 Dec 2026 15:34:14 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"id\":48,\"title\":\"\ud97e\ude8e\u009a\u00b3v\",\"author\":\"(\ud94f\udde6\",\"year\":1981,\"createdAt\":\"2026-12-04T15:34:14.364Z\"}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.001338199945166707,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "title"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "title",
+            "value": "\ud97e\ude8e\u009a\u00b3v",
+            "source_operation": "POST /books"
+          },
+          {
+            "path": [
+              "year"
+            ],
+            "type_token": "integer",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "year",
+            "value": 1981,
+            "source_operation": "PUT /books/{id}"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "": [
+            null
+          ],
+          "\u00e5": [
+            null,
+            2.4152484714274612e+16
+          ],
+          "^j\u0007]\uda49\udf76JG": [],
+          "author": "[Filtered]",
+          "title": "\ud97e\ude8e\u009a\u00b3v",
+          "year": 1981
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /books"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/books/48",
+      "url_template": "http://localhost:3199/books/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "SpluiS",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "x-powered-by": "Express",
+          "content-type": "application/json; charset=utf-8",
+          "content-length": "21",
+          "etag": "W/\"15-3jlv4LtvSUoQruAmr3ef7Px06u0\"",
+          "date": "Fri, 04 Dec 2026 15:34:14 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5"
+        },
+        "body": "{\"error\":\"not found\"}"
+      },
+      "link": {
+        "operationId": "POST /books -> [201] DeleteBook -> DELETE /books/{id}",
+        "parameters": {
+          "path.id": "$response.body#/id"
+        }
+      },
+      "checks": [
+        {
+          "name": "ensure_resource_availability",
+          "status": "failure",
+          "message": "Created resource not found\n\nThe API returned `404 Not Found` for a resource that was just created.\n\nCreated with      : `POST /books`\nNot available with: `DELETE /books/{id}`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00015499989967793226,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/books/{id}",
+      "path_parameters": {
+        "id": 48
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "DELETE /books/{id}"
+    }
+  ],
+  "aliases": [
+    "v0bzYa"
+  ]
+}

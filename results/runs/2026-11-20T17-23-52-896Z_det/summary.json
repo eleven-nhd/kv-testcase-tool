@@ -1,0 +1,357 @@
+{
+  "label": "det",
+  "app": "shop",
+  "layer": "api",
+  "timestamp": "2026-11-20T17:35:30.266Z",
+  "tests": 63,
+  "compile": {
+    "rate": 1,
+    "files": 8,
+    "compiled": 8,
+    "failedFiles": []
+  },
+  "clean": {
+    "passed": 59,
+    "assertionFailures": 4,
+    "scriptErrors": 0,
+    "flaky": 0
+  },
+  "metrics": {
+    "executableRate": 1,
+    "passRate": 0.9365079365079365,
+    "stablePassRate": 0.9365079365079365,
+    "bugsDetected": 1,
+    "bugsTotal": 11,
+    "bugDetectionRate": 0.09090909090909091,
+    "mutationScore": 0.775
+  },
+  "mutation": {
+    "sampled": 80,
+    "stillborn": 0,
+    "valid": 80,
+    "killed": 62,
+    "score": 0.775,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "L42-3",
+        "operator": "LOGIC",
+        "line": 42,
+        "change": "if (typeof b !== 'object' || b === null) return 'body must be an object';   =>   if (typeof b !== 'object' && b === null) return 'body must be an object';"
+      },
+      {
+        "id": "L60-2",
+        "operator": "CONST+",
+        "line": 60,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 21 : Number(req.query.limit);"
+      },
+      {
+        "id": "L60-3",
+        "operator": "CONST-",
+        "line": 60,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 19 : Number(req.query.limit);"
+      },
+      {
+        "id": "L61-2",
+        "operator": "CONST+",
+        "line": 61,
+        "change": "const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);   =>   const offset = req.query.offset === undefined ? 1 : Number(req.query.offset);"
+      },
+      {
+        "id": "L91-1",
+        "operator": "EQ",
+        "line": 91,
+        "change": "const active = orders.some((o) => o.productId === products[idx].id && o.status !== 'cancelled');   =>   const active = orders.some((o) => o.productId !== products[idx].id && o.status !== 'cancelled');"
+      },
+      {
+        "id": "L91-3",
+        "operator": "LOGIC",
+        "line": 91,
+        "change": "const active = orders.some((o) => o.productId === products[idx].id && o.status !== 'cancelled');   =>   const active = orders.some((o) => o.productId === products[idx].id || o.status !== 'cancelled');"
+      },
+      {
+        "id": "L103-1",
+        "operator": "EQ",
+        "line": 103,
+        "change": "const p = products.find((x) => x.id === b.productId);   =>   const p = products.find((x) => x.id !== b.productId);"
+      },
+      {
+        "id": "L141-1",
+        "operator": "EQ",
+        "line": 141,
+        "change": "const o = orders.find((x) => x.id === Number(req.params.id));   =>   const o = orders.find((x) => x.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L142-1",
+        "operator": "NEG",
+        "line": 142,
+        "change": "if (!o) return missing(res, 'order');   =>   if (o) return missing(res, 'order');"
+      },
+      {
+        "id": "L142-2",
+        "operator": "STMT-DEL",
+        "line": 142,
+        "change": "if (!o) return missing(res, 'order');   =>   /* removed */"
+      },
+      {
+        "id": "L149-1",
+        "operator": "EQ",
+        "line": 149,
+        "change": "const o = orders.find((x) => x.id === Number(req.params.id));   =>   const o = orders.find((x) => x.id !== Number(req.params.id));"
+      },
+      {
+        "id": "L150-1",
+        "operator": "NEG",
+        "line": 150,
+        "change": "if (!o) return missing(res, 'order');   =>   if (o) return missing(res, 'order');"
+      },
+      {
+        "id": "L150-2",
+        "operator": "STMT-DEL",
+        "line": 150,
+        "change": "if (!o) return missing(res, 'order');   =>   /* removed */"
+      },
+      {
+        "id": "L151-1",
+        "operator": "EQ",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status === 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-2",
+        "operator": "EQ",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status !== 'created' && o.status === 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-3",
+        "operator": "LOGIC",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   if (o.status !== 'created' || o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');"
+      },
+      {
+        "id": "L151-4",
+        "operator": "STMT-DEL",
+        "line": 151,
+        "change": "if (o.status !== 'created' && o.status !== 'paid') return conflict(res, 'only created or paid orders can be cancelled');   =>   /* removed */"
+      },
+      {
+        "id": "L152-1",
+        "operator": "EQ",
+        "line": 152,
+        "change": "const p = products.find((x) => x.id === o.productId);   =>   const p = products.find((x) => x.id !== o.productId);"
+      }
+    ],
+    "killedBy": {
+      "L42-1": "valid payload returns 201 and matches response schema",
+      "L42-2": "valid payload returns 201 and matches response schema",
+      "L43-1": "accepts: name length = minLength (1)",
+      "L43-10": "rejects: missing required \"name\"",
+      "L43-3": "valid payload returns 201 and matches response schema",
+      "L43-4": "rejects: missing required \"name\"",
+      "L43-5": "rejects: name length = minLength-1 (0)",
+      "L43-6": "accepts: name length = minLength (1)",
+      "L43-8": "rejects: name length = minLength-1 (0)",
+      "L43-9": "accepts: name length = maxLength (80)",
+      "L45-1": "accepts: price = minimum (0.01)",
+      "L45-2": "accepts: price = maximum (100000)",
+      "L45-3": "valid payload returns 201 and matches response schema",
+      "L45-5": "rejects: price = minimum-1 (-0.99)",
+      "L45-8": "rejects: missing required \"price\"",
+      "L46-2": "rejects: missing required \"stock\"",
+      "L46-3": "accepts: stock = minimum (0)",
+      "L46-5": "rejects: missing required \"stock\"",
+      "L52-1": "rejects: missing required \"name\"",
+      "L56-1": "valid payload returns 201 and matches response schema",
+      "L60-1": "returns 200 and matches response schema",
+      "L61-1": "returns 200 and matches response schema",
+      "L62-1": "query accepts: limit = minimum (1)",
+      "L62-3": "query rejects: limit = minimum-1 (0)",
+      "L62-4": "query rejects: limit = minimum-1 (0)",
+      "L62-5": "query accepts: limit = minimum (1)",
+      "L62-6": "query rejects: limit = maximum+1 (101)",
+      "L62-7": "query rejects: limit = minimum-1 (0)",
+      "L62-8": "query accepts: limit = maximum (100)",
+      "L62-9": "returns 200 and matches response schema",
+      "L63-1": "returns 200 and matches response schema",
+      "L63-2": "query rejects: offset = minimum-1 (-1)",
+      "L63-3": "returns 200 and matches response schema",
+      "L67-1": "query accepts: maxPrice = minimum (0)",
+      "L67-2": "query rejects: maxPrice = minimum-1 (-1)",
+      "L74-1": "delete returns 204 and resource is gone afterwards",
+      "L75-2": "delete returns 204 and resource is gone afterwards",
+      "L80-1": "valid update returns 200, matches schema and is visible afterwards",
+      "L81-1": "valid update returns 200, matches schema and is visible afterwards",
+      "L81-2": "update of unknown id returns 404",
+      "L84-1": "valid update returns 200, matches schema and is visible afterwards",
+      "L90-1": "delete returns 204 and resource is gone afterwards",
+      "L99-1": "existing resource returns 200 and matches what was created",
+      "L99-2": "existing resource returns 200 and matches what was created",
+      "L101-1": "existing resource returns 200 and matches what was created",
+      "L101-2": "rejects: missing required \"productId\"",
+      "L101-3": "existing resource returns 200 and matches what was created",
+      "L101-4": "rejects: productId = minimum-1 (0)",
+      "L101-5": "rejects: missing required \"productId\"",
+      "L101-6": "rejects: missing required \"productId\"",
+      "L102-1": "existing resource returns 200 and matches what was created",
+      "L102-3": "rejects: missing required \"quantity\"",
+      "L102-4": "rejects: quantity = minimum-1 (0)",
+      "L102-6": "rejects: quantity = minimum-1 (0)",
+      "L102-8": "rejects: missing required \"quantity\"",
+      "L104-1": "existing resource returns 200 and matches what was created",
+      "L110-1": "existing resource returns 200 and matches what was created",
+      "L116-1": "returns 200 and matches response schema",
+      "L117-2": "query rejects: status not in enum",
+      "L124-1": "existing resource returns 200 and matches what was created",
+      "L125-1": "existing resource returns 200 and matches what was created",
+      "L125-2": "unknown id returns 404"
+    }
+  },
+  "perBug": [
+    {
+      "id": "S1",
+      "description": "Order total ignores quantity (total = unit price)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S2",
+      "description": "Product stock is not decreased when an order is placed",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S3",
+      "description": "Cancelling an order does not return the quantity to stock",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S4",
+      "description": "A cancelled order can still be paid (200 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S5",
+      "description": "An unpaid (created) order can be shipped (200 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S6",
+      "description": "Order with quantity above stock is accepted (oversell instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S7",
+      "description": "Negative price is accepted",
+      "detected": true,
+      "detectedByCount": 6,
+      "examples": [
+        "rejects: price = minimum-1 (-0.99)",
+        "returns 200 and matches response schema",
+        "query accepts: limit = maximum (100)"
+      ],
+      "files": [
+        "createProduct.spec.ts",
+        "listProducts.spec.ts",
+        "updateProduct.spec.ts"
+      ],
+      "failureClusters": 3
+    },
+    {
+      "id": "S8",
+      "description": "maxPrice filter is inverted (returns price >= maxPrice)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S9",
+      "description": "Product with an active order can be deleted (204 instead of 409)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S10",
+      "description": "Unknown order id returns 500 instead of 404",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "S11",
+      "description": "quantity = 100 rejected (off-by-one upper bound)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    }
+  ],
+  "failingOnClean": [
+    {
+      "id": "createOrder.spec.ts::valid payload returns 201 and matches response schema",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "createOrder.spec.ts::accepts: productId = minimum (1)",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "createOrder.spec.ts::accepts: quantity = minimum (1)",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    },
+    {
+      "id": "createOrder.spec.ts::accepts: quantity = maximum (100)",
+      "outcome": "assertion_failure",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality |  | Expected: 201"
+    }
+  ],
+  "generation": {
+    "mode": "det",
+    "app": "shop",
+    "spec": "benchmarks/shop/openapi.yaml",
+    "createdAt": "2026-11-20T17:23:49.769Z",
+    "deterministicFiles": [
+      "listProducts.spec.ts",
+      "createProduct.spec.ts",
+      "getProduct.spec.ts",
+      "updateProduct.spec.ts",
+      "deleteProduct.spec.ts",
+      "listOrders.spec.ts",
+      "createOrder.spec.ts",
+      "getOrder.spec.ts"
+    ]
+  }
+}

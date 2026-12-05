@@ -3,12 +3,12 @@
   "method": "POST",
   "path_template": "/profiles/{username}/follow",
   "fingerprint": "05a6dad6",
-  "case_id": "TPleVW",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/P%26/follow",
+  "case_id": "XLLBHZ",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/%1D%F2%A5%AB%99/follow",
   "sequence": [
     {
       "method": "POST",
-      "url": "http://localhost:3199/api/profiles/P%26/follow",
+      "url": "http://localhost:3199/api/profiles/%1D%F2%A5%AB%99/follow",
       "url_template": "http://localhost:3199/api/profiles/{username}/follow",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "TPleVW",
+        "X-Schemathesis-TestCaseId": "XLLBHZ",
         "Content-Length": "0"
       },
       "response": {
@@ -27,7 +27,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:32:24 GMT",
+          "date": "Fri, 04 Dec 2026 16:01:50 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -44,7 +44,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0009729000012157485,
+          "time": 0.0010000000474974513,
           "mode": "positive"
         },
         "components": {
@@ -70,7 +70,7 @@
       },
       "path": "/profiles/{username}/follow",
       "path_parameters": {
-        "username": "P%26"
+        "username": "%1D%F2%A5%AB%99"
       },
       "query": {},
       "case_headers": {
@@ -86,5 +86,8 @@
       "operation": "POST /profiles/{username}/follow"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "TPleVW",
+    "oPEjd5"
+  ]
 }

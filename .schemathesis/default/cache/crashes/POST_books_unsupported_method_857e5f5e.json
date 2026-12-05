@@ -3,7 +3,7 @@
   "method": "TRACE",
   "path_template": "/books",
   "fingerprint": "857e5f5e",
-  "case_id": "Em2CkE",
+  "case_id": "xECSjW",
   "code_sample": "curl -X TRACE -H 'Content-Type: application/json' -d '{\"title\": \"0\", \"author\": \"[Filtered]\", \"year\": 1000}' http://localhost:3199/books",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "Em2CkE",
+        "X-Schemathesis-TestCaseId": "xECSjW",
         "Content-Type": "application/json",
         "Content-Length": "43"
       },
@@ -27,7 +27,7 @@
           "x-content-type-options": "nosniff",
           "content-type": "text/html; charset=utf-8",
           "content-length": "146",
-          "date": "Fri, 20 Nov 2026 18:43:12 GMT",
+          "date": "Fri, 04 Dec 2026 15:34:22 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -43,7 +43,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 1.7000002117129043e-06,
+          "time": 1.700012944638729e-06,
           "mode": "negative"
         },
         "components": {
@@ -87,25 +87,25 @@
     }
   ],
   "aliases": [
-    "zQfDdA",
-    "FEZuWY",
-    "8eI621",
-    "8Oeww0",
-    "x13ppV",
-    "EWRuun",
-    "R1FibT",
-    "cbwDz6",
-    "lR8Ddf",
-    "LVgsdW",
-    "qg4zzs",
-    "YKIHJg",
-    "2GGbye",
-    "a4cKm8",
-    "dNdgKe",
-    "NqYqxF",
-    "1x7jNX",
-    "89ol4X",
-    "1pq3sT",
-    "jWgx27"
+    "ACd0eo",
+    "YkGxeK",
+    "9D547P",
+    "g4CZlC",
+    "yz5ciD",
+    "jMtVvH",
+    "cCSgo9",
+    "FcrZyk",
+    "CZUqEs",
+    "2RrIgw",
+    "q53PZa",
+    "fahQOD",
+    "cmP69j",
+    "eh2fU5",
+    "w4IEbK",
+    "udVJ6G",
+    "NEGtff",
+    "KrgN8s",
+    "Yf5xKB",
+    "wonfRw"
   ]
 }

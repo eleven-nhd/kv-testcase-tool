@@ -1,0 +1,443 @@
+{
+  "label": "schemathesis-allchecks",
+  "app": "realworld",
+  "layer": "api",
+  "timestamp": "2026-11-20T19:35:01.462Z",
+  "tests": 20,
+  "compile": {
+    "rate": null
+  },
+  "clean": {
+    "passed": 0,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0,
+    "noiseSignatures": [
+      "POST /articles | ST204",
+      "POST /articles | ST202",
+      "POST /users | ST204",
+      "POST /users | ST202",
+      "POST /users/login | ST204",
+      "POST /users/login | ST202",
+      "PUT /user | ST204",
+      "PUT /user | ST103",
+      "GET /articles | ST101, ST103",
+      "GET /articles | ST201",
+      "GET /articles/feed | ST101, ST103",
+      "GET /tags | ST204",
+      "POST /articles/{slug}/comments | ST204",
+      "POST /articles/{slug}/comments | ST202",
+      "POST /articles/{slug}/favorite | ST204",
+      "POST /articles/{slug}/favorite | ST103, ST202",
+      "POST /profiles/{username}/follow | ST204",
+      "POST /profiles/{username}/follow | ST103, ST202",
+      "PUT /articles/{slug} | ST204",
+      "PUT /articles/{slug} | ST103",
+      "GET /articles/{slug} | ST108",
+      "GET /articles/{slug}/comments | ST108",
+      "GET /profiles/{username} | ST204",
+      "DELETE /articles/{slug} | ST103, ST202",
+      "DELETE /articles/{slug}/comments/{id} | ST204",
+      "DELETE /articles/{slug}/comments/{id} | ST103, ST202",
+      "DELETE /articles/{slug}/favorite | ST103, ST202",
+      "Stateful tests | ST202",
+      "Stateful tests | ST103",
+      "Stateful tests | ST103, ST202",
+      "Stateful tests | ST302",
+      "Stateful tests | ST101, ST103"
+    ]
+  },
+  "metrics": {
+    "executableRate": null,
+    "passRate": null,
+    "stablePassRate": null,
+    "bugsDetected": 0,
+    "bugsTotal": 0,
+    "bugDetectionRate": 0,
+    "mutationScore": 0.25
+  },
+  "mutation": {
+    "sampled": 76,
+    "stillborn": 0,
+    "valid": 76,
+    "killed": 19,
+    "score": 0.25,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "_options:L2-1",
+        "operator": "CONST+",
+        "line": 2,
+        "change": "setResponseStatus(event, 200);   =>   setResponseStatus(event, 201);"
+      },
+      {
+        "id": "_options:L2-2",
+        "operator": "CONST-",
+        "line": 2,
+        "change": "setResponseStatus(event, 200);   =>   setResponseStatus(event, 199);"
+      },
+      {
+        "id": "articles_feed_get:L23-2",
+        "operator": "CONST+",
+        "line": 23,
+        "change": "skip: Number(query.offset) || 0,   =>   skip: Number(query.offset) || 1,"
+      },
+      {
+        "id": "articles_feed_get:L24-1",
+        "operator": "LOGIC",
+        "line": 24,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) && 10,"
+      },
+      {
+        "id": "articles_feed_get:L24-2",
+        "operator": "CONST+",
+        "line": 24,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 11,"
+      },
+      {
+        "id": "articles_feed_get:L24-3",
+        "operator": "CONST-",
+        "line": 24,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 9,"
+      },
+      {
+        "id": "articles_index_get:L22-2",
+        "operator": "CONST+",
+        "line": 22,
+        "change": "skip: Number(query.offset) || 0,   =>   skip: Number(query.offset) || 1,"
+      },
+      {
+        "id": "articles_index_get:L23-2",
+        "operator": "CONST+",
+        "line": 23,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 11,"
+      },
+      {
+        "id": "articles_index_get:L23-3",
+        "operator": "CONST-",
+        "line": 23,
+        "change": "take: Number(query.limit) || 10,   =>   take: Number(query.limit) || 9,"
+      },
+      {
+        "id": "articles_index_post:L62-1",
+        "operator": "CONST+",
+        "line": 62,
+        "change": "setResponseStatus(event, 201);   =>   setResponseStatus(event, 202);"
+      },
+      {
+        "id": "articles_index_post:L62-2",
+        "operator": "CONST-",
+        "line": 62,
+        "change": "setResponseStatus(event, 201);   =>   setResponseStatus(event, 200);"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L13-1",
+        "operator": "NEG",
+        "line": 13,
+        "change": "if (!article) {   =>   if (article) {"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L14-1",
+        "operator": "STATUS-EX",
+        "line": 14,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L14-2",
+        "operator": "THROW-DEL",
+        "line": 14,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L31-1",
+        "operator": "NEG",
+        "line": 31,
+        "change": "if (!comment) {   =>   if (comment) {"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L32-1",
+        "operator": "STATUS-EX",
+        "line": 32,
+        "change": "throw new HttpException(404, {errors: {comment: ['not found']}});   =>   throw new HttpException(400, {errors: {comment: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L32-2",
+        "operator": "THROW-DEL",
+        "line": 32,
+        "change": "throw new HttpException(404, {errors: {comment: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L35-1",
+        "operator": "EQ",
+        "line": 35,
+        "change": "if (comment.author.id !== auth.id) {   =>   if (comment.author.id === auth.id) {"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L36-1",
+        "operator": "STATUS-EX",
+        "line": 36,
+        "change": "throw new HttpException(403, {errors: {comment: ['forbidden']}});   =>   throw new HttpException(404, {errors: {comment: ['forbidden']}});"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L36-2",
+        "operator": "THROW-DEL",
+        "line": 36,
+        "change": "throw new HttpException(403, {errors: {comment: ['forbidden']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L45-1",
+        "operator": "CONST+",
+        "line": 45,
+        "change": "setResponseStatus(event, 204);   =>   setResponseStatus(event, 205);"
+      },
+      {
+        "id": "articles_slug_comments_id_delete:L45-2",
+        "operator": "CONST-",
+        "line": 45,
+        "change": "setResponseStatus(event, 204);   =>   setResponseStatus(event, 203);"
+      },
+      {
+        "id": "articles_slug_comments_index_get:L41-1",
+        "operator": "EQ",
+        "line": 41,
+        "change": "following: comment.author.followedBy.some((follow: any) => follow.id === auth?.id),   =>   following: comment.author.followedBy.some((follow: any) => follow.id !== auth?.id),"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L19-1",
+        "operator": "NEG",
+        "line": 19,
+        "change": "if (!article) {   =>   if (article) {"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L20-1",
+        "operator": "STATUS-EX",
+        "line": 20,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L20-2",
+        "operator": "THROW-DEL",
+        "line": 20,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L49-1",
+        "operator": "CONST+",
+        "line": 49,
+        "change": "setResponseStatus(event, 201);   =>   setResponseStatus(event, 202);"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L49-2",
+        "operator": "CONST-",
+        "line": 49,
+        "change": "setResponseStatus(event, 201);   =>   setResponseStatus(event, 200);"
+      },
+      {
+        "id": "articles_slug_comments_index_post:L60-1",
+        "operator": "EQ",
+        "line": 60,
+        "change": "following: createdComment.author.followedBy.some((follow: any) => follow.id === auth.id),   =>   following: createdComment.author.followedBy.some((follow: any) => follow.id !== auth.id),"
+      },
+      {
+        "id": "articles_slug_favorite_index_delete:L10-1",
+        "operator": "STATUS-EX",
+        "line": 10,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_favorite_index_post:L10-1",
+        "operator": "STATUS-EX",
+        "line": 10,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_favorite_index_post:L10-2",
+        "operator": "THROW-DEL",
+        "line": 10,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_favorite_index_post:L9-1",
+        "operator": "NEG",
+        "line": 9,
+        "change": "if (!existing) {   =>   if (existing) {"
+      },
+      {
+        "id": "articles_slug_index_delete:L22-1",
+        "operator": "STATUS-EX",
+        "line": 22,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_index_delete:L25-1",
+        "operator": "EQ",
+        "line": 25,
+        "change": "if (existingArticle.author.id !== auth.id) {   =>   if (existingArticle.author.id === auth.id) {"
+      },
+      {
+        "id": "articles_slug_index_delete:L26-1",
+        "operator": "STATUS-EX",
+        "line": 26,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   throw new HttpException(404, {errors: {article: ['forbidden']}});"
+      },
+      {
+        "id": "articles_slug_index_delete:L26-2",
+        "operator": "THROW-DEL",
+        "line": 26,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_index_delete:L34-1",
+        "operator": "CONST+",
+        "line": 34,
+        "change": "setResponseStatus(event, 204);   =>   setResponseStatus(event, 205);"
+      },
+      {
+        "id": "articles_slug_index_delete:L34-2",
+        "operator": "CONST-",
+        "line": 34,
+        "change": "setResponseStatus(event, 204);   =>   setResponseStatus(event, 203);"
+      },
+      {
+        "id": "articles_slug_index_put:L27-1",
+        "operator": "NEG",
+        "line": 27,
+        "change": "if (!existingArticle) {   =>   if (existingArticle) {"
+      },
+      {
+        "id": "articles_slug_index_put:L28-1",
+        "operator": "STATUS-EX",
+        "line": 28,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   throw new HttpException(400, {errors: {article: ['not found']}});"
+      },
+      {
+        "id": "articles_slug_index_put:L28-2",
+        "operator": "THROW-DEL",
+        "line": 28,
+        "change": "throw new HttpException(404, {errors: {article: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "articles_slug_index_put:L31-1",
+        "operator": "EQ",
+        "line": 31,
+        "change": "if (existingArticle.author.id !== auth.id) {   =>   if (existingArticle.author.id === auth.id) {"
+      },
+      {
+        "id": "articles_slug_index_put:L32-1",
+        "operator": "STATUS-EX",
+        "line": 32,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   throw new HttpException(404, {errors: {article: ['forbidden']}});"
+      },
+      {
+        "id": "articles_slug_index_put:L32-2",
+        "operator": "THROW-DEL",
+        "line": 32,
+        "change": "throw new HttpException(403, {errors: {article: ['forbidden']}});   =>   /* removed */"
+      },
+      {
+        "id": "profiles_username_follow_index_post:L13-1",
+        "operator": "NEG",
+        "line": 13,
+        "change": "if (!user) {   =>   if (user) {"
+      },
+      {
+        "id": "profiles_username_follow_index_post:L14-1",
+        "operator": "STATUS-EX",
+        "line": 14,
+        "change": "throw new HttpException(404, {errors: {profile: ['not found']}});   =>   throw new HttpException(400, {errors: {profile: ['not found']}});"
+      },
+      {
+        "id": "profiles_username_follow_index_post:L14-2",
+        "operator": "THROW-DEL",
+        "line": 14,
+        "change": "throw new HttpException(404, {errors: {profile: ['not found']}});   =>   /* removed */"
+      },
+      {
+        "id": "tags_index_get:L19-1",
+        "operator": "CONST+",
+        "line": 19,
+        "change": "take: 10,   =>   take: 11,"
+      },
+      {
+        "id": "tags_index_get:L19-2",
+        "operator": "CONST-",
+        "line": 19,
+        "change": "take: 10,   =>   take: 9,"
+      },
+      {
+        "id": "user_index_put:L12-1",
+        "operator": "EQ",
+        "line": 12,
+        "change": "if (email !== undefined) data.email = email;   =>   if (email === undefined) data.email = email;"
+      },
+      {
+        "id": "user_index_put:L13-1",
+        "operator": "EQ",
+        "line": 13,
+        "change": "if (username !== undefined) data.username = username;   =>   if (username === undefined) data.username = username;"
+      },
+      {
+        "id": "user_index_put:L15-1",
+        "operator": "EQ",
+        "line": 15,
+        "change": "if (image !== undefined) data.image = image;   =>   if (image === undefined) data.image = image;"
+      },
+      {
+        "id": "user_index_put:L16-1",
+        "operator": "EQ",
+        "line": 16,
+        "change": "if (bio !== undefined) data.bio = bio;   =>   if (bio === undefined) data.bio = bio;"
+      },
+      {
+        "id": "users_index_post:L30-1",
+        "operator": "CONST+",
+        "line": 30,
+        "change": "setResponseStatus(event, 201);   =>   setResponseStatus(event, 202);"
+      },
+      {
+        "id": "users_index_post:L30-2",
+        "operator": "CONST-",
+        "line": 30,
+        "change": "setResponseStatus(event, 201);   =>   setResponseStatus(event, 200);"
+      },
+      {
+        "id": "users_login_post:L41-1",
+        "operator": "STATUS-EX",
+        "line": 41,
+        "change": "throw new HttpException(401, {   =>   throw new HttpException(403, {"
+      }
+    ],
+    "killedBy": {
+      "articles_feed_get:L23-1": "GET /articles/feed | ST201",
+      "articles_index_get:L22-1": "GET /articles/{slug} | ST101, ST103",
+      "articles_index_get:L23-1": "GET /articles/{slug} | ST101, ST103",
+      "articles_slug_comments_index_get:L31-1": "GET /articles/{slug}/comments | ST101, ST103",
+      "articles_slug_comments_index_get:L32-1": "GET /articles/{slug}/comments | ST103, ST202",
+      "articles_slug_comments_index_get:L32-2": "GET /articles/{slug}/comments | ST101, ST103",
+      "articles_slug_favorite_index_delete:L10-2": "DELETE /articles/{slug}/favorite | ST101, ST103",
+      "articles_slug_favorite_index_delete:L9-1": "DELETE /articles/{slug}/favorite | ST101, ST103",
+      "articles_slug_index_delete:L21-1": "DELETE /articles/{slug} | ST101, ST103",
+      "articles_slug_index_delete:L22-2": "DELETE /articles/{slug} | ST101, ST103",
+      "articles_slug_index_get:L35-1": "GET /articles/{slug} | ST101, ST103",
+      "articles_slug_index_get:L36-1": "GET /articles/{slug} | ST103, ST202",
+      "articles_slug_index_get:L36-2": "GET /articles/{slug} | ST101, ST103",
+      "profiles_username_follow_index_delete:L13-1": "DELETE /profiles/{username}/follow | ST101, ST103",
+      "profiles_username_follow_index_delete:L14-1": "DELETE /profiles/{username}/follow | ST103, ST202",
+      "profiles_username_follow_index_delete:L14-2": "DELETE /profiles/{username}/follow | ST101, ST103",
+      "profiles_username_index_get:L20-1": "GET /profiles/{username} | ST101, ST103",
+      "profiles_username_index_get:L21-1": "GET /profiles/{username} | ST103, ST202",
+      "profiles_username_index_get:L21-2": "GET /profiles/{username} | ST101, ST103"
+    }
+  },
+  "perBug": [],
+  "generation": {
+    "tool": "schemathesis",
+    "maxExamples": 50,
+    "checks": "all",
+    "cleanSeeds": [
+      1,
+      2
+    ],
+    "note": "external tool; detection = failure signature absent from all clean runs"
+  }
+}

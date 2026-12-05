@@ -3,7 +3,7 @@
   "method": "GET",
   "path_template": "/orders",
   "fingerprint": "7d7c43c5",
-  "case_id": "u8FmOw",
+  "case_id": "A6IFql",
   "code_sample": "curl -X GET http://localhost:3199/orders",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "u8FmOw"
+        "X-Schemathesis-TestCaseId": "A6IFql"
       },
       "response": {
         "status_code": 400,
@@ -24,7 +24,7 @@
           "content-type": "application/json; charset=utf-8",
           "content-length": "64",
           "etag": "W/\"40-5q/54gb/J0SwMpwIobvgoICXIHU\"",
-          "date": "Fri, 20 Nov 2026 18:40:31 GMT",
+          "date": "Fri, 04 Dec 2026 15:47:12 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
@@ -40,7 +40,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0008551999999326654,
+          "time": 0.0008969999616965652,
           "mode": "positive"
         },
         "components": {
@@ -79,6 +79,8 @@
     }
   ],
   "aliases": [
-    "yzqTkI"
+    "yzqTkI",
+    "u8FmOw",
+    "yJgxhr"
   ]
 }

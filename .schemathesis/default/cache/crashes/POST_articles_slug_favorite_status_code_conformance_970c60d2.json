@@ -3,12 +3,12 @@
   "method": "POST",
   "path_template": "/articles/{slug}/favorite",
   "fingerprint": "970c60d2",
-  "case_id": "gFMF1v",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%F3%B2%9D%98/favorite",
+  "case_id": "A0xmi4",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/U-85a6076d/favorite",
   "sequence": [
     {
       "method": "POST",
-      "url": "http://localhost:3199/api/articles/%F3%B2%9D%98/favorite",
+      "url": "http://localhost:3199/api/articles/U-85a6076d/favorite",
       "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "gFMF1v",
+        "X-Schemathesis-TestCaseId": "A0xmi4",
         "Content-Length": "0"
       },
       "response": {
@@ -32,12 +32,12 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:28:03 GMT",
+          "date": "Fri, 04 Dec 2026 15:57:34 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "1706"
+          "content-length": "1704"
         },
-        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/%F3%B2%9D%98/favorite\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.article.update()` invocation:\\n\\n\\nAn operation failed because it depends on one or more records that were required but not found. No 'Article' record was found for a connect on many-to-many relation 'UserFavorites'.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.article.update()` invocation:\",\n    \"\",\n    \"\",\n    \"An operation failed because it depends on one or more records that were required but not found. No 'Article' record was found for a connect on many-to-many relation 'UserFavorites'.\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8639)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2071:19)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://localhost:3199/api/articles/U-85a6076d/favorite\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"\\nInvalid `prisma.article.update()` invocation:\\n\\n\\nAn operation failed because it depends on one or more records that were required but not found. No 'Article' record was found for a connect on many-to-many relation 'UserFavorites'.\",\n  \"stack\": [\n    \"\",\n    \"Invalid `prisma.article.update()` invocation:\",\n    \"\",\n    \"\",\n    \"An operation failed because it depends on one or more records that were required but not found. No 'Article' record was found for a connect on many-to-many relation 'UserFavorites'.\",\n    \"at vn.handleRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:8639)\",\n    \"at vn.handleAndLogRequestError (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7928)\",\n    \"at vn.request (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:65:7635)\",\n    \"at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\n    \"at async a (D:\\\\project\\\\kv-testcase-tool\\\\external\\\\realworld-nitro\\\\node_modules\\\\@prisma\\\\client\\\\runtime\\\\client.js:99:6920)\",\n    \"at async file:///D:/project/kv-testcase-tool/external/realworld-nitro/.nitro/dev/index.mjs:2071:19)\",\n    \"at async Object.handler (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2017:19)\",\n    \"at async Server.toNodeHandle (D:/project/kv-testcase-tool/external/realworld-nitro/node_modules/h3/dist/index.mjs:2316:7)\"\n  ]\n}"
       },
       "link": null,
       "checks": [
@@ -49,7 +49,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0009821000003285008,
+          "time": 0.0012324999552220106,
           "mode": "positive"
         },
         "components": {
@@ -66,16 +66,40 @@
             "mutations": []
           }
         },
-        "pool_draws": [],
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "slug",
+            "resource_name": "Article",
+            "resource_field": "slug",
+            "source_operation": "POST /articles",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
         "pool_misses": [],
-        "semantic_draws": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "slug"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "slug",
+            "value": "U-85a6076d",
+            "source_operation": "POST /articles"
+          }
+        ],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
       "path": "/articles/{slug}/favorite",
       "path_parameters": {
-        "slug": "%F3%B2%9D%98"
+        "slug": "U-85a6076d"
       },
       "query": {},
       "case_headers": {
@@ -92,6 +116,8 @@
     }
   ],
   "aliases": [
-    "WY0qJ2"
+    "WY0qJ2",
+    "gFMF1v",
+    "sHcP3z"
   ]
 }

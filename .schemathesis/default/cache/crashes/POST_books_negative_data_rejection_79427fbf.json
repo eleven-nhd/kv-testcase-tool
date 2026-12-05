@@ -3,7 +3,7 @@
   "method": "POST",
   "path_template": "/books",
   "fingerprint": "79427fbf",
-  "case_id": "MHWT9Z",
+  "case_id": "5Lrvnb",
   "code_sample": "curl -X POST http://localhost:3199/books",
   "sequence": [
     {
@@ -15,7 +15,7 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "MHWT9Z",
+        "X-Schemathesis-TestCaseId": "5Lrvnb",
         "Content-Length": "0"
       },
       "response": {
@@ -24,12 +24,12 @@
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
           "content-length": "47",
-          "etag": "W/\"2f-IhIHNkuBc0hj5Xasb3L9ZoPHK3s\"",
-          "date": "Fri, 20 Nov 2026 18:24:20 GMT",
+          "etag": "W/\"2f-BDrvQc/inkFAMy7F7S1gGHT0IUc\"",
+          "date": "Fri, 04 Dec 2026 15:30:59 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":1,\"createdAt\":\"2026-11-20T18:24:20.526Z\"}"
+        "body": "{\"id\":1,\"createdAt\":\"2026-12-04T15:30:59.385Z\"}"
       },
       "link": null,
       "checks": [
@@ -41,7 +41,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 4.499999704421498e-06,
+          "time": 4.500034265220165e-06,
           "mode": "negative"
         },
         "components": {
@@ -88,6 +88,10 @@
     "RSZSEB",
     "zftosw",
     "spIWZ3",
-    "mnRyAc"
+    "mnRyAc",
+    "MHWT9Z",
+    "XbLXR9",
+    "jgqk0e",
+    "IGA0jd"
   ]
 }

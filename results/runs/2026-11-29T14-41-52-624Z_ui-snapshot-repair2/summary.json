@@ -1,0 +1,333 @@
+{
+  "label": "ui-snapshot-repair2",
+  "app": "bookshelf",
+  "layer": "ui",
+  "timestamp": "2026-11-29T14:43:14.469Z",
+  "tests": 11,
+  "compile": {
+    "rate": 1,
+    "files": 11,
+    "compiled": 11,
+    "failedFiles": []
+  },
+  "clean": {
+    "passed": 11,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0
+  },
+  "metrics": {
+    "executableRate": 1,
+    "passRate": 1,
+    "stablePassRate": 1,
+    "bugsDetected": 2,
+    "bugsTotal": 2,
+    "bugDetectionRate": 1,
+    "mutationScore": null
+  },
+  "perBug": [
+    {
+      "id": "B6",
+      "description": "List is not refreshed after adding a book",
+      "detected": true,
+      "detectedByCount": 7,
+      "examples": [
+        "Add a book with title, author and year",
+        "Add a book without a year",
+        "Counting books"
+      ],
+      "files": [
+        "ui_add-a-book-with-title-author-and-year.spec.ts",
+        "ui_add-a-book-without-a-year.spec.ts",
+        "ui_counting-books.spec.ts",
+        "ui_deleting-the-second-book-keeps-the-first-one.spec.ts",
+        "ui_removing-a-book-from-the-shelf.spec.ts",
+        "ui_successfully-adding-a-book.spec.ts",
+        "ui_year-validation-1000-the-book-appears-in-the-lis.spec.ts"
+      ],
+      "failureClusters": 7
+    },
+    {
+      "id": "B7",
+      "description": "Delete button removes the first book instead of the clicked one",
+      "detected": true,
+      "detectedByCount": 2,
+      "examples": [
+        "Deleting the second book keeps the first one",
+        "Removing a book from the shelf"
+      ],
+      "files": [
+        "ui_deleting-the-second-book-keeps-the-first-one.spec.ts",
+        "ui_removing-a-book-from-the-shelf.spec.ts"
+      ],
+      "failureClusters": 2
+    }
+  ],
+  "failingOnClean": [],
+  "scenarioSummary": {
+    "total": 11,
+    "generated": 11,
+    "executable": 11,
+    "passedOnClean": 11
+  },
+  "perScenario": [
+    {
+      "id": "successfully-adding-a-book",
+      "title": "Successfully adding a book",
+      "source": "nl",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": [
+        "B6"
+      ]
+    },
+    {
+      "id": "adding-a-book-without-an-author",
+      "title": "Adding a book without an author",
+      "source": "nl",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": []
+    },
+    {
+      "id": "removing-a-book-from-the-shelf",
+      "title": "Removing a book from the shelf",
+      "source": "nl",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": [
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "id": "add-a-book-with-title-author-and-year",
+      "title": "Add a book with title, author and year",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": [
+        "B6"
+      ]
+    },
+    {
+      "id": "add-a-book-without-a-year",
+      "title": "Add a book without a year",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": [
+        "B6"
+      ]
+    },
+    {
+      "id": "the-form-is-cleared-after-adding-a-book",
+      "title": "The form is cleared after adding a book",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": []
+    },
+    {
+      "id": "adding-a-book-without-a-title-is-refused",
+      "title": "Adding a book without a title is refused",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": []
+    },
+    {
+      "id": "counting-books",
+      "title": "Counting books",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": [
+        "B6"
+      ]
+    },
+    {
+      "id": "deleting-the-second-book-keeps-the-first-one",
+      "title": "Deleting the second book keeps the first one",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": [
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "id": "year-validation-1000-the-book-appears-in-the-lis",
+      "title": "Year validation [1000, the book appears in the list]",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": [
+        "B6"
+      ]
+    },
+    {
+      "id": "year-validation-999-an-error-message-about-the-y",
+      "title": "Year validation [999, an error message about the year is shown]",
+      "source": "gherkin",
+      "generated": true,
+      "outcomeOnClean": "passed",
+      "catches": []
+    }
+  ],
+  "generation": {
+    "mode": "ui",
+    "app": "bookshelf",
+    "createdAt": "2026-11-29T14:41:50.853Z",
+    "scenarioSources": [
+      "benchmarks\\bookshelf\\scenarios\\bookshelf-free.txt",
+      "benchmarks\\bookshelf\\scenarios\\bookshelf.feature"
+    ],
+    "scenarios": [
+      {
+        "id": "successfully-adding-a-book",
+        "title": "Successfully adding a book",
+        "source": "nl",
+        "steps": 5,
+        "file": "ui_successfully-adding-a-book.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "adding-a-book-without-an-author",
+        "title": "Adding a book without an author",
+        "source": "nl",
+        "steps": 3,
+        "file": "ui_adding-a-book-without-an-author.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "removing-a-book-from-the-shelf",
+        "title": "Removing a book from the shelf",
+        "source": "nl",
+        "steps": 3,
+        "file": "ui_removing-a-book-from-the-shelf.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "add-a-book-with-title-author-and-year",
+        "title": "Add a book with title, author and year",
+        "source": "gherkin",
+        "steps": 5,
+        "file": "ui_add-a-book-with-title-author-and-year.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "add-a-book-without-a-year",
+        "title": "Add a book without a year",
+        "source": "gherkin",
+        "steps": 4,
+        "file": "ui_add-a-book-without-a-year.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "the-form-is-cleared-after-adding-a-book",
+        "title": "The form is cleared after adding a book",
+        "source": "gherkin",
+        "steps": 4,
+        "file": "ui_the-form-is-cleared-after-adding-a-book.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "adding-a-book-without-a-title-is-refused",
+        "title": "Adding a book without a title is refused",
+        "source": "gherkin",
+        "steps": 5,
+        "file": "ui_adding-a-book-without-a-title-is-refused.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "counting-books",
+        "title": "Counting books",
+        "source": "gherkin",
+        "steps": 5,
+        "file": "ui_counting-books.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "deleting-the-second-book-keeps-the-first-one",
+        "title": "Deleting the second book keeps the first one",
+        "source": "gherkin",
+        "steps": 6,
+        "file": "ui_deleting-the-second-book-keeps-the-first-one.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "year-validation-1000-the-book-appears-in-the-lis",
+        "title": "Year validation [1000, the book appears in the list]",
+        "source": "gherkin",
+        "steps": 4,
+        "file": "ui_year-validation-1000-the-book-appears-in-the-lis.spec.ts",
+        "generated": true
+      },
+      {
+        "id": "year-validation-999-an-error-message-about-the-y",
+        "title": "Year validation [999, an error message about the year is shown]",
+        "source": "gherkin",
+        "steps": 4,
+        "file": "ui_year-validation-999-an-error-message-about-the-y.spec.ts",
+        "generated": true
+      }
+    ],
+    "groundedOnSnapshots": true,
+    "snapshotLabels": [
+      "empty (right after reset)",
+      "with sample data"
+    ],
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "calls": 16,
+      "cacheHits": 11,
+      "promptTokens": 4332,
+      "outputTokens": 11813,
+      "temperature": 0.2,
+      "salt": "s2",
+      "cache": true
+    },
+    "rejected": [],
+    "repair": [
+      {
+        "iteration": 0,
+        "llmTests": 11,
+        "passed": 8,
+        "assertionFailures": 1,
+        "scriptErrors": 2,
+        "filesWithCompileErrors": 0,
+        "filesRepaired": [
+          "ui_counting-books.spec.ts",
+          "ui_deleting-the-second-book-keeps-the-first-one.spec.ts",
+          "ui_removing-a-book-from-the-shelf.spec.ts"
+        ],
+        "repairRejected": []
+      },
+      {
+        "iteration": 1,
+        "llmTests": 11,
+        "passed": 10,
+        "assertionFailures": 0,
+        "scriptErrors": 1,
+        "filesWithCompileErrors": 0,
+        "filesRepaired": [
+          "ui_removing-a-book-from-the-shelf.spec.ts"
+        ],
+        "repairRejected": []
+      },
+      {
+        "iteration": 2,
+        "llmTests": 11,
+        "passed": 11,
+        "assertionFailures": 0,
+        "scriptErrors": 0,
+        "filesWithCompileErrors": 0,
+        "filesRepaired": [],
+        "repairRejected": []
+      }
+    ]
+  }
+}

@@ -3,22 +3,22 @@
   "method": "DELETE",
   "path_template": "/articles/{slug}/comments/{id}",
   "fingerprint": "ecfb8b51",
-  "case_id": "fdcw5D",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0090\": {}, \"\\u0014V\\u00a3\\u00a7\\u00b2\\udadf\\ude15Q\\u0096\": [], \"\\uda5f\\uddd5\\u00f5Z\": 136220, \"\\u00d4\\u00be\\u00fa\": [{}], \"\\u0094\\u00c8\\u00f3A\": {\"\\ud835\\udd4b\\ud835\\udd59\\ud835\\udd56 \\ud835\\udd62\\ud835\\udd66\\ud835\\udd5a\\ud835\\udd54\\ud835\\udd5c \\ud835\\udd53\\ud835\\udd63\\ud835\\udd60\\ud835\\udd68\\ud835\\udd5f \\ud835\\udd57\\ud835\\udd60\\ud835\\udd69 \\ud835\\udd5b\\ud835\\udd66\\ud835\\udd5e\\ud835\\udd61\\ud835\\udd64 \\ud835\\udd60\\ud835\\udd67\\ud835\\udd56\\ud835\\udd63 \\ud835\\udd65\\ud835\\udd59\\ud835\\udd56 \\ud835\\udd5d\\ud835\\udd52\\ud835\\udd6b\\ud835\\udd6a \\ud835\\udd55\\ud835\\udd60\\ud835\\udd58\": null, \"\\u00d9#\\u00bc\": \"\\ud9a5\\udc63\\u00beC\\u00a0\\u00b8\\u0002;\\u0085\\u00ce\", \"\\u00ae#\\u00e9h\\u0002A\\u009f\\u0081\": \"\\u092e\\u0928\\u0940\\u0937 \\u0645\\u0646\\u0634\"}, \"comment\": {\"body\": \"\\u0095\\u0089\\u00d2~\\u007fd!\\u00da\"}, \"body\": \"\\u00b6\\u00b9\\udbfd\\ude06\\ud910\\udff5\\u008a\"}' http://localhost:3199/api/articles/th%2B-62e73854/comments\ncurl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/profiles/harness_user/follow\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/th%2B-62e73854/comments/4\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/th%2B-62e73854/comments/4",
+  "case_id": "rl1oSJ",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"\": [\"\", {\"\\uda6c\\ude0b\\u00a8\\uda25\\udc1e\\u00e8\\bA\\u00d3\\uda94\\udfb8\\u0007,\\u00f5$\": -287156166, \"\\u00bb\": 6219461300}, null], \"description\": \"\\u00e8\\ud913\\udf2e\\ud86d\\udc08}\\u00e2\", \"tagList\": [\"\\u0084\\r\", \"\", \"+\\ud93a\\udfea k\"], \"body\": \"\\uda4d\\udecf\", \"title\": \"@\"}, \"description\": \"\\u00e8\\ud913\\udf2e\\ud86d\\udc08}\\u00e2\", \"body\": \"\\uda4d\\udecf\", \"title\": \"\\ud835\\udce3\\ud835\\udcf1\\ud835\\udcee \\ud835\\udcfa\\ud835\\udcfe\\ud835\\udcf2\\ud835\\udcec\\ud835\\udcf4 \\ud835\\udceb\\ud835\\udcfb\\ud835\\udcf8\\ud835\\udd00\\ud835\\udcf7 \\ud835\\udcef\\ud835\\udcf8\\ud835\\udd01 \\ud835\\udcf3\\ud835\\udcfe\\ud835\\udcf6\\ud835\\udcf9\\ud835\\udcfc \\ud835\\udcf8\\ud835\\udcff\\ud835\\udcee\\ud835\\udcfb \\ud835\\udcfd\\ud835\\udcf1\\ud835\\udcee \\ud835\\udcf5\\ud835\\udcea\\ud835\\udd03\\ud835\\udd02 \\ud835\\udced\\ud835\\udcf8\\ud835\\udcf0\"}' http://localhost:3199/api/articles\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%40-8c2c5f09/comments/1969",
   "sequence": [
     {
       "method": "POST",
-      "url": "http://localhost:3199/api/articles/th%2B-62e73854/comments",
-      "url_template": "http://localhost:3199/api/articles/{slug}/comments",
+      "url": "http://localhost:3199/api/articles",
+      "url_template": "http://localhost:3199/api/articles",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "CbdKAq",
+        "X-Schemathesis-TestCaseId": "RTRc6l",
         "Content-Type": "application/json",
-        "Content-Length": "855"
+        "Content-Length": "803"
       },
       "response": {
         "status_code": 201,
@@ -28,22 +28,21 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
+          "date": "Fri, 04 Dec 2026 15:53:11 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "273"
+          "content-length": "445"
         },
-        "body": "{\n  \"comment\": {\n    \"id\": 4,\n    \"createdAt\": \"2026-11-20T19:23:46.204Z\",\n    \"updatedAt\": \"2026-11-20T19:23:46.204Z\",\n    \"body\": \"\u0095\u0089\u00d2~\u007fd!\u00da\",\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+        "body": "{\n  \"article\": {\n    \"slug\": \"@-8c2c5f09\",\n    \"title\": \"@\",\n    \"description\": \"\u00e8\ud913\udf2e\ud86d\udc08}\u00e2\",\n    \"body\": \"\uda4d\udecf\",\n    \"tagList\": [\n      \"\",\n      \"\u0084\\r\",\n      \"+\ud93a\udfea k\"\n    ],\n    \"createdAt\": \"2026-12-04T15:53:11.413Z\",\n    \"updatedAt\": \"2026-12-04T15:53:11.413Z\",\n    \"favorited\": false,\n    \"favoritesCount\": 0,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.003660299998955452,
+          "time": 0.002516699954867363,
           "mode": "positive"
         },
         "components": {
-          "PATH": "positive",
           "BODY": "positive"
         },
         "phase": {
@@ -57,30 +56,65 @@
             "mutations": []
           }
         },
-        "pool_draws": [
-          {
-            "location": "path",
-            "parameter_name": "slug",
-            "resource_name": "Article",
-            "resource_field": "slug",
-            "source_operation": "POST /articles/{slug}/comments",
-            "source_status": 201,
-            "source_identity": null,
-            "source_input": true,
-            "source_query": null
-          }
-        ],
+        "pool_draws": [],
         "pool_misses": [],
         "semantic_draws": [
           {
             "path": [
-              "slug"
+              "article",
+              "title"
             ],
             "type_token": "string",
             "format_token": null,
             "pattern_hash": null,
-            "normalized_name": "slug",
-            "value": "-5416bcd4",
+            "normalized_name": "title",
+            "value": "@",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "\u00e8\ud913\udf2e\ud86d\udc08}\u00e2",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "article",
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\uda4d\udecf",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "description"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "description",
+            "value": "\u00e8\ud913\udf2e\ud86d\udc08}\u00e2",
+            "source_operation": "POST /articles"
+          },
+          {
+            "path": [
+              "body"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "body",
+            "value": "\uda4d\udecf",
             "source_operation": "POST /articles"
           }
         ],
@@ -88,10 +122,8 @@
         "constants_draws": [],
         "raw_containers": {}
       },
-      "path": "/articles/{slug}/comments",
-      "path_parameters": {
-        "slug": "th%2B-62e73854"
-      },
+      "path": "/articles",
+      "path_parameters": {},
       "query": {},
       "case_headers": {
         "Authorization": "[Filtered]"
@@ -100,107 +132,37 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u0090": {},
-          "\u0014V\u00a3\u00a7\u00b2\udadf\ude15Q\u0096": [],
-          "\uda5f\uddd5\u00f5Z": 136220,
-          "\u00d4\u00be\u00fa": [
-            {}
-          ],
-          "\u0094\u00c8\u00f3A": {
-            "\ud835\udd4b\ud835\udd59\ud835\udd56 \ud835\udd62\ud835\udd66\ud835\udd5a\ud835\udd54\ud835\udd5c \ud835\udd53\ud835\udd63\ud835\udd60\ud835\udd68\ud835\udd5f \ud835\udd57\ud835\udd60\ud835\udd69 \ud835\udd5b\ud835\udd66\ud835\udd5e\ud835\udd61\ud835\udd64 \ud835\udd60\ud835\udd67\ud835\udd56\ud835\udd63 \ud835\udd65\ud835\udd59\ud835\udd56 \ud835\udd5d\ud835\udd52\ud835\udd6b\ud835\udd6a \ud835\udd55\ud835\udd60\ud835\udd58": null,
-            "\u00d9#\u00bc": "\ud9a5\udc63\u00beC\u00a0\u00b8\u0002;\u0085\u00ce",
-            "\u00ae#\u00e9h\u0002A\u009f\u0081": "\u092e\u0928\u0940\u0937 \u0645\u0646\u0634"
+          "article": {
+            "": [
+              "",
+              {
+                "\uda6c\ude0b\u00a8\uda25\udc1e\u00e8\bA\u00d3\uda94\udfb8\u0007,\u00f5$": -287156166,
+                "\u00bb": 6219461300
+              },
+              null
+            ],
+            "description": "\u00e8\ud913\udf2e\ud86d\udc08}\u00e2",
+            "tagList": [
+              "\u0084\r",
+              "",
+              "+\ud93a\udfea k"
+            ],
+            "body": "\uda4d\udecf",
+            "title": "@"
           },
-          "comment": {
-            "body": "\u0095\u0089\u00d2~\u007fd!\u00da"
-          },
-          "body": "\u00b6\u00b9\udbfd\ude06\ud910\udff5\u008a"
+          "description": "\u00e8\ud913\udf2e\ud86d\udc08}\u00e2",
+          "body": "\uda4d\udecf",
+          "title": "\ud835\udce3\ud835\udcf1\ud835\udcee \ud835\udcfa\ud835\udcfe\ud835\udcf2\ud835\udcec\ud835\udcf4 \ud835\udceb\ud835\udcfb\ud835\udcf8\ud835\udd00\ud835\udcf7 \ud835\udcef\ud835\udcf8\ud835\udd01 \ud835\udcf3\ud835\udcfe\ud835\udcf6\ud835\udcf9\ud835\udcfc \ud835\udcf8\ud835\udcff\ud835\udcee\ud835\udcfb \ud835\udcfd\ud835\udcf1\ud835\udcee \ud835\udcf5\ud835\udcea\ud835\udd03\ud835\udd02 \ud835\udced\ud835\udcf8\ud835\udcf0"
         }
       },
       "media_type": "application/json",
       "parent_index": null,
       "auth_identity": null,
-      "operation": "POST /articles/{slug}/comments"
-    },
-    {
-      "method": "POST",
-      "url": "http://localhost:3199/api/profiles/harness_user/follow",
-      "url_template": "http://localhost:3199/api/profiles/{username}/follow",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "VhsNkj",
-        "Content-Length": "0"
-      },
-      "response": {
-        "status_code": 200,
-        "headers": {
-          "access-control-allow-origin": "*",
-          "access-control-allow-methods": "*",
-          "access-control-allow-headers": "*",
-          "access-control-max-age": "0",
-          "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5",
-          "content-length": "112"
-        },
-        "body": "{\n  \"profile\": {\n    \"username\": \"harness_user\",\n    \"bio\": null,\n    \"image\": null,\n    \"following\": true\n  }\n}"
-      },
-      "link": {
-        "operationId": "POST /articles/{slug}/comments -> [201] PostProfile -> POST /profiles/{username}/follow",
-        "parameters": {
-          "path.username": "$response.body#/comment/author/username"
-        }
-      },
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.00035770000067714136,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/profiles/{username}/follow",
-      "path_parameters": {
-        "username": "harness_user"
-      },
-      "query": {},
-      "case_headers": {
-        "Authorization": "[Filtered]"
-      },
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": 0,
-      "auth_identity": null,
-      "operation": "POST /profiles/{username}/follow"
+      "operation": "POST /articles"
     },
     {
       "method": "DELETE",
-      "url": "http://localhost:3199/api/articles/th%2B-62e73854/comments/4",
+      "url": "http://localhost:3199/api/articles/%40-8c2c5f09/comments/1969",
       "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -208,83 +170,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "EOzX7X",
-        "Content-Length": "0"
-      },
-      "response": {
-        "status_code": 204,
-        "headers": {
-          "access-control-allow-origin": "*",
-          "access-control-allow-methods": "*",
-          "access-control-allow-headers": "*",
-          "access-control-max-age": "0",
-          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5"
-        },
-        "body": ""
-      },
-      "link": {
-        "operationId": "POST /articles/{slug}/comments -> [201] DeleteComment -> DELETE /articles/{slug}/comments/{id}",
-        "parameters": {
-          "path.id": "$response.body#/comment/id",
-          "path.slug": "$request.path.slug"
-        }
-      },
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.0004650999999284977,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/articles/{slug}/comments/{id}",
-      "path_parameters": {
-        "id": 4,
-        "slug": "th%2B-62e73854"
-      },
-      "query": {},
-      "case_headers": {
-        "Authorization": "[Filtered]"
-      },
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": 0,
-      "auth_identity": null,
-      "operation": "DELETE /articles/{slug}/comments/{id}"
-    },
-    {
-      "method": "DELETE",
-      "url": "http://localhost:3199/api/articles/th%2B-62e73854/comments/4",
-      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "fdcw5D",
+        "X-Schemathesis-TestCaseId": "rl1oSJ",
         "Content-Length": "0"
       },
       "response": {
@@ -295,7 +181,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:23:46 GMT",
+          "date": "Fri, 04 Dec 2026 15:53:11 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -303,10 +189,9 @@
         "body": "{\"errors\":{\"comment\":[\"not found\"]}}"
       },
       "link": {
-        "operationId": "POST /articles/{slug}/comments -> [201] DeleteComment -> DELETE /articles/{slug}/comments/{id}",
+        "operationId": "POST /articles -> [201] DeleteArticle_0 -> DELETE /articles/{slug}/comments/{id}",
         "parameters": {
-          "path.id": "$response.body#/comment/id",
-          "path.slug": "$request.path.slug"
+          "path.slug": "$response.body#/article/slug"
         }
       },
       "checks": [
@@ -318,10 +203,12 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0003704999999172287,
+          "time": 0.0005771999713033438,
           "mode": "positive"
         },
-        "components": {},
+        "components": {
+          "PATH": "positive"
+        },
         "phase": {
           "name": "stateful",
           "data": {
@@ -342,8 +229,8 @@
       },
       "path": "/articles/{slug}/comments/{id}",
       "path_parameters": {
-        "id": 4,
-        "slug": "th%2B-62e73854"
+        "slug": "%40-8c2c5f09",
+        "id": 1969
       },
       "query": {},
       "case_headers": {
@@ -360,6 +247,8 @@
     }
   ],
   "aliases": [
-    "cPjdVD"
+    "cPjdVD",
+    "fdcw5D",
+    "mobme0"
   ]
 }

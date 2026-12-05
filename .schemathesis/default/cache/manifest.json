@@ -4,6 +4,6 @@
   "schema_location": "file:///D:/project/kv-testcase-tool/benchmarks/realworld/openapi.yaml",
   "base_url": "http://localhost:3199/api",
   "created_at": "2026-11-20T19:19:02.046616+00:00",
-  "next_run_id": 80,
+  "next_run_id": 570,
   "auth_identities": {}
 }

@@ -3,21 +3,20 @@
   "method": "DELETE",
   "path_template": "/articles/{slug}/comments/{id}",
   "fingerprint": "bd9b13a5",
-  "case_id": "6i9hOU",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/jDcurrency-cc910c73/favorite\ncurl -X GET -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/jDcurrency-cc910c73/comments\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/jDcurrency-cc910c73/comments/1",
+  "case_id": "TIFGG6",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' 'http://localhost:3199/api/articles?favorited=%E9%80%92e%2B%F0%95%AA%82%0EAy%C2%BB&tag=&offset=464820737395&limit=340042&author=%5BFiltered%5D'\ncurl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%27andv-3f1ea648/comments/2",
   "sequence": [
     {
-      "method": "POST",
-      "url": "http://localhost:3199/api/articles/jDcurrency-cc910c73/favorite",
-      "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
+      "method": "GET",
+      "url": "http://localhost:3199/api/articles?favorited=%E9%80%92e%2B%F0%95%AA%82%0EAy%C2%BB&tag=&offset=464820737395&limit=340042&author=%5BFiltered%5D",
+      "url_template": "http://localhost:3199/api/articles",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "RDvtvm",
-        "Content-Length": "0"
+        "X-Schemathesis-TestCaseId": "bjbDVV"
       },
       "response": {
         "status_code": 200,
@@ -27,18 +26,105 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:24:55 GMT",
+          "date": "Fri, 04 Dec 2026 15:54:24 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
-          "content-length": "445"
+          "content-length": "42"
         },
-        "body": "{\n  \"article\": {\n    \"slug\": \"jDcurrency-cc910c73\",\n    \"title\": \"j\ud91b\udebfD\u00a4\",\n    \"description\": \"9\\fW\udb4f\udf69\\t\ud81d\udffa\u00b9\",\n    \"body\": \"\u0093\uda33\udc79Y\u008f\u00afR\u00e1\u00a4\uda58\udf64\ud996\udfe6y\u0094\ud86b\uddbe\",\n    \"tagList\": [],\n    \"createdAt\": \"2026-11-20T19:24:55.406Z\",\n    \"updatedAt\": \"2026-11-20T19:24:55.431Z\",\n    \"favorited\": true,\n    \"favoritesCount\": 1,\n    \"author\": {\n      \"username\": \"harness_user\",\n      \"bio\": null,\n      \"image\": null,\n      \"following\": true\n    }\n  }\n}"
+        "body": "{\n  \"articles\": [],\n  \"articlesCount\": 0\n}"
       },
       "link": null,
       "checks": [],
       "meta": {
         "generation": {
-          "time": 0.001182899999548681,
+          "time": 0.0008721000049263239,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/articles",
+      "path_parameters": {},
+      "query": {
+        "favorited": "\u9012e+\ud816\ude82\u000eAy\u00bb",
+        "tag": "",
+        "offset": 464820737395,
+        "limit": 340042,
+        "author": "[Filtered]"
+      },
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /articles"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3199/api/articles/%27andv-3f1ea648/comments/2",
+      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.33.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "TIFGG6",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 203,
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-allow-methods": "*",
+          "access-control-allow-headers": "*",
+          "access-control-max-age": "0",
+          "date": "Fri, 04 Dec 2026 15:54:24 GMT",
+          "connection": "keep-alive",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked"
+        },
+        "body": ""
+      },
+      "link": {
+        "operationId": "GET /articles -> [200] DeleteArticle_0 -> DELETE /articles/{slug}/comments/{id}",
+        "parameters": {
+          "path.slug": "$response.body#/articles/*/slug"
+        }
+      },
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 203\nDocumented: 204, 401, 403, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0018626999808475375,
           "mode": "positive"
         },
         "components": {
@@ -61,7 +147,18 @@
             "parameter_name": "slug",
             "resource_name": "Article",
             "resource_field": "slug",
-            "source_operation": "POST /articles",
+            "source_operation": "POST /articles/{slug}/comments",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": true,
+            "source_query": null
+          },
+          {
+            "location": "path",
+            "parameter_name": "id",
+            "resource_name": "Comment",
+            "resource_field": "id",
+            "source_operation": "POST /articles/{slug}/comments",
             "source_status": 201,
             "source_identity": null,
             "source_input": false,
@@ -78,7 +175,7 @@
             "format_token": null,
             "pattern_hash": null,
             "normalized_name": "slug",
-            "value": "jDcurrency-284c1ba3",
+            "value": "N-4b7c4d37",
             "source_operation": "POST /articles"
           }
         ],
@@ -86,84 +183,10 @@
         "constants_draws": [],
         "raw_containers": {}
       },
-      "path": "/articles/{slug}/favorite",
+      "path": "/articles/{slug}/comments/{id}",
       "path_parameters": {
-        "slug": "jDcurrency-cc910c73"
-      },
-      "query": {},
-      "case_headers": {
-        "Authorization": "[Filtered]"
-      },
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": null,
-      "auth_identity": null,
-      "operation": "POST /articles/{slug}/favorite"
-    },
-    {
-      "method": "GET",
-      "url": "http://localhost:3199/api/articles/jDcurrency-cc910c73/comments",
-      "url_template": "http://localhost:3199/api/articles/{slug}/comments",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "3dnxsB"
-      },
-      "response": {
-        "status_code": 200,
-        "headers": {
-          "access-control-allow-origin": "*",
-          "access-control-allow-methods": "*",
-          "access-control-allow-headers": "*",
-          "access-control-max-age": "0",
-          "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:24:55 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5",
-          "content-length": "317"
-        },
-        "body": "{\n  \"comments\": [\n    {\n      \"id\": 1,\n      \"createdAt\": \"2026-11-20T19:24:55.741Z\",\n      \"updatedAt\": \"2026-11-20T19:24:55.741Z\",\n      \"body\": \"\u00b1\u00bb90\u00e3\u009d\ud833\udce6\u00db\u007f\ud99b\udcf8\u00be\",\n      \"author\": {\n        \"username\": \"harness_user\",\n        \"bio\": null,\n        \"image\": null,\n        \"following\": true\n      }\n    }\n  ]\n}"
-      },
-      "link": {
-        "operationId": "POST /articles/{slug}/favorite -> [200] GetArticle_0 -> GET /articles/{slug}/comments",
-        "parameters": {
-          "path.slug": "$response.body#/article/slug"
-        }
-      },
-      "checks": [],
-      "meta": {
-        "generation": {
-          "time": 0.00030479999986710027,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/articles/{slug}/comments",
-      "path_parameters": {
-        "slug": "jDcurrency-cc910c73"
+        "id": 2,
+        "slug": "%27andv-3f1ea648"
       },
       "query": {},
       "case_headers": {
@@ -176,91 +199,10 @@
       "media_type": null,
       "parent_index": 0,
       "auth_identity": null,
-      "operation": "GET /articles/{slug}/comments"
-    },
-    {
-      "method": "DELETE",
-      "url": "http://localhost:3199/api/articles/jDcurrency-cc910c73/comments/1",
-      "url_template": "http://localhost:3199/api/articles/{slug}/comments/{id}",
-      "headers": {
-        "User-Agent": "schemathesis/4.33.4",
-        "Accept-Encoding": "gzip, deflate, zstd",
-        "Accept": "*/*",
-        "Connection": "keep-alive",
-        "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "6i9hOU",
-        "Content-Length": "0"
-      },
-      "response": {
-        "status_code": 203,
-        "headers": {
-          "access-control-allow-origin": "*",
-          "access-control-allow-methods": "*",
-          "access-control-allow-headers": "*",
-          "access-control-max-age": "0",
-          "date": "Fri, 20 Nov 2026 19:24:55 GMT",
-          "connection": "keep-alive",
-          "keep-alive": "timeout=5",
-          "transfer-encoding": "chunked"
-        },
-        "body": ""
-      },
-      "link": {
-        "operationId": "GET /articles/{slug}/comments -> [200] DeleteComment -> DELETE /articles/{slug}/comments/{id}",
-        "parameters": {
-          "path.id": "$response.body#/comments/*/id",
-          "path.slug": "$request.path.slug"
-        }
-      },
-      "checks": [
-        {
-          "name": "status_code_conformance",
-          "status": "failure",
-          "message": "Undocumented status code\n\nReceived: 203\nDocumented: 204, 401, 403, 404, 422"
-        }
-      ],
-      "meta": {
-        "generation": {
-          "time": 0.0003809000008914154,
-          "mode": "positive"
-        },
-        "components": {},
-        "phase": {
-          "name": "stateful",
-          "data": {
-            "type": "StatefulPhaseData",
-            "description": "Positive test case",
-            "location": null,
-            "parameter": null,
-            "parameter_location": null,
-            "mutations": []
-          }
-        },
-        "pool_draws": [],
-        "pool_misses": [],
-        "semantic_draws": [],
-        "dictionary_draws": [],
-        "constants_draws": [],
-        "raw_containers": {}
-      },
-      "path": "/articles/{slug}/comments/{id}",
-      "path_parameters": {
-        "id": 1,
-        "slug": "jDcurrency-cc910c73"
-      },
-      "query": {},
-      "case_headers": {
-        "Authorization": "[Filtered]"
-      },
-      "cookies": {},
-      "case_body": {
-        "encoding": "none"
-      },
-      "media_type": null,
-      "parent_index": 1,
-      "auth_identity": null,
       "operation": "DELETE /articles/{slug}/comments/{id}"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "6i9hOU"
+  ]
 }

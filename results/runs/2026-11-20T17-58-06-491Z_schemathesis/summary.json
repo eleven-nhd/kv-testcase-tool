@@ -1,0 +1,188 @@
+{
+  "label": "schemathesis",
+  "app": "bookshelf",
+  "layer": "api",
+  "timestamp": "2026-11-20T18:05:54.599Z",
+  "tests": 6,
+  "compile": {
+    "rate": null
+  },
+  "clean": {
+    "passed": 0,
+    "assertionFailures": 0,
+    "scriptErrors": 0,
+    "flaky": 0,
+    "noiseSignatures": [
+      "POST /books | ST204",
+      "POST /books | ST105",
+      "PUT /books/{id} | ST105"
+    ]
+  },
+  "metrics": {
+    "executableRate": null,
+    "passRate": null,
+    "stablePassRate": null,
+    "bugsDetected": 3,
+    "bugsTotal": 5,
+    "bugDetectionRate": 0.6,
+    "mutationScore": 0.7910447761194029
+  },
+  "mutation": {
+    "sampled": 67,
+    "stillborn": 0,
+    "valid": 67,
+    "killed": 53,
+    "score": 0.7910447761194029,
+    "seed": 1,
+    "survived": [
+      {
+        "id": "L55-3",
+        "operator": "LOGIC",
+        "line": 55,
+        "change": "if (typeof body !== 'object' || body === null) return 'body must be an object';   =>   if (typeof body !== 'object' && body === null) return 'body must be an object';"
+      },
+      {
+        "id": "L55-4",
+        "operator": "STMT-DEL",
+        "line": 55,
+        "change": "if (typeof body !== 'object' || body === null) return 'body must be an object';   =>   /* removed */"
+      },
+      {
+        "id": "L58-2",
+        "operator": "ROR",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length < 1 || title.length >= 100)"
+      },
+      {
+        "id": "L58-5",
+        "operator": "LOGIC",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length < 1 && title.length > 100)"
+      },
+      {
+        "id": "L58-9",
+        "operator": "CONST-",
+        "line": 58,
+        "change": "if (typeof title !== 'string' || title.length < 1 || title.length > 100)   =>   if (typeof title !== 'string' || title.length < 1 || title.length > 99)"
+      },
+      {
+        "id": "L61-5",
+        "operator": "CONST-",
+        "line": 61,
+        "change": "if (typeof author !== 'string' || author.length < 1) return 'author is required';   =>   if (typeof author !== 'string' || author.length < 0) return 'author is required';"
+      },
+      {
+        "id": "L64-2",
+        "operator": "ROR",
+        "line": 64,
+        "change": "if (!Number.isInteger(year) || year < 1000 || year > max) return 'year must be an integer in 1000..2100';   =>   if (!Number.isInteger(year) || year < 1000 || year >= max) return 'year must be an integer in 1000..2100';"
+      },
+      {
+        "id": "L64-3",
+        "operator": "LOGIC",
+        "line": 64,
+        "change": "if (!Number.isInteger(year) || year < 1000 || year > max) return 'year must be an integer in 1000..2100';   =>   if (!Number.isInteger(year) && year < 1000 || year > max) return 'year must be an integer in 1000..2100';"
+      },
+      {
+        "id": "L64-4",
+        "operator": "LOGIC",
+        "line": 64,
+        "change": "if (!Number.isInteger(year) || year < 1000 || year > max) return 'year must be an integer in 1000..2100';   =>   if (!Number.isInteger(year) || year < 1000 && year > max) return 'year must be an integer in 1000..2100';"
+      },
+      {
+        "id": "L64-8",
+        "operator": "STMT-DEL",
+        "line": 64,
+        "change": "if (!Number.isInteger(year) || year < 1000 || year > max) return 'year must be an integer in 1000..2100';   =>   /* removed */"
+      },
+      {
+        "id": "L79-2",
+        "operator": "CONST+",
+        "line": 79,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 21 : Number(req.query.limit);"
+      },
+      {
+        "id": "L79-3",
+        "operator": "CONST-",
+        "line": 79,
+        "change": "const limit = req.query.limit === undefined ? 20 : Number(req.query.limit);   =>   const limit = req.query.limit === undefined ? 19 : Number(req.query.limit);"
+      },
+      {
+        "id": "L80-2",
+        "operator": "CONST+",
+        "line": 80,
+        "change": "const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);   =>   const offset = req.query.offset === undefined ? 1 : Number(req.query.offset);"
+      },
+      {
+        "id": "L101-1",
+        "operator": "STMT-DEL",
+        "line": 101,
+        "change": "Object.assign(book, { title: req.body.title, author: req.body.author, year: req.body.year });   =>   /* removed */"
+      }
+    ],
+    "killedBy": {}
+  },
+  "perBug": [
+    {
+      "id": "B1",
+      "description": "Empty/missing title is accepted (201 instead of 400)",
+      "detected": true,
+      "detectedByCount": 2,
+      "examples": [
+        "Stateful tests | ST108, ST201",
+        "Stateful tests | ST108"
+      ],
+      "files": [],
+      "failureClusters": 2
+    },
+    {
+      "id": "B2",
+      "description": "Delete returns 204 but the book still exists (GET returns 200)",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "Stateful tests | ST301"
+      ],
+      "files": [],
+      "failureClusters": 1
+    },
+    {
+      "id": "B3",
+      "description": "year=2100 rejected (off-by-one upper bound)",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "B4",
+      "description": "limit parameter ignored; items exceeds limit",
+      "detected": false,
+      "detectedByCount": 0,
+      "examples": [],
+      "files": [],
+      "failureClusters": 0
+    },
+    {
+      "id": "B5",
+      "description": "Unknown id returns 500 instead of 404",
+      "detected": true,
+      "detectedByCount": 1,
+      "examples": [
+        "PUT /books/{id} | ST101, ST103"
+      ],
+      "files": [],
+      "failureClusters": 1
+    }
+  ],
+  "generation": {
+    "tool": "schemathesis",
+    "maxExamples": 100,
+    "cleanSeeds": [
+      1,
+      2
+    ],
+    "note": "external tool; detection = failure signature absent from all clean runs"
+  }
+}

@@ -3,7 +3,7 @@
   "method": "TRACE",
   "path_template": "/articles/{slug}",
   "fingerprint": "4de6e68c",
-  "case_id": "hXrYW8",
+  "case_id": "RthGpY",
   "code_sample": "curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"title\": \"\", \"description\": \"\", \"body\": \"\", \"tagList\": []}}' http://localhost:3199/api/articles/0",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "hXrYW8",
+        "X-Schemathesis-TestCaseId": "RthGpY",
         "Content-Type": "application/json",
         "Content-Length": "72"
       },
@@ -33,7 +33,7 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:31 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "878"
@@ -50,7 +50,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 9.680000221123919e-05,
+          "time": 6.700051017105579e-06,
           "mode": "negative"
         },
         "components": {
@@ -115,25 +115,25 @@
     }
   ],
   "aliases": [
-    "zH2fMD",
-    "D29Zer",
-    "203YXA",
-    "fy9tka",
-    "yVQVmx",
-    "bJmAu4",
-    "fpR0dn",
-    "uITavw",
-    "3X2Ni1",
-    "qXN5vu",
-    "3yXAlQ",
-    "cxCL6s",
-    "3LW2ZJ",
-    "sgnj5P",
-    "lEfrRd",
-    "wNENfD",
-    "XPmM5c",
-    "sgBGKS",
-    "zmvkGV",
-    "RimXQA"
+    "pmMLA4",
+    "Z0IKcM",
+    "dJLksF",
+    "1SJViO",
+    "qYgy5p",
+    "iWCFCx",
+    "JNfuNE",
+    "9gnOEN",
+    "XbEKdh",
+    "yFEMgG",
+    "V6bNqg",
+    "ZvgnPP",
+    "nPT0cu",
+    "dIeK5S",
+    "lAgU8f",
+    "lBmE05",
+    "Y3V7ZP",
+    "qedIEB",
+    "DH6xXN",
+    "5iBTIg"
   ]
 }

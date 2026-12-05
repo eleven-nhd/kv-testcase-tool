@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/articles/{slug}/comments",
   "fingerprint": "e19b8434",
-  "case_id": "mOvqH2",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"3\\u0080\": null, \"body\": \"0\", \"comment\": {\"body\": \"\"}}' http://localhost:3199/api/articles/0/comments",
+  "case_id": "V9F8Ma",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\": [], \"q(\\udab9\\udcc9\": {\"\\u00cf)\\u00ca\\u00e7\\u00ady\\u0004H\": [null], \"\\u001cs\\ud842\\udf02\\u0085\": [null], \"\\udb1d\\udc0f\\u0087-\\u00f4\\u00a6\\u0084\\u00a0\\u000bRm\\u00dd\\ud953\\udf84S\\u00cd\\u001b&zF\\ud9ee\\ude93\\udbcb\\udf63]\\u00f1\\u00b1\\ud9c4\\udded3\\u00f6\\u00c4\": \"1\\u00e6~\"}, \"\\u000e\\u0014\\u00e9\": 4.077326117893025e+173, \"p\\udb73\\udc22(\\u0080\\u0094\\udad1\\udf17\\ud9aa\\udcc8\\udbc1\\udfb5\\u00bf\": [false, {\"\\u00f0\\udb91\\ude91\": -1.2422062983927184e+55, \"\\uda05\\udf23\\udb4f\\udf81\": -23}], \"&\": [\"G;\", null, {\"\": 258937389, \"Zo<J\\u0095\": \"\", \"u\\udba6\\udea7\\u00e1\": -3182}], \"body\": \"0\", \"comment\": {\"body\": \"\"}}' http://localhost:3199/api/articles/0/comments",
   "sequence": [
     {
       "method": "POST",
@@ -16,9 +16,9 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "mOvqH2",
+        "X-Schemathesis-TestCaseId": "V9F8Ma",
         "Content-Type": "application/json",
-        "Content-Length": "55"
+        "Content-Length": "604"
       },
       "response": {
         "status_code": 422,
@@ -28,7 +28,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:34:53 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:31 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "38"
@@ -40,12 +40,12 @@
         {
           "name": "positive_data_acceptance",
           "status": "failure",
-          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 2 additional properties not defined in the schema (`3\u0080`, `body`). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 6 additional properties not defined in the schema (``, `\u000e\u0014\u00e9`, `&` and 3 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.004017200000816956,
+          "time": 0.007684400072321296,
           "mode": "positive"
         },
         "components": {
@@ -82,7 +82,33 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "3\u0080": null,
+          "": [],
+          "q(\udab9\udcc9": {
+            "\u00cf)\u00ca\u00e7\u00ady\u0004H": [
+              null
+            ],
+            "\u001cs\ud842\udf02\u0085": [
+              null
+            ],
+            "\udb1d\udc0f\u0087-\u00f4\u00a6\u0084\u00a0\u000bRm\u00dd\ud953\udf84S\u00cd\u001b&zF\ud9ee\ude93\udbcb\udf63]\u00f1\u00b1\ud9c4\udded3\u00f6\u00c4": "1\u00e6~"
+          },
+          "\u000e\u0014\u00e9": 4.077326117893025e+173,
+          "p\udb73\udc22(\u0080\u0094\udad1\udf17\ud9aa\udcc8\udbc1\udfb5\u00bf": [
+            false,
+            {
+              "\u00f0\udb91\ude91": -1.2422062983927184e+55,
+              "\uda05\udf23\udb4f\udf81": -23
+            }
+          ],
+          "&": [
+            "G;",
+            null,
+            {
+              "": 258937389,
+              "Zo<J\u0095": "",
+              "u\udba6\udea7\u00e1": -3182
+            }
+          ],
           "body": "0",
           "comment": {
             "body": ""
@@ -96,25 +122,25 @@
     }
   ],
   "aliases": [
-    "AtQwTM",
-    "sohpGq",
-    "nlWRvW",
-    "zLIhXK",
-    "D3Xub2",
-    "JThDSh",
-    "dLorFO",
-    "7EERlQ",
-    "D0nCbV",
-    "HEyHwP",
-    "g5oHBp",
-    "cuu3DB",
-    "NzwI0G",
-    "SWmFQ2",
-    "QaTCvg",
-    "xGSPDJ",
-    "IVTak8",
-    "lroNjE",
-    "teywQ7",
-    "PXCIUy"
+    "1miOvs",
+    "meozty",
+    "KqikGs",
+    "EohUCO",
+    "XYkJ6h",
+    "H40dfh",
+    "ppWV7o",
+    "aCnP2s",
+    "zFXfxg",
+    "yzcIdY",
+    "uaOjvT",
+    "1oOZpa",
+    "H9ZIwt",
+    "XjQFjA",
+    "6fduu0",
+    "At5XUb",
+    "gWxejf",
+    "0J9txs",
+    "Jtu1t5",
+    "HSbGjM"
   ]
 }

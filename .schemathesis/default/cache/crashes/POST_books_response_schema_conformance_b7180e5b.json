@@ -3,8 +3,8 @@
   "method": "POST",
   "path_template": "/books",
   "fingerprint": "b7180e5b",
-  "case_id": "K5kglO",
-  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"\\u00c4J\": {}, \"\\u0012\\u00c3\\u00c7\\u00ae\": {}, \"\\ud978\\udfdc*\\u00fc\\u0088\": [[\"\\u00a3\\u0093[\\u0084\\u00ff\\uda6a\\ude51\\u001aT\", null]], \"m\\udbb0\\udda3\\ud8e0\\udf4f\\u00ab\": [null, 1207, \"None\"], \"\\udb9c\\udc27#\\u000f\\u00f2\\u00a9\\u0002\\u00d3\": {\"\\u0096\\udab8\\udf03\\u00ca\\udba5\\ude97\\u00f6\\u0002\\u0014$<\\u00b8\\r\\u00cbk\\u00bd\": [\"\\u0002\\u00ec,\\u00f9\"]}, \"title\": null, \"author\": [\"[Filtered]\"], \"year\": \"\\u00f9 \"}' http://localhost:3199/books",
+  "case_id": "h9Agon",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"title\": \"\\tW\\u001fq\\u009b\", \"year\": {\"q\\u00a7\\u00e7\": {}, \"\\udb6d\\udd51\\u00ba>\\uda89\\udeef,\\u00f4\": [\"\\u0086)Y\\uda12\\udcf3\\u0002\\u0018\"], \"\\u00d2\\u00f7\\u0007\": {\"\\u00d8\": -7822179491662076.0}, \"^\": [], \"\\ud943\\udcb8\\u00b6\\u00d3\\ud974\\uddb7\\u009d\\u00ad\\ud9a5\\ude99\": {}, \"\": 827, \"\\u0014\\udbd5\\udd31\": [\"m\\u00b0\\u00c6\\u0002\\u0098j\\u0001\\u00df\", 9794479, false], \"\\u0017\\u0006\\u0081\\u00ff4\\u0005*\\u0097\": [], \"i\\u00a8\\u00ba\": [\"\\u00fc\\ud8dc\\uddda\\u00fd\\u00cf\"], \"c\": {\"^\": null, \"\\u00fe\": \"\\u00ed\\ud8d9\\udd8b\\u00d6K\", \"\\ud9af\\udfaa;\\u0014\\uda0b\\udc4d\\u00be\\u00b0@dU\": \"JY\\ud8f3\\udf52M\\u008f\\u0090O\"}, \"\\u00b8X@dY\": -5502771037, \"O\\udb3f\\udec1\": {\"\\ud8b4\\udd372\\u00d9\\f~\": {}, \"LPT1\": []}, \"\\u0099\": [{\"c\\uda3d\\udd95\\u166e\": null}, [-3745, -6590778, true], null], \",\\udadc\\udc0c+\\udb69\\udd39\\u00d0\\u00ca\": [{\"\": false, \"yv\": 11700475, \"\\u00b7\\u008f\\f\\u00f7\\u00fa\": false}], \"\\u0082\\u0000\": {\"\\u00ae\\u00e6L\\ud8a5\\udf37s\\u0007\\ud94e\\udee8\\u7419\\u0087\\u00ad\\u0080\\uda75\\udf17\": {\"\\u00bb/\": \"#\\udb67\\ude64\\u00f1\", \"\\u008a\\u00aa\": \"\\b\\u0018`\\ud854\\udd16\\udbcd\\udd81\\udbff\\udc4fd\\ud9cd\\ude0e\\u008b\\u0007\\u00af\"}}, \"`\\u00a5\\udaae\\udcae\\u00e6W\\u0085\\u0082\\u00fa\\u0089\\u009a\\udbd3\\udc4d\": [null], \"Ba\\u00fcM\\udaf9\\uddd2\\u00b2=\\udb87\\udf21\\u0004\\u00e3&\\uda32\\udc08\\fC\": {\"\\u0005\": 475897, \"\\u00a6\\u00e0\\uda7c\\udfda\\u00af\\u00da\": -698}}, \"author\": \"[Filtered]\"}' http://localhost:3199/books",
   "sequence": [
     {
       "method": "POST",
@@ -15,34 +15,34 @@
         "Accept-Encoding": "gzip, deflate, zstd",
         "Accept": "*/*",
         "Connection": "keep-alive",
-        "X-Schemathesis-TestCaseId": "K5kglO",
+        "X-Schemathesis-TestCaseId": "h9Agon",
         "Content-Type": "application/json",
-        "Content-Length": "551"
+        "Content-Length": "1343"
       },
       "response": {
         "status_code": 201,
         "headers": {
           "x-powered-by": "Express",
           "content-type": "application/json; charset=utf-8",
-          "content-length": "177",
-          "etag": "W/\"b1-brMyo9+KiyPGmm3Lp0RS1iBLW98\"",
-          "date": "Fri, 20 Nov 2026 18:24:24 GMT",
+          "content-length": "799",
+          "etag": "W/\"31f-8Gj6A1EZRyO85F3gMOdXJ5qZefg\"",
+          "date": "Fri, 04 Dec 2026 15:31:02 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5"
         },
-        "body": "{\"id\":102,\"title\":null,\"author\":[{\"\u009c\ud957\udcb2\u00c5\u00a5\udb4e\udcce*\u00fe\\u0013\u007f\":[11444754,\"\u008c\u00a4\u00fd)\u00a9 \u00e7\u00abG\",true]},[],[],912780248335597300000],\"year\":\"\u00f9 \",\"createdAt\":\"2026-11-20T18:24:24.390Z\"}"
+        "body": "{\"id\":3,\"title\":\"\\tW\\u001fq\u009b\",\"author\":846628,\"year\":{\"q\u00a7\u00e7\":{},\"\udb6d\udd51\u00ba>\uda89\udeef,\u00f4\":[\"\u0086)Y\uda12\udcf3\\u0002\\u0018\"],\"\u00d2\u00f7\\u0007\":{\"\u00d8\":-7822179491662076},\"^\":[],\"\ud943\udcb8\u00b6\u00d3\ud974\uddb7\u009d\u00ad\ud9a5\ude99\":{},\"\":827,\"\\u0014\udbd5\udd31\":[\"m\u00b0\u00c6\\u0002\u0098j\\u0001\u00df\",9794479,false],\"\\u0017\\u0006\u0081\u00ff4\\u0005*\u0097\":[],\"i\u00a8\u00ba\":[\"\u00fc\ud8dc\uddda\u00fd\u00cf\"],\"c\":{\"^\":null,\"\u00fe\":\"\u00ed\ud8d9\udd8b\u00d6K\",\"\ud9af\udfaa;\\u0014\uda0b\udc4d\u00be\u00b0@dU\":\"JY\ud8f3\udf52M\u008f\u0090O\"},\"\u00b8X@dY\":-5502771037,\"O\udb3f\udec1\":{\"\ud8b4\udd372\u00d9\\f~\":{},\"LPT1\":[]},\"\u0099\":[{\"c\uda3d\udd95\u166e\":null},[-3745,-6590778,true],null],\",\udadc\udc0c+\udb69\udd39\u00d0\u00ca\":[{\"\":false,\"yv\":11700475,\"\u00b7\u008f\\f\u00f7\u00fa\":false}],\"\u0082\\u0000\":{\"\u00ae\u00e6L\ud8a5\udf37s\\u0007\ud94e\udee8\u7419\u0087\u00ad\u0080\uda75\udf17\":{\"\u00bb/\":\"#\udb67\ude64\u00f1\",\"\u008a\u00aa\":\"\\b\\u0018`\ud854\udd16\udbcd\udd81\udbff\udc4fd\ud9cd\ude0e\u008b\\u0007\u00af\"}},\"`\u00a5\udaae\udcae\u00e6W\u0085\u0082\u00fa\u0089\u009a\udbd3\udc4d\":[null],\"Ba\u00fcM\udaf9\uddd2\u00b2=\udb87\udf21\\u0004\u00e3&\uda32\udc08\\fC\":{\"\\u0005\":475897,\"\u00a6\u00e0\uda7c\udfda\u00af\u00da\":-698}},\"createdAt\":\"2026-12-04T15:31:02.250Z\"}"
       },
       "link": null,
       "checks": [
         {
           "name": "response_schema_conformance",
           "status": "failure",
-          "message": "Response violates schema\n\n[{\"\u009c\ud957\udcb2\u00c5\u00a5\udb4e\udcce*\u00fe\\u0013\u007f\":[11444754,\"\u008c\u00a4\u00fd)\u00a9 \u00e7\u00abG\",true]},[],[],912780248335597300000] is not of type \"string\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/author:\n\n    {\n        \"type\": \"string\",\n        \"minLength\": 1\n    }\n\nValue:\n\n    [\n        {\n            \"\\u009c\\ud957\\udcb2\\u00c5\\u00a5\\udb4e\\udcce*\\u00fe\\u0013\\u007f\": [\n                11444754,\n                \"\\u008c\\u00a4\\u00fd)\\u00a9 \\u00e7\\u00abG\",\n                true\n            ]\n        },\n        [],\n        [],\n        912780248335597300000\n    ]"
+          "message": "Response violates schema\n\n846628 is not of type \"string\"\n\nValidated against the response schema for status code 201.\n\nSchema at /components/schemas/BookInput/properties/author:\n\n    {\n        \"type\": \"string\",\n        \"minLength\": 1\n    }\n\nValue:\n\n    846628"
         }
       ],
       "meta": {
         "generation": {
-          "time": 0.016702899998563225,
+          "time": 0.010195300099439919,
           "mode": "negative"
         },
         "components": {
@@ -52,7 +52,7 @@
           "name": "stateful",
           "data": {
             "type": "StatefulPhaseData",
-            "description": "- violates `type` at /properties/author (was string, became array)\n- violates `type` at /properties/year (was integer, became string)\n- violates `type` at /properties/title (was string, became null)",
+            "description": "- violates `type` at /properties/author (was string, became integer)\n- violates `type` at /properties/year (was integer, became object)",
             "location": null,
             "parameter": null,
             "parameter_location": "BODY",
@@ -70,7 +70,7 @@
                 ],
                 "parameter": "author",
                 "original_value": "string",
-                "new_value": "array"
+                "new_value": "integer"
               },
               {
                 "path": [
@@ -85,22 +85,7 @@
                 ],
                 "parameter": "year",
                 "original_value": "integer",
-                "new_value": "string"
-              },
-              {
-                "path": [
-                  "title"
-                ],
-                "parameter_location": "body",
-                "schema_pointer": "/properties/title",
-                "channel": "schema",
-                "operator": "change_type",
-                "keywords": [
-                  "type"
-                ],
-                "parameter": "title",
-                "original_value": "string",
-                "new_value": "null"
+                "new_value": "object"
               }
             ]
           }
@@ -120,29 +105,70 @@
       "case_body": {
         "encoding": "json",
         "value": {
-          "\u00c4J": {},
-          "\u0012\u00c3\u00c7\u00ae": {},
-          "\ud978\udfdc*\u00fc\u0088": [
-            [
-              "\u00a3\u0093[\u0084\u00ff\uda6a\ude51\u001aT",
+          "title": "\tW\u001fq\u009b",
+          "year": {
+            "q\u00a7\u00e7": {},
+            "\udb6d\udd51\u00ba>\uda89\udeef,\u00f4": [
+              "\u0086)Y\uda12\udcf3\u0002\u0018"
+            ],
+            "\u00d2\u00f7\u0007": {
+              "\u00d8": -7822179491662076.0
+            },
+            "^": [],
+            "\ud943\udcb8\u00b6\u00d3\ud974\uddb7\u009d\u00ad\ud9a5\ude99": {},
+            "": 827,
+            "\u0014\udbd5\udd31": [
+              "m\u00b0\u00c6\u0002\u0098j\u0001\u00df",
+              9794479,
+              false
+            ],
+            "\u0017\u0006\u0081\u00ff4\u0005*\u0097": [],
+            "i\u00a8\u00ba": [
+              "\u00fc\ud8dc\uddda\u00fd\u00cf"
+            ],
+            "c": {
+              "^": null,
+              "\u00fe": "\u00ed\ud8d9\udd8b\u00d6K",
+              "\ud9af\udfaa;\u0014\uda0b\udc4d\u00be\u00b0@dU": "JY\ud8f3\udf52M\u008f\u0090O"
+            },
+            "\u00b8X@dY": -5502771037,
+            "O\udb3f\udec1": {
+              "\ud8b4\udd372\u00d9\f~": {},
+              "LPT1": []
+            },
+            "\u0099": [
+              {
+                "c\uda3d\udd95\u166e": null
+              },
+              [
+                -3745,
+                -6590778,
+                true
+              ],
               null
-            ]
-          ],
-          "m\udbb0\udda3\ud8e0\udf4f\u00ab": [
-            null,
-            1207,
-            "None"
-          ],
-          "\udb9c\udc27#\u000f\u00f2\u00a9\u0002\u00d3": {
-            "\u0096\udab8\udf03\u00ca\udba5\ude97\u00f6\u0002\u0014$<\u00b8\r\u00cbk\u00bd": [
-              "\u0002\u00ec,\u00f9"
-            ]
+            ],
+            ",\udadc\udc0c+\udb69\udd39\u00d0\u00ca": [
+              {
+                "": false,
+                "yv": 11700475,
+                "\u00b7\u008f\f\u00f7\u00fa": false
+              }
+            ],
+            "\u0082\u0000": {
+              "\u00ae\u00e6L\ud8a5\udf37s\u0007\ud94e\udee8\u7419\u0087\u00ad\u0080\uda75\udf17": {
+                "\u00bb/": "#\udb67\ude64\u00f1",
+                "\u008a\u00aa": "\b\u0018`\ud854\udd16\udbcd\udd81\udbff\udc4fd\ud9cd\ude0e\u008b\u0007\u00af"
+              }
+            },
+            "`\u00a5\udaae\udcae\u00e6W\u0085\u0082\u00fa\u0089\u009a\udbd3\udc4d": [
+              null
+            ],
+            "Ba\u00fcM\udaf9\uddd2\u00b2=\udb87\udf21\u0004\u00e3&\uda32\udc08\fC": {
+              "\u0005": 475897,
+              "\u00a6\u00e0\uda7c\udfda\u00af\u00da": -698
+            }
           },
-          "title": null,
-          "author": [
-            "[Filtered]"
-          ],
-          "year": "\u00f9 "
+          "author": "[Filtered]"
         }
       },
       "media_type": "application/json",
@@ -152,6 +178,7 @@
     }
   ],
   "aliases": [
-    "aik7iU"
+    "aik7iU",
+    "K5kglO"
   ]
 }

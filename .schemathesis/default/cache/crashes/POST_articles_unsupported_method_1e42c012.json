@@ -3,7 +3,7 @@
   "method": "TRACE",
   "path_template": "/articles",
   "fingerprint": "1e42c012",
-  "case_id": "OMYZca",
+  "case_id": "V4p8nF",
   "code_sample": "curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"article\": {\"title\": \"\", \"description\": \"\", \"body\": \"\", \"tagList\": []}, \"title\": \"0\", \"description\": \"0\", \"body\": \"0\"}' http://localhost:3199/api/articles",
   "sequence": [
     {
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "OMYZca",
+        "X-Schemathesis-TestCaseId": "V4p8nF",
         "Content-Type": "application/json",
         "Content-Length": "119"
       },
@@ -33,7 +33,7 @@
           "referrer-policy": "no-referrer",
           "content-security-policy": "script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';",
           "cache-control": "no-cache",
-          "date": "Fri, 20 Nov 2026 19:34:52 GMT",
+          "date": "Fri, 04 Dec 2026 16:04:30 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "876"
@@ -50,7 +50,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 4.300000000512227e-06,
+          "time": 4.199915565550327e-06,
           "mode": "negative"
         },
         "components": {
@@ -107,25 +107,25 @@
     }
   ],
   "aliases": [
-    "jgAhus",
-    "cozUIi",
-    "rdG8I5",
-    "8rCK1N",
-    "5eV4qb",
-    "CNWNDR",
-    "AF9GXb",
-    "oIknbV",
-    "LECUNJ",
-    "GyibYe",
-    "JSST2w",
-    "E82xp9",
-    "lJL5S9",
-    "r2GcG1",
-    "gbPUdB",
-    "VkWeOh",
-    "X3lojr",
-    "y2qHpa",
-    "JSdRWv",
-    "p4jE0w"
+    "YWVviG",
+    "11Kxpd",
+    "7bG4fw",
+    "yFIVLP",
+    "RfodNv",
+    "qtcjFV",
+    "4phuuC",
+    "knMjQS",
+    "ZhkeF7",
+    "7qN5Lz",
+    "oTZP5u",
+    "onnha2",
+    "XzByQT",
+    "rhWQHE",
+    "Fv2cLS",
+    "T085GL",
+    "fy5YGG",
+    "jJ1GFG",
+    "wyaE9e",
+    "ss5oM0"
   ]
 }

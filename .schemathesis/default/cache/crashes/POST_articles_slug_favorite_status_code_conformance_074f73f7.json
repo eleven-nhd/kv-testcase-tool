@@ -3,12 +3,12 @@
   "method": "POST",
   "path_template": "/articles/{slug}/favorite",
   "fingerprint": "074f73f7",
-  "case_id": "TcP3CY",
-  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/-702ea303/favorite",
+  "case_id": "uV88LQ",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3199/api/articles/%F2%BC%85%96/favorite",
   "sequence": [
     {
       "method": "POST",
-      "url": "http://localhost:3199/api/articles/-702ea303/favorite",
+      "url": "http://localhost:3199/api/articles/%F2%BC%85%96/favorite",
       "url_template": "http://localhost:3199/api/articles/{slug}/favorite",
       "headers": {
         "User-Agent": "schemathesis/4.33.4",
@@ -16,7 +16,7 @@
         "Accept": "*/*",
         "Connection": "keep-alive",
         "Authorization": "[Filtered]",
-        "X-Schemathesis-TestCaseId": "TcP3CY",
+        "X-Schemathesis-TestCaseId": "uV88LQ",
         "Content-Length": "0"
       },
       "response": {
@@ -27,7 +27,7 @@
           "access-control-allow-headers": "*",
           "access-control-max-age": "0",
           "content-type": "application/json",
-          "date": "Fri, 20 Nov 2026 19:27:41 GMT",
+          "date": "Fri, 04 Dec 2026 15:57:10 GMT",
           "connection": "keep-alive",
           "keep-alive": "timeout=5",
           "content-length": "36"
@@ -44,7 +44,7 @@
       ],
       "meta": {
         "generation": {
-          "time": 0.0008903999987524003,
+          "time": 0.0010868000099435449,
           "mode": "positive"
         },
         "components": {
@@ -63,26 +63,14 @@
         },
         "pool_draws": [],
         "pool_misses": [],
-        "semantic_draws": [
-          {
-            "path": [
-              "slug"
-            ],
-            "type_token": "string",
-            "format_token": null,
-            "pattern_hash": null,
-            "normalized_name": "slug",
-            "value": "-702ea303",
-            "source_operation": "POST /articles"
-          }
-        ],
+        "semantic_draws": [],
         "dictionary_draws": [],
         "constants_draws": [],
         "raw_containers": {}
       },
       "path": "/articles/{slug}/favorite",
       "path_parameters": {
-        "slug": "-702ea303"
+        "slug": "%F2%BC%85%96"
       },
       "query": {},
       "case_headers": {
@@ -98,5 +86,7 @@
       "operation": "POST /articles/{slug}/favorite"
     }
   ],
-  "aliases": []
+  "aliases": [
+    "TcP3CY"
+  ]
 }
