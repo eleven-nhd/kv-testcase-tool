@@ -1,4 +1,42 @@
 {
+ "sessions": [
+  {
+   "key": "qckit-001",
+   "app": "Vikunja",
+   "pbi": "001",
+   "plugin": true,
+   "base": "2.7.0",
+   "variant": "2.8.0",
+   "dir": "bench/vikunja/ket-qua/qckit-001"
+  },
+  {
+   "key": "qckit-002",
+   "app": "Vikunja",
+   "pbi": "002",
+   "plugin": true,
+   "base": "2.7.0",
+   "variant": "2.8.0",
+   "dir": "bench/vikunja/ket-qua/qckit-002"
+  },
+  {
+   "key": "qckit-004",
+   "app": "Gitea",
+   "pbi": "004",
+   "plugin": true,
+   "base": "1.27.0",
+   "variant": "1.27.3",
+   "dir": "bench/gitea/ket-qua/qckit-004"
+  },
+  {
+   "key": "b0-001",
+   "app": "Vikunja",
+   "pbi": "001",
+   "plugin": false,
+   "base": "2.7.0",
+   "variant": "2.8.0",
+   "dir": "bench/vikunja/ket-qua/b0-001"
+  }
+ ],
  "runs": {
   "qckit-001": {
    "runId": "20261205-040022",
@@ -196,7 +234,7 @@
      ]
     }
    },
-   "score_2_8_0": {
+   "score": {
     "scoreId": "20261205-040022-2.8.0-1",
     "original": {
      "all": {
@@ -458,7 +496,7 @@
      ]
     }
    },
-   "score_2_8_0": {
+   "score": {
     "scoreId": "20261205-083534-2.8.0-1",
     "original": {
      "all": {
@@ -522,6 +560,266 @@
       "flaky": 0,
       "notRunnable": 1,
       "variantExecutable": 9
+     }
+    }
+   }
+  },
+  "qckit-004": {
+   "runId": "20261205-131602",
+   "repairRounds": 0,
+   "changedBodies": 0,
+   "before": {
+    "all": {
+     "totals": {
+      "declared": 38,
+      "passed": 35,
+      "assertion_failure": 3
+     },
+     "executable": [
+      38,
+      38
+     ],
+     "executableWithElementMismatch": [
+      38,
+      38
+     ],
+     "pass": [
+      35,
+      38
+     ],
+     "stablePass": [
+      35,
+      38
+     ],
+     "flaky": [
+      0,
+      38
+     ],
+     "retention": [
+      38,
+      38
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 35,
+      "passed": 32,
+      "assertion_failure": 3
+     },
+     "executable": [
+      35,
+      35
+     ],
+     "executableWithElementMismatch": [
+      35,
+      35
+     ],
+     "pass": [
+      32,
+      35
+     ],
+     "stablePass": [
+      32,
+      35
+     ],
+     "flaky": [
+      0,
+      35
+     ],
+     "retention": [
+      35,
+      35
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 3,
+      "passed": 3
+     },
+     "executable": [
+      3,
+      3
+     ],
+     "executableWithElementMismatch": [
+      3,
+      3
+     ],
+     "pass": [
+      3,
+      3
+     ],
+     "stablePass": [
+      3,
+      3
+     ],
+     "flaky": [
+      0,
+      3
+     ],
+     "retention": [
+      3,
+      3
+     ]
+    }
+   },
+   "after": {
+    "all": {
+     "totals": {
+      "declared": 38,
+      "passed": 35,
+      "assertion_failure": 3
+     },
+     "executable": [
+      38,
+      38
+     ],
+     "executableWithElementMismatch": [
+      38,
+      38
+     ],
+     "pass": [
+      35,
+      38
+     ],
+     "stablePass": [
+      35,
+      38
+     ],
+     "flaky": [
+      0,
+      38
+     ],
+     "retention": [
+      38,
+      38
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 35,
+      "passed": 32,
+      "assertion_failure": 3
+     },
+     "executable": [
+      35,
+      35
+     ],
+     "executableWithElementMismatch": [
+      35,
+      35
+     ],
+     "pass": [
+      32,
+      35
+     ],
+     "stablePass": [
+      32,
+      35
+     ],
+     "flaky": [
+      0,
+      35
+     ],
+     "retention": [
+      35,
+      35
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 3,
+      "passed": 3
+     },
+     "executable": [
+      3,
+      3
+     ],
+     "executableWithElementMismatch": [
+      3,
+      3
+     ],
+     "pass": [
+      3,
+      3
+     ],
+     "stablePass": [
+      3,
+      3
+     ],
+     "flaky": [
+      0,
+      3
+     ],
+     "retention": [
+      3,
+      3
+     ]
+    }
+   },
+   "score": {
+    "scoreId": "20261205-131602-1.27.3-1",
+    "original": {
+     "all": {
+      "declared": 38,
+      "candidate": 0,
+      "failBoth": 3,
+      "passBoth": 35,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 38
+     },
+     "api": {
+      "declared": 35,
+      "candidate": 0,
+      "failBoth": 3,
+      "passBoth": 32,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 35
+     },
+     "ui": {
+      "declared": 3,
+      "candidate": 0,
+      "failBoth": 0,
+      "passBoth": 3,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 3
+     }
+    },
+    "final": {
+     "all": {
+      "declared": 38,
+      "candidate": 0,
+      "failBoth": 3,
+      "passBoth": 35,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 38
+     },
+     "api": {
+      "declared": 35,
+      "candidate": 0,
+      "failBoth": 3,
+      "passBoth": 32,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 35
+     },
+     "ui": {
+      "declared": 3,
+      "candidate": 0,
+      "failBoth": 0,
+      "passBoth": 3,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 3
      }
     }
    }
@@ -720,7 +1018,7 @@
      ]
     }
    },
-   "score_2_8_0": {
+   "score": {
     "scoreId": "20261205-044326-2.8.0-2",
     "original": {
      "all": {
@@ -813,6 +1111,18 @@
    "state": 9,
    "assumption": 5,
    "generated": 43
+  },
+  "004": {
+   "cases": 45,
+   "api": 35,
+   "ui": 10,
+   "happy": 10,
+   "negative": 10,
+   "boundary": 5,
+   "business_rule": 12,
+   "state": 8,
+   "assumption": 11,
+   "generated": 38
   }
  },
  "defects_delegated_claude": {
@@ -827,6 +1137,12 @@
    "confirmed": 1,
    "rejected": 0,
    "undecided": 3
+  },
+  "qckit-004": {
+   "records": 3,
+   "confirmed": 2,
+   "rejected": 0,
+   "undecided": 1
   },
   "b0-001": {
    "records": 5,
@@ -859,6 +1175,18 @@
     "correct": 9,
     "contradict": 0,
     "unchecked": 1
+   }
+  },
+  "qckit-004": {
+   "all": {
+    "correct": 8,
+    "contradict": 0,
+    "unchecked": 2
+   },
+   "runnable": {
+    "correct": 8,
+    "contradict": 0,
+    "unchecked": 2
    }
   },
   "b0-001": {

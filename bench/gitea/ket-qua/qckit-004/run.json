@@ -1,0 +1,959 @@
+{
+  "runId": "20261205-131602",
+  "pbi": "004",
+  "frozenHash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+  "beforeRepair": {
+    "totals": {
+      "declared": 38,
+      "passed": 35,
+      "assertion_failure": 3
+    },
+    "rates": {
+      "executable": {
+        "count": 38,
+        "of": 38,
+        "value": 1
+      },
+      "executableWithElementMismatch": {
+        "count": 38,
+        "of": 38,
+        "value": 1
+      },
+      "pass": {
+        "count": 35,
+        "of": 38,
+        "value": 0.9210526315789473
+      },
+      "stablePass": {
+        "count": 35,
+        "of": 38,
+        "value": 0.9210526315789473
+      },
+      "flaky": {
+        "count": 0,
+        "of": 38,
+        "value": 0
+      },
+      "retention": {
+        "count": 38,
+        "of": 38,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 35,
+          "passed": 32,
+          "assertion_failure": 3
+        },
+        "rates": {
+          "executable": {
+            "count": 35,
+            "of": 35,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 35,
+            "of": 35,
+            "value": 1
+          },
+          "pass": {
+            "count": 32,
+            "of": 35,
+            "value": 0.9142857142857143
+          },
+          "stablePass": {
+            "count": 32,
+            "of": 35,
+            "value": 0.9142857142857143
+          },
+          "flaky": {
+            "count": 0,
+            "of": 35,
+            "value": 0
+          },
+          "retention": {
+            "count": 35,
+            "of": 35,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 3,
+          "passed": 3
+        },
+        "rates": {
+          "executable": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "pass": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "stablePass": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "flaky": {
+            "count": 0,
+            "of": 3,
+            "value": 0
+          },
+          "retention": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "testsHash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+      "status": "complete",
+      "seal": "63647a488721bf8d3671630ee7b7e137bd0112c2a8b74b6fa59b77659b894048",
+      "totals": {
+        "declared": 38,
+        "passed": 35,
+        "assertion_failure": 3
+      },
+      "rates": {
+        "executable": {
+          "count": 38,
+          "of": 38,
+          "value": 1
+        },
+        "executableWithElementMismatch": {
+          "count": 38,
+          "of": 38,
+          "value": 1
+        },
+        "pass": {
+          "count": 35,
+          "of": 38,
+          "value": 0.9210526315789473
+        },
+        "stablePass": {
+          "count": 35,
+          "of": 38,
+          "value": 0.9210526315789473
+        },
+        "flaky": {
+          "count": 0,
+          "of": 38,
+          "value": 0
+        },
+        "retention": {
+          "count": 38,
+          "of": 38,
+          "value": 1
+        }
+      },
+      "layers": {
+        "api": {
+          "totals": {
+            "declared": 35,
+            "passed": 32,
+            "assertion_failure": 3
+          },
+          "rates": {
+            "executable": {
+              "count": 35,
+              "of": 35,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 35,
+              "of": 35,
+              "value": 1
+            },
+            "pass": {
+              "count": 32,
+              "of": 35,
+              "value": 0.9142857142857143
+            },
+            "stablePass": {
+              "count": 32,
+              "of": 35,
+              "value": 0.9142857142857143
+            },
+            "flaky": {
+              "count": 0,
+              "of": 35,
+              "value": 0
+            },
+            "retention": {
+              "count": 35,
+              "of": 35,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        },
+        "ui": {
+          "totals": {
+            "declared": 3,
+            "passed": 3
+          },
+          "rates": {
+            "executable": {
+              "count": 3,
+              "of": 3,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 3,
+              "of": 3,
+              "value": 1
+            },
+            "pass": {
+              "count": 3,
+              "of": 3,
+              "value": 1
+            },
+            "stablePass": {
+              "count": 3,
+              "of": 3,
+              "value": 1
+            },
+            "flaky": {
+              "count": 0,
+              "of": 3,
+              "value": 0
+            },
+            "retention": {
+              "count": 3,
+              "of": 3,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        }
+      }
+    }
+  ],
+  "latest": {
+    "runId": "20261205-131602",
+    "pbi": "004",
+    "status": "complete",
+    "iteration": 0,
+    "repairsUsed": 0,
+    "maxRepair": 2,
+    "repeat": 2,
+    "testsHash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+    "cleanStateGuaranteed": true,
+    "countReliable": true,
+    "totals": {
+      "declared": 38,
+      "passed": 35,
+      "assertion_failure": 3
+    },
+    "rates": {
+      "executable": {
+        "count": 38,
+        "of": 38,
+        "value": 1
+      },
+      "executableWithElementMismatch": {
+        "count": 38,
+        "of": 38,
+        "value": 1
+      },
+      "pass": {
+        "count": 35,
+        "of": 38,
+        "value": 0.9210526315789473
+      },
+      "stablePass": {
+        "count": 35,
+        "of": 38,
+        "value": 0.9210526315789473
+      },
+      "flaky": {
+        "count": 0,
+        "of": 38,
+        "value": 0
+      },
+      "retention": {
+        "count": 38,
+        "of": 38,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 35,
+          "passed": 32,
+          "assertion_failure": 3
+        },
+        "rates": {
+          "executable": {
+            "count": 35,
+            "of": 35,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 35,
+            "of": 35,
+            "value": 1
+          },
+          "pass": {
+            "count": 32,
+            "of": 35,
+            "value": 0.9142857142857143
+          },
+          "stablePass": {
+            "count": 32,
+            "of": 35,
+            "value": 0.9142857142857143
+          },
+          "flaky": {
+            "count": 0,
+            "of": 35,
+            "value": 0
+          },
+          "retention": {
+            "count": 35,
+            "of": 35,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 3,
+          "passed": 3
+        },
+        "rates": {
+          "executable": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "pass": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "stablePass": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          },
+          "flaky": {
+            "count": 0,
+            "of": 3,
+            "value": 0
+          },
+          "retention": {
+            "count": 3,
+            "of": 3,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    },
+    "tests": [
+      {
+        "tcId": "004-api-32",
+        "title": "004-api-32 Chặn người dùng gỡ họ khỏi cộng tác viên ở mọi repository của người chặn và chặn tạo issue, bình luận",
+        "file": "api/blocks.spec.ts",
+        "changed": false,
+        "bodyHash": "db2b695c413b7c459d067fcfef9dfadc601f8ee948b8507186cf9bd2e5ebe745",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-33",
+        "title": "004-api-33 Trên repository công khai, người bị chặn vẫn không mở issue và không bình luận được",
+        "file": "api/blocks.spec.ts",
+        "changed": false,
+        "bodyHash": "d4e4b49ea871549c33f048a049dbaee1acc04c943145ce2d5d663cc908e89e0c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-07",
+        "title": "004-api-07 Kiểm cộng tác viên và đọc đúng mức quyền",
+        "file": "api/collaborators.spec.ts",
+        "changed": false,
+        "bodyHash": "2bc29c3293981dbacac23981ccf5e582b1aa6b7e0056228d3de222b23a0539de",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-08",
+        "title": "004-api-08 Owner nâng, hạ, gỡ cộng tác viên và quyền thao tác đổi theo",
+        "file": "api/collaborators.spec.ts",
+        "changed": false,
+        "bodyHash": "d8b2cdfaab142dbc1339254a8fc4c8a195797101bc886a9dd6291cfe5c88fb4a",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-09",
+        "title": "004-api-09 Admin sửa được cài đặt; người không phải owner không xóa được repository",
+        "file": "api/collaborators.spec.ts",
+        "changed": false,
+        "bodyHash": "267282c74d2cd0dbedd7613e732ef4033c7361d6d73ee029e885e8839466c55e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-10",
+        "title": "004-api-10 Người không phải owner không chuyển được repository",
+        "file": "api/collaborators.spec.ts",
+        "changed": false,
+        "bodyHash": "7bdb38d948124ee6852b473c7f352480cb950cf544928b5bd6992e2bbd58dc82",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-35",
+        "title": "004-api-35 Owner thêm cộng tác viên mới với quyền read, write, admin",
+        "file": "api/collaborators.spec.ts",
+        "changed": false,
+        "bodyHash": "f3ff86a6e122a97c29721113166c9bc05648eed80511211b952ea0123ef7ee12",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-28",
+        "title": "004-api-28 Mỗi từ khóa đóng trong commit trên nhánh mặc định đóng issue",
+        "file": "api/commits.spec.ts",
+        "changed": false,
+        "bodyHash": "74c7b8debcaed29f4ff36a05245425a9e26e962aa95905a0f2d0bbeb9ef5ec34",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-29",
+        "title": "004-api-29 Mỗi từ khóa reopen trong commit trên nhánh mặc định mở lại issue",
+        "file": "api/commits.spec.ts",
+        "changed": false,
+        "bodyHash": "73c43d1b4f85cf4aa976faee0a33d6f5b51cf9bbe066cd28e344ee78538c0ebe",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-30",
+        "title": "004-api-30 Commit trên nhánh khác mặc định, hoặc không có từ khóa, không đóng issue",
+        "file": "api/commits.spec.ts",
+        "changed": false,
+        "bodyHash": "51037d260fe77c4050224c183826eb17f03fdb001b5006b2759d8c398036e3ad",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-14",
+        "title": "004-api-14 Lọc danh sách issue theo state và type",
+        "file": "api/issue-filters.spec.ts",
+        "changed": false,
+        "bodyHash": "f8b2f37a9309af27ac31d144079f3aca493a58de7adb3722768f0c2045f81f32",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-15",
+        "title": "004-api-15 Phân trang danh sách issue với x-total-count và Link",
+        "file": "api/issue-filters.spec.ts",
+        "changed": false,
+        "bodyHash": "54849932bdba04e06b0d9a34dd2c835dc3f2d217b9c1645a4073859f0ff15adf",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-16",
+        "title": "004-api-16 labels lấy issue có bất kỳ nhãn nào, bỏ qua nhãn không tồn tại",
+        "file": "api/issue-filters.spec.ts",
+        "changed": false,
+        "bodyHash": "c282e70a03efa9f07730074b5fd520b11458ec2e876600e2399906bdf20da69c",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 0\n\n  Array [\n    \"KB ca hai\",\n-   \"KB feat\",\n-   \"QA issue open\",\n  ]"
+      },
+      {
+        "tcId": "004-api-17",
+        "title": "004-api-17 milestones nhận tên hoặc id, lấy bất kỳ, bỏ qua giá trị không tồn tại",
+        "file": "api/issue-filters.spec.ts",
+        "changed": false,
+        "bodyHash": "5dfb5505be68075ef46ece417035cf695b95fff1e20705e7b3a705ce6eb4c75f",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-18",
+        "title": "004-api-18 milestones thử tên trước rồi mới tới id",
+        "file": "api/issue-filters.spec.ts",
+        "changed": false,
+        "bodyHash": "58cf130d533a9d2d4307af46d0ccb94c872ba9a966834a8c21478c92000a5b4b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-01",
+        "title": "004-api-01 Reader không gắn, thay, gỡ nhãn và không đóng issue của người khác",
+        "file": "api/issue-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "ea0092db7125743162e3d825b222eb701793a3bc90fbcdf48400921687e22ba4",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-02",
+        "title": "004-api-02 Reader xem issue, tạo issue và bình luận trên repository riêng tư",
+        "file": "api/issue-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "9e1163d87e001c846c90e612434e9dca049efde3d02f6a36bafec4d735b227c8",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-03",
+        "title": "004-api-03 Reader không gán được người và không gắn được nhãn khi tạo issue",
+        "file": "api/issue-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "0a1c347b7ee2d6ca75857ba5120347172dd4b5a1174e922e3942c98d24f99dc6",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-04",
+        "title": "004-api-04 Writer gắn nhãn, gán người và đóng issue, kể cả issue của owner",
+        "file": "api/issue-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "aa819a21ce20fe28488227eddda7fd9a8d79c7d25e1326f177c2c87c472e8e37",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-05",
+        "title": "004-api-05 Danh sách assignees chỉ gồm người có quyền ghi và đổi theo mức quyền",
+        "file": "api/issue-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "a8f1c00fd87767bd5a4472f3be04a5d6de502fc7f954fe64233a545a9fc8ba76",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-06",
+        "title": "004-api-06 Không gán được người chỉ có quyền Read vào issue",
+        "file": "api/issue-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "79de1a1f990c08e26f99379337dea0b0ecd29bc7effedbb21744d21555dd90cf",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected value: not \"qa_reader\"\nReceived array:     [\"qa_reader\"]"
+      },
+      {
+        "tcId": "004-api-11",
+        "title": "004-api-11 Tạo issue thiếu title bị từ chối",
+        "file": "api/issues.spec.ts",
+        "changed": false,
+        "bodyHash": "8bae18ad07996945e6395aed27d72f287a6d2f1812439f7036eb77c8e73428ab",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-12",
+        "title": "004-api-12 content_version không khớp bị từ chối 409",
+        "file": "api/issues.spec.ts",
+        "changed": false,
+        "bodyHash": "ec1bdf199986e4ea28126da7737ea0c4fabe08efe8b217d632edfde2d0f8e4ab",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-13",
+        "title": "004-api-13 Hạn issue chỉ tính ngày và xóa được bằng null",
+        "file": "api/issues.spec.ts",
+        "changed": false,
+        "bodyHash": "0400405215114819ebf4869734ce494b36b3c89a50fc314f3a3306483d62ecf2",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-34",
+        "title": "004-api-34 Ghim tối đa 3 issue mỗi repository",
+        "file": "api/issues.spec.ts",
+        "changed": false,
+        "bodyHash": "cdfb9413eef7fdfe5aaeb19dda06c1d2c412f128ede13116ed3d03fa2a244266",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-19",
+        "title": "004-api-19 Tạo nhãn bắt buộc name và color",
+        "file": "api/labels.spec.ts",
+        "changed": false,
+        "bodyHash": "bb63c3bf17bec8ca3c6fcc2910da92db45d5e7a2e8f692ce0c2923d61aff4f67",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-20",
+        "title": "004-api-20 Thêm theo id và tên, thay, gỡ một, gỡ hết nhãn trên issue",
+        "file": "api/labels.spec.ts",
+        "changed": false,
+        "bodyHash": "6bc1a87455f3e0d0e277b42f6f0ea0fce0ee08566c6bef2e51eb0fd852ff6c86",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-21",
+        "title": "004-api-21 Thêm lần lượt: nhiều nhất một nhãn exclusive mỗi phạm vi, tính theo / cuối",
+        "file": "api/labels.spec.ts",
+        "changed": false,
+        "bodyHash": "e03951889620f4a1e12846d182ac7740d2a5a44dd9b732e7c6e24fa8603d01e3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-22",
+        "title": "004-api-22 Không đưa được hai nhãn exclusive cùng phạm vi qua một request, PUT, lúc tạo issue hoặc theo tên",
+        "file": "api/labels.spec.ts",
+        "changed": false,
+        "bodyHash": "39f31cb2cf82e48ae65c3820c70c4f8c8e44703e7bc704099fe42016600df0ab",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: tạo issue với hai nhãn\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 6\n\n- Array []\n+ Array [\n+   Array [\n+     \"kind/bug\",\n+     \"kind/feat\",\n+   ],\n+ ]"
+      },
+      {
+        "tcId": "004-api-23",
+        "title": "004-api-23 Nhãn không phải nhãn phạm vi thì cùng tồn tại được",
+        "file": "api/labels.spec.ts",
+        "changed": false,
+        "bodyHash": "0582f0b4a72f4722a046ca491f6949809031cd7d5e8433838869e177903fc5f3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-24",
+        "title": "004-api-24 Milestone đếm đúng issue mở và đóng khi đóng, mở lại, chuyển milestone",
+        "file": "api/milestones.spec.ts",
+        "changed": false,
+        "bodyHash": "8b2f63425b730e408f309f565c93ba0c6bc84cf25abf671a5d40ffab94faf96c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-25",
+        "title": "004-api-25 Danh sách milestone mặc định chỉ gồm milestone mở",
+        "file": "api/milestones.spec.ts",
+        "changed": false,
+        "bodyHash": "37c2d06b554cc685805ea5cc175dadff8c194aba6afbf7ae2dbd3e39a47a0c7c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-26",
+        "title": "004-api-26 Đọc milestone theo id trước, không có thì theo tên",
+        "file": "api/milestones.spec.ts",
+        "changed": false,
+        "bodyHash": "48b85d6ec7971d99146f9048dec9f9b848d119aee666db33af174a0c2d6334c7",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-27",
+        "title": "004-api-27 Xóa milestone theo tên và theo id, id được tìm trước",
+        "file": "api/milestones.spec.ts",
+        "changed": false,
+        "bodyHash": "c27db3e9463b0745747acbe04caa192ca5a1de7021a0ddd46b939fc0e4d3bea1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-api-31",
+        "title": "004-api-31 Tham chiếu #số trong bình luận và trong nội dung issue để lại ghi chú ở issue được nhắc",
+        "file": "api/references.spec.ts",
+        "changed": false,
+        "bodyHash": "27bb9a390bbd8f4a845c19bc045abbaa9daf26dfd76b630b9f2acda4bc667958",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-ui-03",
+        "title": "004-ui-03 Trang New Issue điền sẵn title và body từ URL, kể cả ký tự đặc biệt",
+        "file": "ui/new-issue.spec.ts",
+        "changed": false,
+        "bodyHash": "55c47b8d87806d7a4c9677232a98f86141af0a4a4d471c434ec60472c88c7b00",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-ui-04",
+        "title": "004-ui-04 Giao diện không tạo issue khi thiếu title",
+        "file": "ui/new-issue.spec.ts",
+        "changed": false,
+        "bodyHash": "52d5184468830033cf54a3f1f25ac3f34ab46be45df842a1308091e9488433a6",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "004-ui-09",
+        "title": "004-ui-09 #số trong bình luận thành link và issue được nhắc có ghi chú",
+        "file": "ui/references.spec.ts",
+        "changed": false,
+        "bodyHash": "db1345a1bae2a8669ed3d59f622a95a09e99de76b13d8cc8cbdb5a01909abf3a",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      }
+    ],
+    "loadErrors": [],
+    "violations": [],
+    "addedTestsNotCounted": [],
+    "environmentErrors": []
+  }
+}

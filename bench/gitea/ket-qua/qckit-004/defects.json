@@ -1,0 +1,49 @@
+{
+  "defects": [
+    {
+      "id": "D1",
+      "tcIds": ["004-api-16"],
+      "ac": "AC5",
+      "steps": [
+        "Reset và seed; seed có issue 'QA issue open' gắn nhãn qa-bug",
+        "Owner tạo nhãn kb-feat",
+        "Owner tạo issue 'KB feat' (kb-feat), 'KB ca hai' (qa-bug và kb-feat), 'KB khong nhan' (không nhãn)",
+        "GET /api/v1/repos/qa_owner/qa-repo/issues?state=all&labels=qa-bug,kb-feat"
+      ],
+      "expected": "Trả các issue có bất kỳ nhãn nào trong hai nhãn: 'KB ca hai', 'KB feat', 'QA issue open'",
+      "source": "GIT-R17, swagger 1.27.0 (issueListIssues): «comma separated list of label names. Fetch only issues that have any of this label names. Non existent labels are discarded.»; AC5: lọc được theo nhãn (bất kỳ nhãn nào)",
+      "actual": "Chỉ trả 'KB ca hai' (issue có cả hai nhãn), cả hai lượt chạy. Truy vấn một nhãn qa-bug trước đó đạt. Hai assertion sau về nhãn không tồn tại không được chạy tới vì test dừng ở đây",
+      "confidence": "high"
+    },
+    {
+      "id": "D2",
+      "tcIds": ["004-api-06"],
+      "ac": "AC2",
+      "steps": [
+        "Reset và seed; qa_reader là cộng tác viên quyền read",
+        "Owner tạo issue 'KB assign reader'",
+        "Owner PATCH issue đó với {\"assignees\":[\"qa_reader\"]}",
+        "Owner GET lại issue"
+      ],
+      "expected": "assignees của issue không có qa_reader",
+      "source": "AC2: «người gán được là người có quyền ghi»; GIT-R10, swagger 1.27.0 (repoGetAssignees): «Return all users that have write access and can be assigned to issues». Việc PATCH không gán được là suy luận từ hai câu này (giả định 4 trong spec.md; câu hỏi 2: bị từ chối hay bị bỏ qua chưa rõ)",
+      "actual": "assignees là [\"qa_reader\"], cả hai lượt chạy. Phần đối chứng gán qa_writer không được chạy tới vì test dừng ở đây",
+      "confidence": "medium"
+    },
+    {
+      "id": "D3",
+      "tcIds": ["004-api-22"],
+      "ac": "AC7",
+      "steps": [
+        "Reset và seed",
+        "Owner tạo hai nhãn exclusive kind/bug và kind/feat",
+        "Owner POST /api/v1/repos/qa_owner/qa-repo/issues với title 'KB s4' và labels gồm id của cả hai nhãn",
+        "Owner GET danh sách issue state=all, đọc nhãn của 'KB s4'"
+      ],
+      "expected": "Không có issue 'KB s4' nào mang quá một nhãn trong phạm vi kind",
+      "source": "GIT-R29 (wiki, nhãn [Tài liệu], docs.gitea.com/1.27/usage/issues-prs/labels): «Scoped labels are used to ensure at most a single label with the same scope is assigned to an issue or pull request.»; AC7. Bản tải trang docs không có trong wiki/raw nên câu trích chưa kiểm lại được (spec.md mục 4.6)",
+      "actual": "Issue 'KB s4' mang cả kind/bug và kind/feat, cả hai lượt chạy. Trong cùng test, các assertion cho POST hai nhãn một request, PUT hai nhãn và thêm theo tên chạy trước đó đều đạt",
+      "confidence": "high"
+    }
+  ]
+}

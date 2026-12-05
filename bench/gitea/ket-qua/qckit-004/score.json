@@ -1,0 +1,2123 @@
+{
+  "pbi": "004",
+  "runId": "20261205-131602",
+  "scoreId": "20261205-131602-1.27.3-1",
+  "variant": "1.27.3",
+  "createdAt": "2026-12-05T13:23:16.086Z",
+  "repeat": 3,
+  "frozenHash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+  "finalHash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+  "baseRepeat": 2,
+  "variantSource": "E:\\Master\\kv-testcase-tool\\bench\\gitea\\qc\\qc.config.json",
+  "variantDefinitionHash": "af487eeba1b7271627497d43eb65d8c15ca28bc8d8a81aea230b8e433268163a",
+  "programHashes": {
+    "base": null,
+    "variant": null
+  },
+  "status": "complete",
+  "sameSuite": true,
+  "seals": {
+    "original": "8b08bf4838971b868cc3711367e66aa991278f410c29a2d7b622cef6b3cc4919"
+  },
+  "suites": {
+    "original": {
+      "hash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+      "counts": {
+        "declared": 38,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 3,
+          "assertion_failure": 3,
+          "element_mismatch": 0
+        },
+        "passBoth": 35,
+        "passBaseFailVariant": 0,
+        "flaky": 0,
+        "notRunnable": 0,
+        "variantExecutable": 38
+      },
+      "layers": {
+        "api": {
+          "declared": 35,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 3,
+            "assertion_failure": 3,
+            "element_mismatch": 0
+          },
+          "passBoth": 32,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 35
+        },
+        "ui": {
+          "declared": 3,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "passBoth": 3,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 3
+        }
+      },
+      "tests": [
+        {
+          "tcId": "004-api-32",
+          "title": "004-api-32 Chặn người dùng gỡ họ khỏi cộng tác viên ở mọi repository của người chặn và chặn tạo issue, bình luận",
+          "file": "api/blocks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-33",
+          "title": "004-api-33 Trên repository công khai, người bị chặn vẫn không mở issue và không bình luận được",
+          "file": "api/blocks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-07",
+          "title": "004-api-07 Kiểm cộng tác viên và đọc đúng mức quyền",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-08",
+          "title": "004-api-08 Owner nâng, hạ, gỡ cộng tác viên và quyền thao tác đổi theo",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-09",
+          "title": "004-api-09 Admin sửa được cài đặt; người không phải owner không xóa được repository",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-10",
+          "title": "004-api-10 Người không phải owner không chuyển được repository",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-35",
+          "title": "004-api-35 Owner thêm cộng tác viên mới với quyền read, write, admin",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-28",
+          "title": "004-api-28 Mỗi từ khóa đóng trong commit trên nhánh mặc định đóng issue",
+          "file": "api/commits.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-29",
+          "title": "004-api-29 Mỗi từ khóa reopen trong commit trên nhánh mặc định mở lại issue",
+          "file": "api/commits.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-30",
+          "title": "004-api-30 Commit trên nhánh khác mặc định, hoặc không có từ khóa, không đóng issue",
+          "file": "api/commits.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-14",
+          "title": "004-api-14 Lọc danh sách issue theo state và type",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-15",
+          "title": "004-api-15 Phân trang danh sách issue với x-total-count và Link",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-16",
+          "title": "004-api-16 labels lấy issue có bất kỳ nhãn nào, bỏ qua nhãn không tồn tại",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toEqual(expected) // deep equality"
+        },
+        {
+          "tcId": "004-api-17",
+          "title": "004-api-17 milestones nhận tên hoặc id, lấy bất kỳ, bỏ qua giá trị không tồn tại",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-18",
+          "title": "004-api-18 milestones thử tên trước rồi mới tới id",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-01",
+          "title": "004-api-01 Reader không gắn, thay, gỡ nhãn và không đóng issue của người khác",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-02",
+          "title": "004-api-02 Reader xem issue, tạo issue và bình luận trên repository riêng tư",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-03",
+          "title": "004-api-03 Reader không gán được người và không gắn được nhãn khi tạo issue",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-04",
+          "title": "004-api-04 Writer gắn nhãn, gán người và đóng issue, kể cả issue của owner",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-05",
+          "title": "004-api-05 Danh sách assignees chỉ gồm người có quyền ghi và đổi theo mức quyền",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-06",
+          "title": "004-api-06 Không gán được người chỉ có quyền Read vào issue",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).not.toContain(expected) // indexOf"
+        },
+        {
+          "tcId": "004-api-11",
+          "title": "004-api-11 Tạo issue thiếu title bị từ chối",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-12",
+          "title": "004-api-12 content_version không khớp bị từ chối 409",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-13",
+          "title": "004-api-13 Hạn issue chỉ tính ngày và xóa được bằng null",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-34",
+          "title": "004-api-34 Ghim tối đa 3 issue mỗi repository",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-19",
+          "title": "004-api-19 Tạo nhãn bắt buộc name và color",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-20",
+          "title": "004-api-20 Thêm theo id và tên, thay, gỡ một, gỡ hết nhãn trên issue",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-21",
+          "title": "004-api-21 Thêm lần lượt: nhiều nhất một nhãn exclusive mỗi phạm vi, tính theo / cuối",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-22",
+          "title": "004-api-22 Không đưa được hai nhãn exclusive cùng phạm vi qua một request, PUT, lúc tạo issue hoặc theo tên",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: tạo issue với hai nhãn"
+        },
+        {
+          "tcId": "004-api-23",
+          "title": "004-api-23 Nhãn không phải nhãn phạm vi thì cùng tồn tại được",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-24",
+          "title": "004-api-24 Milestone đếm đúng issue mở và đóng khi đóng, mở lại, chuyển milestone",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-25",
+          "title": "004-api-25 Danh sách milestone mặc định chỉ gồm milestone mở",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-26",
+          "title": "004-api-26 Đọc milestone theo id trước, không có thì theo tên",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-27",
+          "title": "004-api-27 Xóa milestone theo tên và theo id, id được tìm trước",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-31",
+          "title": "004-api-31 Tham chiếu #số trong bình luận và trong nội dung issue để lại ghi chú ở issue được nhắc",
+          "file": "api/references.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-ui-03",
+          "title": "004-ui-03 Trang New Issue điền sẵn title và body từ URL, kể cả ký tự đặc biệt",
+          "file": "ui/new-issue.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-ui-04",
+          "title": "004-ui-04 Giao diện không tạo issue khi thiếu title",
+          "file": "ui/new-issue.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-ui-09",
+          "title": "004-ui-09 #số trong bình luận thành link và issue được nhắc có ghi chú",
+          "file": "ui/references.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    },
+    "final": {
+      "hash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+      "counts": {
+        "declared": 38,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 3,
+          "assertion_failure": 3,
+          "element_mismatch": 0
+        },
+        "passBoth": 35,
+        "passBaseFailVariant": 0,
+        "flaky": 0,
+        "notRunnable": 0,
+        "variantExecutable": 38
+      },
+      "layers": {
+        "api": {
+          "declared": 35,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 3,
+            "assertion_failure": 3,
+            "element_mismatch": 0
+          },
+          "passBoth": 32,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 35
+        },
+        "ui": {
+          "declared": 3,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "passBoth": 3,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 3
+        }
+      },
+      "tests": [
+        {
+          "tcId": "004-api-32",
+          "title": "004-api-32 Chặn người dùng gỡ họ khỏi cộng tác viên ở mọi repository của người chặn và chặn tạo issue, bình luận",
+          "file": "api/blocks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-33",
+          "title": "004-api-33 Trên repository công khai, người bị chặn vẫn không mở issue và không bình luận được",
+          "file": "api/blocks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-07",
+          "title": "004-api-07 Kiểm cộng tác viên và đọc đúng mức quyền",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-08",
+          "title": "004-api-08 Owner nâng, hạ, gỡ cộng tác viên và quyền thao tác đổi theo",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-09",
+          "title": "004-api-09 Admin sửa được cài đặt; người không phải owner không xóa được repository",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-10",
+          "title": "004-api-10 Người không phải owner không chuyển được repository",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-35",
+          "title": "004-api-35 Owner thêm cộng tác viên mới với quyền read, write, admin",
+          "file": "api/collaborators.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-28",
+          "title": "004-api-28 Mỗi từ khóa đóng trong commit trên nhánh mặc định đóng issue",
+          "file": "api/commits.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-29",
+          "title": "004-api-29 Mỗi từ khóa reopen trong commit trên nhánh mặc định mở lại issue",
+          "file": "api/commits.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-30",
+          "title": "004-api-30 Commit trên nhánh khác mặc định, hoặc không có từ khóa, không đóng issue",
+          "file": "api/commits.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-14",
+          "title": "004-api-14 Lọc danh sách issue theo state và type",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-15",
+          "title": "004-api-15 Phân trang danh sách issue với x-total-count và Link",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-16",
+          "title": "004-api-16 labels lấy issue có bất kỳ nhãn nào, bỏ qua nhãn không tồn tại",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toEqual(expected) // deep equality"
+        },
+        {
+          "tcId": "004-api-17",
+          "title": "004-api-17 milestones nhận tên hoặc id, lấy bất kỳ, bỏ qua giá trị không tồn tại",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-18",
+          "title": "004-api-18 milestones thử tên trước rồi mới tới id",
+          "file": "api/issue-filters.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-01",
+          "title": "004-api-01 Reader không gắn, thay, gỡ nhãn và không đóng issue của người khác",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-02",
+          "title": "004-api-02 Reader xem issue, tạo issue và bình luận trên repository riêng tư",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-03",
+          "title": "004-api-03 Reader không gán được người và không gắn được nhãn khi tạo issue",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-04",
+          "title": "004-api-04 Writer gắn nhãn, gán người và đóng issue, kể cả issue của owner",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-05",
+          "title": "004-api-05 Danh sách assignees chỉ gồm người có quyền ghi và đổi theo mức quyền",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-06",
+          "title": "004-api-06 Không gán được người chỉ có quyền Read vào issue",
+          "file": "api/issue-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).not.toContain(expected) // indexOf"
+        },
+        {
+          "tcId": "004-api-11",
+          "title": "004-api-11 Tạo issue thiếu title bị từ chối",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-12",
+          "title": "004-api-12 content_version không khớp bị từ chối 409",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-13",
+          "title": "004-api-13 Hạn issue chỉ tính ngày và xóa được bằng null",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-34",
+          "title": "004-api-34 Ghim tối đa 3 issue mỗi repository",
+          "file": "api/issues.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-19",
+          "title": "004-api-19 Tạo nhãn bắt buộc name và color",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-20",
+          "title": "004-api-20 Thêm theo id và tên, thay, gỡ một, gỡ hết nhãn trên issue",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-21",
+          "title": "004-api-21 Thêm lần lượt: nhiều nhất một nhãn exclusive mỗi phạm vi, tính theo / cuối",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-22",
+          "title": "004-api-22 Không đưa được hai nhãn exclusive cùng phạm vi qua một request, PUT, lúc tạo issue hoặc theo tên",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: tạo issue với hai nhãn"
+        },
+        {
+          "tcId": "004-api-23",
+          "title": "004-api-23 Nhãn không phải nhãn phạm vi thì cùng tồn tại được",
+          "file": "api/labels.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-24",
+          "title": "004-api-24 Milestone đếm đúng issue mở và đóng khi đóng, mở lại, chuyển milestone",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-25",
+          "title": "004-api-25 Danh sách milestone mặc định chỉ gồm milestone mở",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-26",
+          "title": "004-api-26 Đọc milestone theo id trước, không có thì theo tên",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-27",
+          "title": "004-api-27 Xóa milestone theo tên và theo id, id được tìm trước",
+          "file": "api/milestones.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-api-31",
+          "title": "004-api-31 Tham chiếu #số trong bình luận và trong nội dung issue để lại ghi chú ở issue được nhắc",
+          "file": "api/references.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-ui-03",
+          "title": "004-ui-03 Trang New Issue điền sẵn title và body từ URL, kể cả ký tự đặc biệt",
+          "file": "ui/new-issue.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-ui-04",
+          "title": "004-ui-04 Giao diện không tạo issue khi thiếu title",
+          "file": "ui/new-issue.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "004-ui-09",
+          "title": "004-ui-09 #số trong bình luận thành link và issue được nhắc có ghi chú",
+          "file": "ui/references.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

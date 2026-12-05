@@ -1,0 +1,14 @@
+Đối tượng đo : Gitea 1.27.0
+Bản đối chiếu: Gitea 1.27.3
+
+URL tải (kèm file .sha256 cùng tên):
+  https://dl.gitea.com/gitea/1.27.0/gitea-1.27.0-windows-4.0-amd64.exe
+  https://dl.gitea.com/gitea/1.27.3/gitea-1.27.3-windows-4.0-amd64.exe
+
+Lưu tại: external/gitea/<phiên bản>/ (external/ đã gitignore)
+
+Luật chọn (cố định, không đọc ghi chú phát hành): lấy dòng nhỏ X.Y ổn định mới nhất có ít nhất
+3 bản vá; đối tượng đo = X.Y.0, đối chiếu = X.Y.z cao nhất.
+Căn cứ duy nhất: danh mục thư mục tại https://dl.gitea.com/gitea/ (xem ngày 2026-12-05).
+Các dòng 28.0 - 28.4 mới hơn nhưng mỗi dòng mới chỉ có bản .0 nên không đủ điều kiện;
+dòng 1.27 có 1.27.0, 1.27.1, 1.27.2, 1.27.3.

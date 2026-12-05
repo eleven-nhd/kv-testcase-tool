@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en-US" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-5lgqh7m4><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Issue and Pull Request Templates | Gitea Documentation</title><link rel="canonical" href="https://docs.gitea.com/1.27/usage/issues-prs/issue-pull-request-templates/"/><link rel="alternate" hreflang="en-US" href="https://docs.gitea.com/1.27/usage/issues-prs/issue-pull-request-templates/"/><link rel="alternate" hreflang="zh-CN" href="https://docs.gitea.com/zh-cn/1.27/usage/issues-prs/issue-pull-request-templates/"/><link rel="alternate" hreflang="zh-TW" href="https://docs.gitea.com/zh-tw/1.27/usage/issues-prs/issue-pull-request-templates/"/><link rel="alternate" hreflang="x-default" href="https://docs.gitea.com/1.27/usage/issues-prs/issue-pull-request-templates/"/><link rel="sitemap" href="/sitemap-index.xml"/><script>try{if(localStorage.getItem("gitea:announcement-dismissed")==="gitea-cloud-1")document.documentElement.dataset.giteaAnnouncement='dismissed'}catch(e){}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-KHM0KYT506"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KHM0KYT506');</script><script defer data-domain="docs.gitea.com" src="https://plausible.io/js/script.js"></script><link rel="shortcut icon" href="/img/favicon.png" type="image/png"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.43.1"/><meta property="og:title" content="Issue and Pull Request Templates"/><meta property="og:type" content="article"/><meta property="og:url" content="https://docs.gitea.com/1.27/usage/issues-prs/issue-pull-request-templates/"/><meta property="og:locale" content="en-US"/><meta property="og:description" content="Git with a cup of tea"/><meta property="og:site_name" content="Gitea Documentation"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Git with a cup of tea"/><meta property="og:logo" content="/img/gitea.svg"/><meta name="keywords" content="gitea, git, devops, actions, packages, documentation, self-hosted, open-source, version control, gitlab, github"/><meta name="docsearch:product" content="docs"/><meta name="docsearch:version" content="1.27"/><meta name="docsearch:language" content="en-US"/><meta name="gitea:search-filters" content="product:docs,version:1.27"/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/middleware.CoKy0UTt.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body data-astro-cid-5lgqh7m4><a class="sl-skip-link" href="#_top" data-astro-cid-pebbijfz>Skip to content</a><div class="page sl-flex" data-astro-cid-fos3oaja><header class="header" data-astro-cid-fos3oaja><div class="gitea-header" data-astro-cid-nen7h5rs><gitea-announcement class="gitea-announcement" data-id="gitea-cloud-1" data-storage-key="gitea:announcement-dismissed" data-pagefind-ignore="true" data-astro-cid-nen7h5rs="true"><a href="https://about.gitea.com/products/cloud" data-astro-cid-nen7h5rs>Try Gitea Cloud ☁️ for 30 days → Accelerate your Development &amp; Deploys!</a><button type="button" aria-label="Dismiss this announcement" title="Dismiss this announcement" data-astro-cid-nen7h5rs><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" data-astro-cid-nen7h5rs><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z" data-astro-cid-nen7h5rs></path></svg></button></gitea-announcement><div class="gitea-header-main" data-astro-cid-nen7h5rs><div class="header" data-astro-cid-xcylu2sm><div class="title-wrapper sl-flex" data-astro-cid-xcylu2sm><div class="gitea-site-title" data-astro-cid-hen6hmfb><a href="/" class="site-title sl-flex" data-astro-cid-axpkmhr7><img alt="Gitea" src="/_astro/gitea.U5r9-wAI.svg" width="640" height="640" data-astro-cid-axpkmhr7><span class="sr-only" translate="no" data-astro-cid-axpkmhr7>Gitea Documentation</span></a><nav class="gitea-product-nav gitea-product-nav-header" aria-label="Products" data-astro-cid-culrmsbt><a href="/" aria-current="page" data-astro-cid-culrmsbt>Docs</a><a href="/api/" data-astro-cid-culrmsbt>API</a><a href="/runner/" data-astro-cid-culrmsbt>Runner</a><a href="/cli/" data-astro-cid-culrmsbt>CLI</a><a href="https://docs.gitea.com/enterprise" data-astro-cid-culrmsbt>Enterprise</a></nav></div></div><div class="sl-flex print:hidden" data-astro-cid-xcylu2sm><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-4j6nuojo="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-4j6nuojo><svg data-astro-cid-4j6nuojo="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-4j6nuojo>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-4j6nuojo><kbd data-astro-cid-4j6nuojo>Ctrl</kbd><kbd data-astro-cid-4j6nuojo>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-4j6nuojo><div class="dialog-frame sl-flex" data-astro-cid-4j6nuojo><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-4j6nuojo>Cancel</button><div class="search-container" data-astro-cid-4j6nuojo><div id="starlight__search" data-astro-cid-4j6nuojo></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.KFHNVJZw.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-xcylu2sm><div class="sl-flex social-icons" data-astro-cid-xcylu2sm></div><starlight-theme-select data-astro-cid-5yjchswn="true"><label style="--sl-select-width: 6.25em" data-astro-cid-thxqwgb4><span class="sr-only" data-astro-cid-thxqwgb4>Select theme</span><span class="icon label-icon" data-astro-cid-thxqwgb4><svg class="sl-theme-icon-dark" data-astro-cid-5yjchswn="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-5yjchswn="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-5yjchswn="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-thxqwgb4><option value="dark" data-astro-cid-thxqwgb4>Dark</option><option value="light" data-astro-cid-thxqwgb4>Light</option><option value="auto" selected data-astro-cid-thxqwgb4>Auto</option></select><svg class="icon caret" data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e));function r(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}var i=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function a(e){document.querySelectorAll(`starlight-theme-select select`).forEach(t=>{t.value=e}),document.documentElement.dataset.theme=e===`auto`?i():e,r(e)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&a(`auto`)});var o=class extends HTMLElement{constructor(){super(),a(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&a(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,o);</script><gitea-picker data-astro-cid-lsc3ieks="true"><label style="--sl-select-width: 8em" data-astro-cid-thxqwgb4><span class="sr-only" data-astro-cid-thxqwgb4>Version</span><span class="icon label-icon" data-astro-cid-thxqwgb4><svg data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><select autocomplete="off" data-astro-cid-thxqwgb4><option value="/next/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>29-dev</option><option value="/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>28.4.0</option><option value="/1.27/usage/issues-prs/issue-pull-request-templates/" selected data-astro-cid-thxqwgb4>1.27.3</option><option value="/1.26/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>1.26.4</option><option value="/1.25/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>1.25.5</option><option value="/1.24/" data-astro-cid-thxqwgb4>1.24.7</option><option value="/1.23/" data-astro-cid-thxqwgb4>1.23.8</option><option value="/1.22/" data-astro-cid-thxqwgb4>1.22.6</option></select><svg class="icon caret" data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label><label style="--sl-select-width: 7em" data-astro-cid-thxqwgb4><span class="sr-only" data-astro-cid-thxqwgb4>Language</span><span class="icon label-icon" data-astro-cid-thxqwgb4><svg data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-thxqwgb4><option value="/1.27/usage/issues-prs/issue-pull-request-templates/" selected data-astro-cid-thxqwgb4>English</option><option value="/zh-cn/1.27/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>简体中文</option><option value="/zh-tw/1.27/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>繁體中文</option></select><svg class="icon caret" data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></gitea-picker><a class="gitea-sign-in" href="https://gitea.com/user/login" data-astro-cid-lsc3ieks>Sign In</a><script type="module">var e=class extends HTMLElement{constructor(){super();for(let e of this.querySelectorAll(`select`))e.addEventListener(`change`,e=>{let t=e.currentTarget;t instanceof HTMLSelectElement&&(window.location.href=t.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`),r=n instanceof HTMLOptionElement?n.index:0;e.selectedIndex!==r&&(e.selectedIndex=r)})}};customElements.define(`gitea-picker`,e);</script></div></div></div></div><script type="module">var e=class extends HTMLElement{constructor(){super(),this.querySelector(`button`)?.addEventListener(`click`,()=>{let{id:e,storageKey:t}=this.dataset;document.documentElement.dataset.giteaAnnouncement=`dismissed`;try{e&&t&&localStorage.setItem(t,e)}catch{}})}};customElements.define(`gitea-announcement`,e);</script></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-fos3oaja><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-eogoe7dy><svg class="open-menu" data-astro-cid-eogoe7dy="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-eogoe7dy="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-eogoe7dy>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-fos3oaja="true"><div class="sidebar-content sl-flex" data-astro-cid-fos3oaja><nav class="gitea-product-nav gitea-product-nav-sidebar" aria-label="Products" data-astro-cid-culrmsbt><a href="/" aria-current="page" data-astro-cid-culrmsbt>Docs</a><a href="/api/" data-astro-cid-culrmsbt>API</a><a href="/runner/" data-astro-cid-culrmsbt>Runner</a><a href="/cli/" data-astro-cid-culrmsbt>CLI</a><a href="https://docs.gitea.com/enterprise" data-astro-cid-culrmsbt>Enterprise</a></nav><sl-sidebar-state-persist data-hash="1i4aial" data-astro-cid-kqvxbiv3="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/" class="large" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>What is Gitea?</span></a></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Installation</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/installation/comparison/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Compared to other Git hosting</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/database-prep/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Database Preparation</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/install-from-binary/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Installation from binary</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/install-from-package/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Installation from Package</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/install-from-source/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Installation from source</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/linux-service/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Run as a Linux service</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/windows-service/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Register as a Windows service</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/install-with-docker-rootless/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Installation with Docker (rootless)</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/install-with-docker/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Installation with Docker</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/install-on-kubernetes/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Install on Kubernetes</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/installation/upgrade-from-gitea/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Upgrade from an old Gitea</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Administration</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/administration/command-line/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Gitea Command Line</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/authentication/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Authentication</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/environment-variables/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Environment variables</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/backup-and-restore/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Backup and Restore</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/email-setup/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Email setup</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/git-lfs-setup/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Git LFS setup</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/https-setup/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>HTTPS Setup</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/fail2ban-setup/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Fail2ban Setup</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/reverse-proxies/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Reverse Proxies</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/cmd-embedded/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Embedded data extraction tool</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/config-cheat-sheet/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Configuration Cheat Sheet</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/logging-config/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Logging Configuration</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/mail-templates/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Mail templates</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/repo-indexer/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Repository indexer</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/signing/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>GPG/SSH Commit Signatures</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/external-renderers/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>External renderers</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/search-engines-indexation/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Search Engines Indexation</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/customizing-gitea/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Customizing Gitea</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/administration/adding-legal-pages/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Adding Legal Pages</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details open data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Usage</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Repository</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/markdown/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Markdown</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/blame/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Blame File View</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/push/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Push</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/clone-filters/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Clone filters (partial clone)</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/code-owners/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Code Owners</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/webhooks/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Webhooks</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/migration/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Migration</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/profile-readme/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Profile READMEs</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/template-repositories/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Template Repository</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/repo-mirror/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Mirror Repository</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/repository/incoming-email/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Incoming Email</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details open data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Issues &amp; Pull Requests</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/usage/issues-prs/agit/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>AGit</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/issues-prs/labels/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Labels</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/issues-prs/pull-request/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Pull Request</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/issues-prs/automatically-linked-references/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Automatically Linked References</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/issues-prs/issue-pull-request-templates/" aria-current="page" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Issue and Pull Request Templates</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/issues-prs/merge-message-templates/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Merge Message templates</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Actions</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/overview/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Overview</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/quickstart/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Quick Start</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/runner/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Gitea Runner</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/actions-variables/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Variables</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/token-permissions/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Actions job token permissions (`GITEA_TOKEN`)</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/secrets/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Secrets</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/scoped-workflows/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Scoped Workflows</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/badge/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Badge</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/comparison/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Compared to GitHub Actions</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/design/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Design of Gitea Actions</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/actions/faq/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Frequently Asked Questions</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Packages</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/overview/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Overview</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/storage/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Storage</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/alpine/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Alpine Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/arch/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Arch package registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/cargo/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Cargo Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/chef/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Chef Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/composer/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Composer Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/conan/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Conan Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/conda/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Conda Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/container/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Container Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/cran/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>CRAN Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/debian/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Debian Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/go/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Go Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/helm/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Helm Chart Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/maven/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Maven Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/npm/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>NPM Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/nuget/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>NuGet Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/pub/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Pub Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/pypi/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>PyPI Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/rpm/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>RPM Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/rubygems/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>RubyGems Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/swift/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Swift Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/terraform/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Terraform State Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/vagrant/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Vagrant Package Registry</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/packages/generic/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Generic Package Registry</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Access Control</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/usage/access-control/permissions/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Permissions</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/access-control/blocking-user/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Blocking a user</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/access-control/protected-branches/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Protected branches</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/usage/access-control/protected-tags/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Protected tags</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>User Setting</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/usage/user-setting/multi-factor-authentication/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Multi-factor Authentication (MFA)</span></a></li></ul></details></li></ul></details></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Development</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/development/api-usage/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>API Usage</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/development/oauth2-provider/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>OAuth2 Provider</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/development/migrations-interfaces/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Migration Interfaces</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/development/integrations/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Integrations</span></a></li></ul></details></li><li data-astro-cid-f7lqne4y><details data-astro-cid-f7lqne4y><summary data-astro-cid-f7lqne4y><span class="group-label" data-astro-cid-f7lqne4y><span class="large" data-astro-cid-f7lqne4y>Help</span></span><svg class="caret" data-astro-cid-f7lqne4y="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-f7lqne4y><li data-astro-cid-f7lqne4y><a href="/1.27/help/faq/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>FAQ</span></a></li><li data-astro-cid-f7lqne4y><a href="/1.27/help/support/" data-astro-cid-f7lqne4y><span data-astro-cid-f7lqne4y>Support Options</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-yzcwaeii><div class="social-icons" data-astro-cid-yzcwaeii></div><starlight-theme-select data-astro-cid-5yjchswn="true"><label style="--sl-select-width: 6.25em" data-astro-cid-thxqwgb4><span class="sr-only" data-astro-cid-thxqwgb4>Select theme</span><span class="icon label-icon" data-astro-cid-thxqwgb4><svg class="sl-theme-icon-dark" data-astro-cid-5yjchswn="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-5yjchswn="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-5yjchswn="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-thxqwgb4><option value="dark" data-astro-cid-thxqwgb4>Dark</option><option value="light" data-astro-cid-thxqwgb4>Light</option><option value="auto" selected data-astro-cid-thxqwgb4>Auto</option></select><svg class="icon caret" data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><gitea-picker data-astro-cid-lsc3ieks="true"><label style="--sl-select-width: 8em" data-astro-cid-thxqwgb4><span class="sr-only" data-astro-cid-thxqwgb4>Version</span><span class="icon label-icon" data-astro-cid-thxqwgb4><svg data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><select autocomplete="off" data-astro-cid-thxqwgb4><option value="/next/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>29-dev</option><option value="/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>28.4.0</option><option value="/1.27/usage/issues-prs/issue-pull-request-templates/" selected data-astro-cid-thxqwgb4>1.27.3</option><option value="/1.26/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>1.26.4</option><option value="/1.25/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>1.25.5</option><option value="/1.24/" data-astro-cid-thxqwgb4>1.24.7</option><option value="/1.23/" data-astro-cid-thxqwgb4>1.23.8</option><option value="/1.22/" data-astro-cid-thxqwgb4>1.22.6</option></select><svg class="icon caret" data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label><label style="--sl-select-width: 7em" data-astro-cid-thxqwgb4><span class="sr-only" data-astro-cid-thxqwgb4>Language</span><span class="icon label-icon" data-astro-cid-thxqwgb4><svg data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg></span><select autocomplete="off" data-astro-cid-thxqwgb4><option value="/1.27/usage/issues-prs/issue-pull-request-templates/" selected data-astro-cid-thxqwgb4>English</option><option value="/zh-cn/1.27/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>简体中文</option><option value="/zh-tw/1.27/usage/issues-prs/issue-pull-request-templates/" data-astro-cid-thxqwgb4>繁體中文</option></select><svg class="icon caret" data-astro-cid-thxqwgb4="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-vuhwswn7><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></gitea-picker><a class="gitea-sign-in" href="https://gitea.com/user/login" data-astro-cid-lsc3ieks>Sign In</a></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-fos3oaja><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-z6kw4h6q><aside class="right-sidebar-container print:hidden" data-astro-cid-z6kw4h6q><div class="right-sidebar" data-astro-cid-z6kw4h6q><div class="lg:sl-hidden" data-astro-cid-6bosrjiw><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-tiwqmu76="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-tiwqmu76><details id="starlight__mobile-toc" data-astro-cid-tiwqmu76><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-tiwqmu76><span class="toggle sl-flex" data-astro-cid-tiwqmu76>On this page<svg class="caret" data-astro-cid-tiwqmu76="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-vuhwswn7><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-tiwqmu76></span></summary><div class="dropdown" data-astro-cid-tiwqmu76><ul class="isMobile" style="--depth: 0;" data-astro-cid-56cfewra><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#_top" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#file-names" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>File names</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#directory-names" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Directory names</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#syntax-for-markdown-template" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Syntax for markdown template</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#syntax-for-yaml-template" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Syntax for yaml template</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-56cfewra><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#markdown" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Markdown</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#textarea" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Textarea</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#input" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Input</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#dropdown" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Dropdown</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#checkboxes" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Checkboxes</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#syntax-for-issue-config" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Syntax for issue config</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-56cfewra><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#possible-options" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Possible Options</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#contact-link" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Contact Link</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-6bosrjiw><div class="sl-container" data-astro-cid-6bosrjiw><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-56cfewra><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#_top" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#file-names" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>File names</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#directory-names" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Directory names</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#syntax-for-markdown-template" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Syntax for markdown template</span></a></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#syntax-for-yaml-template" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Syntax for yaml template</span></a><ul style="--depth: 1;" data-astro-cid-56cfewra><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#markdown" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Markdown</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#textarea" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Textarea</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#input" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Input</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#dropdown" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Dropdown</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#checkboxes" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Checkboxes</span></a></li></ul></li><li style="--depth: 0;" data-astro-cid-56cfewra><a href="#syntax-for-issue-config" style="--depth: 0;" data-astro-cid-56cfewra><span style="--depth: 0;" data-astro-cid-56cfewra>Syntax for issue config</span></a><ul style="--depth: 1;" data-astro-cid-56cfewra><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#possible-options" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Possible Options</span></a></li><li style="--depth: 1;" data-astro-cid-56cfewra><a href="#contact-link" style="--depth: 1;" data-astro-cid-56cfewra><span style="--depth: 1;" data-astro-cid-56cfewra>Contact Link</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-z6kw4h6q><main data-pagefind-body lang="en-US" dir="ltr" data-astro-cid-5lgqh7m4><div class="sl-banner" data-pagefind-ignore data-astro-cid-secs2zni>This is the documentation of 1.27.3, which is no longer the latest release. <a href="/">See the latest release</a>.</div><div class="content-panel" data-astro-cid-3vk5nudq><div class="sl-container" data-astro-cid-3vk5nudq><h1 id="_top" data-astro-cid-zpxl45z4>Issue and Pull Request Templates</h1></div></div><div class="content-panel" data-astro-cid-3vk5nudq><div class="sl-container" data-astro-cid-3vk5nudq><div data-pagefind-filter="product:docs" data-astro-cid-hrnzbvcf><div data-pagefind-filter="version:1.27" data-astro-cid-hrnzbvcf><div class="sl-markdown-content"><p>Some projects have a standard list of questions that users need to answer
+when creating an issue or pull request. Gitea supports adding templates to the
+<strong>default branch of the repository</strong> so that they can autopopulate the form when users are
+creating issues and pull requests. This will cut down on the initial back and forth
+of getting some clarifying details.
+It is currently not possible to provide generic issue/pull-request templates globally.</p>
+<p>Additionally, the New Issue page URL can be suffixed with <code dir="auto">?title=Issue+Title&amp;body=Issue+Text</code> and the form will be populated with those strings. Those strings will be used instead of the template if there is one.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="file-names">File names</h2><a class="sl-anchor-link" href="#file-names"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “File names”</span></a></div>
+<p>Possible file names for issue templates:</p>
+<ul>
+<li><code dir="auto">ISSUE_TEMPLATE.md</code></li>
+<li><code dir="auto">ISSUE_TEMPLATE.yaml</code></li>
+<li><code dir="auto">ISSUE_TEMPLATE.yml</code></li>
+<li><code dir="auto">issue_template.md</code></li>
+<li><code dir="auto">issue_template.yaml</code></li>
+<li><code dir="auto">issue_template.yml</code></li>
+<li><code dir="auto">.gitea/ISSUE_TEMPLATE.md</code></li>
+<li><code dir="auto">.gitea/ISSUE_TEMPLATE.yaml</code></li>
+<li><code dir="auto">.gitea/ISSUE_TEMPLATE.yml</code></li>
+<li><code dir="auto">.gitea/issue_template.md</code></li>
+<li><code dir="auto">.gitea/issue_template.yaml</code></li>
+<li><code dir="auto">.gitea/issue_template.yml</code></li>
+<li><code dir="auto">.github/ISSUE_TEMPLATE.md</code></li>
+<li><code dir="auto">.github/ISSUE_TEMPLATE.yaml</code></li>
+<li><code dir="auto">.github/ISSUE_TEMPLATE.yml</code></li>
+<li><code dir="auto">.github/issue_template.md</code></li>
+<li><code dir="auto">.github/issue_template.yaml</code></li>
+<li><code dir="auto">.github/issue_template.yml</code></li>
+</ul>
+<p>Possible file names for issue config:</p>
+<ul>
+<li><code dir="auto">.gitea/ISSUE_TEMPLATE/config.yaml</code></li>
+<li><code dir="auto">.gitea/ISSUE_TEMPLATE/config.yml</code></li>
+<li><code dir="auto">.gitea/issue_template/config.yaml</code></li>
+<li><code dir="auto">.gitea/issue_template/config.yml</code></li>
+<li><code dir="auto">.github/ISSUE_TEMPLATE/config.yaml</code></li>
+<li><code dir="auto">.github/ISSUE_TEMPLATE/config.yml</code></li>
+<li><code dir="auto">.github/issue_template/config.yaml</code></li>
+<li><code dir="auto">.github/issue_template/config.yml</code></li>
+</ul>
+<p>Possible file names for PR templates:</p>
+<ul>
+<li><code dir="auto">PULL_REQUEST_TEMPLATE.md</code></li>
+<li><code dir="auto">PULL_REQUEST_TEMPLATE.yaml</code></li>
+<li><code dir="auto">PULL_REQUEST_TEMPLATE.yml</code></li>
+<li><code dir="auto">pull_request_template.md</code></li>
+<li><code dir="auto">pull_request_template.yaml</code></li>
+<li><code dir="auto">pull_request_template.yml</code></li>
+<li><code dir="auto">.gitea/PULL_REQUEST_TEMPLATE.md</code></li>
+<li><code dir="auto">.gitea/PULL_REQUEST_TEMPLATE.yaml</code></li>
+<li><code dir="auto">.gitea/PULL_REQUEST_TEMPLATE.yml</code></li>
+<li><code dir="auto">.gitea/pull_request_template.md</code></li>
+<li><code dir="auto">.gitea/pull_request_template.yaml</code></li>
+<li><code dir="auto">.gitea/pull_request_template.yml</code></li>
+<li><code dir="auto">.github/PULL_REQUEST_TEMPLATE.md</code></li>
+<li><code dir="auto">.github/PULL_REQUEST_TEMPLATE.yaml</code></li>
+<li><code dir="auto">.github/PULL_REQUEST_TEMPLATE.yml</code></li>
+<li><code dir="auto">.github/pull_request_template.md</code></li>
+<li><code dir="auto">.github/pull_request_template.yaml</code></li>
+<li><code dir="auto">.github/pull_request_template.yml</code></li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="directory-names">Directory names</h2><a class="sl-anchor-link" href="#directory-names"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Directory names”</span></a></div>
+<p>Alternatively, users can create multiple issue templates inside a special directory and allow users to choose one that more specifically
+addresses their problem.</p>
+<p>Possible directory names for issue templates:</p>
+<ul>
+<li><code dir="auto">ISSUE_TEMPLATE</code></li>
+<li><code dir="auto">issue_template</code></li>
+<li><code dir="auto">.gitea/ISSUE_TEMPLATE</code></li>
+<li><code dir="auto">.gitea/issue_template</code></li>
+<li><code dir="auto">.github/ISSUE_TEMPLATE</code></li>
+<li><code dir="auto">.github/issue_template</code></li>
+<li><code dir="auto">.gitlab/ISSUE_TEMPLATE</code></li>
+<li><code dir="auto">.gitlab/issue_template</code></li>
+</ul>
+<p>Inside the directory can be multiple markdown (<code dir="auto">.md</code>) or yaml (<code dir="auto">.yaml</code>/<code dir="auto">.yml</code>) issue templates of the form.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="syntax-for-markdown-template">Syntax for markdown template</h2><a class="sl-anchor-link" href="#syntax-for-markdown-template"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Syntax for markdown template”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="md"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">---</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Template Name</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">about</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">This template is for testing!</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">title</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">[TEST] </span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">ref</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">main</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">assignees</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">user1</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">projects</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">Example Project</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">labels</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">bug</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">help needed</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">---</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">This is the template!</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="---name: &quot;Template Name&quot;about: &quot;This template is for testing!&quot;title: &quot;[TEST] &quot;ref: &quot;main&quot;assignees: [&quot;user1&quot;]projects:  - Example Projectlabels:- bug- &quot;help needed&quot;---This is the template!"><div></div></button></div></figure></div>
+<p>In the above example, when a user is presented with the list of issues they can submit, this would show as <code dir="auto">Template Name</code> with the description
+<code dir="auto">This template is for testing!</code>. When submitting an issue with the above example, the issue title would be pre-populated with
+<code dir="auto">[TEST] </code> while the issue body would be pre-populated with <code dir="auto">This is the template!</code>.
+The issue would be assigned to <code dir="auto">user1</code>.
+The issue would be assigned to the project <code dir="auto">Example Project</code>.
+The issue would also be assigned two labels,
+<code dir="auto">bug</code> and <code dir="auto">help needed</code>, and the issue will have a reference to <code dir="auto">main</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="syntax-for-yaml-template">Syntax for yaml template</h2><a class="sl-anchor-link" href="#syntax-for-yaml-template"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Syntax for yaml template”</span></a></div>
+<p>This example YAML configuration file defines an issue form using several inputs to report a bug.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Bug Report</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">about</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">File a bug report</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">title</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">[Bug]: </span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">body</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">markdown</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">value</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C792EA;--1:#8844AE">|</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#3B61B0">        </span></span><span style="--0:#ECC48D;--1:#3B61B0">Thanks for taking the time to fill out this bug report!</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#919F9F;--1:#5F636F"># some markdown that will only be visible once the issue has been created</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">markdown</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">value</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C792EA;--1:#8844AE">|</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#ECC48D;--1:#3B61B0">        </span></span><span style="--0:#ECC48D;--1:#3B61B0">This issue was created by an issue **template** :)</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">visible</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#ECC48D;--1:#3B61B0">content</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">input</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">id</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">contact</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Contact Details</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">description</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">How can we get in touch with you if we need more info?</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">placeholder</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">ex. email@example.com</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">validations</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">required</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">false</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">textarea</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">id</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">what-happened</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">What happened?</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">description</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Also tell us, what did you expect to happen?</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">placeholder</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Tell us what you see!</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">value</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">A bug happened!</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">validations</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">required</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">dropdown</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">id</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">version</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Version</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">description</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">What version of our software are you running?</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">options</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">1.0.2 (Default)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">1.0.3 (Edge)</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">validations</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">required</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">dropdown</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">id</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">browsers</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">What browsers are you seeing the problem on?</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">multiple</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">options</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">Firefox</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">Chrome</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">Safari</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">Microsoft Edge</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">textarea</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">id</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">logs</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Relevant log output</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">description</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Please copy and paste any relevant log output. This will be automatically formatted into code, so no need for backticks.</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">render</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">shell</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">checkboxes</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">id</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">terms</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">attributes</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Code of Conduct</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">hide_label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">description</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">By submitting this issue, you agree to follow our [Code of Conduct](https://example.com)</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">options</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">I agree to follow this project's Code of Conduct</span></div></div><div class="ec-line"><div class="code"><span class="indent">          </span><span style="--0:#7FDBCA;--1:#111111">required</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">I have also read the CONTRIBUTION.MD</span></div></div><div class="ec-line"><div class="code"><span class="indent">          </span><span style="--0:#7FDBCA;--1:#111111">required</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span class="indent">          </span><span style="--0:#7FDBCA;--1:#111111">visible</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#ECC48D;--1:#3B61B0">form</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">label</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">This is a TODO only visible after issue creation</span></div></div><div class="ec-line"><div class="code"><span class="indent">          </span><span style="--0:#7FDBCA;--1:#111111">visible</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#ECC48D;--1:#3B61B0">content</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="name: Bug Reportabout: File a bug reporttitle: &quot;[Bug]: &quot;body:  - type: markdown    attributes:      value: |        Thanks for taking the time to fill out this bug report!  # some markdown that will only be visible once the issue has been created  - type: markdown    attributes:      value: |        This issue was created by an issue **template** :)    visible: [content]  - type: input    id: contact    attributes:      label: Contact Details      description: How can we get in touch with you if we need more info?      placeholder: ex. email@example.com    validations:      required: false  - type: textarea    id: what-happened    attributes:      label: What happened?      description: Also tell us, what did you expect to happen?      placeholder: Tell us what you see!      value: &quot;A bug happened!&quot;    validations:      required: true  - type: dropdown    id: version    attributes:      label: Version      description: What version of our software are you running?      options:        - 1.0.2 (Default)        - 1.0.3 (Edge)    validations:      required: true  - type: dropdown    id: browsers    attributes:      label: What browsers are you seeing the problem on?      multiple: true      options:        - Firefox        - Chrome        - Safari        - Microsoft Edge  - type: textarea    id: logs    attributes:      label: Relevant log output      description: Please copy and paste any relevant log output. This will be automatically formatted into code, so no need for backticks.      render: shell  - type: checkboxes    id: terms    attributes:      label: Code of Conduct      hide_label: true      description: By submitting this issue, you agree to follow our [Code of Conduct](https://example.com)      options:        - label: I agree to follow this project&#x27;s Code of Conduct          required: true        - label: I have also read the CONTRIBUTION.MD          required: true          visible: [form]        - label: This is a TODO only visible after issue creation          visible: [content]"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="markdown">Markdown</h3><a class="sl-anchor-link" href="#markdown"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Markdown”</span></a></div>
+<p>You can use a <code dir="auto">markdown</code> element to display Markdown in your form that provides extra context to the user, but is not submitted by default.</p>
+<p>Attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>value</td>
+<td>The text that is rendered. Markdown formatting is supported.</td>
+<td>Required</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>visible: Default is <strong>[form]</strong></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="textarea">Textarea</h3><a class="sl-anchor-link" href="#textarea"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Textarea”</span></a></div>
+<p>You can use a <code dir="auto">textarea</code> element to add a multi-line text field to your form. Contributors can also attach files in <code dir="auto">textarea</code> fields.</p>
+<p>Attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>label</td>
+<td>A brief description of the expected user input, which is also displayed in the form.</td>
+<td>Required</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>hide_label</td>
+<td>If true, the label normally used as a headline is not visible.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>description</td>
+<td>A description of the text area to provide context or guidance, which is displayed in the form.</td>
+<td>Optional</td>
+<td>String</td>
+<td>Empty String</td>
+<td>-</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>A semi-opaque placeholder that renders in the text area when empty.</td>
+<td>Optional</td>
+<td>String</td>
+<td>Empty String</td>
+<td>-</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Text that is pre-filled in the text area.</td>
+<td>Optional</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>render</td>
+<td>If a value is provided, submitted text will be formatted into a codeblock. When this key is provided, the text area will not expand for file attachments or Markdown editing.</td>
+<td>Optional</td>
+<td>String</td>
+<td>-</td>
+<td>Languages known to Gitea.</td>
+</tr>
+</tbody>
+</table>
+<p>Validations:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>required</td>
+<td>Prevents form submission until element is completed.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>visible: Default is <strong>[form, content]</strong></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="input">Input</h3><a class="sl-anchor-link" href="#input"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Input”</span></a></div>
+<p>You can use an <code dir="auto">input</code> element to add a single-line text field to your form.</p>
+<p>Attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>label</td>
+<td>A brief description of the expected user input, which is also displayed in the form.</td>
+<td>Required</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>hide_label</td>
+<td>If true, the label normally used as a headline is not visible.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>description</td>
+<td>A description of the field to provide context or guidance, which is displayed in the form.</td>
+<td>Optional</td>
+<td>String</td>
+<td>Empty String</td>
+<td>-</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>A semi-transparent placeholder that renders in the field when empty.</td>
+<td>Optional</td>
+<td>String</td>
+<td>Empty String</td>
+<td>-</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Text that is pre-filled in the field.</td>
+<td>Optional</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Validations:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>required</td>
+<td>Prevents form submission until element is completed.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>is_number</td>
+<td>Prevents form submission until element is filled with a number.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>regex</td>
+<td>Prevents form submission until element is filled with a value that match the regular expression.</td>
+<td>Optional</td>
+<td>String</td>
+<td>-</td>
+<td>a <a href="https://en.wikipedia.org/wiki/Regular_expression">regular expression</a></td>
+</tr>
+</tbody>
+</table>
+<p>visible: Default is <strong>[form, content]</strong></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="dropdown">Dropdown</h3><a class="sl-anchor-link" href="#dropdown"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Dropdown”</span></a></div>
+<p>You can use a <code dir="auto">dropdown</code> element to add a dropdown menu in your form.</p>
+<p>Attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>label</td>
+<td>A brief description of the expected user input, which is displayed in the form.</td>
+<td>Required</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>hide_label</td>
+<td>If true, the label normally used as a headline is not visible.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>description</td>
+<td>A description of the dropdown to provide extra context or guidance, which is displayed in the form.</td>
+<td>Optional</td>
+<td>String</td>
+<td>Empty String</td>
+<td>-</td>
+</tr>
+<tr>
+<td>multiple</td>
+<td>Determines if the user can select more than one option.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>list</td>
+<td>If true, display as a list. If false, print items on one line with commas.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>options</td>
+<td>An array of options the user can choose from. Cannot be empty and all choices must be distinct.</td>
+<td>Required</td>
+<td>String array</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Validations:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>required</td>
+<td>Prevents form submission until element is completed.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>visible: Default is <strong>[form, content]</strong></p>
+<div class="sl-heading-wrapper level-h3"><h3 id="checkboxes">Checkboxes</h3><a class="sl-anchor-link" href="#checkboxes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Checkboxes”</span></a></div>
+<p>You can use the <code dir="auto">checkboxes</code> element to add a set of checkboxes to your form.</p>
+<p>Attributes:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Valid values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>label</td>
+<td>A brief description of the expected user input, which is displayed in the form.</td>
+<td>Required</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>hide_label</td>
+<td>If true, the label normally used as a headline is not visible.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>description</td>
+<td>A description of the set of checkboxes, which is displayed in the form. Supports Markdown formatting.</td>
+<td>Optional</td>
+<td>String</td>
+<td>Empty String</td>
+<td>-</td>
+</tr>
+<tr>
+<td>options</td>
+<td>An array of checkboxes that the user can select. For syntax, see below.</td>
+<td>Required</td>
+<td>Array</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>For each value in the options array, you can set the following keys.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Required</th>
+<th>Type</th>
+<th>Default</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>label</td>
+<td>The identifier for the option, which is displayed in the form. Markdown is supported for bold or italic text formatting, and hyperlinks.</td>
+<td>Required</td>
+<td>String</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>required</td>
+<td>Prevents form submission until element is completed.</td>
+<td>Optional</td>
+<td>Boolean</td>
+<td>false</td>
+<td>-</td>
+</tr>
+<tr>
+<td>visible</td>
+<td>Whether a specific checkbox appears in the form only, in the created issue only, or both. Valid options are “form” and “content”.</td>
+<td>Optional</td>
+<td>String array</td>
+<td>false</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>visible: Default is <strong>[form, content]</strong></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="syntax-for-issue-config">Syntax for issue config</h2><a class="sl-anchor-link" href="#syntax-for-issue-config"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Syntax for issue config”</span></a></div>
+<p>This is a example for a issue config file</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">blank_issues_enabled</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">contact_links</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Gitea</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">url</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">https://gitea.com</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">about</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Visit the Gitea Website</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="blank_issues_enabled: truecontact_links:  - name: Gitea    url: https://gitea.com    about: Visit the Gitea Website"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="possible-options">Possible Options</h3><a class="sl-anchor-link" href="#possible-options"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Possible Options”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blank_issues_enabled</td>
+<td>If set to false, the User is forced to use a Template</td>
+<td>Boolean</td>
+<td>true</td>
+</tr>
+<tr>
+<td>contact_links</td>
+<td>Custom Links to show in the Choose Box</td>
+<td>Contact Link Array</td>
+<td>Empty Array</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="contact-link">Contact Link</h3><a class="sl-anchor-link" href="#contact-link"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Contact Link”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name</td>
+<td>the name of your link</td>
+<td>String</td>
+<td>true</td>
+</tr>
+<tr>
+<td>url</td>
+<td>The URL of your Link</td>
+<td>String</td>
+<td>true</td>
+</tr>
+<tr>
+<td>about</td>
+<td>A short description of your Link</td>
+<td>String</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+</div></div></div><footer class="sl-flex" data-astro-cid-psqoii3y><div class="meta sl-flex" data-astro-cid-psqoii3y><a href="https://gitea.com/gitea/docs/src/branch/main/versioned_docs/version-1.27/usage/issues-prs/issue-pull-request-templates.md" class="sl-flex print:hidden" data-astro-cid-7rbyiz7m><svg data-astro-cid-7rbyiz7m="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;" data-astro-cid-vuhwswn7><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-bob6pjlc><a href="/1.27/usage/issues-prs/automatically-linked-references/" rel="prev" data-astro-cid-bob6pjlc><svg data-astro-cid-bob6pjlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-vuhwswn7><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-bob6pjlc>Previous<br data-astro-cid-bob6pjlc><span class="link-title" data-astro-cid-bob6pjlc>Automatically Linked References</span></span></a><a href="/1.27/usage/issues-prs/merge-message-templates/" rel="next" data-astro-cid-bob6pjlc><svg data-astro-cid-bob6pjlc="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-vuhwswn7><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-bob6pjlc>Next<br data-astro-cid-bob6pjlc><span class="link-title" data-astro-cid-bob6pjlc>Merge Message templates</span></span></a></div></footer></div></div></main></div></div></div></div><footer class="gitea-footer" data-pagefind-ignore data-astro-cid-nns7i3if><div class="columns" data-astro-cid-nns7i3if><div data-astro-cid-nns7i3if><p class="title" data-astro-cid-nns7i3if>Community</p><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="https://gitea.com/gitea/awesome-gitea" data-astro-cid-nns7i3if>Awesome Gitea</a></li><li data-astro-cid-nns7i3if><a href="https://stackoverflow.com/questions/tagged/gitea" data-astro-cid-nns7i3if>Stack Overflow</a></li><li data-astro-cid-nns7i3if><a href="https://discord.gg/gitea" data-astro-cid-nns7i3if>Discord</a></li><li data-astro-cid-nns7i3if><a href="https://forum.gitea.com/" data-astro-cid-nns7i3if>Forum</a></li><li data-astro-cid-nns7i3if><a href="https://twitter.com/giteaio" data-astro-cid-nns7i3if>Twitter</a></li><li data-astro-cid-nns7i3if><a href="https://social.gitea.io/@gitea" data-astro-cid-nns7i3if>Mastodon</a></li><li data-astro-cid-nns7i3if><a href="https://bsky.app/profile/gitea.com" data-astro-cid-nns7i3if>Bluesky</a></li></ul></div><div data-astro-cid-nns7i3if><p class="title" data-astro-cid-nns7i3if>Code</p><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="https://github.com/go-gitea/gitea" data-astro-cid-nns7i3if>GitHub</a></li><li data-astro-cid-nns7i3if><a href="https://gitea.com/gitea" data-astro-cid-nns7i3if>Gitea</a></li><li data-astro-cid-nns7i3if><a href="https://gitea.com/gitea/tea" data-astro-cid-nns7i3if>Tea CLI</a></li></ul></div><div data-astro-cid-nns7i3if><p class="title" data-astro-cid-nns7i3if>More</p><ul data-astro-cid-nns7i3if><li data-astro-cid-nns7i3if><a href="https://blog.gitea.com/" data-astro-cid-nns7i3if>Blog</a></li><li data-astro-cid-nns7i3if><a href="https://about.gitea.com/products/cloud" data-astro-cid-nns7i3if>Gitea Cloud</a></li><li data-astro-cid-nns7i3if><a href="https://about.gitea.com/products/gitea" data-astro-cid-nns7i3if>Enterprise</a></li></ul></div></div></footer></body></html>

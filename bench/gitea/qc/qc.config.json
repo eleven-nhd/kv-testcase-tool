@@ -1,0 +1,302 @@
+{
+  "schema": "qc.config/1",
+  "note": "Gitea để đo, chạy qua wrapper.mjs (proxy + /__qc/reset, /__qc/login). Mọi mật khẩu và token ở đây chỉ dùng cho app chạy cục bộ trên thư mục dữ liệu tạm.",
+  "app": "gitea",
+  "inputs": {
+    "openapi": "openapi.json",
+    "scenarios": [
+      "wiki/kich-ban.md"
+    ],
+    "wiki": "wiki/"
+  },
+  "apiBase": "/api/v1",
+  "target": {
+    "mode": "managed",
+    "command": [
+      "node",
+      "{root}/wrapper.mjs",
+      "--binary",
+      "{root}/../../external/gitea/1.27.0/gitea-1.27.0-windows-4.0-amd64.exe",
+      "--data",
+      "{dataDir}",
+      "--port",
+      "{port}"
+    ],
+    "cwd": "{dataDir}",
+    "env": {
+      "QC_RESET_TOKEN": "qc-local-only-reset-token",
+      "QC_ADMIN_PASSWORD": "Qc-Admin-Local!2026"
+    },
+    "host": "127.0.0.1",
+    "port": 3470,
+    "health": "/api/v1/version",
+    "healthExpect": {
+      "version": "1.27.0"
+    }
+  },
+  "startUrl": "/user/login",
+  "reset": {
+    "method": "POST",
+    "path": "/__qc/reset",
+    "headers": {
+      "X-QC-Token": "qc-local-only-reset-token"
+    }
+  },
+  "seed": [
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users",
+      "headers": {
+        "Authorization": "Basic cWNfYWRtaW46UWMtQWRtaW4tTG9jYWwhMjAyNg=="
+      },
+      "body": {
+        "username": "qa_owner",
+        "email": "qa_owner@example.test",
+        "password": "Qa-Passw0rd!2026",
+        "must_change_password": false
+      },
+      "save": {
+        "ownerId": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users",
+      "headers": {
+        "Authorization": "Basic cWNfYWRtaW46UWMtQWRtaW4tTG9jYWwhMjAyNg=="
+      },
+      "body": {
+        "username": "qa_writer",
+        "email": "qa_writer@example.test",
+        "password": "Qa-Passw0rd!2026",
+        "must_change_password": false
+      },
+      "save": {
+        "writerId": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users",
+      "headers": {
+        "Authorization": "Basic cWNfYWRtaW46UWMtQWRtaW4tTG9jYWwhMjAyNg=="
+      },
+      "body": {
+        "username": "qa_reader",
+        "email": "qa_reader@example.test",
+        "password": "Qa-Passw0rd!2026",
+        "must_change_password": false
+      },
+      "save": {
+        "readerId": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/__qc/login",
+      "body": {
+        "username": "qa_owner",
+        "password": "Qa-Passw0rd!2026"
+      },
+      "save": {
+        "ownerToken": "token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/user/repos",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "name": "qa-repo",
+        "private": true,
+        "auto_init": true
+      },
+      "save": {
+        "repoId": "id",
+        "defaultBranch": "default_branch"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/repos/qa_owner/qa-repo/collaborators/qa_writer",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "permission": "write"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/repos/qa_owner/qa-repo/collaborators/qa_reader",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "permission": "read"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repos/qa_owner/qa-repo/labels",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "name": "qa-bug",
+        "color": "#e11d21"
+      },
+      "save": {
+        "labelId": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repos/qa_owner/qa-repo/milestones",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "title": "qa-m1"
+      },
+      "save": {
+        "milestoneId": "id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repos/qa_owner/qa-repo/issues",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "title": "QA issue open",
+        "labels": [
+          "{{labelId}}"
+        ],
+        "milestone": "{{milestoneId}}"
+      },
+      "save": {
+        "issueOpenId": "id",
+        "issueOpenNumber": "number"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repos/qa_owner/qa-repo/issues",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "title": "QA issue closed"
+      },
+      "save": {
+        "issueClosedId": "id",
+        "issueClosedNumber": "number"
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/repos/qa_owner/qa-repo/issues/{{issueClosedNumber}}",
+      "headers": {
+        "Authorization": "Bearer {{ownerToken}}"
+      },
+      "body": {
+        "state": "closed"
+      }
+    }
+  ],
+  "auth": {
+    "users": {
+      "owner": {
+        "username": "qa_owner",
+        "email": "qa_owner@example.test",
+        "password": "Qa-Passw0rd!2026"
+      },
+      "writer": {
+        "username": "qa_writer",
+        "email": "qa_writer@example.test",
+        "password": "Qa-Passw0rd!2026"
+      },
+      "reader": {
+        "username": "qa_reader",
+        "email": "qa_reader@example.test",
+        "password": "Qa-Passw0rd!2026"
+      }
+    },
+    "login": {
+      "method": "POST",
+      "path": "/__qc/login",
+      "body": {
+        "username": "{{username}}",
+        "password": "{{password}}"
+      },
+      "token": "token",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      }
+    },
+    "ui": {
+      "path": "/user/login",
+      "steps": [
+        {
+          "action": "fill",
+          "by": "label",
+          "name": "Username or Email Address",
+          "value": "{{username}}"
+        },
+        {
+          "action": "fill",
+          "by": "label",
+          "name": "Password",
+          "value": "{{password}}"
+        },
+        {
+          "action": "click",
+          "by": "role",
+          "role": "button",
+          "name": "Sign In",
+          "exact": true
+        }
+      ],
+      "done": {
+        "url": "/"
+      }
+    }
+  },
+  "browser": {
+    "locale": "en-US",
+    "timezoneId": "Asia/Ho_Chi_Minh"
+  },
+  "guard": {
+    "adminPaths": [
+      "/__qc/"
+    ]
+  },
+  "allowedHosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "maxRepair": 2,
+  "variants": {
+    "1.27.3": {
+      "target": {
+        "command": [
+          "node",
+          "{root}/wrapper.mjs",
+          "--binary",
+          "{root}/../../external/gitea/1.27.3/gitea-1.27.3-windows-4.0-amd64.exe",
+          "--data",
+          "{dataDir}",
+          "--port",
+          "{port}"
+        ],
+        "healthExpect": {
+          "version": "1.27.3"
+        }
+      }
+    }
+  }
+}

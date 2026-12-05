@@ -1,0 +1,262 @@
+{
+  "runId": "20261205-131602",
+  "pbi": "004",
+  "createdAt": "2026-12-05T13:16:02.032Z",
+  "planStatus": "approved",
+  "hash": "2235cf28d054c01647cd600885e04e29ad76354e8b7e8c722f0fd8c096e4e4c2",
+  "declaredTests": 38,
+  "tests": [
+    {
+      "key": "004-api-32",
+      "file": "api/blocks.spec.ts",
+      "title": "004-api-32 Chặn người dùng gỡ họ khỏi cộng tác viên ở mọi repository của người chặn và chặn tạo issue, bình luận",
+      "tcId": "004-api-32"
+    },
+    {
+      "key": "004-api-33",
+      "file": "api/blocks.spec.ts",
+      "title": "004-api-33 Trên repository công khai, người bị chặn vẫn không mở issue và không bình luận được",
+      "tcId": "004-api-33"
+    },
+    {
+      "key": "004-api-07",
+      "file": "api/collaborators.spec.ts",
+      "title": "004-api-07 Kiểm cộng tác viên và đọc đúng mức quyền",
+      "tcId": "004-api-07"
+    },
+    {
+      "key": "004-api-08",
+      "file": "api/collaborators.spec.ts",
+      "title": "004-api-08 Owner nâng, hạ, gỡ cộng tác viên và quyền thao tác đổi theo",
+      "tcId": "004-api-08"
+    },
+    {
+      "key": "004-api-09",
+      "file": "api/collaborators.spec.ts",
+      "title": "004-api-09 Admin sửa được cài đặt; người không phải owner không xóa được repository",
+      "tcId": "004-api-09"
+    },
+    {
+      "key": "004-api-10",
+      "file": "api/collaborators.spec.ts",
+      "title": "004-api-10 Người không phải owner không chuyển được repository",
+      "tcId": "004-api-10"
+    },
+    {
+      "key": "004-api-35",
+      "file": "api/collaborators.spec.ts",
+      "title": "004-api-35 Owner thêm cộng tác viên mới với quyền read, write, admin",
+      "tcId": "004-api-35"
+    },
+    {
+      "key": "004-api-28",
+      "file": "api/commits.spec.ts",
+      "title": "004-api-28 Mỗi từ khóa đóng trong commit trên nhánh mặc định đóng issue",
+      "tcId": "004-api-28"
+    },
+    {
+      "key": "004-api-29",
+      "file": "api/commits.spec.ts",
+      "title": "004-api-29 Mỗi từ khóa reopen trong commit trên nhánh mặc định mở lại issue",
+      "tcId": "004-api-29"
+    },
+    {
+      "key": "004-api-30",
+      "file": "api/commits.spec.ts",
+      "title": "004-api-30 Commit trên nhánh khác mặc định, hoặc không có từ khóa, không đóng issue",
+      "tcId": "004-api-30"
+    },
+    {
+      "key": "004-api-14",
+      "file": "api/issue-filters.spec.ts",
+      "title": "004-api-14 Lọc danh sách issue theo state và type",
+      "tcId": "004-api-14"
+    },
+    {
+      "key": "004-api-15",
+      "file": "api/issue-filters.spec.ts",
+      "title": "004-api-15 Phân trang danh sách issue với x-total-count và Link",
+      "tcId": "004-api-15"
+    },
+    {
+      "key": "004-api-16",
+      "file": "api/issue-filters.spec.ts",
+      "title": "004-api-16 labels lấy issue có bất kỳ nhãn nào, bỏ qua nhãn không tồn tại",
+      "tcId": "004-api-16"
+    },
+    {
+      "key": "004-api-17",
+      "file": "api/issue-filters.spec.ts",
+      "title": "004-api-17 milestones nhận tên hoặc id, lấy bất kỳ, bỏ qua giá trị không tồn tại",
+      "tcId": "004-api-17"
+    },
+    {
+      "key": "004-api-18",
+      "file": "api/issue-filters.spec.ts",
+      "title": "004-api-18 milestones thử tên trước rồi mới tới id",
+      "tcId": "004-api-18"
+    },
+    {
+      "key": "004-api-01",
+      "file": "api/issue-permissions.spec.ts",
+      "title": "004-api-01 Reader không gắn, thay, gỡ nhãn và không đóng issue của người khác",
+      "tcId": "004-api-01"
+    },
+    {
+      "key": "004-api-02",
+      "file": "api/issue-permissions.spec.ts",
+      "title": "004-api-02 Reader xem issue, tạo issue và bình luận trên repository riêng tư",
+      "tcId": "004-api-02"
+    },
+    {
+      "key": "004-api-03",
+      "file": "api/issue-permissions.spec.ts",
+      "title": "004-api-03 Reader không gán được người và không gắn được nhãn khi tạo issue",
+      "tcId": "004-api-03"
+    },
+    {
+      "key": "004-api-04",
+      "file": "api/issue-permissions.spec.ts",
+      "title": "004-api-04 Writer gắn nhãn, gán người và đóng issue, kể cả issue của owner",
+      "tcId": "004-api-04"
+    },
+    {
+      "key": "004-api-05",
+      "file": "api/issue-permissions.spec.ts",
+      "title": "004-api-05 Danh sách assignees chỉ gồm người có quyền ghi và đổi theo mức quyền",
+      "tcId": "004-api-05"
+    },
+    {
+      "key": "004-api-06",
+      "file": "api/issue-permissions.spec.ts",
+      "title": "004-api-06 Không gán được người chỉ có quyền Read vào issue",
+      "tcId": "004-api-06"
+    },
+    {
+      "key": "004-api-11",
+      "file": "api/issues.spec.ts",
+      "title": "004-api-11 Tạo issue thiếu title bị từ chối",
+      "tcId": "004-api-11"
+    },
+    {
+      "key": "004-api-12",
+      "file": "api/issues.spec.ts",
+      "title": "004-api-12 content_version không khớp bị từ chối 409",
+      "tcId": "004-api-12"
+    },
+    {
+      "key": "004-api-13",
+      "file": "api/issues.spec.ts",
+      "title": "004-api-13 Hạn issue chỉ tính ngày và xóa được bằng null",
+      "tcId": "004-api-13"
+    },
+    {
+      "key": "004-api-34",
+      "file": "api/issues.spec.ts",
+      "title": "004-api-34 Ghim tối đa 3 issue mỗi repository",
+      "tcId": "004-api-34"
+    },
+    {
+      "key": "004-api-19",
+      "file": "api/labels.spec.ts",
+      "title": "004-api-19 Tạo nhãn bắt buộc name và color",
+      "tcId": "004-api-19"
+    },
+    {
+      "key": "004-api-20",
+      "file": "api/labels.spec.ts",
+      "title": "004-api-20 Thêm theo id và tên, thay, gỡ một, gỡ hết nhãn trên issue",
+      "tcId": "004-api-20"
+    },
+    {
+      "key": "004-api-21",
+      "file": "api/labels.spec.ts",
+      "title": "004-api-21 Thêm lần lượt: nhiều nhất một nhãn exclusive mỗi phạm vi, tính theo / cuối",
+      "tcId": "004-api-21"
+    },
+    {
+      "key": "004-api-22",
+      "file": "api/labels.spec.ts",
+      "title": "004-api-22 Không đưa được hai nhãn exclusive cùng phạm vi qua một request, PUT, lúc tạo issue hoặc theo tên",
+      "tcId": "004-api-22"
+    },
+    {
+      "key": "004-api-23",
+      "file": "api/labels.spec.ts",
+      "title": "004-api-23 Nhãn không phải nhãn phạm vi thì cùng tồn tại được",
+      "tcId": "004-api-23"
+    },
+    {
+      "key": "004-api-24",
+      "file": "api/milestones.spec.ts",
+      "title": "004-api-24 Milestone đếm đúng issue mở và đóng khi đóng, mở lại, chuyển milestone",
+      "tcId": "004-api-24"
+    },
+    {
+      "key": "004-api-25",
+      "file": "api/milestones.spec.ts",
+      "title": "004-api-25 Danh sách milestone mặc định chỉ gồm milestone mở",
+      "tcId": "004-api-25"
+    },
+    {
+      "key": "004-api-26",
+      "file": "api/milestones.spec.ts",
+      "title": "004-api-26 Đọc milestone theo id trước, không có thì theo tên",
+      "tcId": "004-api-26"
+    },
+    {
+      "key": "004-api-27",
+      "file": "api/milestones.spec.ts",
+      "title": "004-api-27 Xóa milestone theo tên và theo id, id được tìm trước",
+      "tcId": "004-api-27"
+    },
+    {
+      "key": "004-api-31",
+      "file": "api/references.spec.ts",
+      "title": "004-api-31 Tham chiếu #số trong bình luận và trong nội dung issue để lại ghi chú ở issue được nhắc",
+      "tcId": "004-api-31"
+    },
+    {
+      "key": "004-ui-03",
+      "file": "ui/new-issue.spec.ts",
+      "title": "004-ui-03 Trang New Issue điền sẵn title và body từ URL, kể cả ký tự đặc biệt",
+      "tcId": "004-ui-03"
+    },
+    {
+      "key": "004-ui-04",
+      "file": "ui/new-issue.spec.ts",
+      "title": "004-ui-04 Giao diện không tạo issue khi thiếu title",
+      "tcId": "004-ui-04"
+    },
+    {
+      "key": "004-ui-09",
+      "file": "ui/references.spec.ts",
+      "title": "004-ui-09 #số trong bình luận thành link và issue được nhắc có ghi chú",
+      "tcId": "004-ui-09"
+    }
+  ],
+  "rejectedFiles": [],
+  "configHash": "1328ab71b19045f28ecab3111c1b91de7740d0228337a7c3bdb3cef3eae5a3c0",
+  "coreConfigHash": "511e0c283634aeea82724b34e5225487e349006682c93ef6c644153a2080320a",
+  "guard": {
+    "adminPaths": [
+      "/healthz",
+      "/__",
+      "/__qc/",
+      "/__qc/reset"
+    ],
+    "secrets": [
+      "qc-local-only-reset-token"
+    ]
+  },
+  "planHash": "82b3d740f8b64da504791dffc6b33b05638d20cbfc69fbb0d61146c03c8efca5",
+  "pbiHash": "c8b1a982d0664408410cd5fbab8fe9a24e025a611173e97725119c6d108b3ecc",
+  "allowedHosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "maxRepair": 2,
+  "cleanStateGuaranteed": true,
+  "countReliable": true,
+  "uncountable": []
+}

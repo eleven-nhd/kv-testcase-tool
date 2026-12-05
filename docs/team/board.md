@@ -60,6 +60,9 @@ Thiết kế: [docs/SPEC.md](../SPEC.md); áp dụng wiki cho C2: [wiki-c2.md](w
 | W38 | RQ6 PBI 002: 10/10 trên toàn bộ test, 9/10 chỉ test chạy được lần đầu; mẫu test 0/3 ([rq6-cham-002.md](rq6-cham-002.md)) | Người chấm (Claude) | xong |
 | W39 | PBI 003: **không thực hiện** (hạn nộp, hạn mức) | Quản lý | chốt |
 | W40 | Báo cáo đủ số PBI 001, 002, B0; xuất `docs/report/bao-cao-nop.docx` (9 trang A4); commit cục bộ, không push. Còn các ô [ĐIỀN] của người thực hiện | Quản lý, Viết báo cáo | xong |
+| W41 | Báo cáo Word chuẩn khoa học (35 trang) và slide (19) có biểu đồ, số liệu dùng chung `docs/report/so-lieu.py` | Viết báo cáo, Slide (Claude) | xong, commit `54cea29` |
+| W42 | Yêu cầu của người thực hiện (khoảng 17:50): đo thêm **ứng dụng thứ hai** vì kết quả còn sơ sài. Chọn Gitea (X.Y.0 so bản vá mới nhất cùng dòng), PBI 004; engine không sửa, thêm lớp bọc để reset | Môi trường, Wiki (Claude) | xong: chạy được 38/38, pass 35, chấm trên 1.27.3 (a) 0, (c) 3; 2 nghi lỗi xác nhận, 1 chưa quyết (`nghi-loi-004.md`, quyết định của Claude theo uỷ quyền); đang chấm RQ6 |
+| W43 | Yêu cầu của người thực hiện: báo cáo và slide phải giải thích QC Kit là gì, cách làm, cách hoạt động; đủ yêu cầu đề, chuẩn học thuật, thêm biểu đồ. Ghi ra bản `-v2` | Viết báo cáo (Claude) | đang làm |
 
 ## Quy tắc chung
 - Số liệu chỉ lấy từ engine. Không bịa, không làm tròn.
