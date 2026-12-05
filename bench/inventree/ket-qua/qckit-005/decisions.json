@@ -1,0 +1,37 @@
+{
+  "005-api-03": {
+    "status": "confirmed",
+    "reason": "",
+    "at": "2026-12-05T15:18:27.001Z",
+    "bodyHash": "37c00c08ac38f33d1e2526cf3bec8e26cd98e2f2c385eb40a15245225cbd746e",
+    "messageHash": "1dc5e53a31bd82bebc779635cd377c35e0e2cc45d00e0c850eeff885769dc4ef"
+  },
+  "005-api-06": {
+    "status": "confirmed",
+    "reason": "",
+    "at": "2026-12-05T15:18:27.001Z",
+    "bodyHash": "33df4a1a1122ce3bc551887394634d33646778d37faae17cab75579e2abe257e",
+    "messageHash": "1dc5e53a31bd82bebc779635cd377c35e0e2cc45d00e0c850eeff885769dc4ef"
+  },
+  "005-api-15": {
+    "status": "confirmed",
+    "reason": "",
+    "at": "2026-12-05T15:18:27.001Z",
+    "bodyHash": "2bc36260475fbaac81099663908a6a980be549569d15cabb3cc0360a181bc3b2",
+    "messageHash": "d9993c20795f33663b0d19cc34b9c3b1f8ef968afbfeaddc000e72c3156a204a"
+  },
+  "005-api-25": {
+    "status": "confirmed",
+    "reason": "",
+    "at": "2026-12-05T15:18:27.001Z",
+    "bodyHash": "c6f734be5ae6926b66f7a42083756c15070cd959e865ff09a60ef0a12dff4415",
+    "messageHash": "9c86455ce522b49f53d798ff98c95777a0a2380419d6c3a4716541d6f0913341"
+  },
+  "005-ui-06": {
+    "status": "rejected",
+    "reason": "lỗi ở test, ô vị trí của dòng đã điền đúng destination của dòng (quyết định của Claude theo uỷ quyền)",
+    "at": "2026-12-05T15:18:27.001Z",
+    "bodyHash": "2db5b3a84ffdb9618ea8e2724bedb1b3e0cdaaf7913d80603296c956c8cc0255",
+    "messageHash": "6c20c2570dd3a1df6418ec562fa12d60b324c9e30ac06668199c635a3d2bcc91"
+  }
+}

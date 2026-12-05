@@ -1,0 +1,129 @@
+{
+  "defects": [
+    {
+      "id": "D1",
+      "tcIds": ["005-api-03", "005-api-06"],
+      "ac": "AC2",
+      "steps": [
+        "Tạo đơn mua cho QA Supplier và một dòng hàng dùng supplier part QA-SUP-RES",
+        "005-api-03: PATCH /api/order/po-line/{id}/ chỉ gửi {\"quantity\": 2}",
+        "005-api-06: PATCH /api/order/po-line/{id}/ chỉ gửi {\"discount\": 100}"
+      ],
+      "expected": "PATCH một phần hợp lệ trả 200; với chiết khấu 100 thì thành tiền dòng bằng 0",
+      "source": "order_po_line_partial_update (ghi chú spec trong test; schema chưa được đối chiếu lại); INV-R06: «support an optional *Discount* field, expressed as a percentage between 0% and 100%.»; liên quan AC1 (005-api-03)",
+      "actual": "Cả hai trả 400 ở cả 2 lượt. Thông báo lỗi của hai ca này không kèm thân phản hồi. 005-api-09 (harness_error, không nằm trong bản ghi) PATCH dòng không gửi part và nhận 400 {\"part\":[\"Supplier part must be specified\"]}; việc hai ca này cùng nguyên nhân là suy đoán. Hệ quả: bước PATCH discount 101 bị từ chối trong 005-api-06 có thể đạt vì lý do này, không phải vì giới hạn chiết khấu. Các assertion sau chỗ fail chưa chạy.",
+      "confidence": "high"
+    },
+    {
+      "id": "D2",
+      "tcIds": ["005-api-04"],
+      "ac": "AC1",
+      "steps": [
+        "Tạo supplier part KB-OFF của QA Supplier, thêm vào đơn P1",
+        "PATCH supplier part KB-OFF thành active = false",
+        "Tạo đơn P2 rồi POST /api/order/po-line/ dùng KB-OFF"
+      ],
+      "expected": "Yêu cầu thêm dòng vào đơn mới bị từ chối (4xx) và P2 không có dòng nào",
+      "source": "AC1: «dòng hàng chỉ nhận supplier part của nhà cung cấp đó và còn hoạt động»; INV-R11: «By disabling the part in the InvenTree system, it will no longer be available for selection in new purchase orders.»",
+      "actual": "POST trả 201 ở cả 2 lượt. Đơn cũ P1 giữ nguyên dòng (assertion đạt). Ca có giả định: INV-R11 nói về việc chọn, giả định API cũng từ chối. Ca giao diện 005-ui-02 (danh sách chọn không có KB-OFF) đạt.",
+      "confidence": "medium"
+    },
+    {
+      "id": "D3",
+      "tcIds": ["005-api-14", "005-api-42"],
+      "ac": "AC4",
+      "steps": [
+        "005-api-14: tạo đơn cho QA Supplier (tiền tệ USD) với order_currency GBP, thêm dòng giá 3 không khai tiền tệ",
+        "005-api-42: tạo nhà cung cấp tiền tệ GBP, đơn và dòng giá 3 đều không khai tiền tệ",
+        "Phát hành đơn, nhận đủ vào QA Warehouse, đọc stock item của đơn"
+      ],
+      "expected": "purchase_price_currency của stock item là GBP",
+      "source": "INV-R09: «The currency code can be specified for an individual purchase order. If not specified, the default currency specified against the supplier will be used.» «1. Line item currency» «2. Purchase order currency» «3. Supplier currency» «4. Default (base) currency»",
+      "actual": "purchase_price_currency là USD ở cả hai ca, cả 2 lượt. Test không đọc tiền tệ của dòng sau khi tạo, nên chưa biết dòng bị gán USD lúc tạo hay mất tiền tệ lúc nhận. Cả hai ca có giả định: API không tự gán tiền tệ khác cho dòng khi không gửi.",
+      "confidence": "medium"
+    },
+    {
+      "id": "D4",
+      "tcIds": ["005-api-15"],
+      "ac": "AC4",
+      "steps": [
+        "Tạo đơn có destination QA Warehouse với dòng A (số lượng 2, không destination) và dòng B (số lượng 3, destination QA Shelf A)",
+        "Phát hành đơn",
+        "POST receive cho cả hai dòng, không gửi location",
+        "Đọc stock item của đơn"
+      ],
+      "expected": "Item số lượng 2 ở QA Warehouse, item số lượng 3 ở QA Shelf A",
+      "source": "INV-R15: «When receiving items, the location will default to the destination location.» «A destination specified at the line item level will override the destination specified at the order level.»",
+      "actual": "Nhận trả 201 nhưng item số lượng 3 ở location 1 (QA Warehouse) thay vì 2 (QA Shelf A), cả 2 lượt. Phần nhận có chỉ định vị trí phía sau chưa chạy.",
+      "confidence": "high"
+    },
+    {
+      "id": "D5",
+      "tcIds": ["005-api-25"],
+      "ac": "AC6",
+      "steps": [
+        "Tạo item A số lượng 10 ở QA Warehouse và item B số lượng 20 ở QA Shelf A, cả hai chưa có stocktake_date",
+        "POST /api/stock/count/ đếm A = 7, B = 20, không gửi location",
+        "Đọc lại hai item"
+      ],
+      "expected": "Cả hai item có stocktake_date sau khi đếm, kể cả item đếm ra đúng số đang có",
+      "source": "INV-R23: «Count stock items (stocktake) to record the number of items in stock at a given point of time.» «**Last Stocktake** - Date that this stock item was last counted»",
+      "actual": "Số lượng và vị trí đúng, A có stocktake_date, B (đếm ra đúng số cũ) có stocktake_date là null, cả 2 lượt. Phần đếm có Location phía sau chưa chạy.",
+      "confidence": "high"
+    },
+    {
+      "id": "D6",
+      "tcIds": ["005-ui-10"],
+      "ac": "AC5",
+      "steps": [
+        "Tạo đơn A có Target Date 2020-01-15 và đơn B có Target Date 2099-01-15, mỗi đơn một dòng, phát hành cả hai",
+        "Đăng nhập manager, mở trang chi tiết đơn A"
+      ],
+      "expected": "Trang đơn A đánh dấu overdue",
+      "source": "INV-R20: «If the *Target Date* of the purchase order is reached but the order has not been completed, the order will be marked as *overdue*.»",
+      "actual": "element_mismatch ở cả 2 lượt: trang đơn A (trạng thái Placed, Target Date 2020-01-15) không có chữ overdue. Ca API 005-api-20 (trường overdue và bộ lọc) đạt. Ca có giả định: giao diện đánh dấu bằng chữ Overdue; bản chụp dạng cây accessibility không cho biết có đánh dấu bằng màu hay không. Các assertion cho đơn B chưa chạy.",
+      "confidence": "medium"
+    },
+    {
+      "id": "D7",
+      "tcIds": ["005-ui-06"],
+      "ac": "AC4",
+      "steps": [
+        "Tạo đơn có destination QA Warehouse, một dòng số lượng 10 có destination QA Shelf A, phát hành",
+        "Đăng nhập manager, mở tab Line Items, chọn thao tác nhận trên dòng"
+      ],
+      "expected": "Form nhận hàng mặc định vị trí theo destination của dòng (QA Shelf A)",
+      "source": "INV-R15: «A destination specified at the line item level will override the destination specified at the order level.»",
+      "actual": "toContainText('QA Shelf A') trên hộp thoại fail ở cả 2 lượt. Nhiều khả năng lỗi ở test: bản chụp lúc fail cho thấy ô vị trí của dòng có giá trị \"QA Warehouse/QA Shelf A\" (ô chung của form là \"QA Warehouse\"), còn toContainText không đọc giá trị ô nhập. Không sửa vì là assertion_failure ổn định ở lần chạy đầu. Các bước nhận số lượng 4 và kiểm vị trí stock chưa chạy.",
+      "confidence": "low"
+    },
+    {
+      "id": "D8",
+      "tcIds": ["005-ui-01"],
+      "ac": "AC1",
+      "steps": [
+        "Đăng nhập manager, mở danh sách đơn mua, mở form Add Purchase Order",
+        "Chọn QA Supplier, nhập mô tả, bấm Submit",
+        "Đọc danh sách đơn qua API"
+      ],
+      "expected": "Có đúng một đơn mới với nhà cung cấp QA Supplier",
+      "source": "AC1; INV-R01: «A purchase order is linked to a specific supplier, select one in the list of existing suppliers.»",
+      "actual": "Flaky: một lượt fail, một lượt đạt. Lượt fail: giao diện báo \"Server returned status 500\", app-1.log ghi OperationalError 'database is locked' và Internal Server Error ở /api/order/po/, không có đơn được tạo. Có thể do môi trường (SQLite), chưa kết luận. Hai assertion về danh sách chọn nhà cung cấp đã đạt trước đó.",
+      "confidence": "low"
+    },
+    {
+      "id": "D9",
+      "tcIds": ["005-ui-07"],
+      "ac": "AC4",
+      "steps": [
+        "Phát hành đơn mẫu",
+        "Đăng nhập manager, mở menu của dòng hàng, thấy thao tác nhận",
+        "Ở phiên khác đăng nhập viewer, mở tab Line Items, mở menu của dòng nếu có"
+      ],
+      "expected": "Viewer không có nút hay mục menu nhận hàng nào bấm được",
+      "source": "AC4: «chỉ người có quyền thêm trên đơn mua nhận được»; INV-R14: «Marking line items as received requires the \"Purchase order\" ADD permission.»",
+      "actual": "Flaky: một lượt fail, một lượt đạt. Lượt fail: đếm được 1 điều khiển nhận hàng bấm được trong suốt 5 giây. Bản chụp lúc fail là trang của manager, nên không biết viewer thấy điều khiển nào. Ca API 005-api-17 (viewer bị từ chối nhận) đạt. Ca có giả định: tài liệu không nói giao diện ẩn hay vô hiệu thao tác. Chưa rõ nguyên nhân.",
+      "confidence": "low"
+    }
+  ]
+}

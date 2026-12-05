@@ -1,0 +1,390 @@
+{
+  "schema": "qc.config/1",
+  "note": "InvenTree để đo, chạy qua wrapper.mjs + serve.py (proxy + /__qc/reset, /__qc/login). Người dùng và quyền có sẵn trong dữ liệu chuẩn: qa_manager (toàn quyền nghiệp vụ), qa_buyer (toàn quyền đơn mua; xem, thêm, sửa tồn kho; chỉ xem phần còn lại), qa_viewer (chỉ xem). Đã bật trả hàng, chuyển kho, hết hạn tồn, mã dự án. Không có tiến trình nền (worker). API xác thực bằng header Authorization: Token <token>. Giao diện: đăng nhập bằng cách mở /web/home khi chưa đăng nhập (app tự chuyển sang trang đăng nhập sau khi kiểm phiên); mở thẳng /web/login rồi điền ngay thì ô tên đăng nhập có thể bị xóa khi phản hồi kiểm phiên về. Mọi mật khẩu và token ở đây chỉ dùng cho app chạy cục bộ trên thư mục dữ liệu tạm.",
+  "app": "inventree",
+  "inputs": {
+    "openapi": "openapi.json",
+    "scenarios": [
+      "wiki/kich-ban.md"
+    ],
+    "wiki": "wiki/"
+  },
+  "apiBase": "/api",
+  "target": {
+    "mode": "managed",
+    "command": [
+      "node",
+      "{root}/wrapper.mjs",
+      "--home",
+      "{root}/../../external/inventree/1.7.0",
+      "--data",
+      "{dataDir}",
+      "--port",
+      "{port}"
+    ],
+    "cwd": "{dataDir}",
+    "env": {
+      "QC_RESET_TOKEN": "qc-local-only-reset-token"
+    },
+    "host": "127.0.0.1",
+    "port": 3490,
+    "health": "/api/",
+    "healthExpect": {
+      "version": "1.7.0"
+    }
+  },
+  "startUrl": "/web/login",
+  "reset": {
+    "method": "POST",
+    "path": "/__qc/reset",
+    "headers": {
+      "X-QC-Token": "qc-local-only-reset-token"
+    }
+  },
+  "seed": [
+    {
+      "method": "POST",
+      "path": "/__qc/login",
+      "body": {
+        "username": "qa_manager",
+        "password": "Qa-Passw0rd!2026"
+      },
+      "save": {
+        "managerToken": "token"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/part/category/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "name": "QA Electronics"
+      },
+      "save": {
+        "categoryId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/location/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "name": "QA Warehouse"
+      },
+      "save": {
+        "warehouseId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/location/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "name": "QA Shelf A",
+        "parent": "{{warehouseId}}"
+      },
+      "save": {
+        "shelfId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/part/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "name": "QA Resistor 10k",
+        "description": "QA component",
+        "category": "{{categoryId}}",
+        "IPN": "QA-RES-10K",
+        "component": true,
+        "purchaseable": true
+      },
+      "save": {
+        "componentId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/part/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "name": "QA Sensor Board",
+        "description": "QA assembly",
+        "category": "{{categoryId}}",
+        "IPN": "QA-BRD-01",
+        "assembly": true,
+        "salable": true
+      },
+      "save": {
+        "assemblyId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/bom/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "part": "{{assemblyId}}",
+        "sub_part": "{{componentId}}",
+        "quantity": 4
+      },
+      "save": {
+        "bomItemId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/company/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "name": "QA Supplier",
+        "is_supplier": true,
+        "currency": "USD"
+      },
+      "save": {
+        "supplierId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/company/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "name": "QA Customer",
+        "is_customer": true,
+        "is_supplier": false,
+        "currency": "USD"
+      },
+      "save": {
+        "customerId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/company/part/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "part": "{{componentId}}",
+        "supplier": "{{supplierId}}",
+        "SKU": "QA-SUP-RES"
+      },
+      "save": {
+        "supplierPartId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "part": "{{componentId}}",
+        "quantity": 100,
+        "location": "{{warehouseId}}"
+      },
+      "save": {
+        "componentStockId": "0.pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "part": "{{assemblyId}}",
+        "quantity": 5,
+        "location": "{{shelfId}}"
+      },
+      "save": {
+        "assemblyStockId": "0.pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/po/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "supplier": "{{supplierId}}",
+        "description": "QA purchase order"
+      },
+      "save": {
+        "purchaseOrderId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/po-line/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "order": "{{purchaseOrderId}}",
+        "part": "{{supplierPartId}}",
+        "quantity": 50
+      },
+      "save": {
+        "purchaseLineId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/so/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "customer": "{{customerId}}",
+        "description": "QA sales order"
+      },
+      "save": {
+        "salesOrderId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/order/so-line/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "order": "{{salesOrderId}}",
+        "part": "{{assemblyId}}",
+        "quantity": 2
+      },
+      "save": {
+        "salesLineId": "pk"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/build/",
+      "headers": {
+        "Authorization": "Token {{managerToken}}"
+      },
+      "body": {
+        "part": "{{assemblyId}}",
+        "quantity": 3,
+        "title": "QA build order"
+      },
+      "save": {
+        "buildId": "pk"
+      }
+    }
+  ],
+  "auth": {
+    "users": {
+      "manager": {
+        "username": "qa_manager",
+        "email": "qa_manager@example.test",
+        "password": "Qa-Passw0rd!2026"
+      },
+      "buyer": {
+        "username": "qa_buyer",
+        "email": "qa_buyer@example.test",
+        "password": "Qa-Passw0rd!2026"
+      },
+      "viewer": {
+        "username": "qa_viewer",
+        "email": "qa_viewer@example.test",
+        "password": "Qa-Passw0rd!2026"
+      }
+    },
+    "login": {
+      "method": "POST",
+      "path": "/__qc/login",
+      "body": {
+        "username": "{{username}}",
+        "password": "{{password}}"
+      },
+      "token": "token",
+      "headers": {
+        "Authorization": "Token {{token}}"
+      }
+    },
+    "ui": {
+      "path": "/web/home",
+      "steps": [
+        {
+          "action": "fill",
+          "by": "role",
+          "role": "textbox",
+          "name": "login-username",
+          "value": "{{username}}"
+        },
+        {
+          "action": "fill",
+          "by": "role",
+          "role": "textbox",
+          "name": "login-password",
+          "value": "{{password}}"
+        },
+        {
+          "action": "click",
+          "by": "role",
+          "role": "button",
+          "name": "Log In",
+          "exact": true
+        }
+      ],
+      "done": {
+        "url": "/web/home"
+      }
+    }
+  },
+  "browser": {
+    "locale": "en-US",
+    "timezoneId": "Asia/Ho_Chi_Minh"
+  },
+  "guard": {
+    "adminPaths": [
+      "/__qc/"
+    ]
+  },
+  "allowedHosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "maxRepair": 2,
+  "variants": {
+    "1.7.5": {
+      "target": {
+        "command": [
+          "node",
+          "{root}/wrapper.mjs",
+          "--home",
+          "{root}/../../external/inventree/1.7.5",
+          "--data",
+          "{dataDir}",
+          "--port",
+          "{port}"
+        ],
+        "healthExpect": {
+          "version": "1.7.5"
+        }
+      }
+    }
+  }
+}

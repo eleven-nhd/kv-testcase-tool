@@ -1,0 +1,3475 @@
+{
+  "pbi": "005",
+  "runId": "20261205-144113",
+  "scoreId": "20261205-144113-1.7.5-1",
+  "variant": "1.7.5",
+  "createdAt": "2026-12-05T14:56:41.872Z",
+  "repeat": 3,
+  "frozenHash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+  "finalHash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+  "baseRepeat": 2,
+  "variantSource": "E:\\Master\\kv-testcase-tool\\bench\\inventree\\qc\\qc.config.json",
+  "variantDefinitionHash": "bff55f10423b68eca4fa5cd8e628109075f51d0cafb48deebf528fe3145db5ef",
+  "programHashes": {
+    "base": null,
+    "variant": null
+  },
+  "status": "complete",
+  "sameSuite": true,
+  "seals": {
+    "original": "161ad5272219aa96a536c3e51f05e5ffddd7285ba717323ae8b5897cf1fce91b"
+  },
+  "suites": {
+    "original": {
+      "hash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+      "counts": {
+        "declared": 64,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 9,
+          "assertion_failure": 8,
+          "element_mismatch": 1
+        },
+        "passBoth": 51,
+        "passBaseFailVariant": 0,
+        "flaky": 2,
+        "notRunnable": 2,
+        "variantExecutable": 61
+      },
+      "layers": {
+        "api": {
+          "declared": 47,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 7,
+            "assertion_failure": 7,
+            "element_mismatch": 0
+          },
+          "passBoth": 39,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 1,
+          "variantExecutable": 46
+        },
+        "ui": {
+          "declared": 17,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 2,
+            "assertion_failure": 1,
+            "element_mismatch": 1
+          },
+          "passBoth": 12,
+          "passBaseFailVariant": 0,
+          "flaky": 2,
+          "notRunnable": 1,
+          "variantExecutable": 15
+        }
+      },
+      "tests": [
+        {
+          "tcId": "005-api-01",
+          "title": "005-api-01 Đơn mua chỉ lập được cho công ty là nhà cung cấp",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-02",
+          "title": "005-api-02 Reference đơn mua không được trùng, cả khi tạo và khi sửa",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-03",
+          "title": "005-api-03 Dòng hàng chỉ nhận supplier part của nhà cung cấp trên đơn",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-04",
+          "title": "005-api-04 Supplier part bị tắt không thêm được vào đơn mới, đơn cũ giữ nguyên",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toMatch(expected)"
+        },
+        {
+          "tcId": "005-api-05",
+          "title": "005-api-05 Thành tiền có chiết khấu, dòng phụ và tổng đơn tính đúng",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-06",
+          "title": "005-api-06 Chiết khấu chỉ nhận từ 0 đến 100",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-07",
+          "title": "005-api-07 Dòng trùng được gộp mặc định; khác destination, target date hoặc merge_items false thì không gộp",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-08",
+          "title": "005-api-08 Auto Pricing lấy giá theo mức giá; mặc định tắt",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-09",
+          "title": "005-api-09 Khi bật Auto Pricing, đơn giá không đặt tay được và tính lại theo số lượng",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "harness_error",
+            "flaky": false,
+            "runs": [
+              "harness_error",
+              "harness_error"
+            ]
+          },
+          "variant": {
+            "class": "harness_error",
+            "flaky": false,
+            "runs": [
+              "harness_error",
+              "harness_error",
+              "harness_error"
+            ]
+          },
+          "message": "Error: Gọi API thất bại: 400 http://127.0.0.1:3490/api/order/po-line/3/ {\"part\":[\"Supplier part must be specified\"]}"
+        },
+        {
+          "tcId": "005-api-10",
+          "title": "005-api-10 Phát hành đơn, tạm giữ rồi hủy",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-11",
+          "title": "005-api-11 Hủy được đơn chưa phát hành và đơn đã phát hành",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-18",
+          "title": "005-api-18 Đơn chỉ tự hoàn tất khi mọi dòng hàng đã nhận đủ",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-19",
+          "title": "005-api-19 Hoàn tất tay đơn chưa nhận đủ với accept_incomplete",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-20",
+          "title": "005-api-20 Đơn quá Target Date chưa hoàn tất thì overdue, hoàn tất rồi thì hết",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-21",
+          "title": "005-api-21 Nhân bản đơn giữ nhà cung cấp và dòng hàng, không sửa đơn gốc",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-43",
+          "title": "005-api-43 Hoàn tất đơn chưa nhận đủ mà thiếu accept_incomplete bị từ chối",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-12",
+          "title": "005-api-12 Nhận một phần tạo stock item đúng số lượng, giá, tiền tệ, vị trí",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-13",
+          "title": "005-api-13 Nhận theo gói quy đổi số lượng và giá, giữ tiền tệ của dòng",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-14",
+          "title": "005-api-14 Dòng không khai tiền tệ lấy tiền tệ của đơn trước tiền tệ nhà cung cấp",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-15",
+          "title": "005-api-15 Vị trí nhận: destination của dòng thắng của đơn; vị trí chỉ định khi nhận được dùng",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toEqual(expected) // deep equality"
+        },
+        {
+          "tcId": "005-api-16",
+          "title": "005-api-16 Nhận hàng không có vị trí và đơn không có destination bị từ chối",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-17",
+          "title": "005-api-17 Người chỉ xem không nhận được hàng; người có quyền thêm đơn mua nhận được",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-37",
+          "title": "005-api-37 Nhận part trackable: có serial thì tách từng item, bỏ trống thì một item",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-41",
+          "title": "005-api-41 Nhận một phần theo gói: received đếm theo gói, đơn chưa hoàn tất",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-42",
+          "title": "005-api-42 Dòng và đơn không khai tiền tệ thì lấy tiền tệ nhà cung cấp",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-47",
+          "title": "005-api-47 Nhận hàng với serial đã tồn tại bị từ chối",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-22",
+          "title": "005-api-22 Thêm và bớt tồn cho nhiều item đúng số lượng",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-23",
+          "title": "005-api-23 Mỗi lần thêm, bớt, đếm có mục lịch sử ghi đúng người thực hiện",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-24",
+          "title": "005-api-24 Item bật Delete on Deplete chỉ bị xóa khi số lượng về 0",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-25",
+          "title": "005-api-25 Đếm tồn đặt đúng số; chỉ đổi vị trí khi có Location",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBeTruthy()"
+        },
+        {
+          "tcId": "005-api-26",
+          "title": "005-api-26 Chuyển nhiều item sang vị trí mới, giữ số lượng; thiếu vị trí bị từ chối",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-44",
+          "title": "005-api-44 Chuyển nhiều item ghi lịch sử cho từng item",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-27",
+          "title": "005-api-27 Gộp ba item cộng đúng số lượng tại vị trí chọn",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-28",
+          "title": "005-api-28 Không gộp item với chính nó hoặc khác part",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-29",
+          "title": "005-api-29 Không gộp item có serial",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-30",
+          "title": "005-api-30 Gộp item khác trạng thái chỉ được khi cho phép khác trạng thái",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-31",
+          "title": "005-api-31 Gộp item khác supplier part chỉ được khi cho phép khác supplier",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-45",
+          "title": "005-api-45 Không gộp item đã gán cho khách hàng",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-38",
+          "title": "005-api-38 Thêm tồn cho supplier part có pack khác 1 bắt buộc use_pack_size và quy đổi theo cờ",
+          "file": "api/stock-pack.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-39",
+          "title": "005-api-39 Pack nhỏ hơn 1 vẫn cần cờ; pack để trống thì không cần",
+          "file": "api/stock-pack.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-40",
+          "title": "005-api-40 Pack quantity phải lớn hơn 0",
+          "file": "api/stock-pack.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-32",
+          "title": "005-api-32 Item mới có trạng thái OK, đổi được trạng thái; mã lạ bị từ chối",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-33",
+          "title": "005-api-33 Chỉ OK, Attention needed, Damaged, Returned được tính là available",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-34",
+          "title": "005-api-34 Serial sinh đúng theo mẫu a+n, danh sách, dải và ~",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-35",
+          "title": "005-api-35 Serial không trùng trong một part, kể cả biến thể",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-36",
+          "title": "005-api-36 Sửa serial chịu cùng quy tắc không trùng",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-46",
+          "title": "005-api-46 Yêu cầu có serial trùng (một phần dải, hoặc lặp trong chuỗi) bị từ chối toàn bộ",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-01",
+          "title": "005-ui-01 Form đơn mua mới chỉ cho chọn nhà cung cấp",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": true,
+            "runs": [
+              "assertion_failure",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(received).toEqual(expected) // deep equality"
+        },
+        {
+          "tcId": "005-ui-02",
+          "title": "005-ui-02 Thêm dòng: danh sách chỉ có supplier part đúng nhà cung cấp và còn hoạt động",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-03",
+          "title": "005-ui-03 Phát hành đơn từ trang chi tiết",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-04",
+          "title": "005-ui-04 Hủy đơn từ trang chi tiết",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-05",
+          "title": "005-ui-05 Nhận đủ một dòng: có hàng đã nhận và đơn tự hoàn tất",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-06",
+          "title": "005-ui-06 Form nhận hàng mặc định vị trí theo destination của dòng; nhận một phần",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(locator).toContainText(expected) failed"
+        },
+        {
+          "tcId": "005-ui-07",
+          "title": "005-ui-07 Người chỉ xem không nhận được hàng trên giao diện",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": true,
+            "runs": [
+              "assertion_failure",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": true,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(locator).toHaveCount(expected) failed"
+        },
+        {
+          "tcId": "005-ui-08",
+          "title": "005-ui-08 Hoàn tất tay đơn chưa nhận hàng",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-09",
+          "title": "005-ui-09 Nhân bản đơn từ menu đơn giữ nhà cung cấp và dòng hàng",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-10",
+          "title": "005-ui-10 Đơn quá Target Date được đánh dấu overdue trên giao diện",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "element_mismatch",
+            "flaky": false,
+            "runs": [
+              "element_mismatch",
+              "element_mismatch"
+            ]
+          },
+          "variant": {
+            "class": "element_mismatch",
+            "flaky": false,
+            "runs": [
+              "element_mismatch",
+              "element_mismatch",
+              "element_mismatch"
+            ]
+          },
+          "message": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "tcId": "005-ui-11",
+          "title": "005-ui-11 Thêm và bớt tồn từ bảng stock",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-12",
+          "title": "005-ui-12 Đếm tồn: ô điền sẵn số hiện tại, lưu số mới và vị trí mới",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-13",
+          "title": "005-ui-13 Chuyển nhiều item cùng lúc sang vị trí mới",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-14",
+          "title": "005-ui-14 Gộp hai item từ bảng stock; tùy chọn cho phép khác biệt mặc định tắt",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-15",
+          "title": "005-ui-15 Đổi trạng thái item sang Quarantined",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-16",
+          "title": "005-ui-16 Panel History của item ghi thao tác thêm, bớt và người thực hiện",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "variant": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "message": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "tcId": "005-ui-17",
+          "title": "005-ui-17 Bớt hết số lượng trên giao diện thì item Delete on Deplete bị xóa",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    },
+    "final": {
+      "hash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+      "counts": {
+        "declared": 64,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 9,
+          "assertion_failure": 8,
+          "element_mismatch": 1
+        },
+        "passBoth": 51,
+        "passBaseFailVariant": 0,
+        "flaky": 2,
+        "notRunnable": 2,
+        "variantExecutable": 61
+      },
+      "layers": {
+        "api": {
+          "declared": 47,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 7,
+            "assertion_failure": 7,
+            "element_mismatch": 0
+          },
+          "passBoth": 39,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 1,
+          "variantExecutable": 46
+        },
+        "ui": {
+          "declared": 17,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 2,
+            "assertion_failure": 1,
+            "element_mismatch": 1
+          },
+          "passBoth": 12,
+          "passBaseFailVariant": 0,
+          "flaky": 2,
+          "notRunnable": 1,
+          "variantExecutable": 15
+        }
+      },
+      "tests": [
+        {
+          "tcId": "005-api-01",
+          "title": "005-api-01 Đơn mua chỉ lập được cho công ty là nhà cung cấp",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-02",
+          "title": "005-api-02 Reference đơn mua không được trùng, cả khi tạo và khi sửa",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-03",
+          "title": "005-api-03 Dòng hàng chỉ nhận supplier part của nhà cung cấp trên đơn",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-04",
+          "title": "005-api-04 Supplier part bị tắt không thêm được vào đơn mới, đơn cũ giữ nguyên",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toMatch(expected)"
+        },
+        {
+          "tcId": "005-api-05",
+          "title": "005-api-05 Thành tiền có chiết khấu, dòng phụ và tổng đơn tính đúng",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-06",
+          "title": "005-api-06 Chiết khấu chỉ nhận từ 0 đến 100",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-07",
+          "title": "005-api-07 Dòng trùng được gộp mặc định; khác destination, target date hoặc merge_items false thì không gộp",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-08",
+          "title": "005-api-08 Auto Pricing lấy giá theo mức giá; mặc định tắt",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-09",
+          "title": "005-api-09 Khi bật Auto Pricing, đơn giá không đặt tay được và tính lại theo số lượng",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "harness_error",
+            "flaky": false,
+            "runs": [
+              "harness_error",
+              "harness_error"
+            ]
+          },
+          "variant": {
+            "class": "harness_error",
+            "flaky": false,
+            "runs": [
+              "harness_error",
+              "harness_error",
+              "harness_error"
+            ]
+          },
+          "message": "Error: Gọi API thất bại: 400 http://127.0.0.1:3490/api/order/po-line/3/ {\"part\":[\"Supplier part must be specified\"]}"
+        },
+        {
+          "tcId": "005-api-10",
+          "title": "005-api-10 Phát hành đơn, tạm giữ rồi hủy",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-11",
+          "title": "005-api-11 Hủy được đơn chưa phát hành và đơn đã phát hành",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-18",
+          "title": "005-api-18 Đơn chỉ tự hoàn tất khi mọi dòng hàng đã nhận đủ",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-19",
+          "title": "005-api-19 Hoàn tất tay đơn chưa nhận đủ với accept_incomplete",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-20",
+          "title": "005-api-20 Đơn quá Target Date chưa hoàn tất thì overdue, hoàn tất rồi thì hết",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-21",
+          "title": "005-api-21 Nhân bản đơn giữ nhà cung cấp và dòng hàng, không sửa đơn gốc",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-43",
+          "title": "005-api-43 Hoàn tất đơn chưa nhận đủ mà thiếu accept_incomplete bị từ chối",
+          "file": "api/purchase-order.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-12",
+          "title": "005-api-12 Nhận một phần tạo stock item đúng số lượng, giá, tiền tệ, vị trí",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-13",
+          "title": "005-api-13 Nhận theo gói quy đổi số lượng và giá, giữ tiền tệ của dòng",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-14",
+          "title": "005-api-14 Dòng không khai tiền tệ lấy tiền tệ của đơn trước tiền tệ nhà cung cấp",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-15",
+          "title": "005-api-15 Vị trí nhận: destination của dòng thắng của đơn; vị trí chỉ định khi nhận được dùng",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toEqual(expected) // deep equality"
+        },
+        {
+          "tcId": "005-api-16",
+          "title": "005-api-16 Nhận hàng không có vị trí và đơn không có destination bị từ chối",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-17",
+          "title": "005-api-17 Người chỉ xem không nhận được hàng; người có quyền thêm đơn mua nhận được",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-37",
+          "title": "005-api-37 Nhận part trackable: có serial thì tách từng item, bỏ trống thì một item",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-41",
+          "title": "005-api-41 Nhận một phần theo gói: received đếm theo gói, đơn chưa hoàn tất",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-42",
+          "title": "005-api-42 Dòng và đơn không khai tiền tệ thì lấy tiền tệ nhà cung cấp",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "005-api-47",
+          "title": "005-api-47 Nhận hàng với serial đã tồn tại bị từ chối",
+          "file": "api/receive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-22",
+          "title": "005-api-22 Thêm và bớt tồn cho nhiều item đúng số lượng",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-23",
+          "title": "005-api-23 Mỗi lần thêm, bớt, đếm có mục lịch sử ghi đúng người thực hiện",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-24",
+          "title": "005-api-24 Item bật Delete on Deplete chỉ bị xóa khi số lượng về 0",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-25",
+          "title": "005-api-25 Đếm tồn đặt đúng số; chỉ đổi vị trí khi có Location",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBeTruthy()"
+        },
+        {
+          "tcId": "005-api-26",
+          "title": "005-api-26 Chuyển nhiều item sang vị trí mới, giữ số lượng; thiếu vị trí bị từ chối",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-44",
+          "title": "005-api-44 Chuyển nhiều item ghi lịch sử cho từng item",
+          "file": "api/stock-adjust.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-27",
+          "title": "005-api-27 Gộp ba item cộng đúng số lượng tại vị trí chọn",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-28",
+          "title": "005-api-28 Không gộp item với chính nó hoặc khác part",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-29",
+          "title": "005-api-29 Không gộp item có serial",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-30",
+          "title": "005-api-30 Gộp item khác trạng thái chỉ được khi cho phép khác trạng thái",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-31",
+          "title": "005-api-31 Gộp item khác supplier part chỉ được khi cho phép khác supplier",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-45",
+          "title": "005-api-45 Không gộp item đã gán cho khách hàng",
+          "file": "api/stock-merge.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-38",
+          "title": "005-api-38 Thêm tồn cho supplier part có pack khác 1 bắt buộc use_pack_size và quy đổi theo cờ",
+          "file": "api/stock-pack.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-39",
+          "title": "005-api-39 Pack nhỏ hơn 1 vẫn cần cờ; pack để trống thì không cần",
+          "file": "api/stock-pack.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-40",
+          "title": "005-api-40 Pack quantity phải lớn hơn 0",
+          "file": "api/stock-pack.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-32",
+          "title": "005-api-32 Item mới có trạng thái OK, đổi được trạng thái; mã lạ bị từ chối",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-33",
+          "title": "005-api-33 Chỉ OK, Attention needed, Damaged, Returned được tính là available",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-34",
+          "title": "005-api-34 Serial sinh đúng theo mẫu a+n, danh sách, dải và ~",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-35",
+          "title": "005-api-35 Serial không trùng trong một part, kể cả biến thể",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-36",
+          "title": "005-api-36 Sửa serial chịu cùng quy tắc không trùng",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-api-46",
+          "title": "005-api-46 Yêu cầu có serial trùng (một phần dải, hoặc lặp trong chuỗi) bị từ chối toàn bộ",
+          "file": "api/stock-status-serial.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-01",
+          "title": "005-ui-01 Form đơn mua mới chỉ cho chọn nhà cung cấp",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": true,
+            "runs": [
+              "assertion_failure",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(received).toEqual(expected) // deep equality"
+        },
+        {
+          "tcId": "005-ui-02",
+          "title": "005-ui-02 Thêm dòng: danh sách chỉ có supplier part đúng nhà cung cấp và còn hoạt động",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-03",
+          "title": "005-ui-03 Phát hành đơn từ trang chi tiết",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-04",
+          "title": "005-ui-04 Hủy đơn từ trang chi tiết",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-05",
+          "title": "005-ui-05 Nhận đủ một dòng: có hàng đã nhận và đơn tự hoàn tất",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-06",
+          "title": "005-ui-06 Form nhận hàng mặc định vị trí theo destination của dòng; nhận một phần",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(locator).toContainText(expected) failed"
+        },
+        {
+          "tcId": "005-ui-07",
+          "title": "005-ui-07 Người chỉ xem không nhận được hàng trên giao diện",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": true,
+            "runs": [
+              "assertion_failure",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": true,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(locator).toHaveCount(expected) failed"
+        },
+        {
+          "tcId": "005-ui-08",
+          "title": "005-ui-08 Hoàn tất tay đơn chưa nhận hàng",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-09",
+          "title": "005-ui-09 Nhân bản đơn từ menu đơn giữ nhà cung cấp và dòng hàng",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-10",
+          "title": "005-ui-10 Đơn quá Target Date được đánh dấu overdue trên giao diện",
+          "file": "ui/purchase-order.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "element_mismatch",
+            "flaky": false,
+            "runs": [
+              "element_mismatch",
+              "element_mismatch"
+            ]
+          },
+          "variant": {
+            "class": "element_mismatch",
+            "flaky": false,
+            "runs": [
+              "element_mismatch",
+              "element_mismatch",
+              "element_mismatch"
+            ]
+          },
+          "message": "Error: expect(locator).toBeVisible() failed"
+        },
+        {
+          "tcId": "005-ui-11",
+          "title": "005-ui-11 Thêm và bớt tồn từ bảng stock",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-12",
+          "title": "005-ui-12 Đếm tồn: ô điền sẵn số hiện tại, lưu số mới và vị trí mới",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-13",
+          "title": "005-ui-13 Chuyển nhiều item cùng lúc sang vị trí mới",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-14",
+          "title": "005-ui-14 Gộp hai item từ bảng stock; tùy chọn cho phép khác biệt mặc định tắt",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-15",
+          "title": "005-ui-15 Đổi trạng thái item sang Quarantined",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "005-ui-16",
+          "title": "005-ui-16 Panel History của item ghi thao tác thêm, bớt và người thực hiện",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "variant": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "message": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "tcId": "005-ui-17",
+          "title": "005-ui-17 Bớt hết số lượng trên giao diện thì item Delete on Deplete bị xóa",
+          "file": "ui/stock.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

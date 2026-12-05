@@ -1,0 +1,418 @@
+{
+  "runId": "20261205-144113",
+  "pbi": "005",
+  "createdAt": "2026-12-05T14:41:13.365Z",
+  "planStatus": "approved",
+  "hash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+  "declaredTests": 64,
+  "tests": [
+    {
+      "key": "005-api-01",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-01 Đơn mua chỉ lập được cho công ty là nhà cung cấp",
+      "tcId": "005-api-01"
+    },
+    {
+      "key": "005-api-02",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-02 Reference đơn mua không được trùng, cả khi tạo và khi sửa",
+      "tcId": "005-api-02"
+    },
+    {
+      "key": "005-api-03",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-03 Dòng hàng chỉ nhận supplier part của nhà cung cấp trên đơn",
+      "tcId": "005-api-03"
+    },
+    {
+      "key": "005-api-04",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-04 Supplier part bị tắt không thêm được vào đơn mới, đơn cũ giữ nguyên",
+      "tcId": "005-api-04"
+    },
+    {
+      "key": "005-api-05",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-05 Thành tiền có chiết khấu, dòng phụ và tổng đơn tính đúng",
+      "tcId": "005-api-05"
+    },
+    {
+      "key": "005-api-06",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-06 Chiết khấu chỉ nhận từ 0 đến 100",
+      "tcId": "005-api-06"
+    },
+    {
+      "key": "005-api-07",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-07 Dòng trùng được gộp mặc định; khác destination, target date hoặc merge_items false thì không gộp",
+      "tcId": "005-api-07"
+    },
+    {
+      "key": "005-api-08",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-08 Auto Pricing lấy giá theo mức giá; mặc định tắt",
+      "tcId": "005-api-08"
+    },
+    {
+      "key": "005-api-09",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-09 Khi bật Auto Pricing, đơn giá không đặt tay được và tính lại theo số lượng",
+      "tcId": "005-api-09"
+    },
+    {
+      "key": "005-api-10",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-10 Phát hành đơn, tạm giữ rồi hủy",
+      "tcId": "005-api-10"
+    },
+    {
+      "key": "005-api-11",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-11 Hủy được đơn chưa phát hành và đơn đã phát hành",
+      "tcId": "005-api-11"
+    },
+    {
+      "key": "005-api-18",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-18 Đơn chỉ tự hoàn tất khi mọi dòng hàng đã nhận đủ",
+      "tcId": "005-api-18"
+    },
+    {
+      "key": "005-api-19",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-19 Hoàn tất tay đơn chưa nhận đủ với accept_incomplete",
+      "tcId": "005-api-19"
+    },
+    {
+      "key": "005-api-20",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-20 Đơn quá Target Date chưa hoàn tất thì overdue, hoàn tất rồi thì hết",
+      "tcId": "005-api-20"
+    },
+    {
+      "key": "005-api-21",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-21 Nhân bản đơn giữ nhà cung cấp và dòng hàng, không sửa đơn gốc",
+      "tcId": "005-api-21"
+    },
+    {
+      "key": "005-api-43",
+      "file": "api/purchase-order.spec.ts",
+      "title": "005-api-43 Hoàn tất đơn chưa nhận đủ mà thiếu accept_incomplete bị từ chối",
+      "tcId": "005-api-43"
+    },
+    {
+      "key": "005-api-12",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-12 Nhận một phần tạo stock item đúng số lượng, giá, tiền tệ, vị trí",
+      "tcId": "005-api-12"
+    },
+    {
+      "key": "005-api-13",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-13 Nhận theo gói quy đổi số lượng và giá, giữ tiền tệ của dòng",
+      "tcId": "005-api-13"
+    },
+    {
+      "key": "005-api-14",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-14 Dòng không khai tiền tệ lấy tiền tệ của đơn trước tiền tệ nhà cung cấp",
+      "tcId": "005-api-14"
+    },
+    {
+      "key": "005-api-15",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-15 Vị trí nhận: destination của dòng thắng của đơn; vị trí chỉ định khi nhận được dùng",
+      "tcId": "005-api-15"
+    },
+    {
+      "key": "005-api-16",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-16 Nhận hàng không có vị trí và đơn không có destination bị từ chối",
+      "tcId": "005-api-16"
+    },
+    {
+      "key": "005-api-17",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-17 Người chỉ xem không nhận được hàng; người có quyền thêm đơn mua nhận được",
+      "tcId": "005-api-17"
+    },
+    {
+      "key": "005-api-37",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-37 Nhận part trackable: có serial thì tách từng item, bỏ trống thì một item",
+      "tcId": "005-api-37"
+    },
+    {
+      "key": "005-api-41",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-41 Nhận một phần theo gói: received đếm theo gói, đơn chưa hoàn tất",
+      "tcId": "005-api-41"
+    },
+    {
+      "key": "005-api-42",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-42 Dòng và đơn không khai tiền tệ thì lấy tiền tệ nhà cung cấp",
+      "tcId": "005-api-42"
+    },
+    {
+      "key": "005-api-47",
+      "file": "api/receive.spec.ts",
+      "title": "005-api-47 Nhận hàng với serial đã tồn tại bị từ chối",
+      "tcId": "005-api-47"
+    },
+    {
+      "key": "005-api-22",
+      "file": "api/stock-adjust.spec.ts",
+      "title": "005-api-22 Thêm và bớt tồn cho nhiều item đúng số lượng",
+      "tcId": "005-api-22"
+    },
+    {
+      "key": "005-api-23",
+      "file": "api/stock-adjust.spec.ts",
+      "title": "005-api-23 Mỗi lần thêm, bớt, đếm có mục lịch sử ghi đúng người thực hiện",
+      "tcId": "005-api-23"
+    },
+    {
+      "key": "005-api-24",
+      "file": "api/stock-adjust.spec.ts",
+      "title": "005-api-24 Item bật Delete on Deplete chỉ bị xóa khi số lượng về 0",
+      "tcId": "005-api-24"
+    },
+    {
+      "key": "005-api-25",
+      "file": "api/stock-adjust.spec.ts",
+      "title": "005-api-25 Đếm tồn đặt đúng số; chỉ đổi vị trí khi có Location",
+      "tcId": "005-api-25"
+    },
+    {
+      "key": "005-api-26",
+      "file": "api/stock-adjust.spec.ts",
+      "title": "005-api-26 Chuyển nhiều item sang vị trí mới, giữ số lượng; thiếu vị trí bị từ chối",
+      "tcId": "005-api-26"
+    },
+    {
+      "key": "005-api-44",
+      "file": "api/stock-adjust.spec.ts",
+      "title": "005-api-44 Chuyển nhiều item ghi lịch sử cho từng item",
+      "tcId": "005-api-44"
+    },
+    {
+      "key": "005-api-27",
+      "file": "api/stock-merge.spec.ts",
+      "title": "005-api-27 Gộp ba item cộng đúng số lượng tại vị trí chọn",
+      "tcId": "005-api-27"
+    },
+    {
+      "key": "005-api-28",
+      "file": "api/stock-merge.spec.ts",
+      "title": "005-api-28 Không gộp item với chính nó hoặc khác part",
+      "tcId": "005-api-28"
+    },
+    {
+      "key": "005-api-29",
+      "file": "api/stock-merge.spec.ts",
+      "title": "005-api-29 Không gộp item có serial",
+      "tcId": "005-api-29"
+    },
+    {
+      "key": "005-api-30",
+      "file": "api/stock-merge.spec.ts",
+      "title": "005-api-30 Gộp item khác trạng thái chỉ được khi cho phép khác trạng thái",
+      "tcId": "005-api-30"
+    },
+    {
+      "key": "005-api-31",
+      "file": "api/stock-merge.spec.ts",
+      "title": "005-api-31 Gộp item khác supplier part chỉ được khi cho phép khác supplier",
+      "tcId": "005-api-31"
+    },
+    {
+      "key": "005-api-45",
+      "file": "api/stock-merge.spec.ts",
+      "title": "005-api-45 Không gộp item đã gán cho khách hàng",
+      "tcId": "005-api-45"
+    },
+    {
+      "key": "005-api-38",
+      "file": "api/stock-pack.spec.ts",
+      "title": "005-api-38 Thêm tồn cho supplier part có pack khác 1 bắt buộc use_pack_size và quy đổi theo cờ",
+      "tcId": "005-api-38"
+    },
+    {
+      "key": "005-api-39",
+      "file": "api/stock-pack.spec.ts",
+      "title": "005-api-39 Pack nhỏ hơn 1 vẫn cần cờ; pack để trống thì không cần",
+      "tcId": "005-api-39"
+    },
+    {
+      "key": "005-api-40",
+      "file": "api/stock-pack.spec.ts",
+      "title": "005-api-40 Pack quantity phải lớn hơn 0",
+      "tcId": "005-api-40"
+    },
+    {
+      "key": "005-api-32",
+      "file": "api/stock-status-serial.spec.ts",
+      "title": "005-api-32 Item mới có trạng thái OK, đổi được trạng thái; mã lạ bị từ chối",
+      "tcId": "005-api-32"
+    },
+    {
+      "key": "005-api-33",
+      "file": "api/stock-status-serial.spec.ts",
+      "title": "005-api-33 Chỉ OK, Attention needed, Damaged, Returned được tính là available",
+      "tcId": "005-api-33"
+    },
+    {
+      "key": "005-api-34",
+      "file": "api/stock-status-serial.spec.ts",
+      "title": "005-api-34 Serial sinh đúng theo mẫu a+n, danh sách, dải và ~",
+      "tcId": "005-api-34"
+    },
+    {
+      "key": "005-api-35",
+      "file": "api/stock-status-serial.spec.ts",
+      "title": "005-api-35 Serial không trùng trong một part, kể cả biến thể",
+      "tcId": "005-api-35"
+    },
+    {
+      "key": "005-api-36",
+      "file": "api/stock-status-serial.spec.ts",
+      "title": "005-api-36 Sửa serial chịu cùng quy tắc không trùng",
+      "tcId": "005-api-36"
+    },
+    {
+      "key": "005-api-46",
+      "file": "api/stock-status-serial.spec.ts",
+      "title": "005-api-46 Yêu cầu có serial trùng (một phần dải, hoặc lặp trong chuỗi) bị từ chối toàn bộ",
+      "tcId": "005-api-46"
+    },
+    {
+      "key": "005-ui-01",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-01 Form đơn mua mới chỉ cho chọn nhà cung cấp",
+      "tcId": "005-ui-01"
+    },
+    {
+      "key": "005-ui-02",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-02 Thêm dòng: danh sách chỉ có supplier part đúng nhà cung cấp và còn hoạt động",
+      "tcId": "005-ui-02"
+    },
+    {
+      "key": "005-ui-03",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-03 Phát hành đơn từ trang chi tiết",
+      "tcId": "005-ui-03"
+    },
+    {
+      "key": "005-ui-04",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-04 Hủy đơn từ trang chi tiết",
+      "tcId": "005-ui-04"
+    },
+    {
+      "key": "005-ui-05",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-05 Nhận đủ một dòng: có hàng đã nhận và đơn tự hoàn tất",
+      "tcId": "005-ui-05"
+    },
+    {
+      "key": "005-ui-06",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-06 Form nhận hàng mặc định vị trí theo destination của dòng; nhận một phần",
+      "tcId": "005-ui-06"
+    },
+    {
+      "key": "005-ui-07",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-07 Người chỉ xem không nhận được hàng trên giao diện",
+      "tcId": "005-ui-07"
+    },
+    {
+      "key": "005-ui-08",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-08 Hoàn tất tay đơn chưa nhận hàng",
+      "tcId": "005-ui-08"
+    },
+    {
+      "key": "005-ui-09",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-09 Nhân bản đơn từ menu đơn giữ nhà cung cấp và dòng hàng",
+      "tcId": "005-ui-09"
+    },
+    {
+      "key": "005-ui-10",
+      "file": "ui/purchase-order.spec.ts",
+      "title": "005-ui-10 Đơn quá Target Date được đánh dấu overdue trên giao diện",
+      "tcId": "005-ui-10"
+    },
+    {
+      "key": "005-ui-11",
+      "file": "ui/stock.spec.ts",
+      "title": "005-ui-11 Thêm và bớt tồn từ bảng stock",
+      "tcId": "005-ui-11"
+    },
+    {
+      "key": "005-ui-12",
+      "file": "ui/stock.spec.ts",
+      "title": "005-ui-12 Đếm tồn: ô điền sẵn số hiện tại, lưu số mới và vị trí mới",
+      "tcId": "005-ui-12"
+    },
+    {
+      "key": "005-ui-13",
+      "file": "ui/stock.spec.ts",
+      "title": "005-ui-13 Chuyển nhiều item cùng lúc sang vị trí mới",
+      "tcId": "005-ui-13"
+    },
+    {
+      "key": "005-ui-14",
+      "file": "ui/stock.spec.ts",
+      "title": "005-ui-14 Gộp hai item từ bảng stock; tùy chọn cho phép khác biệt mặc định tắt",
+      "tcId": "005-ui-14"
+    },
+    {
+      "key": "005-ui-15",
+      "file": "ui/stock.spec.ts",
+      "title": "005-ui-15 Đổi trạng thái item sang Quarantined",
+      "tcId": "005-ui-15"
+    },
+    {
+      "key": "005-ui-16",
+      "file": "ui/stock.spec.ts",
+      "title": "005-ui-16 Panel History của item ghi thao tác thêm, bớt và người thực hiện",
+      "tcId": "005-ui-16"
+    },
+    {
+      "key": "005-ui-17",
+      "file": "ui/stock.spec.ts",
+      "title": "005-ui-17 Bớt hết số lượng trên giao diện thì item Delete on Deplete bị xóa",
+      "tcId": "005-ui-17"
+    }
+  ],
+  "rejectedFiles": [],
+  "configHash": "86ea573308542ea842a6ae9f0a0613b4284c959a7cdd06334079bf6aff13d9c4",
+  "coreConfigHash": "adc4b496edfc4db9c24fc04a18527adf43e5758401b5aa23b07ba08cfdbce688",
+  "guard": {
+    "adminPaths": [
+      "/healthz",
+      "/__",
+      "/__qc/",
+      "/__qc/reset"
+    ],
+    "secrets": [
+      "qc-local-only-reset-token"
+    ]
+  },
+  "planHash": "5cbe92693feef981d6983b1ccb938c3e53c0ef12efe883e568e6176e4fe1e468",
+  "pbiHash": "6944adac2d1c5a039efa8bcb1c7eb3d55f36e0d0176ccd56556245a99f6d7a63",
+  "allowedHosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "maxRepair": 2,
+  "cleanStateGuaranteed": true,
+  "countReliable": true,
+  "uncountable": []
+}

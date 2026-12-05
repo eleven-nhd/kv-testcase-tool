@@ -1,0 +1,51 @@
+Đối tượng đo : InvenTree 1.7.0
+Bản đối chiếu: InvenTree 1.7.5
+
+URL tải (mã nguồn theo tag và giao diện dựng sẵn do dự án phát hành):
+  https://github.com/inventree/InvenTree/archive/refs/tags/1.7.0.zip
+  https://github.com/inventree/InvenTree/releases/download/1.7.0/frontend-build.zip
+  https://github.com/inventree/InvenTree/archive/refs/tags/1.7.5.zip
+  https://github.com/inventree/InvenTree/releases/download/1.7.5/frontend-build.zip
+SHA-256 lúc tải (dự án không kèm file mã băm; đây là số tự tính):
+  1.7.0 source.zip         0b1d90165391808a1b52e2b3d498c797bd27ec8245fd395b04e996535e699f8e
+  1.7.0 frontend-build.zip 3c7f14fd6476492a1f71230be12677ece61ee83d68e1ac9034b53b56306e9d1b
+  1.7.5 source.zip         2521f0ba19dc237f91c24c0c53aa6aaaf9ef38ed7e2472a607ec649ec4970223
+  1.7.5 frontend-build.zip 85bcc1a5aa730a15d57e2cfa81ffe37ef6d906e569be4cc9e93d05f9738ae248
+
+Lưu tại: external/inventree/<phiên bản>/ (external/ đã gitignore)
+
+Luật chọn (như đã dùng): dòng nhỏ X.Y ổn định mới nhất có ít nhất 3 bản vá; đối tượng đo = X.Y.0,
+đối chiếu = X.Y.z cao nhất. Căn cứ duy nhất: danh sách tên tag (git ls-remote --tags, xem ngày
+2026-12-05). Dòng mới nhất 1.7 có 1.7.0 - 1.7.5.
+
+Lý do chọn InvenTree (quyết trước khi đo): quản lý kho, sản xuất (BOM, lệnh sản xuất), đơn mua, đơn
+bán, trả hàng: có tính toán, vòng đời trạng thái, ràng buộc giữa đối tượng, phân quyền theo vai trò;
+ít phổ biến hơn Gitea; app tự phục vụ OpenAPI; có giao diện web và tài liệu chính thức chia theo dòng
+(https://docs.inventree.org/en/1.7.x/).
+
+Cách dựng trên Windows (không Docker, mọi thứ nằm trong external/inventree/):
+  1. Giải nén source.zip vào external/inventree/<v>/src/ (frontend-build.zip để ở <v>/dl/).
+  2. uv venv --python 3.12 <v>/venv; uv pip install -r <src>/src/backend/requirements.txt; thêm waitress 3.0.2.
+     (UV_CACHE_DIR=external/inventree/uv-cache)
+  3. WeasyPrint cần Pango/GTK: tải 27 gói MSYS2 mingw64 (pango và phụ thuộc) từ
+     https://repo.msys2.org/mingw/mingw64/, kiểm SHA-256 theo mingw64.db, chỉ lấy DLL và cấu hình font,
+     chép vào <v>/gtk/mingw64/. Danh sách gói: external/inventree/gtk/goi.sha256.
+  4. QC_ADMIN_PASSWORD=... <v>/venv/Scripts/python.exe bench/inventree/serve.py prepare external/inventree/<v>
+     (migrate, tạo admin, collectstatic, bật tính năng, tạo 3 người dùng theo vai trò) -> <v>/golden/.
+
+File trong gói đã mở (chống rò đáp án): chỉ src/backend/InvenTree/config_template.yaml (file cấu hình
+mẫu). Ngoài ra chỉ liệt kê TÊN file/thư mục (src/backend, InvenTree/, InvenTree/web, docs/docs/*) và tên
+các mục trong frontend-build.zip. Không đọc mã nguồn, test, changelog, release notes.
+
+Sửa đăng nhập giao diện chập chờn (2026-12-05):
+  Triệu chứng: snapshot/loginUi thỉnh thoảng lỗi waitForURL quá 15000 ms (tái hiện 2 trong 8 lần).
+  Nguyên nhân (quan sát bằng request, cây accessibility của app đang chạy; không đọc mã nguồn): mở
+  thẳng /web/login thì form hiện trước khi GET /api/auth/v1/auth/session trả 401; khi phản hồi về, ô
+  tên đăng nhập bị xóa trắng nếu đã điền, nên bấm "Log In" không gửi đi. Làm chậm phản hồi đó 2 giây
+  thì tái hiện được việc ô bị xóa.
+  Cách sửa: qc/qc.config.json, auth.ui.path đổi từ /web/login thành /web/home. Khi chưa đăng nhập app
+  kiểm phiên xong mới chuyển sang trang đăng nhập (làm chậm phản hồi 1,5 giây: giá trị đã điền vẫn còn,
+  đăng nhập được). Thêm lời nhắc vào "note" của config. Không sửa wrapper.mjs, serve.py, engine.
+  Kiểm sau sửa: snapshot --pbi 005 --as manager --path web/home đạt 8/8 lần liên tiếp; một test UI thử
+  qua freeze/run --repeat 4 pass ổn định 4/4 (PBI thử đã xóa).
+  Lưu ý: test tự mở thẳng /web/login rồi điền ngay vẫn có thể gặp lỗi này (hành vi của app 1.7.0).

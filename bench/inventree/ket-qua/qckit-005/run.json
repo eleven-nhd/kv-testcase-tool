@@ -1,0 +1,1370 @@
+{
+  "runId": "20261205-144113",
+  "pbi": "005",
+  "frozenHash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+  "beforeRepair": {
+    "totals": {
+      "declared": 64,
+      "passed": 51,
+      "assertion_failure": 10,
+      "harness_error": 1,
+      "element_mismatch": 1,
+      "locator_error": 1
+    },
+    "rates": {
+      "executable": {
+        "count": 61,
+        "of": 64,
+        "value": 0.953125
+      },
+      "executableWithElementMismatch": {
+        "count": 62,
+        "of": 64,
+        "value": 0.96875
+      },
+      "pass": {
+        "count": 51,
+        "of": 64,
+        "value": 0.796875
+      },
+      "stablePass": {
+        "count": 51,
+        "of": 64,
+        "value": 0.796875
+      },
+      "flaky": {
+        "count": 2,
+        "of": 64,
+        "value": 0.03125
+      },
+      "retention": {
+        "count": 64,
+        "of": 64,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 47,
+          "passed": 39,
+          "assertion_failure": 7,
+          "harness_error": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 46,
+            "of": 47,
+            "value": 0.9787234042553191
+          },
+          "executableWithElementMismatch": {
+            "count": 46,
+            "of": 47,
+            "value": 0.9787234042553191
+          },
+          "pass": {
+            "count": 39,
+            "of": 47,
+            "value": 0.8297872340425532
+          },
+          "stablePass": {
+            "count": 39,
+            "of": 47,
+            "value": 0.8297872340425532
+          },
+          "flaky": {
+            "count": 0,
+            "of": 47,
+            "value": 0
+          },
+          "retention": {
+            "count": 47,
+            "of": 47,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 17,
+          "assertion_failure": 3,
+          "passed": 12,
+          "element_mismatch": 1,
+          "locator_error": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 15,
+            "of": 17,
+            "value": 0.8823529411764706
+          },
+          "executableWithElementMismatch": {
+            "count": 16,
+            "of": 17,
+            "value": 0.9411764705882353
+          },
+          "pass": {
+            "count": 12,
+            "of": 17,
+            "value": 0.7058823529411765
+          },
+          "stablePass": {
+            "count": 12,
+            "of": 17,
+            "value": 0.7058823529411765
+          },
+          "flaky": {
+            "count": 2,
+            "of": 17,
+            "value": 0.11764705882352941
+          },
+          "retention": {
+            "count": 17,
+            "of": 17,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "testsHash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+      "status": "complete",
+      "seal": "516c13308a83009face8ac5c11f8d99bd740f4ec4fa724be9cd58b40dd742e6e",
+      "totals": {
+        "declared": 64,
+        "passed": 51,
+        "assertion_failure": 10,
+        "harness_error": 1,
+        "element_mismatch": 1,
+        "locator_error": 1
+      },
+      "rates": {
+        "executable": {
+          "count": 61,
+          "of": 64,
+          "value": 0.953125
+        },
+        "executableWithElementMismatch": {
+          "count": 62,
+          "of": 64,
+          "value": 0.96875
+        },
+        "pass": {
+          "count": 51,
+          "of": 64,
+          "value": 0.796875
+        },
+        "stablePass": {
+          "count": 51,
+          "of": 64,
+          "value": 0.796875
+        },
+        "flaky": {
+          "count": 2,
+          "of": 64,
+          "value": 0.03125
+        },
+        "retention": {
+          "count": 64,
+          "of": 64,
+          "value": 1
+        }
+      },
+      "layers": {
+        "api": {
+          "totals": {
+            "declared": 47,
+            "passed": 39,
+            "assertion_failure": 7,
+            "harness_error": 1
+          },
+          "rates": {
+            "executable": {
+              "count": 46,
+              "of": 47,
+              "value": 0.9787234042553191
+            },
+            "executableWithElementMismatch": {
+              "count": 46,
+              "of": 47,
+              "value": 0.9787234042553191
+            },
+            "pass": {
+              "count": 39,
+              "of": 47,
+              "value": 0.8297872340425532
+            },
+            "stablePass": {
+              "count": 39,
+              "of": 47,
+              "value": 0.8297872340425532
+            },
+            "flaky": {
+              "count": 0,
+              "of": 47,
+              "value": 0
+            },
+            "retention": {
+              "count": 47,
+              "of": 47,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        },
+        "ui": {
+          "totals": {
+            "declared": 17,
+            "assertion_failure": 3,
+            "passed": 12,
+            "element_mismatch": 1,
+            "locator_error": 1
+          },
+          "rates": {
+            "executable": {
+              "count": 15,
+              "of": 17,
+              "value": 0.8823529411764706
+            },
+            "executableWithElementMismatch": {
+              "count": 16,
+              "of": 17,
+              "value": 0.9411764705882353
+            },
+            "pass": {
+              "count": 12,
+              "of": 17,
+              "value": 0.7058823529411765
+            },
+            "stablePass": {
+              "count": 12,
+              "of": 17,
+              "value": 0.7058823529411765
+            },
+            "flaky": {
+              "count": 2,
+              "of": 17,
+              "value": 0.11764705882352941
+            },
+            "retention": {
+              "count": 17,
+              "of": 17,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        }
+      }
+    }
+  ],
+  "latest": {
+    "runId": "20261205-144113",
+    "pbi": "005",
+    "status": "complete",
+    "iteration": 0,
+    "repairsUsed": 0,
+    "maxRepair": 2,
+    "repeat": 2,
+    "testsHash": "ca142217e03c5c23dec0b135e9e082180b121974ed2e26e32bec9d5dcb4b5716",
+    "cleanStateGuaranteed": true,
+    "countReliable": true,
+    "totals": {
+      "declared": 64,
+      "passed": 51,
+      "assertion_failure": 10,
+      "harness_error": 1,
+      "element_mismatch": 1,
+      "locator_error": 1
+    },
+    "rates": {
+      "executable": {
+        "count": 61,
+        "of": 64,
+        "value": 0.953125
+      },
+      "executableWithElementMismatch": {
+        "count": 62,
+        "of": 64,
+        "value": 0.96875
+      },
+      "pass": {
+        "count": 51,
+        "of": 64,
+        "value": 0.796875
+      },
+      "stablePass": {
+        "count": 51,
+        "of": 64,
+        "value": 0.796875
+      },
+      "flaky": {
+        "count": 2,
+        "of": 64,
+        "value": 0.03125
+      },
+      "retention": {
+        "count": 64,
+        "of": 64,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 47,
+          "passed": 39,
+          "assertion_failure": 7,
+          "harness_error": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 46,
+            "of": 47,
+            "value": 0.9787234042553191
+          },
+          "executableWithElementMismatch": {
+            "count": 46,
+            "of": 47,
+            "value": 0.9787234042553191
+          },
+          "pass": {
+            "count": 39,
+            "of": 47,
+            "value": 0.8297872340425532
+          },
+          "stablePass": {
+            "count": 39,
+            "of": 47,
+            "value": 0.8297872340425532
+          },
+          "flaky": {
+            "count": 0,
+            "of": 47,
+            "value": 0
+          },
+          "retention": {
+            "count": 47,
+            "of": 47,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 17,
+          "assertion_failure": 3,
+          "passed": 12,
+          "element_mismatch": 1,
+          "locator_error": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 15,
+            "of": 17,
+            "value": 0.8823529411764706
+          },
+          "executableWithElementMismatch": {
+            "count": 16,
+            "of": 17,
+            "value": 0.9411764705882353
+          },
+          "pass": {
+            "count": 12,
+            "of": 17,
+            "value": 0.7058823529411765
+          },
+          "stablePass": {
+            "count": 12,
+            "of": 17,
+            "value": 0.7058823529411765
+          },
+          "flaky": {
+            "count": 2,
+            "of": 17,
+            "value": 0.11764705882352941
+          },
+          "retention": {
+            "count": 17,
+            "of": 17,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    },
+    "tests": [
+      {
+        "tcId": "005-api-01",
+        "title": "005-api-01 Đơn mua chỉ lập được cho công ty là nhà cung cấp",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "1fc445438b8818723546fb50f594bbab0d26855dd65b91260aedfb152be80672",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-02",
+        "title": "005-api-02 Reference đơn mua không được trùng, cả khi tạo và khi sửa",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "5725f7d86857f9a0990a1c111094228b0c40752a8b4cea6e943656bb25ef9077",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-03",
+        "title": "005-api-03 Dòng hàng chỉ nhận supplier part của nhà cung cấp trên đơn",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "37c00c08ac38f33d1e2526cf3bec8e26cd98e2f2c385eb40a15245225cbd746e",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 400"
+      },
+      {
+        "tcId": "005-api-04",
+        "title": "005-api-04 Supplier part bị tắt không thêm được vào đơn mới, đơn cũ giữ nguyên",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "315a92b39b99d6bf1947bdba5864d64d33e1ed58865490847170eea0b6d0d402",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toMatch(expected)\n\nExpected pattern: /^4\\d\\d$/\nReceived string:  \"201\""
+      },
+      {
+        "tcId": "005-api-05",
+        "title": "005-api-05 Thành tiền có chiết khấu, dòng phụ và tổng đơn tính đúng",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "86086c0e8e6968bb6a84dbad89b60edd84d4135ec534050d6291d06be57b781e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-06",
+        "title": "005-api-06 Chiết khấu chỉ nhận từ 0 đến 100",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "33df4a1a1122ce3bc551887394634d33646778d37faae17cab75579e2abe257e",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 400"
+      },
+      {
+        "tcId": "005-api-07",
+        "title": "005-api-07 Dòng trùng được gộp mặc định; khác destination, target date hoặc merge_items false thì không gộp",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "f404efc2d2517f4c61dc35da182d35216caf12de11dd051c20ec0e370cd11095",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-08",
+        "title": "005-api-08 Auto Pricing lấy giá theo mức giá; mặc định tắt",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "99cfdd1cc2c016ebf075909a632dc61ec6c7448e1cb23168b4ac4875c2246f16",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-09",
+        "title": "005-api-09 Khi bật Auto Pricing, đơn giá không đặt tay được và tính lại theo số lượng",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "81103e58b2af93890b3f935550486b80240743aca5605c4cb340ca30b06c5881",
+        "unexecuted": [],
+        "runs": [
+          "harness_error",
+          "harness_error"
+        ],
+        "class": "harness_error",
+        "flaky": false,
+        "message": "Error: Gọi API thất bại: 400 http://127.0.0.1:3490/api/order/po-line/3/ {\"part\":[\"Supplier part must be specified\"]}"
+      },
+      {
+        "tcId": "005-api-10",
+        "title": "005-api-10 Phát hành đơn, tạm giữ rồi hủy",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "a6ff52261724a9ef2cf268daa3953ec2054e733d04b519e03c3842736eb6c538",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-11",
+        "title": "005-api-11 Hủy được đơn chưa phát hành và đơn đã phát hành",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "f93b07b77f0578ea150fe0064917d80a921a11679e01c1f2611d4de05cd0f2e0",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-18",
+        "title": "005-api-18 Đơn chỉ tự hoàn tất khi mọi dòng hàng đã nhận đủ",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "09c94b48ee5c042f46900d1a9f5ebe635a25ad691b3b7fbffe7ea801de3b2e3d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-19",
+        "title": "005-api-19 Hoàn tất tay đơn chưa nhận đủ với accept_incomplete",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "79317c55c8cc703992f55645495192e44040df4890906ecd7ea95130631472a0",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-20",
+        "title": "005-api-20 Đơn quá Target Date chưa hoàn tất thì overdue, hoàn tất rồi thì hết",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "cbafc8d1d362c1c545ec1b7cfed2af0e316554ff56b1686671ceae8788a5b0df",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-21",
+        "title": "005-api-21 Nhân bản đơn giữ nhà cung cấp và dòng hàng, không sửa đơn gốc",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "1c92d7702d72ce732f5f532a678f19502ed0b26470d080d3d940a42adb00052e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-43",
+        "title": "005-api-43 Hoàn tất đơn chưa nhận đủ mà thiếu accept_incomplete bị từ chối",
+        "file": "api/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "e10883d348e2075c56a1e9b9a9e1fc91fd2604f6407d24876a9652026420dac7",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-12",
+        "title": "005-api-12 Nhận một phần tạo stock item đúng số lượng, giá, tiền tệ, vị trí",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "13ace5d5b735a046a2818db33fae4faf636a49e932cb2d2e5cd732028b154ec7",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-13",
+        "title": "005-api-13 Nhận theo gói quy đổi số lượng và giá, giữ tiền tệ của dòng",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "dbc8b0edfbb2c94e6ab609d441258a8bd39830aa88d1d8892430030b304d6365",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-14",
+        "title": "005-api-14 Dòng không khai tiền tệ lấy tiền tệ của đơn trước tiền tệ nhà cung cấp",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "d72499cc0161eefa427eb62ba37774732c117ffa71aae7124897c2fbbe0c65e5",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"GBP\"\nReceived: \"USD\""
+      },
+      {
+        "tcId": "005-api-15",
+        "title": "005-api-15 Vị trí nhận: destination của dòng thắng của đơn; vị trí chỉ định khi nhận được dùng",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "2bc36260475fbaac81099663908a6a980be549569d15cabb3cc0360a181bc3b2",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n@@ -3,8 +3,8 @@\n      2,\n      1,\n    ],\n    Array [\n      3,\n-     2,\n+     1,\n    ],\n  ]"
+      },
+      {
+        "tcId": "005-api-16",
+        "title": "005-api-16 Nhận hàng không có vị trí và đơn không có destination bị từ chối",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "ade048539b95f4f289d1b51240bd8bed4ab5e3d5a8eec3686d7bf7db00bf3313",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-17",
+        "title": "005-api-17 Người chỉ xem không nhận được hàng; người có quyền thêm đơn mua nhận được",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "b5fadccf5892cb562e4310694211d0de07b6bf52613871ce063ccb0d54c444b9",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-37",
+        "title": "005-api-37 Nhận part trackable: có serial thì tách từng item, bỏ trống thì một item",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "32269a410b4716f1825669d8e88d0a9d1998c514381a19a5640e9317888f2fc8",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-41",
+        "title": "005-api-41 Nhận một phần theo gói: received đếm theo gói, đơn chưa hoàn tất",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "dedbc4e90a7a3ff9a58a6dacf5491226cb42931543c429a1a9da3b0668e6bbc9",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-42",
+        "title": "005-api-42 Dòng và đơn không khai tiền tệ thì lấy tiền tệ nhà cung cấp",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "f4982ffb382a11ec044a52ef4223afd10834a4c90ea06e8de62c02f79f61cf81",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"GBP\"\nReceived: \"USD\""
+      },
+      {
+        "tcId": "005-api-47",
+        "title": "005-api-47 Nhận hàng với serial đã tồn tại bị từ chối",
+        "file": "api/receive.spec.ts",
+        "changed": false,
+        "bodyHash": "c74e114dcd0fbf4b3ad5e1913526e6fa9ce8db50d746edb243f544301b66efa8",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-22",
+        "title": "005-api-22 Thêm và bớt tồn cho nhiều item đúng số lượng",
+        "file": "api/stock-adjust.spec.ts",
+        "changed": false,
+        "bodyHash": "04c2ead4bea244a51db662226c0b2a9abb9894d344abda30e6f240b7eecaca3d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-23",
+        "title": "005-api-23 Mỗi lần thêm, bớt, đếm có mục lịch sử ghi đúng người thực hiện",
+        "file": "api/stock-adjust.spec.ts",
+        "changed": false,
+        "bodyHash": "0f9b7e93c789c0e09b8e474eed8d384be7d6f138320647120cdc0037f4e5cc94",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-24",
+        "title": "005-api-24 Item bật Delete on Deplete chỉ bị xóa khi số lượng về 0",
+        "file": "api/stock-adjust.spec.ts",
+        "changed": false,
+        "bodyHash": "e020b741488a3bb31bbfd30b4512968b7ac7e36ec66365569c120d87393fe773",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-25",
+        "title": "005-api-25 Đếm tồn đặt đúng số; chỉ đổi vị trí khi có Location",
+        "file": "api/stock-adjust.spec.ts",
+        "changed": false,
+        "bodyHash": "c6f734be5ae6926b66f7a42083756c15070cd959e865ff09a60ef0a12dff4415",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBeTruthy()\n\nReceived: null"
+      },
+      {
+        "tcId": "005-api-26",
+        "title": "005-api-26 Chuyển nhiều item sang vị trí mới, giữ số lượng; thiếu vị trí bị từ chối",
+        "file": "api/stock-adjust.spec.ts",
+        "changed": false,
+        "bodyHash": "045074073e1b91dcfcd4ba7ce3dd572891075b51cc248cfb31e681ce70fad6ce",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-44",
+        "title": "005-api-44 Chuyển nhiều item ghi lịch sử cho từng item",
+        "file": "api/stock-adjust.spec.ts",
+        "changed": false,
+        "bodyHash": "2af03b5f28a19ab9f0757f06ba66652479a2ba159a523cf96ca6043cb055a46d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-27",
+        "title": "005-api-27 Gộp ba item cộng đúng số lượng tại vị trí chọn",
+        "file": "api/stock-merge.spec.ts",
+        "changed": false,
+        "bodyHash": "f6c3653360f026295d11c377df5f8d62dc0373b2f7177e38537349b800a3cfa5",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-28",
+        "title": "005-api-28 Không gộp item với chính nó hoặc khác part",
+        "file": "api/stock-merge.spec.ts",
+        "changed": false,
+        "bodyHash": "2be3af4a32a455f61af7134df58131a93040b55e78684adb3407c10a0b959b6d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-29",
+        "title": "005-api-29 Không gộp item có serial",
+        "file": "api/stock-merge.spec.ts",
+        "changed": false,
+        "bodyHash": "9992142d1990588c3b3e9e69be46b150f04dc443968b63cee8fe06aa5eea5ee5",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-30",
+        "title": "005-api-30 Gộp item khác trạng thái chỉ được khi cho phép khác trạng thái",
+        "file": "api/stock-merge.spec.ts",
+        "changed": false,
+        "bodyHash": "d5faf784b9b00bc986fbcedb76aa09bb0167185984f552e366cb3c99e9bf4d20",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-31",
+        "title": "005-api-31 Gộp item khác supplier part chỉ được khi cho phép khác supplier",
+        "file": "api/stock-merge.spec.ts",
+        "changed": false,
+        "bodyHash": "17e297b7284dce51c9e688cc304b27e6f12be3245f540b779f24cf890b1a1399",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-45",
+        "title": "005-api-45 Không gộp item đã gán cho khách hàng",
+        "file": "api/stock-merge.spec.ts",
+        "changed": false,
+        "bodyHash": "918513193925d05471d4722831133ae1992138cb0902e1e537af00ebe8ecee13",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-38",
+        "title": "005-api-38 Thêm tồn cho supplier part có pack khác 1 bắt buộc use_pack_size và quy đổi theo cờ",
+        "file": "api/stock-pack.spec.ts",
+        "changed": false,
+        "bodyHash": "5f8c010a8a379a483680127cbc453502351dea680d7e9dbb2f2baf14659c240a",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-39",
+        "title": "005-api-39 Pack nhỏ hơn 1 vẫn cần cờ; pack để trống thì không cần",
+        "file": "api/stock-pack.spec.ts",
+        "changed": false,
+        "bodyHash": "57db2382ee797604fea6027bc9653d24e441e0c5fc2fea83e49e4daf7da05cb3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-40",
+        "title": "005-api-40 Pack quantity phải lớn hơn 0",
+        "file": "api/stock-pack.spec.ts",
+        "changed": false,
+        "bodyHash": "ccb6b429d6e348749c775ed6840bb3b393eba7cd9fadac7b74243b3925bc820b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-32",
+        "title": "005-api-32 Item mới có trạng thái OK, đổi được trạng thái; mã lạ bị từ chối",
+        "file": "api/stock-status-serial.spec.ts",
+        "changed": false,
+        "bodyHash": "9b48d46fa9e615d372cb5a1d8582477475da1f08c14032a1d4f8d7393acb71ad",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-33",
+        "title": "005-api-33 Chỉ OK, Attention needed, Damaged, Returned được tính là available",
+        "file": "api/stock-status-serial.spec.ts",
+        "changed": false,
+        "bodyHash": "8cd23154a53f48291588e0957242da333bcd38a697394c98f2c47277e4091a5b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-34",
+        "title": "005-api-34 Serial sinh đúng theo mẫu a+n, danh sách, dải và ~",
+        "file": "api/stock-status-serial.spec.ts",
+        "changed": false,
+        "bodyHash": "c9972e91426f873f96c16b5bbcac9000a9430fee12e4c7f307e2eecc53cd9b8c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-35",
+        "title": "005-api-35 Serial không trùng trong một part, kể cả biến thể",
+        "file": "api/stock-status-serial.spec.ts",
+        "changed": false,
+        "bodyHash": "4d4ce639b470d1c65068e9fe3f48e4b828f36f37f66fc6cb061bbc6b24ca01a4",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-36",
+        "title": "005-api-36 Sửa serial chịu cùng quy tắc không trùng",
+        "file": "api/stock-status-serial.spec.ts",
+        "changed": false,
+        "bodyHash": "3644f1663c78ed2fbc87a26a3b4c749c9b7185334e1e7c33f19bd865b272f50d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-api-46",
+        "title": "005-api-46 Yêu cầu có serial trùng (một phần dải, hoặc lặp trong chuỗi) bị từ chối toàn bộ",
+        "file": "api/stock-status-serial.spec.ts",
+        "changed": false,
+        "bodyHash": "76db88b5327f0ac2e160a0a6d647ea993ba5fceaffaab6a84c1139d42ce18b4f",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-01",
+        "title": "005-ui-01 Form đơn mua mới chỉ cho chọn nhà cung cấp",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "f93793e1af8dd5388a94b251c9d3ad5f4ba7db7eaf0a643cb480d7c0f56c7706",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "passed"
+        ],
+        "class": "assertion_failure",
+        "flaky": true,
+        "message": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 3\n+ Received  + 1\n\n- Array [\n-   1,\n- ]\n+ Array []\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+      },
+      {
+        "tcId": "005-ui-02",
+        "title": "005-ui-02 Thêm dòng: danh sách chỉ có supplier part đúng nhà cung cấp và còn hoạt động",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "5698739d6999ed2ce7dce9d70ec4fff5ad77a620cd7a7d3f7022d6856c10c526",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-03",
+        "title": "005-ui-03 Phát hành đơn từ trang chi tiết",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "5e002635e2b7c84ec9ae6ab9b682af10dd6880bcf27f944219ffada8c9c25e47",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-04",
+        "title": "005-ui-04 Hủy đơn từ trang chi tiết",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "66183da1d4d560197604cb979d7e8cd3431081154982b728e2ef3daeb5c1d2d9",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-05",
+        "title": "005-ui-05 Nhận đủ một dòng: có hàng đã nhận và đơn tự hoàn tất",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "51f0db8cbd63b5a6dca3a3b615d8a98a0f8bab42fb9a55d9f08d1d11eadf8e04",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-06",
+        "title": "005-ui-06 Form nhận hàng mặc định vị trí theo destination của dòng; nhận một phần",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "2db5b3a84ffdb9618ea8e2724bedb1b3e0cdaaf7913d80603296c956c8cc0255",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByRole('dialog')\nExpected substring: \"QA Shelf A\"\nReceived string:    \"Receive Line ItemsPartSKUReceivedQuantityActionsQA Resistor 10kQA-SUP-RES0 / 10LocationChoose LocationLocationSelect destination location for received itemsBatch CodeEnter batch code for incoming stock items - applied to any line item which does not specify its own batch codeCancelSubmit\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByRole('dialog') with timeout 5000ms\n  - waiting for getByRole('dialog')\n    13 × locator resolved to <section role=\"dialog\" tabindex=\"-1\" aria-modal=\"true\" data-modal-content=\"true\" aria-describedby=\"mantine-asqntj802-body\" aria-labelledby=\"mantine-asqntj802-title\" class=\"m_fd1ab0aa m_54c44539 mantine-Modal-content m_1b7284a3 mantine-Paper-root\">…</section>\n       - unexpected value \"Receive Line ItemsPartSKUReceivedQuantityActionsQA Resistor 10kQA-SUP-RES0 / 10LocationChoose LocationLocationSelect destination location for received itemsBatch CodeEnter batch code for incoming stock items - applied to any line item which does not specify its own batch codeCancelSubmit\"\n"
+      },
+      {
+        "tcId": "005-ui-07",
+        "title": "005-ui-07 Người chỉ xem không nhận được hàng trên giao diện",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "b2067312a8c4bce5c8e8e4246ecbae3f2503163f5b6ca588449d5585b0c4e982",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "passed"
+        ],
+        "class": "assertion_failure",
+        "flaky": true,
+        "message": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('menuitem', { name: /receive(?!d)/i, disabled: false }).or(getByRole('button', { name: /receive(?!d)/i, disabled: false }))\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" getByRole('menuitem', { name: /receive(?!d)/i, disabled: false }).or(getByRole('button', { name: /receive(?!d)/i, disabled: false })) with timeout 5000ms\n  - waiting for getByRole('menuitem', { name: /receive(?!d)/i, disabled: false }).or(getByRole('button', { name: /receive(?!d)/i, disabled: false }))\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n"
+      },
+      {
+        "tcId": "005-ui-08",
+        "title": "005-ui-08 Hoàn tất tay đơn chưa nhận hàng",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "b683cb977858d6affcecd7f2e7b489e318385164cbe5b12d9a38f961a11f6496",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-09",
+        "title": "005-ui-09 Nhân bản đơn từ menu đơn giữ nhà cung cấp và dòng hàng",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "e0ef239690fe549c125e30d01be992d374f1b3a0446afa638d121f4824e7714b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-10",
+        "title": "005-ui-10 Đơn quá Target Date được đánh dấu overdue trên giao diện",
+        "file": "ui/purchase-order.spec.ts",
+        "changed": false,
+        "bodyHash": "e52c3e71b7340417038f6cec2e37e3c9b188e423e8c6d8a2aaae0372e58dbd59",
+        "unexecuted": [],
+        "runs": [
+          "element_mismatch",
+          "element_mismatch"
+        ],
+        "class": "element_mismatch",
+        "flaky": false,
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText(/overdue/i).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText(/overdue/i).first() with timeout 5000ms\n  - waiting for getByText(/overdue/i).first()\n"
+      },
+      {
+        "tcId": "005-ui-11",
+        "title": "005-ui-11 Thêm và bớt tồn từ bảng stock",
+        "file": "ui/stock.spec.ts",
+        "changed": false,
+        "bodyHash": "fed25b845611dbd48293d802b0ff8db4575a628c8910ccb91f78c315dff3d5ea",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-12",
+        "title": "005-ui-12 Đếm tồn: ô điền sẵn số hiện tại, lưu số mới và vị trí mới",
+        "file": "ui/stock.spec.ts",
+        "changed": false,
+        "bodyHash": "14ca27445d642c7a2db4f5cda33251eefcd2df059897c6ddf2f65563ab8547aa",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-13",
+        "title": "005-ui-13 Chuyển nhiều item cùng lúc sang vị trí mới",
+        "file": "ui/stock.spec.ts",
+        "changed": false,
+        "bodyHash": "7018094a8e67075e34bf96612810043cae65e68291ee2384735abffe0d5eebbe",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-14",
+        "title": "005-ui-14 Gộp hai item từ bảng stock; tùy chọn cho phép khác biệt mặc định tắt",
+        "file": "ui/stock.spec.ts",
+        "changed": false,
+        "bodyHash": "a40794ef413928dfd330ffd6634c094cd9584428df66d35a8f2aafd607d9cc37",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-15",
+        "title": "005-ui-15 Đổi trạng thái item sang Quarantined",
+        "file": "ui/stock.spec.ts",
+        "changed": false,
+        "bodyHash": "178453e8cda5c18d581246fe172875f2364e445517a420a5c6fa173f123c21d5",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "005-ui-16",
+        "title": "005-ui-16 Panel History của item ghi thao tác thêm, bớt và người thực hiện",
+        "file": "ui/stock.spec.ts",
+        "changed": false,
+        "bodyHash": "291f5d1baff750fd05603324115821249ed375917617e64dc5d9bf153bb655ff",
+        "unexecuted": [],
+        "runs": [
+          "locator_error",
+          "locator_error"
+        ],
+        "class": "locator_error",
+        "flaky": false,
+        "message": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByRole('tab', { name: 'History' })\n"
+      },
+      {
+        "tcId": "005-ui-17",
+        "title": "005-ui-17 Bớt hết số lượng trên giao diện thì item Delete on Deplete bị xóa",
+        "file": "ui/stock.spec.ts",
+        "changed": false,
+        "bodyHash": "5d531bb2c51ed1b3b178c7d09a591521ad0831279d1fffdddd58e03fc8499947",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      }
+    ],
+    "loadErrors": [],
+    "violations": [],
+    "addedTestsNotCounted": [],
+    "environmentErrors": []
+  }
+}
