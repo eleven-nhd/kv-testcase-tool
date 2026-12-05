@@ -18,3 +18,5 @@ bench/**/qc/pbi/*/scores/*/*/output/
 __pycache__/
 ~$*
 docs/report/*.docx
+docs/report/.pylib/
+docs/report/*.pptx

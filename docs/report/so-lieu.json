@@ -1,0 +1,877 @@
+{
+ "runs": {
+  "qckit-001": {
+   "runId": "20261205-040022",
+   "repairRounds": 1,
+   "changedBodies": 1,
+   "before": {
+    "all": {
+     "totals": {
+      "declared": 56,
+      "passed": 48,
+      "assertion_failure": 7,
+      "harness_error": 1
+     },
+     "executable": [
+      55,
+      56
+     ],
+     "executableWithElementMismatch": [
+      55,
+      56
+     ],
+     "pass": [
+      48,
+      56
+     ],
+     "stablePass": [
+      48,
+      56
+     ],
+     "flaky": [
+      1,
+      56
+     ],
+     "retention": [
+      56,
+      56
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 45,
+      "passed": 39,
+      "assertion_failure": 6
+     },
+     "executable": [
+      45,
+      45
+     ],
+     "executableWithElementMismatch": [
+      45,
+      45
+     ],
+     "pass": [
+      39,
+      45
+     ],
+     "stablePass": [
+      39,
+      45
+     ],
+     "flaky": [
+      0,
+      45
+     ],
+     "retention": [
+      45,
+      45
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 11,
+      "passed": 9,
+      "harness_error": 1,
+      "assertion_failure": 1
+     },
+     "executable": [
+      10,
+      11
+     ],
+     "executableWithElementMismatch": [
+      10,
+      11
+     ],
+     "pass": [
+      9,
+      11
+     ],
+     "stablePass": [
+      9,
+      11
+     ],
+     "flaky": [
+      1,
+      11
+     ],
+     "retention": [
+      11,
+      11
+     ]
+    }
+   },
+   "after": {
+    "all": {
+     "totals": {
+      "declared": 56,
+      "passed": 49,
+      "assertion_failure": 7
+     },
+     "executable": [
+      56,
+      56
+     ],
+     "executableWithElementMismatch": [
+      56,
+      56
+     ],
+     "pass": [
+      49,
+      56
+     ],
+     "stablePass": [
+      49,
+      56
+     ],
+     "flaky": [
+      0,
+      56
+     ],
+     "retention": [
+      56,
+      56
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 45,
+      "passed": 39,
+      "assertion_failure": 6
+     },
+     "executable": [
+      45,
+      45
+     ],
+     "executableWithElementMismatch": [
+      45,
+      45
+     ],
+     "pass": [
+      39,
+      45
+     ],
+     "stablePass": [
+      39,
+      45
+     ],
+     "flaky": [
+      0,
+      45
+     ],
+     "retention": [
+      45,
+      45
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 11,
+      "passed": 10,
+      "assertion_failure": 1
+     },
+     "executable": [
+      11,
+      11
+     ],
+     "executableWithElementMismatch": [
+      11,
+      11
+     ],
+     "pass": [
+      10,
+      11
+     ],
+     "stablePass": [
+      10,
+      11
+     ],
+     "flaky": [
+      0,
+      11
+     ],
+     "retention": [
+      11,
+      11
+     ]
+    }
+   },
+   "score_2_8_0": {
+    "scoreId": "20261205-040022-2.8.0-1",
+    "original": {
+     "all": {
+      "declared": 56,
+      "candidate": 0,
+      "failBoth": 7,
+      "passBoth": 43,
+      "passBaseFailVariant": 5,
+      "flaky": 1,
+      "notRunnable": 0,
+      "variantExecutable": 56
+     },
+     "api": {
+      "declared": 45,
+      "candidate": 0,
+      "failBoth": 6,
+      "passBoth": 35,
+      "passBaseFailVariant": 4,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 45
+     },
+     "ui": {
+      "declared": 11,
+      "candidate": 0,
+      "failBoth": 1,
+      "passBoth": 8,
+      "passBaseFailVariant": 1,
+      "flaky": 1,
+      "notRunnable": 0,
+      "variantExecutable": 11
+     }
+    },
+    "final": {
+     "all": {
+      "declared": 56,
+      "candidate": 0,
+      "failBoth": 7,
+      "passBoth": 44,
+      "passBaseFailVariant": 5,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 56
+     },
+     "api": {
+      "declared": 45,
+      "candidate": 0,
+      "failBoth": 6,
+      "passBoth": 35,
+      "passBaseFailVariant": 4,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 45
+     },
+     "ui": {
+      "declared": 11,
+      "candidate": 0,
+      "failBoth": 1,
+      "passBoth": 9,
+      "passBaseFailVariant": 1,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 11
+     }
+    }
+   }
+  },
+  "qckit-002": {
+   "runId": "20261205-083534",
+   "repairRounds": 1,
+   "changedBodies": 2,
+   "before": {
+    "all": {
+     "totals": {
+      "declared": 43,
+      "passed": 37,
+      "assertion_failure": 4,
+      "locator_error": 2
+     },
+     "executable": [
+      41,
+      43
+     ],
+     "executableWithElementMismatch": [
+      41,
+      43
+     ],
+     "pass": [
+      37,
+      43
+     ],
+     "stablePass": [
+      36,
+      43
+     ],
+     "flaky": [
+      1,
+      43
+     ],
+     "retention": [
+      43,
+      43
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 33,
+      "passed": 29,
+      "assertion_failure": 4
+     },
+     "executable": [
+      33,
+      33
+     ],
+     "executableWithElementMismatch": [
+      33,
+      33
+     ],
+     "pass": [
+      29,
+      33
+     ],
+     "stablePass": [
+      28,
+      33
+     ],
+     "flaky": [
+      1,
+      33
+     ],
+     "retention": [
+      33,
+      33
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 10,
+      "passed": 8,
+      "locator_error": 2
+     },
+     "executable": [
+      8,
+      10
+     ],
+     "executableWithElementMismatch": [
+      8,
+      10
+     ],
+     "pass": [
+      8,
+      10
+     ],
+     "stablePass": [
+      8,
+      10
+     ],
+     "flaky": [
+      0,
+      10
+     ],
+     "retention": [
+      10,
+      10
+     ]
+    }
+   },
+   "after": {
+    "all": {
+     "totals": {
+      "declared": 43,
+      "passed": 39,
+      "assertion_failure": 4
+     },
+     "executable": [
+      43,
+      43
+     ],
+     "executableWithElementMismatch": [
+      43,
+      43
+     ],
+     "pass": [
+      39,
+      43
+     ],
+     "stablePass": [
+      38,
+      43
+     ],
+     "flaky": [
+      1,
+      43
+     ],
+     "retention": [
+      43,
+      43
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 33,
+      "passed": 29,
+      "assertion_failure": 4
+     },
+     "executable": [
+      33,
+      33
+     ],
+     "executableWithElementMismatch": [
+      33,
+      33
+     ],
+     "pass": [
+      29,
+      33
+     ],
+     "stablePass": [
+      28,
+      33
+     ],
+     "flaky": [
+      1,
+      33
+     ],
+     "retention": [
+      33,
+      33
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 10,
+      "passed": 10
+     },
+     "executable": [
+      10,
+      10
+     ],
+     "executableWithElementMismatch": [
+      10,
+      10
+     ],
+     "pass": [
+      10,
+      10
+     ],
+     "stablePass": [
+      10,
+      10
+     ],
+     "flaky": [
+      0,
+      10
+     ],
+     "retention": [
+      10,
+      10
+     ]
+    }
+   },
+   "score_2_8_0": {
+    "scoreId": "20261205-083534-2.8.0-1",
+    "original": {
+     "all": {
+      "declared": 43,
+      "candidate": 2,
+      "failBoth": 2,
+      "passBoth": 33,
+      "passBaseFailVariant": 2,
+      "flaky": 1,
+      "notRunnable": 3,
+      "variantExecutable": 40
+     },
+     "api": {
+      "declared": 33,
+      "candidate": 2,
+      "failBoth": 2,
+      "passBoth": 26,
+      "passBaseFailVariant": 2,
+      "flaky": 1,
+      "notRunnable": 0,
+      "variantExecutable": 33
+     },
+     "ui": {
+      "declared": 10,
+      "candidate": 0,
+      "failBoth": 0,
+      "passBoth": 7,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 3,
+      "variantExecutable": 7
+     }
+    },
+    "final": {
+     "all": {
+      "declared": 43,
+      "candidate": 2,
+      "failBoth": 2,
+      "passBoth": 34,
+      "passBaseFailVariant": 2,
+      "flaky": 2,
+      "notRunnable": 1,
+      "variantExecutable": 41
+     },
+     "api": {
+      "declared": 33,
+      "candidate": 2,
+      "failBoth": 2,
+      "passBoth": 25,
+      "passBaseFailVariant": 2,
+      "flaky": 2,
+      "notRunnable": 0,
+      "variantExecutable": 32
+     },
+     "ui": {
+      "declared": 10,
+      "candidate": 0,
+      "failBoth": 0,
+      "passBoth": 9,
+      "passBaseFailVariant": 0,
+      "flaky": 0,
+      "notRunnable": 1,
+      "variantExecutable": 9
+     }
+    }
+   }
+  },
+  "b0-001": {
+   "runId": "20261205-044326",
+   "repairRounds": 0,
+   "changedBodies": 0,
+   "before": {
+    "all": {
+     "totals": {
+      "declared": 81,
+      "passed": 74,
+      "assertion_failure": 7
+     },
+     "executable": [
+      81,
+      81
+     ],
+     "executableWithElementMismatch": [
+      81,
+      81
+     ],
+     "pass": [
+      74,
+      81
+     ],
+     "stablePass": [
+      74,
+      81
+     ],
+     "flaky": [
+      0,
+      81
+     ],
+     "retention": [
+      81,
+      81
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 65,
+      "passed": 59,
+      "assertion_failure": 6
+     },
+     "executable": [
+      65,
+      65
+     ],
+     "executableWithElementMismatch": [
+      65,
+      65
+     ],
+     "pass": [
+      59,
+      65
+     ],
+     "stablePass": [
+      59,
+      65
+     ],
+     "flaky": [
+      0,
+      65
+     ],
+     "retention": [
+      65,
+      65
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 16,
+      "passed": 15,
+      "assertion_failure": 1
+     },
+     "executable": [
+      16,
+      16
+     ],
+     "executableWithElementMismatch": [
+      16,
+      16
+     ],
+     "pass": [
+      15,
+      16
+     ],
+     "stablePass": [
+      15,
+      16
+     ],
+     "flaky": [
+      0,
+      16
+     ],
+     "retention": [
+      16,
+      16
+     ]
+    }
+   },
+   "after": {
+    "all": {
+     "totals": {
+      "declared": 81,
+      "passed": 74,
+      "assertion_failure": 7
+     },
+     "executable": [
+      81,
+      81
+     ],
+     "executableWithElementMismatch": [
+      81,
+      81
+     ],
+     "pass": [
+      74,
+      81
+     ],
+     "stablePass": [
+      74,
+      81
+     ],
+     "flaky": [
+      0,
+      81
+     ],
+     "retention": [
+      81,
+      81
+     ]
+    },
+    "api": {
+     "totals": {
+      "declared": 65,
+      "passed": 59,
+      "assertion_failure": 6
+     },
+     "executable": [
+      65,
+      65
+     ],
+     "executableWithElementMismatch": [
+      65,
+      65
+     ],
+     "pass": [
+      59,
+      65
+     ],
+     "stablePass": [
+      59,
+      65
+     ],
+     "flaky": [
+      0,
+      65
+     ],
+     "retention": [
+      65,
+      65
+     ]
+    },
+    "ui": {
+     "totals": {
+      "declared": 16,
+      "passed": 15,
+      "assertion_failure": 1
+     },
+     "executable": [
+      16,
+      16
+     ],
+     "executableWithElementMismatch": [
+      16,
+      16
+     ],
+     "pass": [
+      15,
+      16
+     ],
+     "stablePass": [
+      15,
+      16
+     ],
+     "flaky": [
+      0,
+      16
+     ],
+     "retention": [
+      16,
+      16
+     ]
+    }
+   },
+   "score_2_8_0": {
+    "scoreId": "20261205-044326-2.8.0-2",
+    "original": {
+     "all": {
+      "declared": 81,
+      "candidate": 0,
+      "failBoth": 7,
+      "passBoth": 69,
+      "passBaseFailVariant": 3,
+      "flaky": 2,
+      "notRunnable": 0,
+      "variantExecutable": 79
+     },
+     "api": {
+      "declared": 65,
+      "candidate": 0,
+      "failBoth": 6,
+      "passBoth": 57,
+      "passBaseFailVariant": 2,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 65
+     },
+     "ui": {
+      "declared": 16,
+      "candidate": 0,
+      "failBoth": 1,
+      "passBoth": 12,
+      "passBaseFailVariant": 1,
+      "flaky": 2,
+      "notRunnable": 0,
+      "variantExecutable": 14
+     }
+    },
+    "final": {
+     "all": {
+      "declared": 81,
+      "candidate": 0,
+      "failBoth": 7,
+      "passBoth": 69,
+      "passBaseFailVariant": 3,
+      "flaky": 2,
+      "notRunnable": 0,
+      "variantExecutable": 79
+     },
+     "api": {
+      "declared": 65,
+      "candidate": 0,
+      "failBoth": 6,
+      "passBoth": 57,
+      "passBaseFailVariant": 2,
+      "flaky": 0,
+      "notRunnable": 0,
+      "variantExecutable": 65
+     },
+     "ui": {
+      "declared": 16,
+      "candidate": 0,
+      "failBoth": 1,
+      "passBoth": 12,
+      "passBaseFailVariant": 1,
+      "flaky": 2,
+      "notRunnable": 0,
+      "variantExecutable": 14
+     }
+    }
+   }
+  }
+ },
+ "plan": {
+  "001": {
+   "cases": 56,
+   "api": 45,
+   "ui": 11,
+   "happy": 12,
+   "negative": 15,
+   "boundary": 6,
+   "business_rule": 15,
+   "state": 8,
+   "assumption": 5,
+   "generated": 56
+  },
+  "002": {
+   "cases": 45,
+   "api": 33,
+   "ui": 12,
+   "happy": 12,
+   "negative": 9,
+   "boundary": 5,
+   "business_rule": 10,
+   "state": 9,
+   "assumption": 5,
+   "generated": 43
+  }
+ },
+ "defects_delegated_claude": {
+  "qckit-001": {
+   "records": 5,
+   "confirmed": 0,
+   "rejected": 1,
+   "undecided": 4
+  },
+  "qckit-002": {
+   "records": 4,
+   "confirmed": 1,
+   "rejected": 0,
+   "undecided": 3
+  },
+  "b0-001": {
+   "records": 5,
+   "confirmed": 0,
+   "rejected": 1,
+   "undecided": 4
+  }
+ },
+ "rq6_delegated_claude": {
+  "unit": "10 quy tắc [Tài liệu] mỗi PBI",
+  "qckit-001": {
+   "all": {
+    "correct": 10,
+    "contradict": 0,
+    "unchecked": 0
+   },
+   "runnable": {
+    "correct": 10,
+    "contradict": 0,
+    "unchecked": 0
+   }
+  },
+  "qckit-002": {
+   "all": {
+    "correct": 10,
+    "contradict": 0,
+    "unchecked": 0
+   },
+   "runnable": {
+    "correct": 9,
+    "contradict": 0,
+    "unchecked": 1
+   }
+  },
+  "b0-001": {
+   "all": {
+    "correct": 9,
+    "contradict": 1,
+    "unchecked": 0
+   },
+   "runnable": {
+    "correct": 9,
+    "contradict": 1,
+    "unchecked": 0
+   }
+  }
+ }
+}
