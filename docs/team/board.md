@@ -65,6 +65,7 @@ Thiết kế: [docs/SPEC.md](../SPEC.md); áp dụng wiki cho C2: [wiki-c2.md](w
 | W43 | Yêu cầu của người thực hiện: báo cáo và slide phải giải thích QC Kit là gì, cách làm, cách hoạt động; đủ yêu cầu đề, chuẩn học thuật, thêm biểu đồ. Ghi ra bản `-v2` | Viết báo cáo (Claude) | xong: `bao-cao-C2-v2.docx` (58 trang), `slide-C2-v2.pptx` (37 slide), commit `95cf205` |
 | W44 | Yêu cầu của người thực hiện: giải thích vì sao kết quả cao; thêm một repo **khó hơn**. Chọn InvenTree 1.7.0 so 1.7.5 (đơn mua, nhận hàng, điều chỉnh tồn), PBI 005; engine không sửa | Môi trường, Wiki, Quản lý, Chấm RQ6 (Claude) | đo xong: 64/64 sinh được, chạy được 61/64, pass 51, 2 flaky, 0 vòng sửa; chấm trên 1.7.5 (a) 0, (c) 9; nghi lỗi 3 xác nhận, 1 bác, 5 chưa quyết (`nghi-loi-005.md`, quyết định của Claude theo uỷ quyền); RQ6 10/10 (diễn giải chặt: 6/10) |
 | W45 | Đưa InvenTree vào báo cáo và slide, lấp chỗ thiếu của Gitea; ghi ra bản `-v3`, giữ nguyên v2 (2026-12-06 sáng, sau khi hạn mức mở lại) | Viết báo cáo, Quản lý (Claude) | xong: `bao-cao-C2-v3.docx` (67 trang), `slide-C2-v3.pptx` (40 slide); quản lý sửa nhãn biểu đồ phễu (25 test fail gồm 1 lệch phần tử) rồi dựng lại. Còn các ô [ĐIỀN] của người thực hiện |
+| W46 | Yêu cầu của người thực hiện: thiết kế lại slide từ đầu, dùng mẫu HUST (file mẫu của người thực hiện, không đưa vào kho) | Slide, Quản lý (Claude) | xong: `slide-C2-v4.pptx`, 25 slide chính + 6 dự phòng, khoảng 17 phút theo ghi chú (chưa nói thử); script `tao-slide-v4.py` nhận `--mau` |
 
 ## Quy tắc chung
 - Số liệu chỉ lấy từ engine. Không bịa, không làm tròn.
