@@ -1,20 +1,20 @@
 # Nghi lỗi PBI 001: bằng chứng và nhãn đề xuất (lần chạy 20261205-040022)
 
-Người đánh giá chỉ đề xuất. Cột "Quyết định của người dùng" để trống. App: Vikunja 2.7.0.
+Người đánh giá chỉ đề xuất. Quyết định ghi sau, ở mục cuối, **do Claude đưa ra theo uỷ quyền**. App: Vikunja 2.7.0.
 
 Nhãn: **APP** app lệch đặc tả; **KV** kỳ vọng sai hoặc không căn cứ; **TH** lỗi tích hợp (dữ liệu, locator, môi trường); **CX** chưa xác định. "Độ chắc" là độ chắc của nhãn đề xuất.
 
 ## Tóm tắt
 
-| Nghi lỗi | Test | Nhãn đề xuất | Độ chắc | Đã quan sát từ trước? | Quyết định của người dùng |
+| Nghi lỗi | Test | Nhãn đề xuất | Độ chắc | Đã quan sát từ trước? | Quyết định |
 |---|---|---|---|---|---|
-| D1 lưu trữ được project mặc định của người khác | 001-api-30 | APP | trung bình | **Có** (Q-03; KB-P21 biến thể writer) | |
-| D2a xóa được project mặc định của chính owner | 001-api-31 | CX | trung bình | **Có** (Q-02, PRJ-O07; KB-P22) | |
-| D2b owner xóa được project mặc định của người được chia sẻ | 001-api-32 | CX (nghiêng APP) | thấp | **Có** (Q-02; KB-P22) | |
-| D3 `hex_color` 7 ký tự đọc lại còn 6 | 001-api-11 | KV | thấp đến trung bình | Không (PRJ-O04 chỉ gần giống) | |
-| D4 nhân bản không chép project con | 001-api-39, 001-ui-09 | CX | trung bình | Không | |
-| D5 403 nhưng không đọc được `code` 3004 | 001-api-24 | CX | trung bình | **Có** (Q-19, PRJ-O15; KB-P15) | |
-| (ngoài defects.json) chập chờn khi bỏ lưu trữ | 001-ui-07 | TH | trung bình | Không | |
+| D1 lưu trữ được project mặc định của người khác | 001-api-30 | APP | trung bình | **Có** (Q-03; KB-P21 biến thể writer) | (Claude theo uỷ quyền) CHƯA XÁC ĐỊNH (nghiêng APP) |
+| D2a xóa được project mặc định của chính owner | 001-api-31 | CX | trung bình | **Có** (Q-02, PRJ-O07; KB-P22) | (Claude theo uỷ quyền) CHƯA XÁC ĐỊNH (nghiêng KV) |
+| D2b owner xóa được project mặc định của người được chia sẻ | 001-api-32 | CX (nghiêng APP) | thấp | **Có** (Q-02; KB-P22) | (Claude theo uỷ quyền) CHƯA XÁC ĐỊNH |
+| D3 `hex_color` 7 ký tự đọc lại còn 6 | 001-api-11 | KV | thấp đến trung bình | Không (PRJ-O04 chỉ gần giống) | (Claude theo uỷ quyền) BÁC |
+| D4 nhân bản không chép project con | 001-api-39, 001-ui-09 | CX | trung bình | Không | (Claude theo uỷ quyền) CHƯA XÁC ĐỊNH |
+| D5 403 nhưng không đọc được `code` 3004 | 001-api-24 | CX | trung bình | **Có** (Q-19, PRJ-O15; KB-P15) | (Claude theo uỷ quyền) CHƯA XÁC ĐỊNH |
+| (ngoài defects.json) chập chờn khi bỏ lưu trữ | 001-ui-07 | TH | trung bình | Không | (Claude theo uỷ quyền) không chốt: không thuộc defects.json, không kiểm lại |
 
 - Ca "Có" ở cột quan sát (api-24, 30, 31, 32; tức D1, D2, D5) **không được tính là lỗi do công cụ tìm ra**, dù người dùng quyết định thế nào. Quan sát cũ làm trên API v1; lần chạy này dùng v2. Nguồn: cuối `docs/team/wiki-quan-sat.md`.
 - Cả 7 test assertion_failure đều fail 4/4 lượt (iter-0, iter-1, mỗi vòng 2 lượt). Thân các test này không đổi so với `original\`; chỉ ui-07 được sửa.
@@ -156,3 +156,98 @@ Lý do mạnh nhất chống lại CX: trong bản 2.7.0 không có câu nào ch
 ## Giới hạn của bản đánh giá
 
 Không chạy app, test hay engine. Không mở thư mục `scores`, file chấm, đáp án, web, changelog hay mã nguồn. Một lệnh liệt kê cây `qc\` có hiện tên một thư mục con trong `scores\` (không mở nội dung); các nhãn trên chỉ dựa vào tài liệu và artefact của lần chạy.
+
+---
+
+## Kiểm lại trên app và quyết định (Claude, theo uỷ quyền)
+
+Các quyết định dưới đây **do Claude đưa ra theo uỷ quyền** của người làm đề tài ("tự kiểm, đánh giá rồi chốt"), không phải của người kiểm. Phần phía trên (viết trước khi kiểm lại) giữ nguyên, trừ cột quyết định trong bảng tóm tắt.
+
+Thang: **XÁC NHẬN** (app trái một nguồn rõ ràng áp dụng cho 2.7.0, thao tác đúng); **BÁC** (kỳ vọng không đủ căn cứ hoặc lỗi của test); **CHƯA XÁC ĐỊNH** (nguồn mâu thuẫn hoặc mơ hồ). Còn nghi ngờ thì chọn CHƯA XÁC ĐỊNH.
+
+**Kết quả: 0 XÁC NHẬN, 1 BÁC (D3), 5 CHƯA XÁC ĐỊNH (D1, D2a, D2b, D4, D5).** D1, D2a, D2b, D5 (api-30, 31, 32, 24) chạm hành vi đã quan sát trước khi sinh test, nên **không được tính là lỗi do công cụ tìm ra**, kể cả nếu sau này có người xác nhận.
+
+### Cách kiểm
+
+- Instance riêng từ `external\vikunja\2.7.0\vikunja-v2.7.0-windows-4.0-amd64.exe` (sha256 khớp file `.sha256`), `127.0.0.1:3460`, dữ liệu SQLite mới, biến môi trường và seed theo `qc.config.json`. `/api/v1/info` trả `v2.7.0`. Mô tả operation và schema `Project.hex_color` của đặc tả v2 app đang phục vụ trùng `E:\qc-ws\pilot-001\openapi.v2.json`.
+- Gửi request bằng script node, không chạy engine hay bộ test, không kiểm qua giao diện. Đã tắt app; cổng 3460 không còn mở.
+- Script và nhật ký đầy đủ (thư mục tạm của phiên, có thể bị dọn): `C:\Users\Admin\AppData\Local\Temp\claude\c1f9cc83a3a8a6ae\32d573d0-8013-484f-be5b-713fc57fe326\scratchpad\kc\verify.mjs`, `C:\Users\Admin\AppData\Local\Temp\claude\c1f9cc83a3a8a6ae\32d573d0-8013-484f-be5b-713fc57fe326\scratchpad\kc\data-2026-12-05T04-37-31-863Z\verify-output.txt`.
+
+### Quan sát chung về project mặc định (D1, D2)
+
+Mỗi hàng dùng một project của qa_owner, đặt làm mặc định rồi đọc lại để xác nhận. Ba hàng "đặc trưng" nằm ngoài kịch bản đã sinh, chỉ để hiểu quy tắc app đang áp dụng.
+
+| Mặc định của | Người thao tác | Lưu trữ (PATCH) | Xóa (DELETE) |
+|---|---|---|---|
+| owner (chủ sở hữu) | owner | 412, `code` 3013 (đối chứng D1) | 204 (D2a) |
+| owner (chủ sở hữu) | writer được nâng admin | 412, `code` 3013 (đặc trưng) | 412, `code` 3012 (đặc trưng) |
+| writer (không sở hữu) | owner | 200, bị lưu trữ (D1) | 204 (D2b) |
+| writer (không sở hữu, admin) | writer | 200, bị lưu trữ (đặc trưng) | 204 (đặc trưng) |
+
+Trong các ca đã thử, app 2.7.0 chỉ bảo vệ **mặc định của chủ sở hữu project**: lưu trữ thì chặn mọi người, xóa thì chỉ chủ sở hữu được. Mặc định của người không sở hữu không được bảo vệ. Về xóa, ba ca mà câu "Default projects" trên `help_trash` nói tới (hàng 1, 2, 4) đều khớp; ca hàng 3 câu đó không nói. Đây là mô tả hành vi, không phải nguồn kỳ vọng.
+
+### D1 (001-api-30): CHƯA XÁC ĐỊNH, nghiêng APP
+
+- **Thực nghiệm.** writer đặt mặc định dp1 (đọc lại đúng), owner PATCH `{"is_archived":true}`: `200`; đọc lại `is_archived=true`; settings writer vẫn trỏ dp1; writer tạo task trong dp1: `412`, `code` 3008. Lặp lại trên project mới: cũng `200`. Đối chứng owner tự đặt mặc định: `412`, `code` 3013, `"This project cannot be archived because it is the default project of a user."`, đọc lại `false`.
+- **Nguồn.** Chỉ có `docs_errors`: «3013 | 412 | This project cannot be archived because a user has set it as their default project.» `help_projects` mục "Archiving a project" và đặc tả v2 không nói gì về project mặc định.
+- **Lý do.** Căn cứ duy nhất là mô tả một mã lỗi, không định nghĩa phạm vi "a user". Dòng anh em 3012 dùng đúng cụm đó nhưng một trang chính thức khác (`help_trash`) cho phép người dùng xóa mặc định của chính mình, tức cụm "a user has set it" trong bảng lỗi không chắc được hiểu theo nghĩa đen "bất kỳ ai". App chặn nhất quán theo mặc định của chủ sở hữu, nên không loại trừ được đó là thiết kế.
+- **Lý do mạnh nhất chống lại.** Câu gốc nói "a user"; không nguồn nào nói ngược lại cho thao tác **lưu trữ** (`help_trash` chỉ nói về xóa và nằm trên trang gắn 2.8.0); chính thông báo lỗi của app 2.7.0 cũng ghi "the default project of a user"; hậu quả đã thấy là writer còn project mặc định mà không ghi được. Nếu coi bảng lỗi là đặc tả thì đây là XÁC NHẬN.
+
+### D2a (001-api-31): CHƯA XÁC ĐỊNH, nghiêng KV
+
+- **Thực nghiệm.** owner đặt mặc định rồi tự DELETE: `204`; GET project `404`/3001, GET task `404`/4002; `default_project_id` của owner thành `0`.
+- **Nguồn.** Mâu thuẫn: bảng lỗi 3012 («...cannot be deleted because a user has set it as their default project.») và `help_trash` («You can delete your own default project. [...] If you delete your default project, you no longer have one.»). Trang `help_trash` ghi «The trash is available from Vikunja 2.8.0 onwards (or unstable builds).», nên chưa chắc câu này viết cho 2.7.0. Đặc tả v2 `projects-delete` («[...] Only project admins may delete it.») không nhắc.
+- **Lý do.** Hai nguồn chính thức nói ngược nhau; theo thang thì không chốt được.
+- **Lý do mạnh nhất chống lại.** Có hai hướng. Hướng BÁC (mạnh hơn): app 2.7.0 làm đúng từng ý của câu help, kể cả việc mặc định bị xóa về `0`, và 3012 vẫn tồn tại cho ca người khác xóa, nên kỳ vọng của test có vẻ đọc quá rộng bảng lỗi. Hướng XÁC NHẬN: theo Q-01 và quy ước của PBI (không lấy câu trên trang thùng rác), AC9 và bảng lỗi cấm rõ. Không dùng hành vi app để phân xử giữa hai nguồn.
+
+### D2b (001-api-32): CHƯA XÁC ĐỊNH
+
+- **Thực nghiệm.** writer đặt mặc định, owner DELETE: `204`; GET project `404`/3001, task `404`/4002; `default_project_id` của writer thành `0`.
+- **Nguồn.** Bảng lỗi 3012 bao trùm nếu hiểu "a user" là bất kỳ ai. `help_trash` chỉ cấm xóa «a project that another user owns and uses as their default project»; ở đây writer dùng nhưng không sở hữu, câu này không cho phép cũng không cấm.
+- **Lý do.** Không có câu nào nói thẳng về ca này, còn độ rộng của "a user" đã bị chính D2a làm lung lay. Cùng một chuẩn với D1.
+- **Lý do mạnh nhất chống lại.** Không nguồn nào cho phép rõ, bảng lỗi thì cấm, và writer mất project mặc định do thao tác của người khác. Đây là lý lẽ để XÁC NHẬN.
+
+### D3 (001-api-11): BÁC
+
+- **Thực nghiệm** (`POST /api/v2/projects`; giá trị đọc lại giống nhau ở v2 và v1):
+
+| Gửi | Status | Thân / đọc lại |
+|---|---|---|
+| `abcdef1` | 201 | thân `"hex_color":"abcdef"`, đọc lại `abcdef` |
+| `abcdef12` | 422 | `"detail":"validation failed"`, `"message":"expected length <= 7"`; không có trong danh sách |
+| `#abcdef` | 201 | thân và đọc lại `abcdef` |
+| `abcdef` | 201 | thân và đọc lại `abcdef` |
+| `#abcdef1` | 422 | `expected length <= 7` |
+| `1234567` / `zzzzzzz` | 201 | đọc lại `123456` / `zzzzzz` |
+
+  PATCH `{"hex_color":"abcdef1"}` trên project có sẵn: `200`, đọc lại `abcdef`.
+- **Nguồn.** Đặc tả v2: «The hex color of this project, without the leading #.», `maxLength: 7`. Đặc tả v1: «The hex color of this project», `maxLength: 7`.
+- **Lý do.** Test đòi `abcdef1` được lưu nguyên. Không câu nào nói vậy: `maxLength` chỉ là giới hạn trên của đầu vào, và chuỗi 7 chữ số không phải dạng màu hex thông dụng. Phần được nguồn hỗ trợ trực tiếp (8 ký tự bị từ chối, không tạo project) thì app làm đúng. Test cũng đã gộp "được nhận" (201, đúng) với "lưu nguyên văn" (không có căn cứ).
+- **Lý do mạnh nhất chống lại.** App trả thành công cho giá trị hợp lệ theo schema của chính nó rồi lặng lẽ cắt mất ký tự, cả khi tạo lẫn khi sửa, và nhận cả chuỗi không phải hex. Đó là điểm đáng ngờ về thiết kế hoặc đặc tả (`maxLength: 7` trong khi chỉ giữ 6), có thể xếp CHƯA XÁC ĐỊNH. BÁC ở đây chỉ bác **kỳ vọng của test**, không khẳng định việc cắt là đúng.
+
+### D4 (001-api-39, 001-ui-09): CHƯA XÁC ĐỊNH
+
+- **Thực nghiệm.** dp2 là con của dp1 và có task "KB viec con". `POST /api/v2/projects/{dp1}/duplicate` `{}`: `201`; đọc danh sách (kể cả `is_archived=true`) ở khoảng 0, 2, 7, 22, 52 giây: project mới duy nhất là bản sao, `0` project con; danh sách v1 cũng vậy. Ba task của dp1 được chép. Đối chứng `PUT /api/v1/projects/{dp1}/duplicate`: `201`, bản sao cũng không có con.
+- **Nguồn.** `help_projects`: «Vikunja creates a new project with copies of its tasks, views, sub-projects, and settings.» Đặc tả v2 `projects-duplicate`: «Deep-copies a project — its tasks, files, kanban data, assignees, comments, attachments, labels, relations and backgrounds — into a new project owned by the authenticated user. [...]»; đặc tả v1 liệt kê tương tự; cả hai không nhắc project con.
+- **Lý do.** Hành vi đã chắc chắn (không phải do bất đồng bộ hay do đọc danh sách thiếu). Cái chưa chắc là nguồn: câu help không ghi phiên bản trên một trang đang tả cả tính năng từ 2.8.0 (Q-14), còn đặc tả của chính bản 2.7.0 liệt kê khá chi tiết mà không có project con.
+- **Lý do mạnh nhất chống lại.** Câu help nói đích danh "sub-projects"; mục Duplicating không gắn phiên bản trong khi trang có ghi chú phiên bản cho phần thùng rác; danh sách trong đặc tả không đầy đủ (view cũng không được nhắc mà vẫn được chép, 001-api-38 pass). Đây là ứng viên gần XÁC NHẬN nếu có nguồn gắn phiên bản 2.7.0 cho câu đó.
+
+### D5 (001-api-24): CHƯA XÁC ĐỊNH
+
+- **Thực nghiệm.** reader `GET /api/v2/projects/{id}` (project mới của owner, không chia sẻ): `403`, `content-type: application/problem+json`, nguyên thân (có một ký tự xuống dòng ở cuối):
+
+```json
+{"$schema":"http://127.0.0.1:3460/api/v2/schemas/VikunjaErrorModel.json","title":"Forbidden","status":403,"detail":"You don't have the permission to see this"}
+```
+
+  Thân là JSON nhưng **không có trường `code`**. Đối chứng cùng project: v1 trả `{"code":0,"message":"You don't have the permission to see this"}`; v2 `/users` trả `403` `code` 3004 ("You need to have read access to this project."); `/tasks` trả `403` `code` 7003; `/views` trả `403` `code` 1; `POST /duplicate` trả `403` không có `code`.
+- **Nguồn.** `docs_errors`: «3004 | 403 | The user needs to have read permissions on that project to perform that action.», cùng bảng có «0001 | 403 | Generic forbidden error.» `docs_api-v2`: «code is Vikunja’s numeric error code, the same one v1 uses. The error code list applies to both versions.» Đặc tả v2: `VikunjaErrorModel.code` không nằm trong danh sách bắt buộc, và không gắn mã nào cho GET project.
+- **Lý do.** Từ chối đúng (403). Không nguồn nào nói GET project phải trả 3004 thay vì một lỗi cấm chung; PBI vừa đòi (AC6) vừa ghi "chưa có kỳ vọng" (Q-19).
+- **Lý do mạnh nhất chống lại.** Dòng 3004 mô tả đúng tình huống này, app 2.7.0 có dùng 3004 cho chính project đó ở endpoint `/users`, và phản hồi GET không mang mã số nào trong khi trang v2 trình bày `code` là một phần của lỗi.
+
+### Còn không chắc, giới hạn
+
+- Không có nguồn gắn phiên bản 2.7.0 cho các trang trực tuyến (`docs_errors`, `help_projects`, `help_trash` tải ngày 2026-12-05). Câu trả lời cho D1, D2, D4 phụ thuộc vào đó. Người làm đề tài có thể đổi quyết định nếu chọn trước một thứ tự ưu tiên nguồn (ví dụ "bảng lỗi theo nghĩa đen, bỏ trang thùng rác" sẽ đưa D1, D2a, D2b về XÁC NHẬN, vẫn không tính cho công cụ).
+- Quy tắc "chỉ bảo vệ mặc định của chủ sở hữu" chỉ rút ra từ tám ca ở bảng trên; chưa thử quyền qua team, link share hay project con.
+- Không kiểm lại D4 qua giao diện; dựa vào artefact ui-09 và việc giao diện gọi cùng endpoint (nhận xét ở trên). Hộp thoại nhân bản ghi trong wiki `man-hinh.md` không nói gì về project con.
+- Không mở web, changelog, mã nguồn, thư mục `scores`, file chấm hay đáp án; không chạy bản 2.8.0. Đã đọc thêm đặc tả v1 và `wiki-quan-sat.md` (phần cuối).

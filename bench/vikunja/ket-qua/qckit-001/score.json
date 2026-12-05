@@ -1,0 +1,3170 @@
+{
+  "pbi": "001",
+  "runId": "20261205-040022",
+  "scoreId": "20261205-040022-2.8.0-1",
+  "variant": "2.8.0",
+  "createdAt": "2026-12-05T04:12:39.772Z",
+  "repeat": 3,
+  "frozenHash": "1b2b557944ab3fef444d79b484a58a95e429ee4173e231c22ec99031d55a55ed",
+  "finalHash": "93a1db70655a94b6c15b15326e6ef35e0a39183507e311f4ac92cda6169c4ab4",
+  "baseRepeat": 2,
+  "variantSource": "E:\\Master\\kv-testcase-tool\\bench\\vikunja\\qc\\qc.config.json",
+  "variantDefinitionHash": "6fe0dfb56f40178da6346a4c6977a1e42ecc4711946dcef9999d06cfcd446ec5",
+  "programHashes": {
+    "base": "e485792c33f537124fb187658a84099a74ab0f1b948a44dee9049fede1ad66b6",
+    "variant": "37be525710b74c2b03f116828334f060c24a50b03a11a3455aa784f07ee7463f"
+  },
+  "status": "complete",
+  "sameSuite": false,
+  "seals": {
+    "original": "ae979617457e3d9bbefd841eb6e2eb77f5e0260922d7faea7d327524f23b88b6",
+    "final": "598d9913c36cf7b61e8935a5ac3c5b06edd56b3915feedb5bf0a35fdaa3f00d4"
+  },
+  "suites": {
+    "original": {
+      "hash": "1b2b557944ab3fef444d79b484a58a95e429ee4173e231c22ec99031d55a55ed",
+      "counts": {
+        "declared": 56,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 7,
+          "assertion_failure": 7,
+          "element_mismatch": 0
+        },
+        "passBoth": 43,
+        "passBaseFailVariant": 5,
+        "flaky": 1,
+        "notRunnable": 0,
+        "variantExecutable": 56
+      },
+      "layers": {
+        "api": {
+          "declared": 45,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 6,
+            "assertion_failure": 6,
+            "element_mismatch": 0
+          },
+          "passBoth": 35,
+          "passBaseFailVariant": 4,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 45
+        },
+        "ui": {
+          "declared": 11,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 1,
+            "assertion_failure": 1,
+            "element_mismatch": 0
+          },
+          "passBoth": 8,
+          "passBaseFailVariant": 1,
+          "flaky": 1,
+          "notRunnable": 0,
+          "variantExecutable": 11
+        }
+      },
+      "tests": [
+        {
+          "tcId": "001-api-25",
+          "title": "001-api-25 Lưu trữ ẩn project khỏi danh sách mặc định nhưng vẫn đọc được",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-26",
+          "title": "001-api-26 Không ghi được lên task của project đã lưu trữ",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-27",
+          "title": "001-api-27 Không sửa được project đã lưu trữ",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-28",
+          "title": "001-api-28 Bỏ lưu trữ đưa project trở lại và cho ghi",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-29",
+          "title": "001-api-29 Không lưu trữ được project mặc định của owner",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-30",
+          "title": "001-api-30 Không lưu trữ được project mặc định của người dùng khác",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(response).not.toBeOK() failed"
+        },
+        {
+          "tcId": "001-api-01",
+          "title": "001-api-01 Người tạo project là owner",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-02",
+          "title": "001-api-02 Project mới có bốn view mặc định",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-03",
+          "title": "001-api-03 Project mới có bucket ở view kanban",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-04",
+          "title": "001-api-04 Title 1 và 250 ký tự được nhận",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-05",
+          "title": "001-api-05 Tạo với title rỗng hoặc 251 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-06",
+          "title": "001-api-06 Sửa title thành rỗng hoặc 251 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-07",
+          "title": "001-api-07 Identifier rỗng và 10 ký tự được nhận, 11 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-08",
+          "title": "001-api-08 Mã task ghép từ identifier và index",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-09",
+          "title": "001-api-09 Người dùng khác tạo project trùng identifier bị lỗi 3007",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-10",
+          "title": "001-api-10 Sửa identifier thành giá trị đã dùng bị lỗi 3007",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-11",
+          "title": "001-api-11 hex_color 7 ký tự được nhận, 8 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-31",
+          "title": "001-api-31 Không xóa được project mặc định của owner",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(response).not.toBeOK() failed"
+        },
+        {
+          "tcId": "001-api-32",
+          "title": "001-api-32 Không xóa được project mặc định của người dùng khác",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(response).not.toBeOK() failed"
+        },
+        {
+          "tcId": "001-api-33",
+          "title": "001-api-33 Reader và writer không xóa được project",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-34",
+          "title": "001-api-34 Người được cấp quyền admin xóa được project",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-35",
+          "title": "001-api-35 Xóa project xóa luôn project con, cháu, view và bucket",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-36",
+          "title": "001-api-36 Xóa project xóa luôn task, kể cả task của project con",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-37",
+          "title": "001-api-37 Nhân bản tạo project mới có bản sao task và nhãn",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-38",
+          "title": "001-api-38 Nhân bản chép view tự thêm và cài đặt",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-39",
+          "title": "001-api-39 Nhân bản chép project con và task của nó",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toHaveLength(expected)"
+        },
+        {
+          "tcId": "001-api-40",
+          "title": "001-api-40 Share chỉ được chép khi duplicate_shares = true",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-41",
+          "title": "001-api-41 Reader nhân bản được ra cấp gốc nhưng không đặt được bản sao dưới dp1",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-43",
+          "title": "001-api-43 Không nhân bản được project không có quyền đọc",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-12",
+          "title": "001-api-12 Phân cấp ba tầng và project con chứa task",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-13",
+          "title": "001-api-13 Reader không tạo được project con",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-14",
+          "title": "001-api-14 Writer tạo được project con",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-15",
+          "title": "001-api-15 Project không thể là con của chính nó",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-16",
+          "title": "001-api-16 Không đặt được project con làm cha",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-17",
+          "title": "001-api-17 Không tạo được vòng gián tiếp qua project cháu",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-18",
+          "title": "001-api-18 Đọc project không tồn tại",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-19",
+          "title": "001-api-19 Reader đọc được nội dung project",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-20",
+          "title": "001-api-20 Reader không thay đổi được project và task",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-21",
+          "title": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-22",
+          "title": "001-api-22 Đổi cha cần quyền admin",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-23",
+          "title": "001-api-23 Writer không tách được project con ra cấp gốc",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-24",
+          "title": "001-api-24 Người không được chia sẻ không đọc được project",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-42",
+          "title": "001-api-42 Đánh dấu yêu thích tính theo từng người dùng",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-44",
+          "title": "001-api-44 Sửa project bằng PUT cả object rồi PATCH từng phần",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-45",
+          "title": "001-api-45 Bỏ trống parent_project_id giữ nguyên cha, admin gửi 0 thì tách ra gốc",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-01",
+          "title": "001-ui-01 Tạo project trên giao diện",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-02",
+          "title": "001-ui-02 Xóa trắng title khi sửa không được lưu",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-03",
+          "title": "001-ui-03 Reader xem được nhưng không lưu được thay đổi",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-04",
+          "title": "001-ui-04 Writer sửa title project trên giao diện",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-10",
+          "title": "001-ui-10 Project yêu thích hiện ở đầu sidebar",
+          "file": "ui/project-favorite.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-05",
+          "title": "001-ui-05 Lưu trữ từ menu làm project rời sidebar",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-06",
+          "title": "001-ui-06 Project đã lưu trữ không thêm được task trên giao diện",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-07",
+          "title": "001-ui-07 Bỏ lưu trữ từ cùng menu rồi thêm task",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "harness_error",
+            "flaky": true,
+            "runs": [
+              "harness_error",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:3457/projects/289/1791"
+        },
+        {
+          "tcId": "001-ui-08",
+          "title": "001-ui-08 Xóa project từ menu xóa cả project con",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-09",
+          "title": "001-ui-09 Nhân bản project từ menu",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toHaveLength(expected)"
+        },
+        {
+          "tcId": "001-ui-11",
+          "title": "001-ui-11 Writer không xóa được project trên giao diện",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    },
+    "final": {
+      "hash": "93a1db70655a94b6c15b15326e6ef35e0a39183507e311f4ac92cda6169c4ab4",
+      "counts": {
+        "declared": 56,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 7,
+          "assertion_failure": 7,
+          "element_mismatch": 0
+        },
+        "passBoth": 44,
+        "passBaseFailVariant": 5,
+        "flaky": 0,
+        "notRunnable": 0,
+        "variantExecutable": 56
+      },
+      "layers": {
+        "api": {
+          "declared": 45,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 6,
+            "assertion_failure": 6,
+            "element_mismatch": 0
+          },
+          "passBoth": 35,
+          "passBaseFailVariant": 4,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 45
+        },
+        "ui": {
+          "declared": 11,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 1,
+            "assertion_failure": 1,
+            "element_mismatch": 0
+          },
+          "passBoth": 9,
+          "passBaseFailVariant": 1,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 11
+        }
+      },
+      "tests": [
+        {
+          "tcId": "001-api-25",
+          "title": "001-api-25 Lưu trữ ẩn project khỏi danh sách mặc định nhưng vẫn đọc được",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-26",
+          "title": "001-api-26 Không ghi được lên task của project đã lưu trữ",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-27",
+          "title": "001-api-27 Không sửa được project đã lưu trữ",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-28",
+          "title": "001-api-28 Bỏ lưu trữ đưa project trở lại và cho ghi",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-29",
+          "title": "001-api-29 Không lưu trữ được project mặc định của owner",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-30",
+          "title": "001-api-30 Không lưu trữ được project mặc định của người dùng khác",
+          "file": "api/projects-archive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(response).not.toBeOK() failed"
+        },
+        {
+          "tcId": "001-api-01",
+          "title": "001-api-01 Người tạo project là owner",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-02",
+          "title": "001-api-02 Project mới có bốn view mặc định",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-03",
+          "title": "001-api-03 Project mới có bucket ở view kanban",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-04",
+          "title": "001-api-04 Title 1 và 250 ký tự được nhận",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-05",
+          "title": "001-api-05 Tạo với title rỗng hoặc 251 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-06",
+          "title": "001-api-06 Sửa title thành rỗng hoặc 251 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-07",
+          "title": "001-api-07 Identifier rỗng và 10 ký tự được nhận, 11 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-08",
+          "title": "001-api-08 Mã task ghép từ identifier và index",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-09",
+          "title": "001-api-09 Người dùng khác tạo project trùng identifier bị lỗi 3007",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-10",
+          "title": "001-api-10 Sửa identifier thành giá trị đã dùng bị lỗi 3007",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-11",
+          "title": "001-api-11 hex_color 7 ký tự được nhận, 8 ký tự bị từ chối",
+          "file": "api/projects-create.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-31",
+          "title": "001-api-31 Không xóa được project mặc định của owner",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(response).not.toBeOK() failed"
+        },
+        {
+          "tcId": "001-api-32",
+          "title": "001-api-32 Không xóa được project mặc định của người dùng khác",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(response).not.toBeOK() failed"
+        },
+        {
+          "tcId": "001-api-33",
+          "title": "001-api-33 Reader và writer không xóa được project",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-34",
+          "title": "001-api-34 Người được cấp quyền admin xóa được project",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-35",
+          "title": "001-api-35 Xóa project xóa luôn project con, cháu, view và bucket",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-36",
+          "title": "001-api-36 Xóa project xóa luôn task, kể cả task của project con",
+          "file": "api/projects-delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-37",
+          "title": "001-api-37 Nhân bản tạo project mới có bản sao task và nhãn",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-38",
+          "title": "001-api-38 Nhân bản chép view tự thêm và cài đặt",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-39",
+          "title": "001-api-39 Nhân bản chép project con và task của nó",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toHaveLength(expected)"
+        },
+        {
+          "tcId": "001-api-40",
+          "title": "001-api-40 Share chỉ được chép khi duplicate_shares = true",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-41",
+          "title": "001-api-41 Reader nhân bản được ra cấp gốc nhưng không đặt được bản sao dưới dp1",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-43",
+          "title": "001-api-43 Không nhân bản được project không có quyền đọc",
+          "file": "api/projects-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-12",
+          "title": "001-api-12 Phân cấp ba tầng và project con chứa task",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-13",
+          "title": "001-api-13 Reader không tạo được project con",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-14",
+          "title": "001-api-14 Writer tạo được project con",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-15",
+          "title": "001-api-15 Project không thể là con của chính nó",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-16",
+          "title": "001-api-16 Không đặt được project con làm cha",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-17",
+          "title": "001-api-17 Không tạo được vòng gián tiếp qua project cháu",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-18",
+          "title": "001-api-18 Đọc project không tồn tại",
+          "file": "api/projects-hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-19",
+          "title": "001-api-19 Reader đọc được nội dung project",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-20",
+          "title": "001-api-20 Reader không thay đổi được project và task",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-21",
+          "title": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-22",
+          "title": "001-api-22 Đổi cha cần quyền admin",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-23",
+          "title": "001-api-23 Writer không tách được project con ra cấp gốc",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-24",
+          "title": "001-api-24 Người không được chia sẻ không đọc được project",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-42",
+          "title": "001-api-42 Đánh dấu yêu thích tính theo từng người dùng",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-44",
+          "title": "001-api-44 Sửa project bằng PUT cả object rồi PATCH từng phần",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-45",
+          "title": "001-api-45 Bỏ trống parent_project_id giữ nguyên cha, admin gửi 0 thì tách ra gốc",
+          "file": "api/projects-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-01",
+          "title": "001-ui-01 Tạo project trên giao diện",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-02",
+          "title": "001-ui-02 Xóa trắng title khi sửa không được lưu",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-03",
+          "title": "001-ui-03 Reader xem được nhưng không lưu được thay đổi",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-04",
+          "title": "001-ui-04 Writer sửa title project trên giao diện",
+          "file": "ui/project-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-10",
+          "title": "001-ui-10 Project yêu thích hiện ở đầu sidebar",
+          "file": "ui/project-favorite.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-05",
+          "title": "001-ui-05 Lưu trữ từ menu làm project rời sidebar",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-06",
+          "title": "001-ui-06 Project đã lưu trữ không thêm được task trên giao diện",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-07",
+          "title": "001-ui-07 Bỏ lưu trữ từ cùng menu rồi thêm task",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": true,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-08",
+          "title": "001-ui-08 Xóa project từ menu xóa cả project con",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-09",
+          "title": "001-ui-09 Nhân bản project từ menu",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toHaveLength(expected)"
+        },
+        {
+          "tcId": "001-ui-11",
+          "title": "001-ui-11 Writer không xóa được project trên giao diện",
+          "file": "ui/project-lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

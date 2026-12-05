@@ -1,0 +1,74 @@
+{
+  "defects": [
+    {
+      "id": "D1",
+      "tcIds": ["001-api-55", "001-api-56"],
+      "ac": "AC9",
+      "steps": [
+        "Reset và seed dữ liệu",
+        "Đặt DP1 làm project mặc định: PATCH /api/v2/user/settings/general {\"default_project_id\": DP1}, bằng qa_owner (001-api-55) hoặc qa_writer (001-api-56); trả 200",
+        "qa_owner gọi DELETE /api/v2/projects/{DP1}"
+      ],
+      "expected": "Yêu cầu bị từ chối, mã lỗi 3012; DP1 và DT1 vẫn đọc được",
+      "source": "PRJ-R24 (docs/errors); KB-P22",
+      "actual": "Cả hai biến thể: DELETE trả status 2xx (res.ok() = true, kỳ vọng false). Các assertion sau đó (mã 3012, đọc lại DP1 và DT1) chưa được thực thi",
+      "confidence": "high"
+    },
+    {
+      "id": "D2",
+      "tcIds": ["001-api-48"],
+      "ac": "AC9",
+      "steps": [
+        "Reset và seed dữ liệu",
+        "qa_writer đặt DP1 làm project mặc định: PATCH /api/v2/user/settings/general {\"default_project_id\": DP1}; trả 200",
+        "qa_owner gọi PATCH /api/v2/projects/{DP1} {\"is_archived\": true} (merge-patch+json)"
+      ],
+      "expected": "Yêu cầu bị từ chối, mã lỗi 3013; DP1 không bị lưu trữ",
+      "source": "PRJ-R21 (docs/errors); KB-P21",
+      "actual": "PATCH trả status 2xx (res.ok() = true, kỳ vọng false). Các assertion sau đó (mã 3013, is_archived) chưa được thực thi. Biến thể owner tự đặt mặc định (001-api-47) passed",
+      "confidence": "high"
+    },
+    {
+      "id": "D3",
+      "tcIds": ["001-api-60", "001-ui-15"],
+      "ac": "AC11",
+      "steps": [
+        "Reset và seed dữ liệu (DP1 có project con DP2)",
+        "qa_owner nhân bản DP1: POST /api/v2/projects/{DP1}/duplicate {} (001-api-60), hoặc menu project > Duplicate > Duplicate trên giao diện (001-ui-15)",
+        "Đọc danh sách project"
+      ],
+      "expected": "Bản sao của DP1 có bản sao của project con DP2 nằm dưới nó",
+      "source": "PRJ-R28 (help/projects: copies of its tasks, views, sub-projects, and settings); KB-P23, KB-P31",
+      "actual": "API: bản sao có 0 project con (kỳ vọng 1). Giao diện: chỉ có 1 project mới (kỳ vọng 2); bản chụp trang cho thấy \"QA Du an - duplicate\" không có project con, \"QA Con\" chỉ nằm dưới \"QA Du an\"",
+      "confidence": "high"
+    },
+    {
+      "id": "D4",
+      "tcIds": ["001-api-36"],
+      "ac": "AC6",
+      "steps": [
+        "Reset và seed dữ liệu",
+        "qa_owner tạo project \"KB rieng\", không chia sẻ",
+        "qa_reader gọi GET /api/v2/projects/{id}"
+      ],
+      "expected": "HTTP 403, body có code 3004",
+      "source": "PRJ-R27 (docs/errors); KB-P15; xem thêm Q-19",
+      "actual": "HTTP 403 đúng, nhưng body không có trường code (undefined). Assertion danh sách project của reader sau đó chưa được thực thi. Q-19 ghi chưa rõ thao tác nào trả mã 3004 hay 4005, cần người duyệt xác nhận",
+      "confidence": "medium"
+    },
+    {
+      "id": "D5",
+      "tcIds": ["001-api-12"],
+      "ac": "AC3",
+      "steps": [
+        "Reset và seed dữ liệu",
+        "qa_owner gọi POST /api/v2/projects {\"title\": \"KB mau\", \"hex_color\": \"abcdef1\"}; trả 201",
+        "GET project vừa tạo"
+      ],
+      "expected": "hex_color 7 ký tự được nhận và đọc lại là \"abcdef1\"",
+      "source": "PRJ-R10 (OpenAPI v2, schema Project: maxLength 7); KB-P04; quy ước biên ở đầu kich-ban.md",
+      "actual": "Tạo trả 201 nhưng đọc lại hex_color là \"abcdef\" (mất ký tự thứ 7). Đặc tả chỉ nêu độ dài tối đa; chuỗi 7 ký tự không phải mã màu hex thông thường nên việc cắt có thể là chủ ý",
+      "confidence": "low"
+    }
+  ]
+}

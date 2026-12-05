@@ -1,0 +1,57 @@
+{
+  "defects": [
+    {
+      "id": "D1",
+      "tcIds": ["002-api-12"],
+      "ac": "AC5",
+      "steps": [
+        "Owner PATCH task DT1 với percent_done 0.5 và đọc lại để xác nhận",
+        "Owner PATCH /api/v2/tasks/{DT1} với {\"percent_done\": -0.01} (merge-patch+json)"
+      ],
+      "expected": "Request bị từ chối (status không phải 2xx) và percent_done vẫn là 0.5",
+      "source": "AC5: \"`percent_done` trong khoảng 0 đến 1\"; TSK-R16: \"(v2) `percent_done` trong khoảng 0..1 (API).\"",
+      "actual": "Request -0.01 trả status 2xx (low.ok() = true, dòng 250). Test dừng tại đó: giá trị đọc lại, ca 1.01 và ca tạo mới với 1.01 chưa được kiểm. Giới hạn 0..1 chỉ nằm trong mô tả trường, schema không khai minimum/maximum (spec.md mục 4.3).",
+      "confidence": "high"
+    },
+    {
+      "id": "D2",
+      "tcIds": ["002-api-14"],
+      "ac": "AC5",
+      "steps": [
+        "Owner PATCH /api/v2/tasks/{DT1} với {\"hex_color\": \"#1a2b3c\"} (merge-patch+json)",
+        "Owner GET task DT1"
+      ],
+      "expected": "hex_color đọc lại không chứa # (từ chối hoặc chuẩn hóa đều được chấp nhận)",
+      "source": "AC5: \"`hex_color` của task tối đa 7 ký tự, không gồm `#`\"; TSK-R17. Ca có assumption: true (spec.md mục 5): \"Không gồm `#`\" được hiểu là giá trị đọc lại không bao giờ chứa #.",
+      "actual": "hex_color đọc lại là \"#1a2b3c\"",
+      "confidence": "medium"
+    },
+    {
+      "id": "D3",
+      "tcIds": ["002-api-16"],
+      "ac": "AC6",
+      "steps": [
+        "Owner POST /api/v2/projects/{DP1}/tasks với {\"title\": \"KB done_at\", \"done\": true, \"done_at\": \"2000-01-01T00:00:00Z\"}",
+        "Owner GET task vừa tạo"
+      ],
+      "expected": "done_at do server đặt, khác giá trị 2000-01-01T00:00:00Z client gửi",
+      "source": "AC6: \"`done_at` do server đặt, giá trị client gửi bị bỏ qua\"; TSK-R10",
+      "actual": "done_at đọc lại bằng 2000-01-01T00:00:00Z (assertion dòng 87). Các assertion trước đó trong cùng test, gồm ca PATCH chỉ gửi done_at, không fail.",
+      "confidence": "high"
+    },
+    {
+      "id": "D4",
+      "tcIds": ["002-api-23"],
+      "ac": "AC9",
+      "steps": [
+        "Owner tạo task với due_date 2030-01-31T10:00:00Z, repeat_mode 1 (Monthly)",
+        "Owner PATCH {\"done\": true}",
+        "Owner GET task"
+      ],
+      "expected": "due_date mới là 2030-02-28T10:00:00Z",
+      "source": "AC9: \"Monthly giữ cùng ngày mỗi tháng, tháng ngắn hơn lấy ngày cuối tháng\"; TSK-R21",
+      "actual": "due_date mới là 2030-03-03T10:00:00Z (epoch ms 1898762400000, mong đợi 1898503200000; dòng 195). Test dừng tại đó: ca năm nhuận 2028-01-31 và ca 2030-03-31 chưa được kiểm.",
+      "confidence": "high"
+    }
+  ]
+}

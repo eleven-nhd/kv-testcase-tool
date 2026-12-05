@@ -1,0 +1,4361 @@
+{
+  "pbi": "001",
+  "runId": "20261205-044326",
+  "scoreId": "20261205-044326-2.8.0-2",
+  "variant": "2.8.0",
+  "createdAt": "2026-12-05T08:17:22.993Z",
+  "repeat": 3,
+  "frozenHash": "d1dc120ecbb3b64c17be543d38e8faa0692ade1057343a365acce8fcc69fe986",
+  "finalHash": "d1dc120ecbb3b64c17be543d38e8faa0692ade1057343a365acce8fcc69fe986",
+  "baseRepeat": 2,
+  "variantSource": "E:\\Master\\kv-testcase-tool\\bench\\vikunja\\qc\\qc.config.json",
+  "variantDefinitionHash": "6fe0dfb56f40178da6346a4c6977a1e42ecc4711946dcef9999d06cfcd446ec5",
+  "programHashes": {
+    "base": "e485792c33f537124fb187658a84099a74ab0f1b948a44dee9049fede1ad66b6",
+    "variant": "37be525710b74c2b03f116828334f060c24a50b03a11a3455aa784f07ee7463f"
+  },
+  "status": "complete",
+  "sameSuite": true,
+  "seals": {
+    "original": "e80b7f38d5ee8b86458f346245aa3c17b915583fd094d0e51b13ca437db8d644"
+  },
+  "suites": {
+    "original": {
+      "hash": "d1dc120ecbb3b64c17be543d38e8faa0692ade1057343a365acce8fcc69fe986",
+      "counts": {
+        "declared": 81,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 7,
+          "assertion_failure": 7,
+          "element_mismatch": 0
+        },
+        "passBoth": 69,
+        "passBaseFailVariant": 3,
+        "flaky": 2,
+        "notRunnable": 0,
+        "variantExecutable": 79
+      },
+      "layers": {
+        "api": {
+          "declared": 65,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 6,
+            "assertion_failure": 6,
+            "element_mismatch": 0
+          },
+          "passBoth": 57,
+          "passBaseFailVariant": 2,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 65
+        },
+        "ui": {
+          "declared": 16,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 1,
+            "assertion_failure": 1,
+            "element_mismatch": 0
+          },
+          "passBoth": 12,
+          "passBaseFailVariant": 1,
+          "flaky": 2,
+          "notRunnable": 0,
+          "variantExecutable": 14
+        }
+      },
+      "tests": [
+        {
+          "tcId": "001-api-37",
+          "title": "001-api-37 [PRJ-R17, PRJ-R20] danh sách chỉ gồm project đã lưu trữ khi is_archived=true",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-38",
+          "title": "001-api-38 [PRJ-R17] project đã lưu trữ và task của nó vẫn đọc được",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-39",
+          "title": "001-api-39 [PRJ-R19] không tạo được task trong project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-40",
+          "title": "001-api-40 [PRJ-R19] không sửa được title task của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-41",
+          "title": "001-api-41 [PRJ-R19] không mở lại được task đã xong của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-42",
+          "title": "001-api-42 [PRJ-R19] không xóa được task của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-43",
+          "title": "001-api-43 [PRJ-R19] không gắn được label vào task của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-44",
+          "title": "001-api-44 [PRJ-R17, PRJ-R19] không sửa được project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-45",
+          "title": "001-api-45 [PRJ-R18] bỏ lưu trữ thì project trở lại danh sách và ghi được",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-46",
+          "title": "001-api-46 [PRJ-R25] reader không lưu trữ được project",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-47",
+          "title": "001-api-47 [PRJ-R21] không lưu trữ được project mặc định của owner (3013)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-48",
+          "title": "001-api-48 [PRJ-R21] không lưu trữ được project mặc định của người dùng khác (3013)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-01",
+          "title": "001-api-01 [PRJ-R02] người tạo project là owner",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-02",
+          "title": "001-api-02 [PRJ-R04, GEN-R04] project mới có bốn view mặc định và bucket backlog",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-03",
+          "title": "001-api-03 [PRJ-R05] title 1 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-04",
+          "title": "001-api-04 [PRJ-R05] title 250 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-05",
+          "title": "001-api-05 [PRJ-R05, PRJ-R06] tạo project với title rỗng bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-06",
+          "title": "001-api-06 [PRJ-R05] tạo project với title 251 ký tự bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-07",
+          "title": "001-api-07 [PRJ-R06] sửa title thành rỗng bị từ chối, title giữ nguyên",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-08",
+          "title": "001-api-08 [PRJ-R05] sửa title thành 251 ký tự bị từ chối, title giữ nguyên",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-09",
+          "title": "001-api-09 [PRJ-R07] identifier rỗng và 10 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-10",
+          "title": "001-api-10 [PRJ-R07] identifier 11 ký tự bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-11",
+          "title": "001-api-11 [PRJ-R07] identifier của project dùng để tạo mã task",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-12",
+          "title": "001-api-12 [PRJ-R10] hex_color 7 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-13",
+          "title": "001-api-13 [PRJ-R10] hex_color 8 ký tự bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-14",
+          "title": "001-api-14 [PRJ-R08, PRJ-R09] tạo project trùng identifier trả lỗi 3007",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-15",
+          "title": "001-api-15 [PRJ-R08, PRJ-R09] identifier duy nhất cả giữa project của người dùng khác",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-16",
+          "title": "001-api-16 [PRJ-R08, PRJ-R09] sửa identifier thành giá trị đã có trả lỗi 3007",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-49",
+          "title": "001-api-49 [PRJ-R23] xóa project xóa luôn project con",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-50",
+          "title": "001-api-50 [PRJ-R23] xóa project xóa luôn task của nó và của project con",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-51",
+          "title": "001-api-51 [PRJ-R23] xóa project xóa luôn view và bucket",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-52",
+          "title": "001-api-52 [PRJ-R22] reader không xóa được project",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-53",
+          "title": "001-api-53 [PRJ-R22, PRJ-R13] writer không xóa được project",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-54",
+          "title": "001-api-54 [PRJ-R22] người được nâng lên admin xóa được project",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-55",
+          "title": "001-api-55 [PRJ-R24] không xóa được project mặc định của owner (3012)",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-56",
+          "title": "001-api-56 [PRJ-R24] không xóa được project mặc định của người dùng khác (3012)",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-57",
+          "title": "001-api-57 [PRJ-R28] nhân bản tạo project mới thuộc người gọi, bản gốc không đổi",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-58",
+          "title": "001-api-58 [PRJ-R28] bản sao có bản sao của các task",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-59",
+          "title": "001-api-59 [PRJ-R28] bản sao có bản sao của các view",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-60",
+          "title": "001-api-60 [PRJ-R28] bản sao có bản sao của project con",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toHaveLength(expected)"
+        },
+        {
+          "tcId": "001-api-61",
+          "title": "001-api-61 [PRJ-R28] bản sao giữ cài đặt mô tả và màu",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-62",
+          "title": "001-api-62 [PRJ-R28] mặc định không chép chia sẻ sang bản sao",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-63",
+          "title": "001-api-63 [PRJ-R28] duplicate_shares=true chép chia sẻ sang bản sao",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-64",
+          "title": "001-api-64 [PRJ-R28] reader nhân bản được ra cấp gốc và là owner bản sao",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-65",
+          "title": "001-api-65 [PRJ-R28] nhân bản vào project cha không có quyền ghi bị từ chối",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-17",
+          "title": "001-api-17 [PRJ-R01] xếp phân cấp ba cấp và tạo task trong project cháu",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-18",
+          "title": "001-api-18 [PRJ-R03] reader không tạo được project con",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-19",
+          "title": "001-api-19 [PRJ-R03] writer tạo được project con",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-20",
+          "title": "001-api-20 [PRJ-R14] project không thể là con của chính nó (3010)",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-21",
+          "title": "001-api-21 [PRJ-R15] không đặt project con trực tiếp làm cha (3011)",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-22",
+          "title": "001-api-22 [PRJ-R15] không tạo vòng qua project cháu (3011)",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-23",
+          "title": "001-api-23 [PRJ-R16] đọc project không tồn tại trả 404, mã 3001",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-24",
+          "title": "001-api-24 [PRJ-R25] reader xem được project, task, label và view",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-25",
+          "title": "001-api-25 [PRJ-R25, PRJ-R13] reader không sửa được project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-26",
+          "title": "001-api-26 [PRJ-R25, TSK-R02] reader không tạo được task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-27",
+          "title": "001-api-27 [PRJ-R25] reader không sửa được task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-28",
+          "title": "001-api-28 [PRJ-R25, TSK-R28] reader không xóa được task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-29",
+          "title": "001-api-29 [PRJ-R25] reader không gắn được label vào task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-30",
+          "title": "001-api-30 [PRJ-R26, PRJ-R13] writer xem và sửa được project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-31",
+          "title": "001-api-31 [PRJ-R26] writer tạo, sửa, gắn label và xóa task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-32",
+          "title": "001-api-32 [PRJ-R13] sửa project bằng PUT cả object và PATCH một phần",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-33",
+          "title": "001-api-33 [PRJ-R13] quyền ghi không đủ để đổi cha project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-34",
+          "title": "001-api-34 [PRJ-R13] admin đổi được cha project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-35",
+          "title": "001-api-35 [PRJ-R13] quyền ghi không đủ để tách project con ra cấp gốc",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-36",
+          "title": "001-api-36 [PRJ-R27] người không được chia sẻ đọc project nhận 403, mã 3004",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-ui-01",
+          "title": "001-ui-01 [PRJ-R02, GEN-R04] tạo project trên giao diện: người tạo là owner, có bốn view",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-02",
+          "title": "001-ui-02 [PRJ-R05] tạo project với title 1 ký tự trên giao diện",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-03",
+          "title": "001-ui-03 [PRJ-R06] không tạo được project với title rỗng trên giao diện",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-04",
+          "title": "001-ui-04 [PRJ-R06] xóa trống title khi sửa rồi Save: title không đổi",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-11",
+          "title": "001-ui-11 [PRJ-R17] lưu trữ từ menu project: project bị ẩn khỏi sidebar và danh sách",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "element_mismatch",
+            "flaky": true,
+            "runs": [
+              "element_mismatch",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-12",
+          "title": "001-ui-12 [PRJ-R17, PRJ-R19] project đã lưu trữ không thêm được task trên giao diện",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-13",
+          "title": "001-ui-13 [PRJ-R18] bỏ lưu trữ từ cùng menu project rồi thêm được task",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "harness_error",
+            "flaky": true,
+            "runs": [
+              "harness_error",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-14",
+          "title": "001-ui-14 [PRJ-R22, PRJ-R23] admin xóa project từ menu: project và project con biến mất",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-15",
+          "title": "001-ui-15 [PRJ-R28] nhân bản từ menu project: có bản sao task, view và project con",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-ui-16",
+          "title": "001-ui-16 [PRJ-R29] project được đánh dấu yêu thích hiện ở đầu sidebar",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-05",
+          "title": "001-ui-05 [PRJ-R26] writer sửa được title project",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-06",
+          "title": "001-ui-06 [PRJ-R26] writer tạo được task trong project được chia sẻ",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-07",
+          "title": "001-ui-07 [PRJ-R25] reader xem được task của project",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-08",
+          "title": "001-ui-08 [PRJ-R25] reader thử đổi title project: không có gì được lưu",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-09",
+          "title": "001-ui-09 [PRJ-R25] reader thử đánh dấu xong task: không có gì được lưu",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-10",
+          "title": "001-ui-10 [PRJ-R22] writer thử xóa project trên giao diện: project còn nguyên",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    },
+    "final": {
+      "hash": "d1dc120ecbb3b64c17be543d38e8faa0692ade1057343a365acce8fcc69fe986",
+      "counts": {
+        "declared": 81,
+        "candidate": {
+          "count": 0,
+          "assertion_failure": 0,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 7,
+          "assertion_failure": 7,
+          "element_mismatch": 0
+        },
+        "passBoth": 69,
+        "passBaseFailVariant": 3,
+        "flaky": 2,
+        "notRunnable": 0,
+        "variantExecutable": 79
+      },
+      "layers": {
+        "api": {
+          "declared": 65,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 6,
+            "assertion_failure": 6,
+            "element_mismatch": 0
+          },
+          "passBoth": 57,
+          "passBaseFailVariant": 2,
+          "flaky": 0,
+          "notRunnable": 0,
+          "variantExecutable": 65
+        },
+        "ui": {
+          "declared": 16,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 1,
+            "assertion_failure": 1,
+            "element_mismatch": 0
+          },
+          "passBoth": 12,
+          "passBaseFailVariant": 1,
+          "flaky": 2,
+          "notRunnable": 0,
+          "variantExecutable": 14
+        }
+      },
+      "tests": [
+        {
+          "tcId": "001-api-37",
+          "title": "001-api-37 [PRJ-R17, PRJ-R20] danh sách chỉ gồm project đã lưu trữ khi is_archived=true",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-38",
+          "title": "001-api-38 [PRJ-R17] project đã lưu trữ và task của nó vẫn đọc được",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-39",
+          "title": "001-api-39 [PRJ-R19] không tạo được task trong project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-40",
+          "title": "001-api-40 [PRJ-R19] không sửa được title task của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-41",
+          "title": "001-api-41 [PRJ-R19] không mở lại được task đã xong của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-42",
+          "title": "001-api-42 [PRJ-R19] không xóa được task của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-43",
+          "title": "001-api-43 [PRJ-R19] không gắn được label vào task của project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-44",
+          "title": "001-api-44 [PRJ-R17, PRJ-R19] không sửa được project đã lưu trữ (3008)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-45",
+          "title": "001-api-45 [PRJ-R18] bỏ lưu trữ thì project trở lại danh sách và ghi được",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-46",
+          "title": "001-api-46 [PRJ-R25] reader không lưu trữ được project",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-47",
+          "title": "001-api-47 [PRJ-R21] không lưu trữ được project mặc định của owner (3013)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-48",
+          "title": "001-api-48 [PRJ-R21] không lưu trữ được project mặc định của người dùng khác (3013)",
+          "file": "api/archive.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-01",
+          "title": "001-api-01 [PRJ-R02] người tạo project là owner",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-02",
+          "title": "001-api-02 [PRJ-R04, GEN-R04] project mới có bốn view mặc định và bucket backlog",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-03",
+          "title": "001-api-03 [PRJ-R05] title 1 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-04",
+          "title": "001-api-04 [PRJ-R05] title 250 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-05",
+          "title": "001-api-05 [PRJ-R05, PRJ-R06] tạo project với title rỗng bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-06",
+          "title": "001-api-06 [PRJ-R05] tạo project với title 251 ký tự bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-07",
+          "title": "001-api-07 [PRJ-R06] sửa title thành rỗng bị từ chối, title giữ nguyên",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-08",
+          "title": "001-api-08 [PRJ-R05] sửa title thành 251 ký tự bị từ chối, title giữ nguyên",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-09",
+          "title": "001-api-09 [PRJ-R07] identifier rỗng và 10 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-10",
+          "title": "001-api-10 [PRJ-R07] identifier 11 ký tự bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-11",
+          "title": "001-api-11 [PRJ-R07] identifier của project dùng để tạo mã task",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-12",
+          "title": "001-api-12 [PRJ-R10] hex_color 7 ký tự được nhận",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-13",
+          "title": "001-api-13 [PRJ-R10] hex_color 8 ký tự bị từ chối",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-14",
+          "title": "001-api-14 [PRJ-R08, PRJ-R09] tạo project trùng identifier trả lỗi 3007",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-15",
+          "title": "001-api-15 [PRJ-R08, PRJ-R09] identifier duy nhất cả giữa project của người dùng khác",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-16",
+          "title": "001-api-16 [PRJ-R08, PRJ-R09] sửa identifier thành giá trị đã có trả lỗi 3007",
+          "file": "api/create.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-49",
+          "title": "001-api-49 [PRJ-R23] xóa project xóa luôn project con",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-50",
+          "title": "001-api-50 [PRJ-R23] xóa project xóa luôn task của nó và của project con",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-51",
+          "title": "001-api-51 [PRJ-R23] xóa project xóa luôn view và bucket",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-52",
+          "title": "001-api-52 [PRJ-R22] reader không xóa được project",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-53",
+          "title": "001-api-53 [PRJ-R22, PRJ-R13] writer không xóa được project",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-54",
+          "title": "001-api-54 [PRJ-R22] người được nâng lên admin xóa được project",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-55",
+          "title": "001-api-55 [PRJ-R24] không xóa được project mặc định của owner (3012)",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-56",
+          "title": "001-api-56 [PRJ-R24] không xóa được project mặc định của người dùng khác (3012)",
+          "file": "api/delete.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-api-57",
+          "title": "001-api-57 [PRJ-R28] nhân bản tạo project mới thuộc người gọi, bản gốc không đổi",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-58",
+          "title": "001-api-58 [PRJ-R28] bản sao có bản sao của các task",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-59",
+          "title": "001-api-59 [PRJ-R28] bản sao có bản sao của các view",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-60",
+          "title": "001-api-60 [PRJ-R28] bản sao có bản sao của project con",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toHaveLength(expected)"
+        },
+        {
+          "tcId": "001-api-61",
+          "title": "001-api-61 [PRJ-R28] bản sao giữ cài đặt mô tả và màu",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-62",
+          "title": "001-api-62 [PRJ-R28] mặc định không chép chia sẻ sang bản sao",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-63",
+          "title": "001-api-63 [PRJ-R28] duplicate_shares=true chép chia sẻ sang bản sao",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-64",
+          "title": "001-api-64 [PRJ-R28] reader nhân bản được ra cấp gốc và là owner bản sao",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-65",
+          "title": "001-api-65 [PRJ-R28] nhân bản vào project cha không có quyền ghi bị từ chối",
+          "file": "api/duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-17",
+          "title": "001-api-17 [PRJ-R01] xếp phân cấp ba cấp và tạo task trong project cháu",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-18",
+          "title": "001-api-18 [PRJ-R03] reader không tạo được project con",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-19",
+          "title": "001-api-19 [PRJ-R03] writer tạo được project con",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-20",
+          "title": "001-api-20 [PRJ-R14] project không thể là con của chính nó (3010)",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-21",
+          "title": "001-api-21 [PRJ-R15] không đặt project con trực tiếp làm cha (3011)",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-22",
+          "title": "001-api-22 [PRJ-R15] không tạo vòng qua project cháu (3011)",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-23",
+          "title": "001-api-23 [PRJ-R16] đọc project không tồn tại trả 404, mã 3001",
+          "file": "api/hierarchy.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-24",
+          "title": "001-api-24 [PRJ-R25] reader xem được project, task, label và view",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-25",
+          "title": "001-api-25 [PRJ-R25, PRJ-R13] reader không sửa được project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-26",
+          "title": "001-api-26 [PRJ-R25, TSK-R02] reader không tạo được task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-27",
+          "title": "001-api-27 [PRJ-R25] reader không sửa được task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-28",
+          "title": "001-api-28 [PRJ-R25, TSK-R28] reader không xóa được task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-29",
+          "title": "001-api-29 [PRJ-R25] reader không gắn được label vào task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-30",
+          "title": "001-api-30 [PRJ-R26, PRJ-R13] writer xem và sửa được project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-31",
+          "title": "001-api-31 [PRJ-R26] writer tạo, sửa, gắn label và xóa task",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-32",
+          "title": "001-api-32 [PRJ-R13] sửa project bằng PUT cả object và PATCH một phần",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-33",
+          "title": "001-api-33 [PRJ-R13] quyền ghi không đủ để đổi cha project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-34",
+          "title": "001-api-34 [PRJ-R13] admin đổi được cha project",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-35",
+          "title": "001-api-35 [PRJ-R13] quyền ghi không đủ để tách project con ra cấp gốc",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-api-36",
+          "title": "001-api-36 [PRJ-R27] người không được chia sẻ đọc project nhận 403, mã 3004",
+          "file": "api/permissions.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-ui-01",
+          "title": "001-ui-01 [PRJ-R02, GEN-R04] tạo project trên giao diện: người tạo là owner, có bốn view",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-02",
+          "title": "001-ui-02 [PRJ-R05] tạo project với title 1 ký tự trên giao diện",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-03",
+          "title": "001-ui-03 [PRJ-R06] không tạo được project với title rỗng trên giao diện",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-04",
+          "title": "001-ui-04 [PRJ-R06] xóa trống title khi sửa rồi Save: title không đổi",
+          "file": "ui/create-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-11",
+          "title": "001-ui-11 [PRJ-R17] lưu trữ từ menu project: project bị ẩn khỏi sidebar và danh sách",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "element_mismatch",
+            "flaky": true,
+            "runs": [
+              "element_mismatch",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-12",
+          "title": "001-ui-12 [PRJ-R17, PRJ-R19] project đã lưu trữ không thêm được task trên giao diện",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-13",
+          "title": "001-ui-13 [PRJ-R18] bỏ lưu trữ từ cùng menu project rồi thêm được task",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "harness_error",
+            "flaky": true,
+            "runs": [
+              "harness_error",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-14",
+          "title": "001-ui-14 [PRJ-R22, PRJ-R23] admin xóa project từ menu: project và project con biến mất",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-15",
+          "title": "001-ui-15 [PRJ-R28] nhân bản từ menu project: có bản sao task, view và project con",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "001-ui-16",
+          "title": "001-ui-16 [PRJ-R29] project được đánh dấu yêu thích hiện ở đầu sidebar",
+          "file": "ui/lifecycle.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-05",
+          "title": "001-ui-05 [PRJ-R26] writer sửa được title project",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-06",
+          "title": "001-ui-06 [PRJ-R26] writer tạo được task trong project được chia sẻ",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-07",
+          "title": "001-ui-07 [PRJ-R25] reader xem được task của project",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-08",
+          "title": "001-ui-08 [PRJ-R25] reader thử đổi title project: không có gì được lưu",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-09",
+          "title": "001-ui-09 [PRJ-R25] reader thử đánh dấu xong task: không có gì được lưu",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "001-ui-10",
+          "title": "001-ui-10 [PRJ-R22] writer thử xóa project trên giao diện: project còn nguyên",
+          "file": "ui/permissions.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    }
+  },
+  "warnings": [
+    "Lần chạy 20261205-044326 đã được chấm trên \"2.8.0\" 1 lần trước đó (20261205-044326-2.8.0-1). Phải đọc cùng nhau, không chọn lần đẹp nhất."
+  ]
+}

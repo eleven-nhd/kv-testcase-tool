@@ -1,0 +1,9 @@
+{
+  "001-api-11": {
+    "status": "rejected",
+    "reason": "Claude quyết theo uỷ quyền, chưa có người kiểm: nguồn chỉ đặt maxLength 7, không nói giá trị phải được lưu nguyên; xem docs/team/nghi-loi-001.md",
+    "at": "2026-12-05T04:41:04.243Z",
+    "bodyHash": "28d8262e914b0a564ac1de2cb7ea599f23276c80562279675516a3ec3a8277d1",
+    "messageHash": "77dc05620fec1a8850f2c1989ab4ada562669400b95a1ad6d07f03e1d9f4f758"
+  }
+}

@@ -13,7 +13,7 @@ Thiết kế: [docs/SPEC.md](../SPEC.md); áp dụng wiki cho C2: [wiki-c2.md](w
 | Tổng hợp | subagent (khi đã có số liệu) | Viết báo cáo đề tài từ kết quả engine | `docs/report/` |
 
 ## Việc của người dùng (nhóm không tự quyết)
-- Duyệt plan của PBI; xác nhận hoặc bác nghi lỗi (đang chờ: D1 của PBI 001).
+- Duyệt plan của PBI; xác nhận hoặc bác nghi lỗi (đợt 2026-12-05 do Claude quyết theo uỷ quyền, xem W28; người có thể quyết lại).
 - Hạn nộp, số giờ mỗi tuần; thầy cô có chấp nhận lỗi chèn/mutant là "lỗi phát hiện" không; có bạn học gieo lỗi cho app giữ lại không.
 - Commit.
 
@@ -47,6 +47,19 @@ Thiết kế: [docs/SPEC.md](../SPEC.md); áp dụng wiki cho C2: [wiki-c2.md](w
 | W25 | RQ6: `bench/vikunja/rq6.mjs` gom bằng chứng thành phiếu chấm và đếm trạng thái người chấm điền ([rq6-mau.md](rq6-mau.md)); máy không gán trạng thái | Quản lý + người dùng chấm | viết xong; phiếu PBI 001: [rq6-phieu-001.md](rq6-phieu-001.md). Chờ người dùng chấm |
 | W26 | `/qc:run-test 001` trên Vikunja 2.7.0 | Quản lý | xong (2026-12-05, 11:00–11:12), runId `20261205-040022`, 1 vòng sửa. Trước sửa: chạy được 55/56 (API 45/45, giao diện 10/11), pass 48/56. Sau sửa: 56/56, pass 49/56. 7 test assertion fail gom thành 5 nghi lỗi, đều đang `candidate`. Rà nhật ký không thấy đọc ra ngoài bản sao (trừ file đầu ra của chính phiên). Chấm trên 2.8.0 xong (11:12–11:27, 3 lượt): 0 ứng viên lỗi; 7 fail ở cả hai bản; 5 pass ở 2.7.0 fail ở 2.8.0 (thao tác xóa, khớp tính năng thùng rác có từ 2.8.0); 1 chập chờn ở bộ gốc. Đã vào báo cáo. **Chờ người dùng quyết D1–D5 và chấm RQ6** |
 | W27 | Nhóm 3 người (người dùng yêu cầu 2026-12-05): (a) gọn và điền báo cáo, thử xuất Word; (b) kiểm trích dẫn bằng bản gốc, ghi `kiem-trich-dan.md`; (c) đọc test fail, gom bằng chứng cho người dùng xác nhận (bắt đầu khi W26 xong) | Tổng hợp, Phân tích, Đánh giá | (a) xong: bài 7 trang, xuất [bao-cao.docx](../report/bao-cao.docx) bằng `docs/report/xuat-word.py`; (b) xong: [kiem-trich-dan.md](kiem-trich-dan.md), không con số trích nào sai; quản lý đã sửa tên bài [7], [10] và 3 câu trong báo cáo, điền kết quả chạy test; (c) xong: [nghi-loi-001.md](nghi-loi-001.md), đề xuất nhãn, cột quyết định để trống cho người dùng; đề nghị tách D2 thành api-31 và api-32 |
+| W28 | **Uỷ quyền (2026-12-05, khoảng 11:35):** người dùng yêu cầu "làm hết cho xong, tự kiểm, đánh giá rồi chốt, không hỏi lại". Quyết nghi lỗi, chấm RQ6 và duyệt plan từ đây do Claude làm thay; **báo cáo phải ghi đúng như vậy** | Quản lý | commit cục bộ `c3b6c58` (không push) |
+| W29 | Đối chứng B0 trên PBI 001: Claude Code không plugin, workspace `E:\qc-ws\b0-001` (cùng engine, đặc tả, wiki, PBI; không có plan, skill, đồ thị Graphify; cổng 3459); prompt ở `bench/vikunja/b0/`, **viết sau khi đã thấy kết quả của QC Kit** | Quản lý | xong (xem W36) |
+| W32 | RQ6: một thành viên chấm giấu tên (X, Y) hai bộ đóng băng, không xem kết quả chạy; gói chấm dựng bằng script, khóa X/Y để riêng | Người chấm (Claude) | xong (xem W34) |
+| W30 | Kiểm lại D1–D5 trên app 2.7.0 (instance riêng, cổng 3460) và chốt | Kiểm chứng | xong: 0 xác nhận, D3 bác, D1, D2a, D2b, D4, D5 chưa xác định ([nghi-loi-001.md](nghi-loi-001.md)). Quản lý ghi quyết định bác D3 bằng lệnh `report` của engine (11:41) |
+| W31 | PBI 002 với plugin cùng phiên bản đo PBI 001, workspace `E:\qc-ws\pilot-002`, cổng 3458 | Quản lý | xong (xem W37) |
+| W33 | 11:47–15:00 hết hạn mức 5 giờ: phiên chạy B0 (sau lần chạy đầy đủ đầu), phiên `analyze` 002 và lần chấm B0 bị ngắt. Từ 15:15 nối lại đúng hai phiên Claude; chấm chạy lại | Quản lý | xong |
+| W34 | Kết quả RQ6 PBI 001: QC Kit 10/10 quy tắc được kiểm đúng, B0 9/10 (một Mâu thuẫn ở PRJ-R17); mẫu test 0/3 mỗi bộ ([rq6-cham.md](rq6-cham.md), [rq6-b0.md](rq6-b0.md)). Giải mã: X = B0, Y = QC Kit | Quản lý | xong; Claude chấm theo uỷ quyền |
+| W35 | Nhóm đợt chiều: quản lý (phiên chính), nhân viên viết báo cáo, nhân viên vận hành PBI 002 (nối `analyze`, duyệt plan theo uỷ quyền, `generate`); tối đa hai nhân viên cùng lúc | Quản lý | xong |
+| W36 | B0 chạy và chấm xong: 81 test, chạy được 81/81 trước và sau (0 vòng sửa), pass 74/81; chấm 2.8.0 (lần 20261205-044326-2.8.0-2, lần -1 bị ngắt): (a) 0, (c) 7, pass cũ fail mới 3, chập chờn 2. 5 nghi lỗi trùng 5 hành vi của QC Kit; 0 xác nhận, 1 bác. Phiên nối lại thấy tên file của thư mục chấm dở dang, không mở | Quản lý | xong |
+| W37 | PBI 002: plan 45 ca (Claude duyệt theo uỷ quyền), sinh 43 test, chạy được 41/43 → 43/43, pass 37/43 → 39/43; chấm 2.8.0: (a) 2, (c) 2. Kiểm trên app: **1 xác nhận** (api-16 `done_at`), 3 chưa xác định ([nghi-loi-002.md](nghi-loi-002.md)) | Vận hành, Kiểm chứng (Claude) | xong |
+| W38 | RQ6 PBI 002: 10/10 trên toàn bộ test, 9/10 chỉ test chạy được lần đầu; mẫu test 0/3 ([rq6-cham-002.md](rq6-cham-002.md)) | Người chấm (Claude) | xong |
+| W39 | PBI 003: **không thực hiện** (hạn nộp, hạn mức) | Quản lý | chốt |
+| W40 | Báo cáo đủ số PBI 001, 002, B0; xuất `docs/report/bao-cao-nop.docx` (9 trang A4); commit cục bộ, không push. Còn các ô [ĐIỀN] của người thực hiện | Quản lý, Viết báo cáo | xong |
 
 ## Quy tắc chung
 - Số liệu chỉ lấy từ engine. Không bịa, không làm tròn.

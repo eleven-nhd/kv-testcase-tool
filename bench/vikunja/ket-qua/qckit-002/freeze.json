@@ -1,0 +1,292 @@
+{
+  "runId": "20261205-083534",
+  "pbi": "002",
+  "createdAt": "2026-12-05T08:35:34.983Z",
+  "planStatus": "approved",
+  "hash": "b28d1a35ec9d5df9082cdcd4864eae620bea7802e7fdb8264815c6c0354696a3",
+  "declaredTests": 43,
+  "tests": [
+    {
+      "key": "002-api-15",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-15 Đánh dấu xong và mở lại; done_at client gửi bị bỏ qua",
+      "tcId": "002-api-15"
+    },
+    {
+      "key": "002-api-16",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-16 Chỉ gửi done_at không đặt được giá trị",
+      "tcId": "002-api-16"
+    },
+    {
+      "key": "002-api-17",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-17 Đánh dấu xong thì task sang done bucket",
+      "tcId": "002-api-17"
+    },
+    {
+      "key": "002-api-18",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-18 Bỏ đánh dấu thì về default bucket, không về bucket cũ",
+      "tcId": "002-api-18"
+    },
+    {
+      "key": "002-api-22",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-22 Lặp Default: cùng task vẫn mở, ngày và reminder dời một chu kỳ",
+      "tcId": "002-api-22"
+    },
+    {
+      "key": "002-api-23",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-23 Monthly: tháng ngắn hơn lấy ngày cuối tháng",
+      "tcId": "002-api-23"
+    },
+    {
+      "key": "002-api-24",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-24 Monthly: giữ cùng ngày, qua năm, không dùng repeat_after",
+      "tcId": "002-api-24"
+    },
+    {
+      "key": "002-api-25",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-25 Monthly: start, end, reminder cũng dời",
+      "tcId": "002-api-25"
+    },
+    {
+      "key": "002-api-26",
+      "file": "api/task-done-repeat.spec.ts",
+      "title": "002-api-26 From completion date: due mới tính từ lúc đánh dấu xong",
+      "tcId": "002-api-26"
+    },
+    {
+      "key": "002-api-27",
+      "file": "api/task-duplicate.spec.ts",
+      "title": "002-api-27 Nhân bản chép các trường của task",
+      "tcId": "002-api-27"
+    },
+    {
+      "key": "002-api-28",
+      "file": "api/task-duplicate.spec.ts",
+      "title": "002-api-28 Nhân bản chép assignee, reminder, label, attachment, cover",
+      "tcId": "002-api-28"
+    },
+    {
+      "key": "002-api-29",
+      "file": "api/task-duplicate.spec.ts",
+      "title": "002-api-29 Nhân bản không chép comment, relation; có copied from",
+      "tcId": "002-api-29"
+    },
+    {
+      "key": "002-api-03",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-03 Quyền tạo task: reader, writer, project không được chia sẻ",
+      "tcId": "002-api-03"
+    },
+    {
+      "key": "002-api-04",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-04 Reader đọc được nhưng không sửa, đánh dấu xong, chuyển được task",
+      "tcId": "002-api-04"
+    },
+    {
+      "key": "002-api-05",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-05 Writer tạo, sửa, xóa task",
+      "tcId": "002-api-05"
+    },
+    {
+      "key": "002-api-08",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-08 Chuyển task cần quyền ghi ở project đích",
+      "tcId": "002-api-08"
+    },
+    {
+      "key": "002-api-30",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-30 Quyền nhân bản: reader bị từ chối, writer được",
+      "tcId": "002-api-30"
+    },
+    {
+      "key": "002-api-31",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-31 Reader không xóa được, writer xóa được, sau đó 404/4002",
+      "tcId": "002-api-31"
+    },
+    {
+      "key": "002-api-32",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-32 Id task không tồn tại: 404/4002",
+      "tcId": "002-api-32"
+    },
+    {
+      "key": "002-api-33",
+      "file": "api/task-permissions.spec.ts",
+      "title": "002-api-33 Không xóa được task ở project không được chia sẻ",
+      "tcId": "002-api-33"
+    },
+    {
+      "key": "002-api-01",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-01 Tạo task: 201, creator là người gọi, server gán index",
+      "tcId": "002-api-01"
+    },
+    {
+      "key": "002-api-02",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-02 Title rỗng hoặc thiếu bị từ chối, 1 ký tự được nhận",
+      "tcId": "002-api-02"
+    },
+    {
+      "key": "002-api-06",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-06 PUT cả object và PATCH đổi title, trường khác giữ nguyên",
+      "tcId": "002-api-06"
+    },
+    {
+      "key": "002-api-07",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-07 Owner chuyển task sang project khác",
+      "tcId": "002-api-07"
+    },
+    {
+      "key": "002-api-09",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-09 Task chuyển đến không trùng index với task sẵn có",
+      "tcId": "002-api-09"
+    },
+    {
+      "key": "002-api-10",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-10 Start/end date và các trường khác được lưu khi tạo và sửa",
+      "tcId": "002-api-10"
+    },
+    {
+      "key": "002-api-11",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-11 percent_done 0 và 1 được nhận",
+      "tcId": "002-api-11"
+    },
+    {
+      "key": "002-api-12",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-12 percent_done -0.01 và 1.01 bị từ chối",
+      "tcId": "002-api-12"
+    },
+    {
+      "key": "002-api-13",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-13 hex_color 7 ký tự được nhận, 8 bị từ chối",
+      "tcId": "002-api-13"
+    },
+    {
+      "key": "002-api-14",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-14 hex_color không bao giờ lưu kèm #",
+      "tcId": "002-api-14"
+    },
+    {
+      "key": "002-api-19",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-19 Reminder tương đối với due date được lưu",
+      "tcId": "002-api-19"
+    },
+    {
+      "key": "002-api-20",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-20 Tạo task với reminder thiếu mốc: 4022",
+      "tcId": "002-api-20"
+    },
+    {
+      "key": "002-api-21",
+      "file": "api/tasks.spec.ts",
+      "title": "002-api-21 Sửa task với reminder thiếu mốc: 4022",
+      "tcId": "002-api-21"
+    },
+    {
+      "key": "002-ui-07",
+      "file": "ui/task-done-repeat.spec.ts",
+      "title": "002-ui-07 Nút Done đánh dấu xong rồi mở lại",
+      "tcId": "002-ui-07"
+    },
+    {
+      "key": "002-ui-08",
+      "file": "ui/task-done-repeat.spec.ts",
+      "title": "002-ui-08 Kanban: xong sang Done, bỏ đánh dấu về default bucket",
+      "tcId": "002-ui-08"
+    },
+    {
+      "key": "002-ui-09",
+      "file": "ui/task-done-repeat.spec.ts",
+      "title": "002-ui-09 Đặt lặp hằng tuần rồi hoàn thành",
+      "tcId": "002-ui-09"
+    },
+    {
+      "key": "002-ui-10",
+      "file": "ui/task-done-repeat.spec.ts",
+      "title": "002-ui-10 Đặt lặp From completion date rồi hoàn thành",
+      "tcId": "002-ui-10"
+    },
+    {
+      "key": "002-ui-11",
+      "file": "ui/task-duplicate.spec.ts",
+      "title": "002-ui-11 Nhân bản từ trang chi tiết",
+      "tcId": "002-ui-11"
+    },
+    {
+      "key": "002-ui-01",
+      "file": "ui/task-edit.spec.ts",
+      "title": "002-ui-01 Writer tạo task trên list và sửa title",
+      "tcId": "002-ui-01"
+    },
+    {
+      "key": "002-ui-02",
+      "file": "ui/task-edit.spec.ts",
+      "title": "002-ui-02 Reader không lưu được thay đổi nào",
+      "tcId": "002-ui-02"
+    },
+    {
+      "key": "002-ui-03",
+      "file": "ui/task-edit.spec.ts",
+      "title": "002-ui-03 Sửa title tại chỗ, còn sau khi tải lại",
+      "tcId": "002-ui-03"
+    },
+    {
+      "key": "002-ui-04",
+      "file": "ui/task-edit.spec.ts",
+      "title": "002-ui-04 Chuyển task sang project khác từ trang chi tiết",
+      "tcId": "002-ui-04"
+    },
+    {
+      "key": "002-ui-12",
+      "file": "ui/task-edit.spec.ts",
+      "title": "002-ui-12 Writer xóa task",
+      "tcId": "002-ui-12"
+    }
+  ],
+  "rejectedFiles": [],
+  "configHash": "d2db2a2ef72935b1e0a53eb4163c3b0b81e66dcc8d528fab965b21833f6e7f19",
+  "coreConfigHash": "ca3e57c0343879b306921a27b9ab7ee13310977d1dec3fa125111c9675adeb31",
+  "guard": {
+    "adminPaths": [
+      "/healthz",
+      "/__",
+      "/test/",
+      "/api/v1/test/all"
+    ],
+    "secrets": [
+      "qc-local-only-testing-token"
+    ]
+  },
+  "planHash": "61397ae01e18e9ef78bafedf2fef680676a2c206c2a0688cffef70b2ddb01755",
+  "pbiHash": "090c50dc90d3636bde1910fd37b5e71fb01f2e939f1718451a811c4248671ac4",
+  "allowedHosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "maxRepair": 2,
+  "cleanStateGuaranteed": true,
+  "countReliable": true,
+  "uncountable": []
+}

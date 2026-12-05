@@ -4,7 +4,7 @@
 //
 // Chạy từ plugin/engine (cần tsx):
 //   node --import tsx ../../bench/vikunja/rq6.mjs phieu <workspace> <mã PBI> [runId]
-//   node --import tsx ../../bench/vikunja/rq6.mjs tinh
+//   node --import tsx ../../bench/vikunja/rq6.mjs tinh [file phiếu, mặc định docs/team/rq6-mau.md]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,10 +20,10 @@ function fail(message) {
   process.exit(2);
 }
 
-function readSample() {
+function readSample(file = samplePath) {
   const sample = new Map();
   let pbi = null;
-  for (const line of readFileSync(samplePath, 'utf8').split(/\r?\n/)) {
+  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
     const head = /^## PBI (\d+)/.exec(line);
     if (head) {
       pbi = head[1];
@@ -88,7 +88,7 @@ function ratio(a, b) {
   return b ? `${a}/${b} (≈ ${((100 * a) / b).toFixed(2)}%)` : 'không tính được (mẫu số 0)';
 }
 
-function tally() {
+function tally(file) {
   const total = Object.fromEntries(STATES.map((s) => [s, 0]));
   let graded = 0;
   const line = (name, c) => {
@@ -98,7 +98,7 @@ function tally() {
     console.log(`  Được kiểm đúng: ${ratio(right, judged + c['Chưa kiểm'])}`);
     console.log(`  Kỳ vọng sai: ${ratio(c['Sai'] + c['Mâu thuẫn'], judged)}`);
   };
-  for (const [pbi, rows] of readSample()) {
+  for (const [pbi, rows] of readSample(file && resolve(file) || samplePath)) {
     const filled = rows.filter((r) => r.state);
     if (!filled.length) {
       console.log(`PBI ${pbi}: chưa chấm, bỏ qua`);
@@ -117,5 +117,5 @@ function tally() {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === 'phieu' && args.length >= 2) sheet(...args);
-else if (command === 'tinh') tally();
-else fail('Dùng: rq6.mjs phieu <workspace> <mã PBI> [runId] | rq6.mjs tinh');
+else if (command === 'tinh') tally(args[0]);
+else fail('Dùng: rq6.mjs phieu <workspace> <mã PBI> [runId] | rq6.mjs tinh [file]');

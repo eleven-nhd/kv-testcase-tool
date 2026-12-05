@@ -1,0 +1,370 @@
+{
+  "runId": "20261205-040022",
+  "pbi": "001",
+  "createdAt": "2026-12-05T04:00:22.939Z",
+  "planStatus": "approved",
+  "hash": "1b2b557944ab3fef444d79b484a58a95e429ee4173e231c22ec99031d55a55ed",
+  "declaredTests": 56,
+  "tests": [
+    {
+      "key": "001-api-25",
+      "file": "api/projects-archive.spec.ts",
+      "title": "001-api-25 Lưu trữ ẩn project khỏi danh sách mặc định nhưng vẫn đọc được",
+      "tcId": "001-api-25"
+    },
+    {
+      "key": "001-api-26",
+      "file": "api/projects-archive.spec.ts",
+      "title": "001-api-26 Không ghi được lên task của project đã lưu trữ",
+      "tcId": "001-api-26"
+    },
+    {
+      "key": "001-api-27",
+      "file": "api/projects-archive.spec.ts",
+      "title": "001-api-27 Không sửa được project đã lưu trữ",
+      "tcId": "001-api-27"
+    },
+    {
+      "key": "001-api-28",
+      "file": "api/projects-archive.spec.ts",
+      "title": "001-api-28 Bỏ lưu trữ đưa project trở lại và cho ghi",
+      "tcId": "001-api-28"
+    },
+    {
+      "key": "001-api-29",
+      "file": "api/projects-archive.spec.ts",
+      "title": "001-api-29 Không lưu trữ được project mặc định của owner",
+      "tcId": "001-api-29"
+    },
+    {
+      "key": "001-api-30",
+      "file": "api/projects-archive.spec.ts",
+      "title": "001-api-30 Không lưu trữ được project mặc định của người dùng khác",
+      "tcId": "001-api-30"
+    },
+    {
+      "key": "001-api-01",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-01 Người tạo project là owner",
+      "tcId": "001-api-01"
+    },
+    {
+      "key": "001-api-02",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-02 Project mới có bốn view mặc định",
+      "tcId": "001-api-02"
+    },
+    {
+      "key": "001-api-03",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-03 Project mới có bucket ở view kanban",
+      "tcId": "001-api-03"
+    },
+    {
+      "key": "001-api-04",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-04 Title 1 và 250 ký tự được nhận",
+      "tcId": "001-api-04"
+    },
+    {
+      "key": "001-api-05",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-05 Tạo với title rỗng hoặc 251 ký tự bị từ chối",
+      "tcId": "001-api-05"
+    },
+    {
+      "key": "001-api-06",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-06 Sửa title thành rỗng hoặc 251 ký tự bị từ chối",
+      "tcId": "001-api-06"
+    },
+    {
+      "key": "001-api-07",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-07 Identifier rỗng và 10 ký tự được nhận, 11 ký tự bị từ chối",
+      "tcId": "001-api-07"
+    },
+    {
+      "key": "001-api-08",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-08 Mã task ghép từ identifier và index",
+      "tcId": "001-api-08"
+    },
+    {
+      "key": "001-api-09",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-09 Người dùng khác tạo project trùng identifier bị lỗi 3007",
+      "tcId": "001-api-09"
+    },
+    {
+      "key": "001-api-10",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-10 Sửa identifier thành giá trị đã dùng bị lỗi 3007",
+      "tcId": "001-api-10"
+    },
+    {
+      "key": "001-api-11",
+      "file": "api/projects-create.spec.ts",
+      "title": "001-api-11 hex_color 7 ký tự được nhận, 8 ký tự bị từ chối",
+      "tcId": "001-api-11"
+    },
+    {
+      "key": "001-api-31",
+      "file": "api/projects-delete.spec.ts",
+      "title": "001-api-31 Không xóa được project mặc định của owner",
+      "tcId": "001-api-31"
+    },
+    {
+      "key": "001-api-32",
+      "file": "api/projects-delete.spec.ts",
+      "title": "001-api-32 Không xóa được project mặc định của người dùng khác",
+      "tcId": "001-api-32"
+    },
+    {
+      "key": "001-api-33",
+      "file": "api/projects-delete.spec.ts",
+      "title": "001-api-33 Reader và writer không xóa được project",
+      "tcId": "001-api-33"
+    },
+    {
+      "key": "001-api-34",
+      "file": "api/projects-delete.spec.ts",
+      "title": "001-api-34 Người được cấp quyền admin xóa được project",
+      "tcId": "001-api-34"
+    },
+    {
+      "key": "001-api-35",
+      "file": "api/projects-delete.spec.ts",
+      "title": "001-api-35 Xóa project xóa luôn project con, cháu, view và bucket",
+      "tcId": "001-api-35"
+    },
+    {
+      "key": "001-api-36",
+      "file": "api/projects-delete.spec.ts",
+      "title": "001-api-36 Xóa project xóa luôn task, kể cả task của project con",
+      "tcId": "001-api-36"
+    },
+    {
+      "key": "001-api-37",
+      "file": "api/projects-duplicate.spec.ts",
+      "title": "001-api-37 Nhân bản tạo project mới có bản sao task và nhãn",
+      "tcId": "001-api-37"
+    },
+    {
+      "key": "001-api-38",
+      "file": "api/projects-duplicate.spec.ts",
+      "title": "001-api-38 Nhân bản chép view tự thêm và cài đặt",
+      "tcId": "001-api-38"
+    },
+    {
+      "key": "001-api-39",
+      "file": "api/projects-duplicate.spec.ts",
+      "title": "001-api-39 Nhân bản chép project con và task của nó",
+      "tcId": "001-api-39"
+    },
+    {
+      "key": "001-api-40",
+      "file": "api/projects-duplicate.spec.ts",
+      "title": "001-api-40 Share chỉ được chép khi duplicate_shares = true",
+      "tcId": "001-api-40"
+    },
+    {
+      "key": "001-api-41",
+      "file": "api/projects-duplicate.spec.ts",
+      "title": "001-api-41 Reader nhân bản được ra cấp gốc nhưng không đặt được bản sao dưới dp1",
+      "tcId": "001-api-41"
+    },
+    {
+      "key": "001-api-43",
+      "file": "api/projects-duplicate.spec.ts",
+      "title": "001-api-43 Không nhân bản được project không có quyền đọc",
+      "tcId": "001-api-43"
+    },
+    {
+      "key": "001-api-12",
+      "file": "api/projects-hierarchy.spec.ts",
+      "title": "001-api-12 Phân cấp ba tầng và project con chứa task",
+      "tcId": "001-api-12"
+    },
+    {
+      "key": "001-api-13",
+      "file": "api/projects-hierarchy.spec.ts",
+      "title": "001-api-13 Reader không tạo được project con",
+      "tcId": "001-api-13"
+    },
+    {
+      "key": "001-api-14",
+      "file": "api/projects-hierarchy.spec.ts",
+      "title": "001-api-14 Writer tạo được project con",
+      "tcId": "001-api-14"
+    },
+    {
+      "key": "001-api-15",
+      "file": "api/projects-hierarchy.spec.ts",
+      "title": "001-api-15 Project không thể là con của chính nó",
+      "tcId": "001-api-15"
+    },
+    {
+      "key": "001-api-16",
+      "file": "api/projects-hierarchy.spec.ts",
+      "title": "001-api-16 Không đặt được project con làm cha",
+      "tcId": "001-api-16"
+    },
+    {
+      "key": "001-api-17",
+      "file": "api/projects-hierarchy.spec.ts",
+      "title": "001-api-17 Không tạo được vòng gián tiếp qua project cháu",
+      "tcId": "001-api-17"
+    },
+    {
+      "key": "001-api-18",
+      "file": "api/projects-hierarchy.spec.ts",
+      "title": "001-api-18 Đọc project không tồn tại",
+      "tcId": "001-api-18"
+    },
+    {
+      "key": "001-api-19",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-19 Reader đọc được nội dung project",
+      "tcId": "001-api-19"
+    },
+    {
+      "key": "001-api-20",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-20 Reader không thay đổi được project và task",
+      "tcId": "001-api-20"
+    },
+    {
+      "key": "001-api-21",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task",
+      "tcId": "001-api-21"
+    },
+    {
+      "key": "001-api-22",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-22 Đổi cha cần quyền admin",
+      "tcId": "001-api-22"
+    },
+    {
+      "key": "001-api-23",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-23 Writer không tách được project con ra cấp gốc",
+      "tcId": "001-api-23"
+    },
+    {
+      "key": "001-api-24",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-24 Người không được chia sẻ không đọc được project",
+      "tcId": "001-api-24"
+    },
+    {
+      "key": "001-api-42",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-42 Đánh dấu yêu thích tính theo từng người dùng",
+      "tcId": "001-api-42"
+    },
+    {
+      "key": "001-api-44",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-44 Sửa project bằng PUT cả object rồi PATCH từng phần",
+      "tcId": "001-api-44"
+    },
+    {
+      "key": "001-api-45",
+      "file": "api/projects-permissions.spec.ts",
+      "title": "001-api-45 Bỏ trống parent_project_id giữ nguyên cha, admin gửi 0 thì tách ra gốc",
+      "tcId": "001-api-45"
+    },
+    {
+      "key": "001-ui-01",
+      "file": "ui/project-edit.spec.ts",
+      "title": "001-ui-01 Tạo project trên giao diện",
+      "tcId": "001-ui-01"
+    },
+    {
+      "key": "001-ui-02",
+      "file": "ui/project-edit.spec.ts",
+      "title": "001-ui-02 Xóa trắng title khi sửa không được lưu",
+      "tcId": "001-ui-02"
+    },
+    {
+      "key": "001-ui-03",
+      "file": "ui/project-edit.spec.ts",
+      "title": "001-ui-03 Reader xem được nhưng không lưu được thay đổi",
+      "tcId": "001-ui-03"
+    },
+    {
+      "key": "001-ui-04",
+      "file": "ui/project-edit.spec.ts",
+      "title": "001-ui-04 Writer sửa title project trên giao diện",
+      "tcId": "001-ui-04"
+    },
+    {
+      "key": "001-ui-10",
+      "file": "ui/project-favorite.spec.ts",
+      "title": "001-ui-10 Project yêu thích hiện ở đầu sidebar",
+      "tcId": "001-ui-10"
+    },
+    {
+      "key": "001-ui-05",
+      "file": "ui/project-lifecycle.spec.ts",
+      "title": "001-ui-05 Lưu trữ từ menu làm project rời sidebar",
+      "tcId": "001-ui-05"
+    },
+    {
+      "key": "001-ui-06",
+      "file": "ui/project-lifecycle.spec.ts",
+      "title": "001-ui-06 Project đã lưu trữ không thêm được task trên giao diện",
+      "tcId": "001-ui-06"
+    },
+    {
+      "key": "001-ui-07",
+      "file": "ui/project-lifecycle.spec.ts",
+      "title": "001-ui-07 Bỏ lưu trữ từ cùng menu rồi thêm task",
+      "tcId": "001-ui-07"
+    },
+    {
+      "key": "001-ui-08",
+      "file": "ui/project-lifecycle.spec.ts",
+      "title": "001-ui-08 Xóa project từ menu xóa cả project con",
+      "tcId": "001-ui-08"
+    },
+    {
+      "key": "001-ui-09",
+      "file": "ui/project-lifecycle.spec.ts",
+      "title": "001-ui-09 Nhân bản project từ menu",
+      "tcId": "001-ui-09"
+    },
+    {
+      "key": "001-ui-11",
+      "file": "ui/project-lifecycle.spec.ts",
+      "title": "001-ui-11 Writer không xóa được project trên giao diện",
+      "tcId": "001-ui-11"
+    }
+  ],
+  "rejectedFiles": [],
+  "configHash": "55df95f4c120e2159f1819b4aebe08edfc67b2918b061a0dbbaf5bab39ef00c0",
+  "coreConfigHash": "3492e6b74cbe11e22ed2c747d3ac39145c9450a5c211b705fde29c252e37747f",
+  "guard": {
+    "adminPaths": [
+      "/healthz",
+      "/__",
+      "/test/",
+      "/api/v1/test/all"
+    ],
+    "secrets": [
+      "qc-local-only-testing-token"
+    ]
+  },
+  "planHash": "0b295992af2cc729b788c711d71618d09676fd657a9a55021149a366d52b6120",
+  "pbiHash": "b0fdd3a582df22e68f411b8bbf3b3eae8e72defa453cb19e0122037f57bc7d5f",
+  "allowedHosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "maxRepair": 2,
+  "cleanStateGuaranteed": true,
+  "countReliable": true,
+  "uncountable": []
+}

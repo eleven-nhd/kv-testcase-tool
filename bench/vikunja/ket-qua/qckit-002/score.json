@@ -1,0 +1,2466 @@
+{
+  "pbi": "002",
+  "runId": "20261205-083534",
+  "scoreId": "20261205-083534-2.8.0-1",
+  "variant": "2.8.0",
+  "createdAt": "2026-12-05T08:46:54.495Z",
+  "repeat": 3,
+  "frozenHash": "b28d1a35ec9d5df9082cdcd4864eae620bea7802e7fdb8264815c6c0354696a3",
+  "finalHash": "3f5e96a0c2ca779f4b178cd53c14eb8e149f807d44cf9bc500643572cc5e4b2d",
+  "baseRepeat": 2,
+  "variantSource": "E:\\Master\\kv-testcase-tool\\bench\\vikunja\\qc\\qc.config.json",
+  "variantDefinitionHash": "6fe0dfb56f40178da6346a4c6977a1e42ecc4711946dcef9999d06cfcd446ec5",
+  "programHashes": {
+    "base": "e485792c33f537124fb187658a84099a74ab0f1b948a44dee9049fede1ad66b6",
+    "variant": "37be525710b74c2b03f116828334f060c24a50b03a11a3455aa784f07ee7463f"
+  },
+  "status": "complete",
+  "sameSuite": false,
+  "seals": {
+    "original": "829c0ba74fe7db2cf8ae7d36965f3a4d77cca29943c6b60b1f458570d3836743",
+    "final": "0db20a534ff31edabfea083e0d7ebe7a2a7c1b0a6a7e5edfab3407d6162aa5d5"
+  },
+  "suites": {
+    "original": {
+      "hash": "b28d1a35ec9d5df9082cdcd4864eae620bea7802e7fdb8264815c6c0354696a3",
+      "counts": {
+        "declared": 43,
+        "candidate": {
+          "count": 2,
+          "assertion_failure": 2,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 2,
+          "assertion_failure": 2,
+          "element_mismatch": 0
+        },
+        "passBoth": 33,
+        "passBaseFailVariant": 2,
+        "flaky": 1,
+        "notRunnable": 3,
+        "variantExecutable": 40
+      },
+      "layers": {
+        "api": {
+          "declared": 33,
+          "candidate": {
+            "count": 2,
+            "assertion_failure": 2,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 2,
+            "assertion_failure": 2,
+            "element_mismatch": 0
+          },
+          "passBoth": 26,
+          "passBaseFailVariant": 2,
+          "flaky": 1,
+          "notRunnable": 0,
+          "variantExecutable": 33
+        },
+        "ui": {
+          "declared": 10,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "passBoth": 7,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 3,
+          "variantExecutable": 7
+        }
+      },
+      "tests": [
+        {
+          "tcId": "002-api-15",
+          "title": "002-api-15 Đánh dấu xong và mở lại; done_at client gửi bị bỏ qua",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-16",
+          "title": "002-api-16 Chỉ gửi done_at không đặt được giá trị",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).not.toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "002-api-17",
+          "title": "002-api-17 Đánh dấu xong thì task sang done bucket",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-18",
+          "title": "002-api-18 Bỏ đánh dấu thì về default bucket, không về bucket cũ",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-22",
+          "title": "002-api-22 Lặp Default: cùng task vẫn mở, ngày và reminder dời một chu kỳ",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-23",
+          "title": "002-api-23 Monthly: tháng ngắn hơn lấy ngày cuối tháng",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "candidate",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "002-api-24",
+          "title": "002-api-24 Monthly: giữ cùng ngày, qua năm, không dùng repeat_after",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-25",
+          "title": "002-api-25 Monthly: start, end, reminder cũng dời",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-26",
+          "title": "002-api-26 From completion date: due mới tính từ lúc đánh dấu xong",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-27",
+          "title": "002-api-27 Nhân bản chép các trường của task",
+          "file": "api/task-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-28",
+          "title": "002-api-28 Nhân bản chép assignee, reminder, label, attachment, cover",
+          "file": "api/task-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": true,
+            "runs": [
+              "passed",
+              "harness_error"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": true,
+            "runs": [
+              "passed",
+              "passed",
+              "harness_error"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-29",
+          "title": "002-api-29 Nhân bản không chép comment, relation; có copied from",
+          "file": "api/task-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-03",
+          "title": "002-api-03 Quyền tạo task: reader, writer, project không được chia sẻ",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-04",
+          "title": "002-api-04 Reader đọc được nhưng không sửa, đánh dấu xong, chuyển được task",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-05",
+          "title": "002-api-05 Writer tạo, sửa, xóa task",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-08",
+          "title": "002-api-08 Chuyển task cần quyền ghi ở project đích",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-30",
+          "title": "002-api-30 Quyền nhân bản: reader bị từ chối, writer được",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-31",
+          "title": "002-api-31 Reader không xóa được, writer xóa được, sau đó 404/4002",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-32",
+          "title": "002-api-32 Id task không tồn tại: 404/4002",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-33",
+          "title": "002-api-33 Không xóa được task ở project không được chia sẻ",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-01",
+          "title": "002-api-01 Tạo task: 201, creator là người gọi, server gán index",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-02",
+          "title": "002-api-02 Title rỗng hoặc thiếu bị từ chối, 1 ký tự được nhận",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-06",
+          "title": "002-api-06 PUT cả object và PATCH đổi title, trường khác giữ nguyên",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-07",
+          "title": "002-api-07 Owner chuyển task sang project khác",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-09",
+          "title": "002-api-09 Task chuyển đến không trùng index với task sẵn có",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-10",
+          "title": "002-api-10 Start/end date và các trường khác được lưu khi tạo và sửa",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-11",
+          "title": "002-api-11 percent_done 0 và 1 được nhận",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-12",
+          "title": "002-api-12 percent_done -0.01 và 1.01 bị từ chối",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "002-api-13",
+          "title": "002-api-13 hex_color 7 ký tự được nhận, 8 bị từ chối",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-14",
+          "title": "002-api-14 hex_color không bao giờ lưu kèm #",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "candidate",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(received).not.toContain(expected) // indexOf"
+        },
+        {
+          "tcId": "002-api-19",
+          "title": "002-api-19 Reminder tương đối với due date được lưu",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-20",
+          "title": "002-api-20 Tạo task với reminder thiếu mốc: 4022",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-21",
+          "title": "002-api-21 Sửa task với reminder thiếu mốc: 4022",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-07",
+          "title": "002-ui-07 Nút Done đánh dấu xong rồi mở lại",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-08",
+          "title": "002-ui-08 Kanban: xong sang Done, bỏ đánh dấu về default bucket",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-09",
+          "title": "002-ui-09 Đặt lặp hằng tuần rồi hoàn thành",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-10",
+          "title": "002-ui-10 Đặt lặp From completion date rồi hoàn thành",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-11",
+          "title": "002-ui-11 Nhân bản từ trang chi tiết",
+          "file": "ui/task-duplicate.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-01",
+          "title": "002-ui-01 Writer tạo task trên list và sửa title",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-02",
+          "title": "002-ui-02 Reader không lưu được thay đổi nào",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "variant": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "message": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded."
+        },
+        {
+          "tcId": "002-ui-03",
+          "title": "002-ui-03 Sửa title tại chỗ, còn sau khi tải lại",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-04",
+          "title": "002-ui-04 Chuyển task sang project khác từ trang chi tiết",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "variant": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "message": "TimeoutError: locator.click: Timeout 10000ms exceeded."
+        },
+        {
+          "tcId": "002-ui-12",
+          "title": "002-ui-12 Writer xóa task",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    },
+    "final": {
+      "hash": "3f5e96a0c2ca779f4b178cd53c14eb8e149f807d44cf9bc500643572cc5e4b2d",
+      "counts": {
+        "declared": 43,
+        "candidate": {
+          "count": 2,
+          "assertion_failure": 2,
+          "element_mismatch": 0
+        },
+        "failBoth": {
+          "count": 2,
+          "assertion_failure": 2,
+          "element_mismatch": 0
+        },
+        "passBoth": 34,
+        "passBaseFailVariant": 2,
+        "flaky": 2,
+        "notRunnable": 1,
+        "variantExecutable": 41
+      },
+      "layers": {
+        "api": {
+          "declared": 33,
+          "candidate": {
+            "count": 2,
+            "assertion_failure": 2,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 2,
+            "assertion_failure": 2,
+            "element_mismatch": 0
+          },
+          "passBoth": 25,
+          "passBaseFailVariant": 2,
+          "flaky": 2,
+          "notRunnable": 0,
+          "variantExecutable": 32
+        },
+        "ui": {
+          "declared": 10,
+          "candidate": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "failBoth": {
+            "count": 0,
+            "assertion_failure": 0,
+            "element_mismatch": 0
+          },
+          "passBoth": 9,
+          "passBaseFailVariant": 0,
+          "flaky": 0,
+          "notRunnable": 1,
+          "variantExecutable": 9
+        }
+      },
+      "tests": [
+        {
+          "tcId": "002-api-15",
+          "title": "002-api-15 Đánh dấu xong và mở lại; done_at client gửi bị bỏ qua",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-16",
+          "title": "002-api-16 Chỉ gửi done_at không đặt được giá trị",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).not.toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "002-api-17",
+          "title": "002-api-17 Đánh dấu xong thì task sang done bucket",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-18",
+          "title": "002-api-18 Bỏ đánh dấu thì về default bucket, không về bucket cũ",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-22",
+          "title": "002-api-22 Lặp Default: cùng task vẫn mở, ngày và reminder dời một chu kỳ",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-23",
+          "title": "002-api-23 Monthly: tháng ngắn hơn lấy ngày cuối tháng",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "candidate",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "002-api-24",
+          "title": "002-api-24 Monthly: giữ cùng ngày, qua năm, không dùng repeat_after",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-25",
+          "title": "002-api-25 Monthly: start, end, reminder cũng dời",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-26",
+          "title": "002-api-26 From completion date: due mới tính từ lúc đánh dấu xong",
+          "file": "api/task-done-repeat.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-27",
+          "title": "002-api-27 Nhân bản chép các trường của task",
+          "file": "api/task-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-28",
+          "title": "002-api-28 Nhân bản chép assignee, reminder, label, attachment, cover",
+          "file": "api/task-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": true,
+            "runs": [
+              "passed",
+              "harness_error",
+              "harness_error",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": true,
+            "runs": [
+              "passed",
+              "passed",
+              "harness_error"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-29",
+          "title": "002-api-29 Nhân bản không chép comment, relation; có copied from",
+          "file": "api/task-duplicate.spec.ts",
+          "layer": "api",
+          "verdict": "flaky",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "harness_error",
+            "flaky": true,
+            "runs": [
+              "harness_error",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-03",
+          "title": "002-api-03 Quyền tạo task: reader, writer, project không được chia sẻ",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-04",
+          "title": "002-api-04 Reader đọc được nhưng không sửa, đánh dấu xong, chuyển được task",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-05",
+          "title": "002-api-05 Writer tạo, sửa, xóa task",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-08",
+          "title": "002-api-08 Chuyển task cần quyền ghi ở project đích",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-30",
+          "title": "002-api-30 Quyền nhân bản: reader bị từ chối, writer được",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-31",
+          "title": "002-api-31 Reader không xóa được, writer xóa được, sau đó 404/4002",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-32",
+          "title": "002-api-32 Id task không tồn tại: 404/4002",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-33",
+          "title": "002-api-33 Không xóa được task ở project không được chia sẻ",
+          "file": "api/task-permissions.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-01",
+          "title": "002-api-01 Tạo task: 201, creator là người gọi, server gán index",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-02",
+          "title": "002-api-02 Title rỗng hoặc thiếu bị từ chối, 1 ký tự được nhận",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-06",
+          "title": "002-api-06 PUT cả object và PATCH đổi title, trường khác giữ nguyên",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-07",
+          "title": "002-api-07 Owner chuyển task sang project khác",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-09",
+          "title": "002-api-09 Task chuyển đến không trùng index với task sẵn có",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-10",
+          "title": "002-api-10 Start/end date và các trường khác được lưu khi tạo và sửa",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-11",
+          "title": "002-api-11 percent_done 0 và 1 được nhận",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-12",
+          "title": "002-api-12 percent_done -0.01 và 1.01 bị từ chối",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "failBoth",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": "Error: expect(received).toBe(expected) // Object.is equality"
+        },
+        {
+          "tcId": "002-api-13",
+          "title": "002-api-13 hex_color 7 ký tự được nhận, 8 bị từ chối",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBaseFailVariant",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-14",
+          "title": "002-api-14 hex_color không bao giờ lưu kèm #",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "candidate",
+          "changed": false,
+          "base": {
+            "class": "assertion_failure",
+            "flaky": false,
+            "runs": [
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure",
+              "assertion_failure"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": "Error: expect(received).not.toContain(expected) // indexOf"
+        },
+        {
+          "tcId": "002-api-19",
+          "title": "002-api-19 Reminder tương đối với due date được lưu",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-20",
+          "title": "002-api-20 Tạo task với reminder thiếu mốc: 4022",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-api-21",
+          "title": "002-api-21 Sửa task với reminder thiếu mốc: 4022",
+          "file": "api/tasks.spec.ts",
+          "layer": "api",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-07",
+          "title": "002-ui-07 Nút Done đánh dấu xong rồi mở lại",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-08",
+          "title": "002-ui-08 Kanban: xong sang Done, bỏ đánh dấu về default bucket",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-09",
+          "title": "002-ui-09 Đặt lặp hằng tuần rồi hoàn thành",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-10",
+          "title": "002-ui-10 Đặt lặp From completion date rồi hoàn thành",
+          "file": "ui/task-done-repeat.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-11",
+          "title": "002-ui-11 Nhân bản từ trang chi tiết",
+          "file": "ui/task-duplicate.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-01",
+          "title": "002-ui-01 Writer tạo task trên list và sửa title",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-02",
+          "title": "002-ui-02 Reader không lưu được thay đổi nào",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": true,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-03",
+          "title": "002-ui-03 Sửa title tại chỗ, còn sau khi tải lại",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-04",
+          "title": "002-ui-04 Chuyển task sang project khác từ trang chi tiết",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "passBoth",
+          "changed": true,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "message": ""
+        },
+        {
+          "tcId": "002-ui-12",
+          "title": "002-ui-12 Writer xóa task",
+          "file": "ui/task-edit.spec.ts",
+          "layer": "ui",
+          "verdict": "notRunnable",
+          "changed": false,
+          "base": {
+            "class": "passed",
+            "flaky": false,
+            "runs": [
+              "passed",
+              "passed",
+              "passed",
+              "passed"
+            ]
+          },
+          "variant": {
+            "class": "locator_error",
+            "flaky": false,
+            "runs": [
+              "locator_error",
+              "locator_error",
+              "locator_error"
+            ]
+          },
+          "message": ""
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

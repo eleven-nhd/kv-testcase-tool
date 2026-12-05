@@ -1,0 +1,9 @@
+{
+  "001-api-12": {
+    "status": "rejected",
+    "reason": "Đặc tả chỉ đặt độ dài tối đa 7 cho hex_color, không nói giá trị 7 ký tự được lưu nguyên; cùng hành vi đã kiểm lại ở D3 của QC Kit (quyết định của Claude theo uỷ quyền)",
+    "at": "2026-12-05T08:29:23.058Z",
+    "bodyHash": "9db9f89556e0437c7d7a0b3ee3c1d74ee3088f7d39dd566618864787e583a51b",
+    "messageHash": "77dc05620fec1a8850f2c1989ab4ada562669400b95a1ad6d07f03e1d9f4f758"
+  }
+}

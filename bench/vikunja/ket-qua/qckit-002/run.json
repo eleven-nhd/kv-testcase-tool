@@ -1,0 +1,1244 @@
+{
+  "runId": "20261205-083534",
+  "pbi": "002",
+  "frozenHash": "b28d1a35ec9d5df9082cdcd4864eae620bea7802e7fdb8264815c6c0354696a3",
+  "beforeRepair": {
+    "totals": {
+      "declared": 43,
+      "passed": 37,
+      "assertion_failure": 4,
+      "locator_error": 2
+    },
+    "rates": {
+      "executable": {
+        "count": 41,
+        "of": 43,
+        "value": 0.9534883720930233
+      },
+      "executableWithElementMismatch": {
+        "count": 41,
+        "of": 43,
+        "value": 0.9534883720930233
+      },
+      "pass": {
+        "count": 37,
+        "of": 43,
+        "value": 0.8604651162790697
+      },
+      "stablePass": {
+        "count": 36,
+        "of": 43,
+        "value": 0.8372093023255814
+      },
+      "flaky": {
+        "count": 1,
+        "of": 43,
+        "value": 0.023255813953488372
+      },
+      "retention": {
+        "count": 43,
+        "of": 43,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 33,
+          "passed": 29,
+          "assertion_failure": 4
+        },
+        "rates": {
+          "executable": {
+            "count": 33,
+            "of": 33,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 33,
+            "of": 33,
+            "value": 1
+          },
+          "pass": {
+            "count": 29,
+            "of": 33,
+            "value": 0.8787878787878788
+          },
+          "stablePass": {
+            "count": 28,
+            "of": 33,
+            "value": 0.8484848484848485
+          },
+          "flaky": {
+            "count": 1,
+            "of": 33,
+            "value": 0.030303030303030304
+          },
+          "retention": {
+            "count": 33,
+            "of": 33,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 10,
+          "passed": 8,
+          "locator_error": 2
+        },
+        "rates": {
+          "executable": {
+            "count": 8,
+            "of": 10,
+            "value": 0.8
+          },
+          "executableWithElementMismatch": {
+            "count": 8,
+            "of": 10,
+            "value": 0.8
+          },
+          "pass": {
+            "count": 8,
+            "of": 10,
+            "value": 0.8
+          },
+          "stablePass": {
+            "count": 8,
+            "of": 10,
+            "value": 0.8
+          },
+          "flaky": {
+            "count": 0,
+            "of": 10,
+            "value": 0
+          },
+          "retention": {
+            "count": 10,
+            "of": 10,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "testsHash": "b28d1a35ec9d5df9082cdcd4864eae620bea7802e7fdb8264815c6c0354696a3",
+      "status": "complete",
+      "seal": "5a307d49457a262836ea7cd3278598e151c03cab4fb0131391fcad236aa668c0",
+      "totals": {
+        "declared": 43,
+        "passed": 37,
+        "assertion_failure": 4,
+        "locator_error": 2
+      },
+      "rates": {
+        "executable": {
+          "count": 41,
+          "of": 43,
+          "value": 0.9534883720930233
+        },
+        "executableWithElementMismatch": {
+          "count": 41,
+          "of": 43,
+          "value": 0.9534883720930233
+        },
+        "pass": {
+          "count": 37,
+          "of": 43,
+          "value": 0.8604651162790697
+        },
+        "stablePass": {
+          "count": 36,
+          "of": 43,
+          "value": 0.8372093023255814
+        },
+        "flaky": {
+          "count": 1,
+          "of": 43,
+          "value": 0.023255813953488372
+        },
+        "retention": {
+          "count": 43,
+          "of": 43,
+          "value": 1
+        }
+      },
+      "layers": {
+        "api": {
+          "totals": {
+            "declared": 33,
+            "passed": 29,
+            "assertion_failure": 4
+          },
+          "rates": {
+            "executable": {
+              "count": 33,
+              "of": 33,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 33,
+              "of": 33,
+              "value": 1
+            },
+            "pass": {
+              "count": 29,
+              "of": 33,
+              "value": 0.8787878787878788
+            },
+            "stablePass": {
+              "count": 28,
+              "of": 33,
+              "value": 0.8484848484848485
+            },
+            "flaky": {
+              "count": 1,
+              "of": 33,
+              "value": 0.030303030303030304
+            },
+            "retention": {
+              "count": 33,
+              "of": 33,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        },
+        "ui": {
+          "totals": {
+            "declared": 10,
+            "passed": 8,
+            "locator_error": 2
+          },
+          "rates": {
+            "executable": {
+              "count": 8,
+              "of": 10,
+              "value": 0.8
+            },
+            "executableWithElementMismatch": {
+              "count": 8,
+              "of": 10,
+              "value": 0.8
+            },
+            "pass": {
+              "count": 8,
+              "of": 10,
+              "value": 0.8
+            },
+            "stablePass": {
+              "count": 8,
+              "of": 10,
+              "value": 0.8
+            },
+            "flaky": {
+              "count": 0,
+              "of": 10,
+              "value": 0
+            },
+            "retention": {
+              "count": 10,
+              "of": 10,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        }
+      }
+    },
+    {
+      "iteration": 1,
+      "testsHash": "3f5e96a0c2ca779f4b178cd53c14eb8e149f807d44cf9bc500643572cc5e4b2d",
+      "status": "complete",
+      "seal": "527a39c5f01482d7d77365acc9f462ec66a83dba2c3001a83b8a8e0705c00b3e",
+      "totals": {
+        "declared": 43,
+        "passed": 39,
+        "assertion_failure": 4
+      },
+      "rates": {
+        "executable": {
+          "count": 43,
+          "of": 43,
+          "value": 1
+        },
+        "executableWithElementMismatch": {
+          "count": 43,
+          "of": 43,
+          "value": 1
+        },
+        "pass": {
+          "count": 39,
+          "of": 43,
+          "value": 0.9069767441860465
+        },
+        "stablePass": {
+          "count": 38,
+          "of": 43,
+          "value": 0.8837209302325582
+        },
+        "flaky": {
+          "count": 1,
+          "of": 43,
+          "value": 0.023255813953488372
+        },
+        "retention": {
+          "count": 43,
+          "of": 43,
+          "value": 1
+        }
+      },
+      "layers": {
+        "api": {
+          "totals": {
+            "declared": 33,
+            "passed": 29,
+            "assertion_failure": 4
+          },
+          "rates": {
+            "executable": {
+              "count": 33,
+              "of": 33,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 33,
+              "of": 33,
+              "value": 1
+            },
+            "pass": {
+              "count": 29,
+              "of": 33,
+              "value": 0.8787878787878788
+            },
+            "stablePass": {
+              "count": 28,
+              "of": 33,
+              "value": 0.8484848484848485
+            },
+            "flaky": {
+              "count": 1,
+              "of": 33,
+              "value": 0.030303030303030304
+            },
+            "retention": {
+              "count": 33,
+              "of": 33,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        },
+        "ui": {
+          "totals": {
+            "declared": 10,
+            "passed": 10
+          },
+          "rates": {
+            "executable": {
+              "count": 10,
+              "of": 10,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 10,
+              "of": 10,
+              "value": 1
+            },
+            "pass": {
+              "count": 10,
+              "of": 10,
+              "value": 1
+            },
+            "stablePass": {
+              "count": 10,
+              "of": 10,
+              "value": 1
+            },
+            "flaky": {
+              "count": 0,
+              "of": 10,
+              "value": 0
+            },
+            "retention": {
+              "count": 10,
+              "of": 10,
+              "value": 1
+            }
+          },
+          "changedBodies": 2
+        }
+      }
+    }
+  ],
+  "latest": {
+    "runId": "20261205-083534",
+    "pbi": "002",
+    "status": "complete",
+    "iteration": 1,
+    "repairsUsed": 1,
+    "maxRepair": 2,
+    "repeat": 2,
+    "testsHash": "3f5e96a0c2ca779f4b178cd53c14eb8e149f807d44cf9bc500643572cc5e4b2d",
+    "cleanStateGuaranteed": true,
+    "countReliable": true,
+    "totals": {
+      "declared": 43,
+      "passed": 39,
+      "assertion_failure": 4
+    },
+    "rates": {
+      "executable": {
+        "count": 43,
+        "of": 43,
+        "value": 1
+      },
+      "executableWithElementMismatch": {
+        "count": 43,
+        "of": 43,
+        "value": 1
+      },
+      "pass": {
+        "count": 39,
+        "of": 43,
+        "value": 0.9069767441860465
+      },
+      "stablePass": {
+        "count": 38,
+        "of": 43,
+        "value": 0.8837209302325582
+      },
+      "flaky": {
+        "count": 1,
+        "of": 43,
+        "value": 0.023255813953488372
+      },
+      "retention": {
+        "count": 43,
+        "of": 43,
+        "value": 1
+      }
+    },
+    "changedBodies": 2,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 33,
+          "passed": 29,
+          "assertion_failure": 4
+        },
+        "rates": {
+          "executable": {
+            "count": 33,
+            "of": 33,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 33,
+            "of": 33,
+            "value": 1
+          },
+          "pass": {
+            "count": 29,
+            "of": 33,
+            "value": 0.8787878787878788
+          },
+          "stablePass": {
+            "count": 28,
+            "of": 33,
+            "value": 0.8484848484848485
+          },
+          "flaky": {
+            "count": 1,
+            "of": 33,
+            "value": 0.030303030303030304
+          },
+          "retention": {
+            "count": 33,
+            "of": 33,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 10,
+          "passed": 10
+        },
+        "rates": {
+          "executable": {
+            "count": 10,
+            "of": 10,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 10,
+            "of": 10,
+            "value": 1
+          },
+          "pass": {
+            "count": 10,
+            "of": 10,
+            "value": 1
+          },
+          "stablePass": {
+            "count": 10,
+            "of": 10,
+            "value": 1
+          },
+          "flaky": {
+            "count": 0,
+            "of": 10,
+            "value": 0
+          },
+          "retention": {
+            "count": 10,
+            "of": 10,
+            "value": 1
+          }
+        },
+        "changedBodies": 2
+      }
+    },
+    "tests": [
+      {
+        "tcId": "002-api-15",
+        "title": "002-api-15 Đánh dấu xong và mở lại; done_at client gửi bị bỏ qua",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "96a19c244538a9bc89790367843af23619409e69712bad98949bd59651fb3fb6",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-16",
+        "title": "002-api-16 Chỉ gửi done_at không đặt được giá trị",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "19541bd9b91a84a7b3cb3a5430866176855f9a1f16a78c14fab8a3b31322f7df",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).not.toBe(expected) // Object.is equality\n\nExpected: not 946684800000"
+      },
+      {
+        "tcId": "002-api-17",
+        "title": "002-api-17 Đánh dấu xong thì task sang done bucket",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "3af86a7d7665f9f82723367aaea2728496ddf51483af297a8dcd784ad2749ae2",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-18",
+        "title": "002-api-18 Bỏ đánh dấu thì về default bucket, không về bucket cũ",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "baa63ee2f63a0da923cfb07a47184a61304b1df4b0d1b95f842679d511bc101a",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-22",
+        "title": "002-api-22 Lặp Default: cùng task vẫn mở, ngày và reminder dời một chu kỳ",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "17b4034b91515e9a3889abfc554570b62020fe966287d2b58ff119b26c099bcb",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-23",
+        "title": "002-api-23 Monthly: tháng ngắn hơn lấy ngày cuối tháng",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "1e54b0507caab0e3d647280fd156efb571866b10d9a1412cea6f2484c79ad58d",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 1898503200000\nReceived: 1898762400000"
+      },
+      {
+        "tcId": "002-api-24",
+        "title": "002-api-24 Monthly: giữ cùng ngày, qua năm, không dùng repeat_after",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "481d3c5226267784ff34fdda54b8d3812da3ae4fe39ff46b40dddee2d7f4e5ea",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-25",
+        "title": "002-api-25 Monthly: start, end, reminder cũng dời",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "7fe8bc92444a3300d2ba9cf4de50b73212ceee2bbc54f71ddd40359a38c25eff",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-26",
+        "title": "002-api-26 From completion date: due mới tính từ lúc đánh dấu xong",
+        "file": "api/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "82de0d96145d9c18cf6d0ad2397ac872cfabc51c92e5de97dbd4803bb6582ebd",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-27",
+        "title": "002-api-27 Nhân bản chép các trường của task",
+        "file": "api/task-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "7215fa7a49787e96d9213eaf2d4b219f7b1c070b0aecfd91ceda3b20b98120bb",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-28",
+        "title": "002-api-28 Nhân bản chép assignee, reminder, label, attachment, cover",
+        "file": "api/task-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "4a993518def69416eadd3c14853acc41786d58abaa38e85c533a011d9ecf5e96",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "harness_error",
+          "harness_error",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": true,
+        "message": "Error: QC_SETUP: POST /api/v2/tasks/45/labels -> 500 {\"$schema\":\"http://127.0.0.1:3458/api/v2/schemas/VikunjaErrorModel.json\",\"title\":\"Internal Server Error\",\"status\":500,\"detail\":\"unexpected error occurred\"}\n"
+      },
+      {
+        "tcId": "002-api-29",
+        "title": "002-api-29 Nhân bản không chép comment, relation; có copied from",
+        "file": "api/task-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "527cea3e41867702361c40fdc25d91b27b9465fddb4052fada5eac83231f809e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-03",
+        "title": "002-api-03 Quyền tạo task: reader, writer, project không được chia sẻ",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "79433501d018312c060ef321ca914d364a86b312c1ed3fa292366c2a5e9b2b0e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-04",
+        "title": "002-api-04 Reader đọc được nhưng không sửa, đánh dấu xong, chuyển được task",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "00796dd8c3bcccdd7b42ea860f0e0249a439f79ac6b37ca49dd42b0db854b2a7",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-05",
+        "title": "002-api-05 Writer tạo, sửa, xóa task",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "69891a20235bf90c8c5a46aea740d93cc8930f8f348b402a2a291a5243382bca",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-08",
+        "title": "002-api-08 Chuyển task cần quyền ghi ở project đích",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "ab54257eef2c040e51cae5e199ac81f3c99b1f5c02d6fb25bcaf5d32947fe94d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-30",
+        "title": "002-api-30 Quyền nhân bản: reader bị từ chối, writer được",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "b0477ee188d965453e8a14dc74211f39db4e0033dffec3b764a0d3d88feef186",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-31",
+        "title": "002-api-31 Reader không xóa được, writer xóa được, sau đó 404/4002",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "f9609b8a976f342a5b644ca64c961e7d17c08638f8908b29591765798eea2898",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-32",
+        "title": "002-api-32 Id task không tồn tại: 404/4002",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "03684215c50546255b4b7a5abdbbb43fe99511b37afbf7f91d3e401ae3ab1068",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-33",
+        "title": "002-api-33 Không xóa được task ở project không được chia sẻ",
+        "file": "api/task-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "72038680c7084cd459d8b8ed1c28a0732c2b3b3c11fb634851aa23396458d7f1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-01",
+        "title": "002-api-01 Tạo task: 201, creator là người gọi, server gán index",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "aadc5b9a4a7aa5f57fbc5451093fbe8e51b0a7e37a31f26a1bc20f69dfa0a9fb",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-02",
+        "title": "002-api-02 Title rỗng hoặc thiếu bị từ chối, 1 ký tự được nhận",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "cf39464297cc3b7caf7cce2486003baae510e3d79b44d7b2811ae8a52b632287",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-06",
+        "title": "002-api-06 PUT cả object và PATCH đổi title, trường khác giữ nguyên",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "28c8571e1c92fd696baff1952de86dca4c0e4beb17b198b5fb90aacc9d4cef7e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-07",
+        "title": "002-api-07 Owner chuyển task sang project khác",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "4470a6be7995a76a30ba4e652129232fbe98a6ceab89d34001e83bf24329df09",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-09",
+        "title": "002-api-09 Task chuyển đến không trùng index với task sẵn có",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "fc5d2558fe695fd45af313d11fe690690c09137f7414564693626ddb63c1d732",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-10",
+        "title": "002-api-10 Start/end date và các trường khác được lưu khi tạo và sửa",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "c39625c01c399c1840a8af60bab6caca535120f99dab276dc5de9795beb94024",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-11",
+        "title": "002-api-11 percent_done 0 và 1 được nhận",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "1f3e5a0256f3427be1a9520f92a6523717c70fbfaa4f9a60f1b05bf705146e4b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-12",
+        "title": "002-api-12 percent_done -0.01 và 1.01 bị từ chối",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "a88b86bbf2c1c84fe9b05b31c8e7206ae229059e7ec452b3c52d55f6012c0102",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true"
+      },
+      {
+        "tcId": "002-api-13",
+        "title": "002-api-13 hex_color 7 ký tự được nhận, 8 bị từ chối",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "42db8c5057a7b5505ff0fbd38382ab175a4834344842091e4890a912c4959bc7",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-14",
+        "title": "002-api-14 hex_color không bao giờ lưu kèm #",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "e51ad54adf6771f3a339e8997a56095528ddeab0d4a6a114f7cfbc58ce6a6fd7",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"#\"\nReceived string:        \"#1a2b3c\""
+      },
+      {
+        "tcId": "002-api-19",
+        "title": "002-api-19 Reminder tương đối với due date được lưu",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "bc935b84609be04b6fd340f6423dd4036709faf9a7338da5c0f63c7ebce9b763",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-20",
+        "title": "002-api-20 Tạo task với reminder thiếu mốc: 4022",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "ef4e1d25fdf7f484c1487e40c128406898dd08ff057d94581df3939d3254322d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-api-21",
+        "title": "002-api-21 Sửa task với reminder thiếu mốc: 4022",
+        "file": "api/tasks.spec.ts",
+        "changed": false,
+        "bodyHash": "013cf0ea01c462eb15cf08494c8676fb53215dcc44401c24eacb8ceac8871ae0",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-07",
+        "title": "002-ui-07 Nút Done đánh dấu xong rồi mở lại",
+        "file": "ui/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "90b5afd44d26cc2d861bb8cb21983ac2019a8e24dd12f57735bfb4b576ec2f55",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-08",
+        "title": "002-ui-08 Kanban: xong sang Done, bỏ đánh dấu về default bucket",
+        "file": "ui/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "d2be8360fbdd5463afb801cf52a2ab2c704b0cbedcd99617c24652a3adef7072",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-09",
+        "title": "002-ui-09 Đặt lặp hằng tuần rồi hoàn thành",
+        "file": "ui/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "3e1649a06943e61803b4cd452892cac70178f0d253dd98fda692ab65fa4a6f6e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-10",
+        "title": "002-ui-10 Đặt lặp From completion date rồi hoàn thành",
+        "file": "ui/task-done-repeat.spec.ts",
+        "changed": false,
+        "bodyHash": "4f1dad610128e445b4c8d7d01261f1fa5c4180425897f074179bd948327f5761",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-11",
+        "title": "002-ui-11 Nhân bản từ trang chi tiết",
+        "file": "ui/task-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "483a5d5f8c260c22e651397f67b96194ff2330ff52955944e532f86e20d4c23b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-01",
+        "title": "002-ui-01 Writer tạo task trên list và sửa title",
+        "file": "ui/task-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "a57b4e5ca226527876bc51dd6c8a793dbe6ca010628dbbbebf485acd75d47eae",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-02",
+        "title": "002-ui-02 Reader không lưu được thay đổi nào",
+        "file": "ui/task-edit.spec.ts",
+        "changed": true,
+        "bodyHash": "b0471443c82947da5e6abcacc1787d6a5dfd16ed6b582b9c2bbab0b0321b73c0",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-03",
+        "title": "002-ui-03 Sửa title tại chỗ, còn sau khi tải lại",
+        "file": "ui/task-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "c08f403b4897369bfaf7ee3657ba4c58882af07546ba5f1f6548636cab9a59e6",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-04",
+        "title": "002-ui-04 Chuyển task sang project khác từ trang chi tiết",
+        "file": "ui/task-edit.spec.ts",
+        "changed": true,
+        "bodyHash": "1a8fcce5ef1c21b9014a24a5208a566e8f72013cb6fef7c16f5849606128c00d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "002-ui-12",
+        "title": "002-ui-12 Writer xóa task",
+        "file": "ui/task-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "65395bfc5336e72b70240a527b760aa0342f34e38b1daddbe08706befab7b1b3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      }
+    ],
+    "loadErrors": [],
+    "violations": [],
+    "addedTestsNotCounted": [],
+    "environmentErrors": []
+  }
+}

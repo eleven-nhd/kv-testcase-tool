@@ -1,0 +1,1952 @@
+{
+  "runId": "20261205-044326",
+  "pbi": "001",
+  "frozenHash": "d1dc120ecbb3b64c17be543d38e8faa0692ade1057343a365acce8fcc69fe986",
+  "beforeRepair": {
+    "totals": {
+      "declared": 81,
+      "passed": 74,
+      "assertion_failure": 7
+    },
+    "rates": {
+      "executable": {
+        "count": 81,
+        "of": 81,
+        "value": 1
+      },
+      "executableWithElementMismatch": {
+        "count": 81,
+        "of": 81,
+        "value": 1
+      },
+      "pass": {
+        "count": 74,
+        "of": 81,
+        "value": 0.9135802469135802
+      },
+      "stablePass": {
+        "count": 74,
+        "of": 81,
+        "value": 0.9135802469135802
+      },
+      "flaky": {
+        "count": 0,
+        "of": 81,
+        "value": 0
+      },
+      "retention": {
+        "count": 81,
+        "of": 81,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 65,
+          "passed": 59,
+          "assertion_failure": 6
+        },
+        "rates": {
+          "executable": {
+            "count": 65,
+            "of": 65,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 65,
+            "of": 65,
+            "value": 1
+          },
+          "pass": {
+            "count": 59,
+            "of": 65,
+            "value": 0.9076923076923077
+          },
+          "stablePass": {
+            "count": 59,
+            "of": 65,
+            "value": 0.9076923076923077
+          },
+          "flaky": {
+            "count": 0,
+            "of": 65,
+            "value": 0
+          },
+          "retention": {
+            "count": 65,
+            "of": 65,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 16,
+          "passed": 15,
+          "assertion_failure": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 16,
+            "of": 16,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 16,
+            "of": 16,
+            "value": 1
+          },
+          "pass": {
+            "count": 15,
+            "of": 16,
+            "value": 0.9375
+          },
+          "stablePass": {
+            "count": 15,
+            "of": 16,
+            "value": 0.9375
+          },
+          "flaky": {
+            "count": 0,
+            "of": 16,
+            "value": 0
+          },
+          "retention": {
+            "count": 16,
+            "of": 16,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "testsHash": "d1dc120ecbb3b64c17be543d38e8faa0692ade1057343a365acce8fcc69fe986",
+      "status": "complete",
+      "seal": "40c8d7aeefdf89ebe8f9173e0d7d9be6ea3130c10e3225e8b3d1c8c33047fc22",
+      "totals": {
+        "declared": 81,
+        "passed": 74,
+        "assertion_failure": 7
+      },
+      "rates": {
+        "executable": {
+          "count": 81,
+          "of": 81,
+          "value": 1
+        },
+        "executableWithElementMismatch": {
+          "count": 81,
+          "of": 81,
+          "value": 1
+        },
+        "pass": {
+          "count": 74,
+          "of": 81,
+          "value": 0.9135802469135802
+        },
+        "stablePass": {
+          "count": 74,
+          "of": 81,
+          "value": 0.9135802469135802
+        },
+        "flaky": {
+          "count": 0,
+          "of": 81,
+          "value": 0
+        },
+        "retention": {
+          "count": 81,
+          "of": 81,
+          "value": 1
+        }
+      },
+      "layers": {
+        "api": {
+          "totals": {
+            "declared": 65,
+            "passed": 59,
+            "assertion_failure": 6
+          },
+          "rates": {
+            "executable": {
+              "count": 65,
+              "of": 65,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 65,
+              "of": 65,
+              "value": 1
+            },
+            "pass": {
+              "count": 59,
+              "of": 65,
+              "value": 0.9076923076923077
+            },
+            "stablePass": {
+              "count": 59,
+              "of": 65,
+              "value": 0.9076923076923077
+            },
+            "flaky": {
+              "count": 0,
+              "of": 65,
+              "value": 0
+            },
+            "retention": {
+              "count": 65,
+              "of": 65,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        },
+        "ui": {
+          "totals": {
+            "declared": 16,
+            "passed": 15,
+            "assertion_failure": 1
+          },
+          "rates": {
+            "executable": {
+              "count": 16,
+              "of": 16,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 16,
+              "of": 16,
+              "value": 1
+            },
+            "pass": {
+              "count": 15,
+              "of": 16,
+              "value": 0.9375
+            },
+            "stablePass": {
+              "count": 15,
+              "of": 16,
+              "value": 0.9375
+            },
+            "flaky": {
+              "count": 0,
+              "of": 16,
+              "value": 0
+            },
+            "retention": {
+              "count": 16,
+              "of": 16,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        }
+      }
+    }
+  ],
+  "latest": {
+    "runId": "20261205-044326",
+    "pbi": "001",
+    "status": "complete",
+    "iteration": 0,
+    "repairsUsed": 0,
+    "maxRepair": 2,
+    "repeat": 2,
+    "testsHash": "d1dc120ecbb3b64c17be543d38e8faa0692ade1057343a365acce8fcc69fe986",
+    "cleanStateGuaranteed": true,
+    "countReliable": true,
+    "totals": {
+      "declared": 81,
+      "passed": 74,
+      "assertion_failure": 7
+    },
+    "rates": {
+      "executable": {
+        "count": 81,
+        "of": 81,
+        "value": 1
+      },
+      "executableWithElementMismatch": {
+        "count": 81,
+        "of": 81,
+        "value": 1
+      },
+      "pass": {
+        "count": 74,
+        "of": 81,
+        "value": 0.9135802469135802
+      },
+      "stablePass": {
+        "count": 74,
+        "of": 81,
+        "value": 0.9135802469135802
+      },
+      "flaky": {
+        "count": 0,
+        "of": 81,
+        "value": 0
+      },
+      "retention": {
+        "count": 81,
+        "of": 81,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 65,
+          "passed": 59,
+          "assertion_failure": 6
+        },
+        "rates": {
+          "executable": {
+            "count": 65,
+            "of": 65,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 65,
+            "of": 65,
+            "value": 1
+          },
+          "pass": {
+            "count": 59,
+            "of": 65,
+            "value": 0.9076923076923077
+          },
+          "stablePass": {
+            "count": 59,
+            "of": 65,
+            "value": 0.9076923076923077
+          },
+          "flaky": {
+            "count": 0,
+            "of": 65,
+            "value": 0
+          },
+          "retention": {
+            "count": 65,
+            "of": 65,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 16,
+          "passed": 15,
+          "assertion_failure": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 16,
+            "of": 16,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 16,
+            "of": 16,
+            "value": 1
+          },
+          "pass": {
+            "count": 15,
+            "of": 16,
+            "value": 0.9375
+          },
+          "stablePass": {
+            "count": 15,
+            "of": 16,
+            "value": 0.9375
+          },
+          "flaky": {
+            "count": 0,
+            "of": 16,
+            "value": 0
+          },
+          "retention": {
+            "count": 16,
+            "of": 16,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    },
+    "tests": [
+      {
+        "tcId": "001-api-37",
+        "title": "001-api-37 [PRJ-R17, PRJ-R20] danh sách chỉ gồm project đã lưu trữ khi is_archived=true",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "a3feffa61622a6199ae5d55b4347de34823de90cc184b004e5469bd2f4006efe",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-38",
+        "title": "001-api-38 [PRJ-R17] project đã lưu trữ và task của nó vẫn đọc được",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "8222c9f85856ce23a070a768c152b3c0bd9cbc8392cdefc656abd0c732a168ce",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-39",
+        "title": "001-api-39 [PRJ-R19] không tạo được task trong project đã lưu trữ (3008)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "6dd3ff085e851aca75f9d18df72ac63edb026ba8edc6c2534b848390a00fba8b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-40",
+        "title": "001-api-40 [PRJ-R19] không sửa được title task của project đã lưu trữ (3008)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "45c71313e766c7a4e321335e4dd98cb64459b38c04e954ff64bd378d427e4e58",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-41",
+        "title": "001-api-41 [PRJ-R19] không mở lại được task đã xong của project đã lưu trữ (3008)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "9957fe5025d1a5e6a35bbd7eaba59acf6ee95a586f740d82c033f3e8a7250aaa",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-42",
+        "title": "001-api-42 [PRJ-R19] không xóa được task của project đã lưu trữ (3008)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "01422f83d0ef5afe8d98d24fc57ad0e34a174a1c8cddfd4a19a040c3306c298b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-43",
+        "title": "001-api-43 [PRJ-R19] không gắn được label vào task của project đã lưu trữ (3008)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "1f25127e8ec6c8cc40862afe02956f9b546afb1ae4cb3d14479d78ad02d63684",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-44",
+        "title": "001-api-44 [PRJ-R17, PRJ-R19] không sửa được project đã lưu trữ (3008)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "ba4818b674bb65e6e092632085622c03e5b337f6efea17e3efc2df5d66756c07",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-45",
+        "title": "001-api-45 [PRJ-R18] bỏ lưu trữ thì project trở lại danh sách và ghi được",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "e0b76cad70f20ed6ce02a53fdcbcdb12839da78b4d1d6e454e65e6ad83eb960d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-46",
+        "title": "001-api-46 [PRJ-R25] reader không lưu trữ được project",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "125bad300666fc762f19b429e3831b42ca9ff3162a1867548036341e05af3a07",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-47",
+        "title": "001-api-47 [PRJ-R21] không lưu trữ được project mặc định của owner (3013)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "95cb21bd912815336117ac6aa4929859e4114c5a4eb15b14fb378c6f58e40634",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-48",
+        "title": "001-api-48 [PRJ-R21] không lưu trữ được project mặc định của người dùng khác (3013)",
+        "file": "api/archive.spec.ts",
+        "changed": false,
+        "bodyHash": "38994b94ba4f06c24bacd039800be17d7b63e5417ffab43fb483a721006b5f15",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true"
+      },
+      {
+        "tcId": "001-api-01",
+        "title": "001-api-01 [PRJ-R02] người tạo project là owner",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "de62e25f5293a3ca5e3f58ebb910e6313b5d0f30185be1bb9d415f152404ae5b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-02",
+        "title": "001-api-02 [PRJ-R04, GEN-R04] project mới có bốn view mặc định và bucket backlog",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "f3d762f64c3a02419837ab134a4dda47bb0bbfa34537c8914a2d2e7b1a87ca29",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-03",
+        "title": "001-api-03 [PRJ-R05] title 1 ký tự được nhận",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "ab752b3c1278bf906575e700c4bd2b08dae28a3b999036d4e6d1243ab5f4405b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-04",
+        "title": "001-api-04 [PRJ-R05] title 250 ký tự được nhận",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "23051c9df17c2f81b0d3cc676c4834068cea6bc87565d2550c6799106948f231",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-05",
+        "title": "001-api-05 [PRJ-R05, PRJ-R06] tạo project với title rỗng bị từ chối",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "f3bd4bc38cf5b5491198ddbf4abc6c6c561eec275c40f8e29a6e2c343e290c0c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-06",
+        "title": "001-api-06 [PRJ-R05] tạo project với title 251 ký tự bị từ chối",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "7d9f534e65d8844dc4f37f75b15b29f1a2b3a0a5800b9334a071bed45e351f5b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-07",
+        "title": "001-api-07 [PRJ-R06] sửa title thành rỗng bị từ chối, title giữ nguyên",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "9326da5eb7e59fa6d5930f9b031ff87ef4cb86090ed03c756877cca229a5d678",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-08",
+        "title": "001-api-08 [PRJ-R05] sửa title thành 251 ký tự bị từ chối, title giữ nguyên",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "865699b674666fa51bbaf99fd79da3f1a40867a2a658eece0887f092c8410073",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-09",
+        "title": "001-api-09 [PRJ-R07] identifier rỗng và 10 ký tự được nhận",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "fe107b34c9e28643970507fa8c3287b99053c904eef8e0ad736e9e5ec89d2b35",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-10",
+        "title": "001-api-10 [PRJ-R07] identifier 11 ký tự bị từ chối",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "82448d17fa848aecc3f5a7382f7342cde54500174a7c721060bc1f5ac510bfaf",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-11",
+        "title": "001-api-11 [PRJ-R07] identifier của project dùng để tạo mã task",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "89d2329a1fe7b3613123687d3b40ecf2ab3d8000314934776e961137293718bd",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-12",
+        "title": "001-api-12 [PRJ-R10] hex_color 7 ký tự được nhận",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "9db9f89556e0437c7d7a0b3ee3c1d74ee3088f7d39dd566618864787e583a51b",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"abcdef1\"\nReceived: \"abcdef\""
+      },
+      {
+        "tcId": "001-api-13",
+        "title": "001-api-13 [PRJ-R10] hex_color 8 ký tự bị từ chối",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "0ecabafa3ff1ce70b32470d3d7ad196859a4024799d688d8cae86579e4d8e1d3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-14",
+        "title": "001-api-14 [PRJ-R08, PRJ-R09] tạo project trùng identifier trả lỗi 3007",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "b5211f305802f6d5baa4510fe2cf1d415f65b081f4c723c85eb5530ec008de21",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-15",
+        "title": "001-api-15 [PRJ-R08, PRJ-R09] identifier duy nhất cả giữa project của người dùng khác",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "e9ba7ab69780fed89f4a077d346005cba51732766e40f0319de8a612529869e1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-16",
+        "title": "001-api-16 [PRJ-R08, PRJ-R09] sửa identifier thành giá trị đã có trả lỗi 3007",
+        "file": "api/create.spec.ts",
+        "changed": false,
+        "bodyHash": "ee2665a25825b1e5e1ee80b7c9b2e8a4bb31258e729615b27503eef0eee2752d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-49",
+        "title": "001-api-49 [PRJ-R23] xóa project xóa luôn project con",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "ea19741d60019e55efc7ac2c4b0182c9c9dfe6b7b6bf807a666a1787391e0337",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-50",
+        "title": "001-api-50 [PRJ-R23] xóa project xóa luôn task của nó và của project con",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "7df121038b36b916d437c48c649a3aad4d3d5a57ceccad67e867487174ad3e15",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-51",
+        "title": "001-api-51 [PRJ-R23] xóa project xóa luôn view và bucket",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "f0a78e2a26113c8bea1def09af00cc33064017455f15adf17ae6dc6970a1aca1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-52",
+        "title": "001-api-52 [PRJ-R22] reader không xóa được project",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "29c963bb8c133ddcf7de6192782afb5ab15e59a828a4cc435309a841379472d2",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-53",
+        "title": "001-api-53 [PRJ-R22, PRJ-R13] writer không xóa được project",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "73e08e0b4cb5f83e053b199d4e60bceea496b82b918961b50e9d83e0b305a72c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-54",
+        "title": "001-api-54 [PRJ-R22] người được nâng lên admin xóa được project",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "2a98436ca18474ce75f1f6481510cc5f40774d352cfdf38e09b4a4ea05cc1d17",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-55",
+        "title": "001-api-55 [PRJ-R24] không xóa được project mặc định của owner (3012)",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "c1646445bd9cdeb12e46d2325973cd83206f05ab622690bda5c23ba2eae8c17e",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true"
+      },
+      {
+        "tcId": "001-api-56",
+        "title": "001-api-56 [PRJ-R24] không xóa được project mặc định của người dùng khác (3012)",
+        "file": "api/delete.spec.ts",
+        "changed": false,
+        "bodyHash": "a762e2f96e12b76bbd0ec15f8ed87d3d2cd2b114efc5d892b9c1ef4fdfa00a92",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true"
+      },
+      {
+        "tcId": "001-api-57",
+        "title": "001-api-57 [PRJ-R28] nhân bản tạo project mới thuộc người gọi, bản gốc không đổi",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "4bbcd033b56371a53f47f5c4f5ea2dad7356817b3353d4d7acd597eeffbc6610",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-58",
+        "title": "001-api-58 [PRJ-R28] bản sao có bản sao của các task",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "38173599e1b41d422d1e2cd819b7dff24ada946d47c6d923f77a2a27378a2f80",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-59",
+        "title": "001-api-59 [PRJ-R28] bản sao có bản sao của các view",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "745956754e1fbb979939a0ec7469468e45c40d5755bd8d8cbaba0e9564db4a41",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-60",
+        "title": "001-api-60 [PRJ-R28] bản sao có bản sao của project con",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "0be022ca37f6860cc18ca6bbb376364a494adb02a0ce740269588349ed3836f4",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []"
+      },
+      {
+        "tcId": "001-api-61",
+        "title": "001-api-61 [PRJ-R28] bản sao giữ cài đặt mô tả và màu",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "68fe9d21d1070489881d9273298b7f2a5953a124b0f6c9d1f86e6af158310fd8",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-62",
+        "title": "001-api-62 [PRJ-R28] mặc định không chép chia sẻ sang bản sao",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "304bfdfe680b4feadfbed55e1035ccb6a658bc1cc6c69cb44409129fda0dc1f8",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-63",
+        "title": "001-api-63 [PRJ-R28] duplicate_shares=true chép chia sẻ sang bản sao",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "b15b142639cffcfe205d1d398d4fae3057337036e93dc33adadfdc3f2e159cb1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-64",
+        "title": "001-api-64 [PRJ-R28] reader nhân bản được ra cấp gốc và là owner bản sao",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "58b3e192b783d86d4a713f4be9b05825ac0655c7a9f3258cbdf2debc02df5d8b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-65",
+        "title": "001-api-65 [PRJ-R28] nhân bản vào project cha không có quyền ghi bị từ chối",
+        "file": "api/duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "8ce40883b36ad05b18295139380fbe9a893102a2349af797375b8c66c716d93c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-17",
+        "title": "001-api-17 [PRJ-R01] xếp phân cấp ba cấp và tạo task trong project cháu",
+        "file": "api/hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "f66e702734691d8fa9e38f00b3be2424a8484aa972f1e13f7d7441ed0594c8f3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-18",
+        "title": "001-api-18 [PRJ-R03] reader không tạo được project con",
+        "file": "api/hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "0fccb290c0ce927b1cff4ec902aba130ed6432e5a42647ef0a0c456177510a33",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-19",
+        "title": "001-api-19 [PRJ-R03] writer tạo được project con",
+        "file": "api/hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "cd62cbd0d9a23de429d295af38c8db40d184057e976a9cf3b14b771fa25a5975",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-20",
+        "title": "001-api-20 [PRJ-R14] project không thể là con của chính nó (3010)",
+        "file": "api/hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "bc24573fd97f130d74b62eb110b1a22b426a49dcdab41142c8db0dd31004569f",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-21",
+        "title": "001-api-21 [PRJ-R15] không đặt project con trực tiếp làm cha (3011)",
+        "file": "api/hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "f8b5c29a7342c704d75015d2dd35ce7be164aa5ec0d7271eab39039523b87c4c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-22",
+        "title": "001-api-22 [PRJ-R15] không tạo vòng qua project cháu (3011)",
+        "file": "api/hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "47849f9599a033a6ee535da4f02af86390c9023d22162d394b247a4477158ac0",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-23",
+        "title": "001-api-23 [PRJ-R16] đọc project không tồn tại trả 404, mã 3001",
+        "file": "api/hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "f00352a7b9a830f1f70050a003531c0e8a3f90966f49fb4f58643a8b40fbc433",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-24",
+        "title": "001-api-24 [PRJ-R25] reader xem được project, task, label và view",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "a790449c7835f212f237e66e167eef65817ca97502f70647fc22553613a3bca2",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-25",
+        "title": "001-api-25 [PRJ-R25, PRJ-R13] reader không sửa được project",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "cb9e7063ac3cacbbfe5e28bff0973d7b342fbc741d759cc1a647b3d0a9e86a6a",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-26",
+        "title": "001-api-26 [PRJ-R25, TSK-R02] reader không tạo được task",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "8d4b9782cb8340c911948db661e74a190c73d70d397ccfd2747f0925096adb10",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-27",
+        "title": "001-api-27 [PRJ-R25] reader không sửa được task",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "aff088d37abf88b58a3d03314c9e63e36dc4923ddf13c8ffd0845f4697174ff8",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-28",
+        "title": "001-api-28 [PRJ-R25, TSK-R28] reader không xóa được task",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "bbca172a5b39aebc1f83f1a1f45eb363c93b2c17977b2bf058a831c139ecd355",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-29",
+        "title": "001-api-29 [PRJ-R25] reader không gắn được label vào task",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "7af53d7e3adf52b9bc11be2bce3da28609664bd646e86ba23318654bf438cc70",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-30",
+        "title": "001-api-30 [PRJ-R26, PRJ-R13] writer xem và sửa được project",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "35068b6950503d165b5398cc381f9487ebf99655a5116f3369e91b79be211195",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-31",
+        "title": "001-api-31 [PRJ-R26] writer tạo, sửa, gắn label và xóa task",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "bdb95e0e3085df31652c97f99a2f7300d751ade2a8d9cbc8f3c90a4b3a78ebf6",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-32",
+        "title": "001-api-32 [PRJ-R13] sửa project bằng PUT cả object và PATCH một phần",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "9c458aeadf77f241abe1c4fd01c91f09761607d948f5bad982dcc8bf6f8e6784",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-33",
+        "title": "001-api-33 [PRJ-R13] quyền ghi không đủ để đổi cha project",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "69e14b774819eced7df3ed583280777b57047b2cbf65ae5a1dcdac3d02bf383b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-34",
+        "title": "001-api-34 [PRJ-R13] admin đổi được cha project",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "24b9a376c926585b006c2b3a9ecba75387a6910ef12cb580ccfdc2c05e7ba1bb",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-35",
+        "title": "001-api-35 [PRJ-R13] quyền ghi không đủ để tách project con ra cấp gốc",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "34db3edb90e2d93a7a4d5368286ad93b79210a202a3cb934b6a6dc079248bf7d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-36",
+        "title": "001-api-36 [PRJ-R27] người không được chia sẻ đọc project nhận 403, mã 3004",
+        "file": "api/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "71e1fd72278f86528578306daf3f356ac7dd5603475e60923a93e5d8581433ed",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 3004\nReceived: undefined"
+      },
+      {
+        "tcId": "001-ui-01",
+        "title": "001-ui-01 [PRJ-R02, GEN-R04] tạo project trên giao diện: người tạo là owner, có bốn view",
+        "file": "ui/create-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "df0f7e6fe4af47d1277dd929f598fcbfe24f7fa6ce81bfc3227ed03a07bbe08c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-02",
+        "title": "001-ui-02 [PRJ-R05] tạo project với title 1 ký tự trên giao diện",
+        "file": "ui/create-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "42655ba83f7e49d908e153923fa587b503a0f945f0c0f2cfdde780f5b6950a00",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-03",
+        "title": "001-ui-03 [PRJ-R06] không tạo được project với title rỗng trên giao diện",
+        "file": "ui/create-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "08f6f290388bb44007a6e2bccbd4a4c4a294d91d31c9f97402cf8f16e71c6bc8",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-04",
+        "title": "001-ui-04 [PRJ-R06] xóa trống title khi sửa rồi Save: title không đổi",
+        "file": "ui/create-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "0a67a8ac8db21f4e900a3a93c9c6905041a35f84791ad858d9db4d386eeb35d9",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-11",
+        "title": "001-ui-11 [PRJ-R17] lưu trữ từ menu project: project bị ẩn khỏi sidebar và danh sách",
+        "file": "ui/lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "939b31cd9d209611eb2f38576cb232f80a11f85004aa2d33c709f73ce293c218",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-12",
+        "title": "001-ui-12 [PRJ-R17, PRJ-R19] project đã lưu trữ không thêm được task trên giao diện",
+        "file": "ui/lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "43d4635e8cb6910e993436fc2b358c6a80fd0b81f3861e412047d014cb6bcfed",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-13",
+        "title": "001-ui-13 [PRJ-R18] bỏ lưu trữ từ cùng menu project rồi thêm được task",
+        "file": "ui/lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "775b1a4321f65c8df29e20f22ac24d685a5d43ad18e7a7aa1dfc5e3c4ec8dd61",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-14",
+        "title": "001-ui-14 [PRJ-R22, PRJ-R23] admin xóa project từ menu: project và project con biến mất",
+        "file": "ui/lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "351a117a837792c2f84c500505b56ebd95e01a753077be7f6f1de6e9b87a5322",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-15",
+        "title": "001-ui-15 [PRJ-R28] nhân bản từ menu project: có bản sao task, view và project con",
+        "file": "ui/lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "6350e5b37a6fb1d31f91df406846126e01e2d528197049186256317c6caf3169",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 2\nReceived: 1\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+      },
+      {
+        "tcId": "001-ui-16",
+        "title": "001-ui-16 [PRJ-R29] project được đánh dấu yêu thích hiện ở đầu sidebar",
+        "file": "ui/lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "4b25aa9db2ef6d18eb843b3bc0b7345220d128c2006152fb4868ede1f3f5bc7d",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-05",
+        "title": "001-ui-05 [PRJ-R26] writer sửa được title project",
+        "file": "ui/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "dbc80185ac7eebdd6ea604a47b7e51935f69520c3cf4ebdf6a0a6e85532fbfd1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-06",
+        "title": "001-ui-06 [PRJ-R26] writer tạo được task trong project được chia sẻ",
+        "file": "ui/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "8e9799482ad7346b94707afdc1262d003354a03b7f909375f03f2738b5c5e984",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-07",
+        "title": "001-ui-07 [PRJ-R25] reader xem được task của project",
+        "file": "ui/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "cdec5a5fba23eb05d55da93b18b091875003c3b75d53846a191401fbec75f9b9",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-08",
+        "title": "001-ui-08 [PRJ-R25] reader thử đổi title project: không có gì được lưu",
+        "file": "ui/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "46717312b38cec96c8222a6dd39fd98f085c75866d21925b165c3f683e0c6627",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-09",
+        "title": "001-ui-09 [PRJ-R25] reader thử đánh dấu xong task: không có gì được lưu",
+        "file": "ui/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "5294b9b037ad284bc774733cbf04f5c82724536440b551cedd499a0577c723cd",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-10",
+        "title": "001-ui-10 [PRJ-R22] writer thử xóa project trên giao diện: project còn nguyên",
+        "file": "ui/permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "5c06b8d074a640634c0a7fc2ca4502a96e5c21d4f71036e81b9b14d4b90992fa",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      }
+    ],
+    "loadErrors": [],
+    "violations": [
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 20,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-37 [PRJ-R17, PRJ-R20] danh sách chỉ gồm project đã lưu trữ khi is_archived=true"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 35,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-38 [PRJ-R17] project đã lưu trữ và task của nó vẫn đọc được"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 53,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-39 [PRJ-R19] không tạo được task trong project đã lưu trữ (3008)"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 69,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-40 [PRJ-R19] không sửa được title task của project đã lưu trữ (3008)"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 85,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-41 [PRJ-R19] không mở lại được task đã xong của project đã lưu trữ (3008)"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 101,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-42 [PRJ-R19] không xóa được task của project đã lưu trữ (3008)"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 117,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-43 [PRJ-R19] không gắn được label vào task của project đã lưu trữ (3008)"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 135,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-44 [PRJ-R17, PRJ-R19] không sửa được project đã lưu trữ (3008)"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/archive.spec.ts",
+        "line": 151,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-45 [PRJ-R18] bỏ lưu trữ thì project trở lại danh sách và ghi được"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/create.spec.ts",
+        "line": 48,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-02 [PRJ-R04, GEN-R04] project mới có bốn view mặc định và bucket backlog"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/create.spec.ts",
+        "line": 91,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-05 [PRJ-R05, PRJ-R06] tạo project với title rỗng bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/create.spec.ts",
+        "line": 105,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-06 [PRJ-R05] tạo project với title 251 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/create.spec.ts",
+        "line": 162,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-10 [PRJ-R07] identifier 11 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/create.spec.ts",
+        "line": 203,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-13 [PRJ-R10] hex_color 8 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/create.spec.ts",
+        "line": 217,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-14 [PRJ-R08, PRJ-R09] tạo project trùng identifier trả lỗi 3007"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/create.spec.ts",
+        "line": 247,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-16 [PRJ-R08, PRJ-R09] sửa identifier thành giá trị đã có trả lỗi 3007"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/delete.spec.ts",
+        "line": 30,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-50 [PRJ-R23] xóa project xóa luôn task của nó và của project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/delete.spec.ts",
+        "line": 59,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-51 [PRJ-R23] xóa project xóa luôn view và bucket"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/duplicate.spec.ts",
+        "line": 98,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-61 [PRJ-R28] bản sao giữ cài đặt mô tả và màu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/duplicate.spec.ts",
+        "line": 105,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-61 [PRJ-R28] bản sao giữ cài đặt mô tả và màu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/duplicate.spec.ts",
+        "line": 107,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-61 [PRJ-R28] bản sao giữ cài đặt mô tả và màu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/duplicate.spec.ts",
+        "line": 156,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-65 [PRJ-R28] nhân bản vào project cha không có quyền ghi bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/hierarchy.spec.ts",
+        "line": 99,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-22 [PRJ-R15] không tạo vòng qua project cháu (3011)"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/permissions.spec.ts",
+        "line": 186,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-33 [PRJ-R13] quyền ghi không đủ để đổi cha project"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/permissions.spec.ts",
+        "line": 203,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-34 [PRJ-R13] admin đổi được cha project"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/permissions.spec.ts",
+        "line": 224,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-35 [PRJ-R13] quyền ghi không đủ để tách project con ra cấp gốc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/permissions.spec.ts",
+        "line": 240,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-36 [PRJ-R27] người không được chia sẻ đọc project nhận 403, mã 3004"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/create-edit.spec.ts",
+        "line": 59,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-03 [PRJ-R06] không tạo được project với title rỗng trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/create-edit.spec.ts",
+        "line": 71,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-03 [PRJ-R06] không tạo được project với title rỗng trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/create-edit.spec.ts",
+        "line": 84,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-04 [PRJ-R06] xóa trống title khi sửa rồi Save: title không đổi"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 27,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-11 [PRJ-R17] lưu trữ từ menu project: project bị ẩn khỏi sidebar và danh sách"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 29,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-11 [PRJ-R17] lưu trữ từ menu project: project bị ẩn khỏi sidebar và danh sách"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 41,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-12 [PRJ-R17, PRJ-R19] project đã lưu trữ không thêm được task trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 49,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-12 [PRJ-R17, PRJ-R19] project đã lưu trữ không thêm được task trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 57,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-13 [PRJ-R18] bỏ lưu trữ từ cùng menu project rồi thêm được task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 101,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-14 [PRJ-R22, PRJ-R23] admin xóa project từ menu: project và project con biến mất"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 113,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-15 [PRJ-R28] nhân bản từ menu project: có bản sao task, view và project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 143,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-16 [PRJ-R29] project được đánh dấu yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 157,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-16 [PRJ-R29] project được đánh dấu yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 159,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-16 [PRJ-R29] project được đánh dấu yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/lifecycle.spec.ts",
+        "line": 161,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-16 [PRJ-R29] project được đánh dấu yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/permissions.spec.ts",
+        "line": 12,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-05 [PRJ-R26] writer sửa được title project"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/permissions.spec.ts",
+        "line": 58,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-08 [PRJ-R25] reader thử đổi title project: không có gì được lưu"
+      }
+    ],
+    "addedTestsNotCounted": [],
+    "environmentErrors": []
+  }
+}

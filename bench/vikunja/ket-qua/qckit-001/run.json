@@ -1,0 +1,2544 @@
+{
+  "runId": "20261205-040022",
+  "pbi": "001",
+  "frozenHash": "1b2b557944ab3fef444d79b484a58a95e429ee4173e231c22ec99031d55a55ed",
+  "beforeRepair": {
+    "totals": {
+      "declared": 56,
+      "passed": 48,
+      "assertion_failure": 7,
+      "harness_error": 1
+    },
+    "rates": {
+      "executable": {
+        "count": 55,
+        "of": 56,
+        "value": 0.9821428571428571
+      },
+      "executableWithElementMismatch": {
+        "count": 55,
+        "of": 56,
+        "value": 0.9821428571428571
+      },
+      "pass": {
+        "count": 48,
+        "of": 56,
+        "value": 0.8571428571428571
+      },
+      "stablePass": {
+        "count": 48,
+        "of": 56,
+        "value": 0.8571428571428571
+      },
+      "flaky": {
+        "count": 1,
+        "of": 56,
+        "value": 0.017857142857142856
+      },
+      "retention": {
+        "count": 56,
+        "of": 56,
+        "value": 1
+      }
+    },
+    "changedBodies": 0,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 45,
+          "passed": 39,
+          "assertion_failure": 6
+        },
+        "rates": {
+          "executable": {
+            "count": 45,
+            "of": 45,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 45,
+            "of": 45,
+            "value": 1
+          },
+          "pass": {
+            "count": 39,
+            "of": 45,
+            "value": 0.8666666666666667
+          },
+          "stablePass": {
+            "count": 39,
+            "of": 45,
+            "value": 0.8666666666666667
+          },
+          "flaky": {
+            "count": 0,
+            "of": 45,
+            "value": 0
+          },
+          "retention": {
+            "count": 45,
+            "of": 45,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 11,
+          "passed": 9,
+          "harness_error": 1,
+          "assertion_failure": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 10,
+            "of": 11,
+            "value": 0.9090909090909091
+          },
+          "executableWithElementMismatch": {
+            "count": 10,
+            "of": 11,
+            "value": 0.9090909090909091
+          },
+          "pass": {
+            "count": 9,
+            "of": 11,
+            "value": 0.8181818181818182
+          },
+          "stablePass": {
+            "count": 9,
+            "of": 11,
+            "value": 0.8181818181818182
+          },
+          "flaky": {
+            "count": 1,
+            "of": 11,
+            "value": 0.09090909090909091
+          },
+          "retention": {
+            "count": 11,
+            "of": 11,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      }
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "testsHash": "1b2b557944ab3fef444d79b484a58a95e429ee4173e231c22ec99031d55a55ed",
+      "status": "complete",
+      "seal": "e6a2f1ed9a83fb9629eb6359321014ab5dce42bf9c416b7333540c2df1031b54",
+      "totals": {
+        "declared": 56,
+        "passed": 48,
+        "assertion_failure": 7,
+        "harness_error": 1
+      },
+      "rates": {
+        "executable": {
+          "count": 55,
+          "of": 56,
+          "value": 0.9821428571428571
+        },
+        "executableWithElementMismatch": {
+          "count": 55,
+          "of": 56,
+          "value": 0.9821428571428571
+        },
+        "pass": {
+          "count": 48,
+          "of": 56,
+          "value": 0.8571428571428571
+        },
+        "stablePass": {
+          "count": 48,
+          "of": 56,
+          "value": 0.8571428571428571
+        },
+        "flaky": {
+          "count": 1,
+          "of": 56,
+          "value": 0.017857142857142856
+        },
+        "retention": {
+          "count": 56,
+          "of": 56,
+          "value": 1
+        }
+      },
+      "layers": {
+        "api": {
+          "totals": {
+            "declared": 45,
+            "passed": 39,
+            "assertion_failure": 6
+          },
+          "rates": {
+            "executable": {
+              "count": 45,
+              "of": 45,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 45,
+              "of": 45,
+              "value": 1
+            },
+            "pass": {
+              "count": 39,
+              "of": 45,
+              "value": 0.8666666666666667
+            },
+            "stablePass": {
+              "count": 39,
+              "of": 45,
+              "value": 0.8666666666666667
+            },
+            "flaky": {
+              "count": 0,
+              "of": 45,
+              "value": 0
+            },
+            "retention": {
+              "count": 45,
+              "of": 45,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        },
+        "ui": {
+          "totals": {
+            "declared": 11,
+            "passed": 9,
+            "harness_error": 1,
+            "assertion_failure": 1
+          },
+          "rates": {
+            "executable": {
+              "count": 10,
+              "of": 11,
+              "value": 0.9090909090909091
+            },
+            "executableWithElementMismatch": {
+              "count": 10,
+              "of": 11,
+              "value": 0.9090909090909091
+            },
+            "pass": {
+              "count": 9,
+              "of": 11,
+              "value": 0.8181818181818182
+            },
+            "stablePass": {
+              "count": 9,
+              "of": 11,
+              "value": 0.8181818181818182
+            },
+            "flaky": {
+              "count": 1,
+              "of": 11,
+              "value": 0.09090909090909091
+            },
+            "retention": {
+              "count": 11,
+              "of": 11,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        }
+      }
+    },
+    {
+      "iteration": 1,
+      "testsHash": "93a1db70655a94b6c15b15326e6ef35e0a39183507e311f4ac92cda6169c4ab4",
+      "status": "complete",
+      "seal": "e3f9bfe7c14619d1ddf5fc20e722bf2f26d5020bd70f240f06c1f294029456d9",
+      "totals": {
+        "declared": 56,
+        "passed": 49,
+        "assertion_failure": 7
+      },
+      "rates": {
+        "executable": {
+          "count": 56,
+          "of": 56,
+          "value": 1
+        },
+        "executableWithElementMismatch": {
+          "count": 56,
+          "of": 56,
+          "value": 1
+        },
+        "pass": {
+          "count": 49,
+          "of": 56,
+          "value": 0.875
+        },
+        "stablePass": {
+          "count": 49,
+          "of": 56,
+          "value": 0.875
+        },
+        "flaky": {
+          "count": 0,
+          "of": 56,
+          "value": 0
+        },
+        "retention": {
+          "count": 56,
+          "of": 56,
+          "value": 1
+        }
+      },
+      "layers": {
+        "api": {
+          "totals": {
+            "declared": 45,
+            "passed": 39,
+            "assertion_failure": 6
+          },
+          "rates": {
+            "executable": {
+              "count": 45,
+              "of": 45,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 45,
+              "of": 45,
+              "value": 1
+            },
+            "pass": {
+              "count": 39,
+              "of": 45,
+              "value": 0.8666666666666667
+            },
+            "stablePass": {
+              "count": 39,
+              "of": 45,
+              "value": 0.8666666666666667
+            },
+            "flaky": {
+              "count": 0,
+              "of": 45,
+              "value": 0
+            },
+            "retention": {
+              "count": 45,
+              "of": 45,
+              "value": 1
+            }
+          },
+          "changedBodies": 0
+        },
+        "ui": {
+          "totals": {
+            "declared": 11,
+            "passed": 10,
+            "assertion_failure": 1
+          },
+          "rates": {
+            "executable": {
+              "count": 11,
+              "of": 11,
+              "value": 1
+            },
+            "executableWithElementMismatch": {
+              "count": 11,
+              "of": 11,
+              "value": 1
+            },
+            "pass": {
+              "count": 10,
+              "of": 11,
+              "value": 0.9090909090909091
+            },
+            "stablePass": {
+              "count": 10,
+              "of": 11,
+              "value": 0.9090909090909091
+            },
+            "flaky": {
+              "count": 0,
+              "of": 11,
+              "value": 0
+            },
+            "retention": {
+              "count": 11,
+              "of": 11,
+              "value": 1
+            }
+          },
+          "changedBodies": 1
+        }
+      }
+    }
+  ],
+  "latest": {
+    "runId": "20261205-040022",
+    "pbi": "001",
+    "status": "complete",
+    "iteration": 1,
+    "repairsUsed": 1,
+    "maxRepair": 2,
+    "repeat": 2,
+    "testsHash": "93a1db70655a94b6c15b15326e6ef35e0a39183507e311f4ac92cda6169c4ab4",
+    "cleanStateGuaranteed": true,
+    "countReliable": true,
+    "totals": {
+      "declared": 56,
+      "passed": 49,
+      "assertion_failure": 7
+    },
+    "rates": {
+      "executable": {
+        "count": 56,
+        "of": 56,
+        "value": 1
+      },
+      "executableWithElementMismatch": {
+        "count": 56,
+        "of": 56,
+        "value": 1
+      },
+      "pass": {
+        "count": 49,
+        "of": 56,
+        "value": 0.875
+      },
+      "stablePass": {
+        "count": 49,
+        "of": 56,
+        "value": 0.875
+      },
+      "flaky": {
+        "count": 0,
+        "of": 56,
+        "value": 0
+      },
+      "retention": {
+        "count": 56,
+        "of": 56,
+        "value": 1
+      }
+    },
+    "changedBodies": 1,
+    "layers": {
+      "api": {
+        "totals": {
+          "declared": 45,
+          "passed": 39,
+          "assertion_failure": 6
+        },
+        "rates": {
+          "executable": {
+            "count": 45,
+            "of": 45,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 45,
+            "of": 45,
+            "value": 1
+          },
+          "pass": {
+            "count": 39,
+            "of": 45,
+            "value": 0.8666666666666667
+          },
+          "stablePass": {
+            "count": 39,
+            "of": 45,
+            "value": 0.8666666666666667
+          },
+          "flaky": {
+            "count": 0,
+            "of": 45,
+            "value": 0
+          },
+          "retention": {
+            "count": 45,
+            "of": 45,
+            "value": 1
+          }
+        },
+        "changedBodies": 0
+      },
+      "ui": {
+        "totals": {
+          "declared": 11,
+          "passed": 10,
+          "assertion_failure": 1
+        },
+        "rates": {
+          "executable": {
+            "count": 11,
+            "of": 11,
+            "value": 1
+          },
+          "executableWithElementMismatch": {
+            "count": 11,
+            "of": 11,
+            "value": 1
+          },
+          "pass": {
+            "count": 10,
+            "of": 11,
+            "value": 0.9090909090909091
+          },
+          "stablePass": {
+            "count": 10,
+            "of": 11,
+            "value": 0.9090909090909091
+          },
+          "flaky": {
+            "count": 0,
+            "of": 11,
+            "value": 0
+          },
+          "retention": {
+            "count": 11,
+            "of": 11,
+            "value": 1
+          }
+        },
+        "changedBodies": 1
+      }
+    },
+    "tests": [
+      {
+        "tcId": "001-api-25",
+        "title": "001-api-25 Lưu trữ ẩn project khỏi danh sách mặc định nhưng vẫn đọc được",
+        "file": "api/projects-archive.spec.ts",
+        "changed": false,
+        "bodyHash": "e6676913a0733ca91372535204856343808d0e02a3708c2bf7817864ab3eb042",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-26",
+        "title": "001-api-26 Không ghi được lên task của project đã lưu trữ",
+        "file": "api/projects-archive.spec.ts",
+        "changed": false,
+        "bodyHash": "b1a722bc58252b538e64463d66c08f3f152cb47428f95e0995d8eb555ab56cbe",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-27",
+        "title": "001-api-27 Không sửa được project đã lưu trữ",
+        "file": "api/projects-archive.spec.ts",
+        "changed": false,
+        "bodyHash": "c10f4f7034e1c89a197677dab60a90464cdb5698ff664b934f33daac57a5757c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-28",
+        "title": "001-api-28 Bỏ lưu trữ đưa project trở lại và cho ghi",
+        "file": "api/projects-archive.spec.ts",
+        "changed": false,
+        "bodyHash": "ee864d4edee3035be7123dcbd3b9f61ed255b1333117a053e0749a8c7eaee2e3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-29",
+        "title": "001-api-29 Không lưu trữ được project mặc định của owner",
+        "file": "api/projects-archive.spec.ts",
+        "changed": false,
+        "bodyHash": "a405f5a87d97d5cbaf73e7ccd8058a1c9522e5d00f5e95826ef0b71654488924",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-30",
+        "title": "001-api-30 Không lưu trữ được project mặc định của người dùng khác",
+        "file": "api/projects-archive.spec.ts",
+        "changed": false,
+        "bodyHash": "671d0dda9cc1b87790ee535a0d41e5cb49456d92ed7a0f96d5cf7af42f42b35a",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(response).not.toBeOK() failed\n\n\nCall log:\n→ PATCH http://127.0.0.1:3457/api/v2/projects/29\n  user-agent: Playwright/1.65.1 (x64; windows 10.0) node/22.12\n  accept: */*\n  accept-encoding: gzip,deflate,br\n  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY0NDY4NDIsImlhdCI6MTc5NjQ0MzI0MiwiaWQiOjE2LCJpc19hZG1pbiI6ZmFsc2UsImp0aSI6IjQzZjJmNmZiLTNmNjgtNDAxOC05YWUxLWM4Yjg2YWU4NTg4ZSIsInNpZCI6ImM0ZWVhM2VkLTcwODItNDNjMC1hZjg5LTE4MjM2MGNlNmEzMCIsInR5cGUiOjEsInVzZXJuYW1lIjoicWFfb3duZXIifQ.xeU9Lbkski_Mqkb9_hvfPgLVgvU-341zwvf1efYB13s\n  Content-Type: application/merge-patch+json\n  content-length: 20\n← 200 OK\n  cache-control: no-store\n  content-type: application/json\n  link: </api/v2/schemas/Project.json>; rel=\"describedBy\"\n  vary: Origin\n  x-request-id: sbaVesladqpZquiYWNsBOGgofrLpfxaU\n  date: Sat, 05 Dec 2026 04:00:42 GMT\n  content-length: 1637\n\nResponse text:\n{\"$schema\":\"http://localhost/api/v2/schemas/Project.json\",\"id\":29,\"title\":\"QA Du an\",\"description\":\"Du an mau\",\"identifier\":\"QA\",\"hex_color\":\"\",\"parent_project_id\":0,\"owner\":{\"id\":16,\"name\":\"\",\"username\":\"qa_owner\",\"created\":\"2026-12-05T04:00:41Z\",\"updated\":\"2026-12-05T04:00:41Z\"},\"is_archived\":true,\"background_information\":null,\"background_blur_hash\":\"\",\"is_favorite\":false,\"position\":1900544,\"views\":[{\"id\":185,\"title\":\"List\",\"project_id\":29,\"view_kind\":\"list\",\"filter\":{\"s\":\"\",\"sort_by\":null,\"order_by\":null,\"filter\":\"done = false\",\"filter_include_nulls\":false},\"position\":100,\"bucket_configuration_mode\":\"none\",\"bucket_configuration\":null,\"default_bucket_id\":0,\"done_bucket_id\":0,\"updated\":\"2026-12-05T04:00:41Z\",\"created\":\"2026-12-05T04:00:41Z\"},{\"id\":186,\"title\":\"Gantt\",\"project_id\":29,\"view_kind\":\"gantt\",\"filter\":null,\"position\":200,\"bucket_configuration_mode\":\"none\",\"bucket_configuration\":null,\"default_bucket_id\":0,\"done_bucket_id\":0,\"updated\":\"2026-12-05T04:00:41Z\",\"created\":\"2026-12-"
+      },
+      {
+        "tcId": "001-api-01",
+        "title": "001-api-01 Người tạo project là owner",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "d56f45976ffd6269ec9e3c5d1d5ae2dc9304a11d64f182440d4b7d97b551e993",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-02",
+        "title": "001-api-02 Project mới có bốn view mặc định",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "e35b2e9e22f845d61958e10f4f720d2717e1b499645f029472454931f3bbec91",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-03",
+        "title": "001-api-03 Project mới có bucket ở view kanban",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "e6d614ceaa832b159a6314c796d4b2e4f3383c41c175fbd38e5e225b2d89e7b1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-04",
+        "title": "001-api-04 Title 1 và 250 ký tự được nhận",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "00cfb249e8eb9a1dd801b0cc09e55aabf4b5684458023090f6af6ae3a16edc5f",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-05",
+        "title": "001-api-05 Tạo với title rỗng hoặc 251 ký tự bị từ chối",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "bfbc90a92b7a9778a876c498db6577c4ef965d546cba08b81c718790b5a33b65",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-06",
+        "title": "001-api-06 Sửa title thành rỗng hoặc 251 ký tự bị từ chối",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "ca119fd9c72dda855a474a8beb8aa05f6d9db2f7b171305f78fb2b0601b1bdc2",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-07",
+        "title": "001-api-07 Identifier rỗng và 10 ký tự được nhận, 11 ký tự bị từ chối",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "b3b1b3981287d05fe027502620ee2cc985802b0edf2274df6c68b7e94352214b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-08",
+        "title": "001-api-08 Mã task ghép từ identifier và index",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "ae31eac6edd5fbe4948900676ad35a5c6aa77b3b1313587875b0690d8984191c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-09",
+        "title": "001-api-09 Người dùng khác tạo project trùng identifier bị lỗi 3007",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "d81927705ba8c461c9c96f44a436cf2f4cde64498a8c319aca73ff4d88b5d8c1",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-10",
+        "title": "001-api-10 Sửa identifier thành giá trị đã dùng bị lỗi 3007",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "4f72afb1bfe731e714ea471de3591badb63a64395f08e381b352dfbf3288a1d6",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-11",
+        "title": "001-api-11 hex_color 7 ký tự được nhận, 8 ký tự bị từ chối",
+        "file": "api/projects-create.spec.ts",
+        "changed": false,
+        "bodyHash": "28d8262e914b0a564ac1de2cb7ea599f23276c80562279675516a3ec3a8277d1",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"abcdef1\"\nReceived: \"abcdef\""
+      },
+      {
+        "tcId": "001-api-31",
+        "title": "001-api-31 Không xóa được project mặc định của owner",
+        "file": "api/projects-delete.spec.ts",
+        "changed": false,
+        "bodyHash": "bf81539fc01abc9e2a9f23f32f76265a648b733ea1f9a30b9de1dfab9a3cb22a",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(response).not.toBeOK() failed\n\n\nCall log:\n→ DELETE http://127.0.0.1:3457/api/v2/projects/98\n  user-agent: Playwright/1.65.1 (x64; windows 10.0) node/22.12\n  accept: */*\n  accept-encoding: gzip,deflate,br\n  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY0NDY4NjgsImlhdCI6MTc5NjQ0MzI2OCwiaWQiOjUyLCJpc19hZG1pbiI6ZmFsc2UsImp0aSI6ImE1YzFkNDkzLTM4ZWQtNDM3OC1hNGYzLWIyNGZjNjQ5ZTJmOCIsInNpZCI6ImViYWQzNzc5LWU4YmYtNDQ5Ni05N2VkLTFlNmI0OTQyZTcyYyIsInR5cGUiOjEsInVzZXJuYW1lIjoicWFfb3duZXIifQ.Vul6dJ4ofyXUv3WhIA26goWIbzuj-ZCJuV8yKuh9iPA\n← 204 No Content\n  cache-control: no-store\n  vary: Origin\n  x-request-id: tTqgbjeHoVYmfUZwEzOfhmQNXRARZiOP\n  date: Sat, 05 Dec 2026 04:01:08 GMT\n"
+      },
+      {
+        "tcId": "001-api-32",
+        "title": "001-api-32 Không xóa được project mặc định của người dùng khác",
+        "file": "api/projects-delete.spec.ts",
+        "changed": false,
+        "bodyHash": "dda3bc32d4e765ca443840ad414dcbae7811c0ca9899eedbba0a91175bb97a7a",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(response).not.toBeOK() failed\n\n\nCall log:\n→ DELETE http://127.0.0.1:3457/api/v2/projects/103\n  user-agent: Playwright/1.65.1 (x64; windows 10.0) node/22.12\n  accept: */*\n  accept-encoding: gzip,deflate,br\n  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTY0NDY4NzEsImlhdCI6MTc5NjQ0MzI3MSwiaWQiOjU1LCJpc19hZG1pbiI6ZmFsc2UsImp0aSI6IjVkMjJmMGEwLWIyNjAtNDRhMC04MWVkLWZjMjk1OWFjMmVmZCIsInNpZCI6IjU0NTczMWY1LTFkNTItNDMyMC05NTY1LTUzZTM1YWZjY2Y3YiIsInR5cGUiOjEsInVzZXJuYW1lIjoicWFfb3duZXIifQ.yWub1S7vWacf8Q1xBXUX1zyJzrjxRIbEvBHiqYFq3_U\n← 204 No Content\n  cache-control: no-store\n  vary: Origin\n  x-request-id: qvElVZwUBTfumfMvTVxhDMJggYuDOokF\n  date: Sat, 05 Dec 2026 04:01:12 GMT\n"
+      },
+      {
+        "tcId": "001-api-33",
+        "title": "001-api-33 Reader và writer không xóa được project",
+        "file": "api/projects-delete.spec.ts",
+        "changed": false,
+        "bodyHash": "7aee2c481dd86df7eea7a0a9cee01c41093fee979daf417592d83fdc60a05637",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-34",
+        "title": "001-api-34 Người được cấp quyền admin xóa được project",
+        "file": "api/projects-delete.spec.ts",
+        "changed": false,
+        "bodyHash": "2d235e74a00690ce6111da96c83fcf254062efdddbe6a2a67a0e64f1adccf4a4",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-35",
+        "title": "001-api-35 Xóa project xóa luôn project con, cháu, view và bucket",
+        "file": "api/projects-delete.spec.ts",
+        "changed": false,
+        "bodyHash": "ca3945fc5365a96ccb71ef620f051bcab01a5716d410f0ae563bd1d6f59047e7",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-36",
+        "title": "001-api-36 Xóa project xóa luôn task, kể cả task của project con",
+        "file": "api/projects-delete.spec.ts",
+        "changed": false,
+        "bodyHash": "28e156af9ceb07314a252e48518def37261223caac3668431ce914ae3da07bed",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-37",
+        "title": "001-api-37 Nhân bản tạo project mới có bản sao task và nhãn",
+        "file": "api/projects-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "790324b89bbcd96d85002090e92c46144b3fd7bfa00991937db27369cdc08f6a",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-38",
+        "title": "001-api-38 Nhân bản chép view tự thêm và cài đặt",
+        "file": "api/projects-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "5cd3c146420a8f5edde2ae6444a50e0ea6ceeea2a5378229e06ec5264c57f595",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-39",
+        "title": "001-api-39 Nhân bản chép project con và task của nó",
+        "file": "api/projects-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "0151de3a85e7d26e758a9bf3a8484ff4cb2f1aee76add03c9bb9a320827a02fc",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []"
+      },
+      {
+        "tcId": "001-api-40",
+        "title": "001-api-40 Share chỉ được chép khi duplicate_shares = true",
+        "file": "api/projects-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "a486c0a73bb3700b99246ac26d33027c5a05cc83567519adf1b79b79f98be8e2",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-41",
+        "title": "001-api-41 Reader nhân bản được ra cấp gốc nhưng không đặt được bản sao dưới dp1",
+        "file": "api/projects-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "324c22cbadaa956278b71b8b15617c417061668aa0ea813060ec78191771ff51",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-43",
+        "title": "001-api-43 Không nhân bản được project không có quyền đọc",
+        "file": "api/projects-duplicate.spec.ts",
+        "changed": false,
+        "bodyHash": "be49bfdec03c08bc9d75df057cfa6c877a222a8238c45ab891bf4d96afe5c76f",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-12",
+        "title": "001-api-12 Phân cấp ba tầng và project con chứa task",
+        "file": "api/projects-hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "89ad1e446d4c0c092ed5358187c3de4cd330f345733559c352082a664ac98fa7",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-13",
+        "title": "001-api-13 Reader không tạo được project con",
+        "file": "api/projects-hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "09a5b0710deaaab8fff32142537d7638a4678f2649da59a1005bcedcad0af85c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-14",
+        "title": "001-api-14 Writer tạo được project con",
+        "file": "api/projects-hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "39b85e8cc0e2be35d62861cc6fcfc203eebde21049c68612be303e7f805302ed",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-15",
+        "title": "001-api-15 Project không thể là con của chính nó",
+        "file": "api/projects-hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "610241a0dad24ade31fe5d0ec3b72cf13dab8d5e3773cd1f6f5a78885f1c0cb9",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-16",
+        "title": "001-api-16 Không đặt được project con làm cha",
+        "file": "api/projects-hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "c06a3b5a3e306dd86e261bf21e5347e07bfacc97527ef36b2d6ed3890ea17e36",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-17",
+        "title": "001-api-17 Không tạo được vòng gián tiếp qua project cháu",
+        "file": "api/projects-hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "b19c012a4f0d09ae5bf4390162d07d459f3648cd9486bc7853e2ad05876ca1cd",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-18",
+        "title": "001-api-18 Đọc project không tồn tại",
+        "file": "api/projects-hierarchy.spec.ts",
+        "changed": false,
+        "bodyHash": "153865ec8b66f8e95434605a62f8e5a9435154c6c05f6e1b9f9697b55f33052c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-19",
+        "title": "001-api-19 Reader đọc được nội dung project",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "bb16afb15ad124ac79d74f27ce7157cbbe52f5237f8b9621ead1d5fa03a3c423",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-20",
+        "title": "001-api-20 Reader không thay đổi được project và task",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "0a32dfc350cf4f8a8f377677ad3f09be4b98b823af5b2f7e12333abc999f480b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-21",
+        "title": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "18130d6addc1894f1eabc4be6db781aae3466a61e4cf2befe9ad670d8bdacde9",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-22",
+        "title": "001-api-22 Đổi cha cần quyền admin",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "907b08ae8f1f946534af2754860b6fe4f1a21fec4916d8711bd7f79148698c16",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-23",
+        "title": "001-api-23 Writer không tách được project con ra cấp gốc",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "c4c1eb115eba84cfe13ef8c211f710894444782d6634e8f0510cc80f1d6ac9de",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-24",
+        "title": "001-api-24 Người không được chia sẻ không đọc được project",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "bab606ff2f4c92868c68a537ef9709a02c8091c80dc0423ebbc417c7d2744c55",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 3004\nReceived: undefined"
+      },
+      {
+        "tcId": "001-api-42",
+        "title": "001-api-42 Đánh dấu yêu thích tính theo từng người dùng",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "903c1afbf705cfb5819423ebe9f0cf2cd7628b11860626810c6efa2470d6e0dd",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-44",
+        "title": "001-api-44 Sửa project bằng PUT cả object rồi PATCH từng phần",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "483434ae1b049cc0d78ee77405f4eb4826006c0655b15fd56fca26642c406825",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-api-45",
+        "title": "001-api-45 Bỏ trống parent_project_id giữ nguyên cha, admin gửi 0 thì tách ra gốc",
+        "file": "api/projects-permissions.spec.ts",
+        "changed": false,
+        "bodyHash": "4421380ca8bad87009d0dbfebc81850e4b33193146340e0107b78dee6f676d3e",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-01",
+        "title": "001-ui-01 Tạo project trên giao diện",
+        "file": "ui/project-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "32de4bafe06c9ecad3eeec8cbf5c1bf39d2421594a5ad5f2a3db63c7432cfd38",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-02",
+        "title": "001-ui-02 Xóa trắng title khi sửa không được lưu",
+        "file": "ui/project-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "0e1eea58e2f97875f92da8819f72bb82594cd33b09d0912f1d436d740a2b7a15",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-03",
+        "title": "001-ui-03 Reader xem được nhưng không lưu được thay đổi",
+        "file": "ui/project-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "92dabb4131859790c392c7892bb5b46b607b8a27e85f94f6cfe4ed41df2b4966",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-04",
+        "title": "001-ui-04 Writer sửa title project trên giao diện",
+        "file": "ui/project-edit.spec.ts",
+        "changed": false,
+        "bodyHash": "15cd90aa3adbb75271259265fa1a8d617bdb7731ac10b64a0a5e9d60fdf27344",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-10",
+        "title": "001-ui-10 Project yêu thích hiện ở đầu sidebar",
+        "file": "ui/project-favorite.spec.ts",
+        "changed": false,
+        "bodyHash": "2616e22dbade89fe3f889d7e15728b3b7f4c6819f3559a72d990c5b5c9f5cb92",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-05",
+        "title": "001-ui-05 Lưu trữ từ menu làm project rời sidebar",
+        "file": "ui/project-lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "c4a83ce9d6b6833450697592dfd34e2bc167ddd9495d773c9c75569daf954880",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-06",
+        "title": "001-ui-06 Project đã lưu trữ không thêm được task trên giao diện",
+        "file": "ui/project-lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "b5584cd29cfe807c3b74e15b150b24e1dab587d0638c6ecc00497e8916d42891",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-07",
+        "title": "001-ui-07 Bỏ lưu trữ từ cùng menu rồi thêm task",
+        "file": "ui/project-lifecycle.spec.ts",
+        "changed": true,
+        "bodyHash": "9ee6b75e6fd2efc7baab5c3a1ccedc78ca527650de17405f59628ec44b59d14c",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-08",
+        "title": "001-ui-08 Xóa project từ menu xóa cả project con",
+        "file": "ui/project-lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "2b3a6d584352875f2d31ca0b9e943b4024446060d870829d69fcb596b66ed73b",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      },
+      {
+        "tcId": "001-ui-09",
+        "title": "001-ui-09 Nhân bản project từ menu",
+        "file": "ui/project-lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "7c2a8763743839acd702f5a316f76b54e44a3afd18471ba8a5e58af745a3142b",
+        "unexecuted": [],
+        "runs": [
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure",
+          "assertion_failure"
+        ],
+        "class": "assertion_failure",
+        "flaky": false,
+        "message": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []"
+      },
+      {
+        "tcId": "001-ui-11",
+        "title": "001-ui-11 Writer không xóa được project trên giao diện",
+        "file": "ui/project-lifecycle.spec.ts",
+        "changed": false,
+        "bodyHash": "718f30db442160e0c23cb94dd709034c966d2bcd5dfb97a048591317d7d3ebf3",
+        "unexecuted": [],
+        "runs": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "class": "passed",
+        "flaky": false,
+        "message": ""
+      }
+    ],
+    "loadErrors": [],
+    "violations": [
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 22,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-25 Lưu trữ ẩn project khỏi danh sách mặc định nhưng vẫn đọc được"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 27,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-25 Lưu trữ ẩn project khỏi danh sách mặc định nhưng vẫn đọc được"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 45,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-26 Không ghi được lên task của project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 48,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-26 Không ghi được lên task của project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 51,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-26 Không ghi được lên task của project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 85,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-26 Không ghi được lên task của project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 96,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-26 Không ghi được lên task của project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 101,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-26 Không ghi được lên task của project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 112,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-27 Không sửa được project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 121,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-27 Không sửa được project đã lưu trữ"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 132,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-28 Bỏ lưu trữ đưa project trở lại và cho ghi"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 139,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-28 Bỏ lưu trữ đưa project trở lại và cho ghi"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 157,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-29 Không lưu trữ được project mặc định của owner"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 159,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-29 Không lưu trữ được project mặc định của owner"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 160,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-29 Không lưu trữ được project mặc định của owner"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 169,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-29 Không lưu trữ được project mặc định của owner"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 181,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-30 Không lưu trữ được project mặc định của người dùng khác"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 183,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-30 Không lưu trữ được project mặc định của người dùng khác"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 184,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-30 Không lưu trữ được project mặc định của người dùng khác"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-archive.spec.ts",
+        "line": 193,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-30 Không lưu trữ được project mặc định của người dùng khác"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 36,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-02 Project mới có bốn view mặc định"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 51,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-03 Project mới có bucket ở view kanban"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 55,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-03 Project mới có bucket ở view kanban"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 57,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-03 Project mới có bucket ở view kanban"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 80,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-04 Title 1 và 250 ký tự được nhận"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 88,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-04 Title 1 và 250 ký tự được nhận"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 101,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-05 Tạo với title rỗng hoặc 251 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 112,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-05 Tạo với title rỗng hoặc 251 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 126,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-06 Sửa title thành rỗng hoặc 251 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 134,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-06 Sửa title thành rỗng hoặc 251 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 147,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-07 Identifier rỗng và 10 ký tự được nhận, 11 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 155,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-07 Identifier rỗng và 10 ký tự được nhận, 11 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 163,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-07 Identifier rỗng và 10 ký tự được nhận, 11 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 173,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-08 Mã task ghép từ identifier và index"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 181,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-08 Mã task ghép từ identifier và index"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 200,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-09 Người dùng khác tạo project trùng identifier bị lỗi 3007"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 211,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-10 Sửa identifier thành giá trị đã dùng bị lỗi 3007"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 221,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-10 Sửa identifier thành giá trị đã dùng bị lỗi 3007"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 234,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-11 hex_color 7 ký tự được nhận, 8 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-create.spec.ts",
+        "line": 242,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-11 hex_color 7 ký tự được nhận, 8 ký tự bị từ chối"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 18,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-31 Không xóa được project mặc định của owner"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 20,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-31 Không xóa được project mặc định của owner"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 21,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-31 Không xóa được project mặc định của owner"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 44,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-32 Không xóa được project mặc định của người dùng khác"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 46,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-32 Không xóa được project mặc định của người dùng khác"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 47,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-32 Không xóa được project mặc định của người dùng khác"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 95,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-34 Người được cấp quyền admin xóa được project"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 115,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-35 Xóa project xóa luôn project con, cháu, view và bucket"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 118,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-35 Xóa project xóa luôn project con, cháu, view và bucket"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 120,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-35 Xóa project xóa luôn project con, cháu, view và bucket"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-delete.spec.ts",
+        "line": 158,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-36 Xóa project xóa luôn task, kể cả task của project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 19,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-37 Nhân bản tạo project mới có bản sao task và nhãn"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 29,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-37 Nhân bản tạo project mới có bản sao task và nhãn"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 34,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-37 Nhân bản tạo project mới có bản sao task và nhãn"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 46,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-38 Nhân bản chép view tự thêm và cài đặt"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 48,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-38 Nhân bản chép view tự thêm và cài đặt"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 50,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-38 Nhân bản chép view tự thêm và cài đặt"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 54,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-38 Nhân bản chép view tự thêm và cài đặt"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 58,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-38 Nhân bản chép view tự thêm và cài đặt"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 61,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-38 Nhân bản chép view tự thêm và cài đặt"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 80,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-39 Nhân bản chép project con và task của nó"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 83,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-39 Nhân bản chép project con và task của nó"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 87,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-39 Nhân bản chép project con và task của nó"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 95,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-39 Nhân bản chép project con và task của nó"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 117,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-40 Share chỉ được chép khi duplicate_shares = true"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 125,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-40 Share chỉ được chép khi duplicate_shares = true"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 143,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-41 Reader nhân bản được ra cấp gốc nhưng không đặt được bản sao dưới dp1"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 148,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-41 Reader nhân bản được ra cấp gốc nhưng không đặt được bản sao dưới dp1"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 156,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-41 Reader nhân bản được ra cấp gốc nhưng không đặt được bản sao dưới dp1"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 167,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-43 Không nhân bản được project không có quyền đọc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 171,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-43 Không nhân bản được project không có quyền đọc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-duplicate.spec.ts",
+        "line": 179,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-43 Không nhân bản được project không có quyền đọc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 27,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-12 Phân cấp ba tầng và project con chứa task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 32,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-12 Phân cấp ba tầng và project con chứa task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 50,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-13 Reader không tạo được project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 55,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-13 Reader không tạo được project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 69,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-14 Writer tạo được project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 86,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-15 Project không thể là con của chính nó"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 103,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-16 Không đặt được project con làm cha"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 114,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-17 Không tạo được vòng gián tiếp qua project cháu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-hierarchy.spec.ts",
+        "line": 124,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-17 Không tạo được vòng gián tiếp qua project cháu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 48,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 52,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 55,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 58,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 61,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 69,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 91,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 102,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 107,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-20 Reader không thay đổi được project và task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 118,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 126,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 144,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 148,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-21 Writer sửa project và tạo, sửa, gắn nhãn, xóa task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 171,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-22 Đổi cha cần quyền admin"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 174,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-22 Đổi cha cần quyền admin"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 180,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-22 Đổi cha cần quyền admin"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 185,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-22 Đổi cha cần quyền admin"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 187,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-22 Đổi cha cần quyền admin"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 193,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-22 Đổi cha cần quyền admin"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 205,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-23 Writer không tách được project con ra cấp gốc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 212,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-23 Writer không tách được project con ra cấp gốc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 223,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-24 Người không được chia sẻ không đọc được project"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 243,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-42 Đánh dấu yêu thích tính theo từng người dùng"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 248,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-42 Đánh dấu yêu thích tính theo từng người dùng"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 259,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-44 Sửa project bằng PUT cả object rồi PATCH từng phần"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 269,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-44 Sửa project bằng PUT cả object rồi PATCH từng phần"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 288,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-45 Bỏ trống parent_project_id giữ nguyên cha, admin gửi 0 thì tách ra gốc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "api/projects-permissions.spec.ts",
+        "line": 296,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-api-45 Bỏ trống parent_project_id giữ nguyên cha, admin gửi 0 thì tách ra gốc"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-edit.spec.ts",
+        "line": 29,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-01 Tạo project trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-edit.spec.ts",
+        "line": 56,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-02 Xóa trắng title khi sửa không được lưu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-edit.spec.ts",
+        "line": 67,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-02 Xóa trắng title khi sửa không được lưu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-edit.spec.ts",
+        "line": 120,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-03 Reader xem được nhưng không lưu được thay đổi"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-edit.spec.ts",
+        "line": 124,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-03 Reader xem được nhưng không lưu được thay đổi"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-edit.spec.ts",
+        "line": 128,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-03 Reader xem được nhưng không lưu được thay đổi"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-edit.spec.ts",
+        "line": 141,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-04 Writer sửa title project trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-favorite.spec.ts",
+        "line": 16,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-10 Project yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-favorite.spec.ts",
+        "line": 23,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-10 Project yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-favorite.spec.ts",
+        "line": 24,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-10 Project yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-favorite.spec.ts",
+        "line": 25,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-10 Project yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-favorite.spec.ts",
+        "line": 37,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-10 Project yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-favorite.spec.ts",
+        "line": 38,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-10 Project yêu thích hiện ở đầu sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 24,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-05 Lưu trữ từ menu làm project rời sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 30,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-05 Lưu trữ từ menu làm project rời sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 40,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-05 Lưu trữ từ menu làm project rời sidebar"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 50,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-06 Project đã lưu trữ không thêm được task trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 68,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-06 Project đã lưu trữ không thêm được task trên giao diện"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 78,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-07 Bỏ lưu trữ từ cùng menu rồi thêm task"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 110,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-08 Xóa project từ menu xóa cả project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 115,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-08 Xóa project từ menu xóa cả project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 125,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-08 Xóa project từ menu xóa cả project con"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 149,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-09 Nhân bản project từ menu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 161,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-09 Nhân bản project từ menu"
+      },
+      {
+        "rule": "G7",
+        "severity": "warning",
+        "file": "ui/project-lifecycle.spec.ts",
+        "line": 186,
+        "message": "Assertion không có \"// spec:\" ngay trước hoặc cùng dòng",
+        "test": "001-ui-11 Writer không xóa được project trên giao diện"
+      }
+    ],
+    "addedTestsNotCounted": [],
+    "environmentErrors": []
+  }
+}
