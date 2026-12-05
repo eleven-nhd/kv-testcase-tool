@@ -1,6 +1,7 @@
 // Tạo thư mục làm việc tách riêng cho phiên sinh test: plugin, config không có "variants", đặc tả, wiki,
 // PBI được chọn, đúng một binary của bản được đo, và Playwright chép từ repo (không cài gì).
 // Dùng: node bench/vikunja/make-workspace.mjs <thư mục đích ngoài repo> --pbi 001 [--pbi 002] [--with-raw]
+import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
@@ -98,6 +99,11 @@ for (const name of ['@playwright/test', 'playwright', 'playwright-core']) {
   cpSync(dirname(manifest), join(dest, 'node_modules', name), { recursive: true });
   packages[name] = JSON.parse(readFileSync(manifest, 'utf8')).version;
   from = createRequire(manifest);
+}
+
+// Đồ thị wiki để skill tìm trang cần đọc: dựng từ bản chép, chỉ đọc cấu trúc Markdown, không gọi mô hình.
+if (wiki) {
+  execFileSync('graphify', ['update', '.'], { cwd: join(dest, relative(source, wiki)), stdio: 'pipe' });
 }
 
 // Kiểm lại: chỗ nào trong bản chép còn nhắc tên biến thể hoặc đường dẫn repo.

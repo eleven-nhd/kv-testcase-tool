@@ -10,6 +10,8 @@ import { report } from './report.ts';
 import { freeze, run } from './run.ts';
 import { score } from './score.ts';
 import { snapshot } from './snapshot.ts';
+import { trace } from './trace.ts';
+import { checkWiki, readWiki, wikiDirOf } from './wiki.ts';
 
 // Mã thoát: 0 không có phát hiện, 1 có phát hiện, 2 sai đầu vào, 3 lỗi môi trường, 4 vượt giới hạn quy trình.
 function emit(command: string, exitCode: number, data: unknown, errors: string[] = [], warnings: string[] = []): void {
@@ -49,6 +51,26 @@ function guard(project: string, pbi: string, against: string | undefined): void 
   });
 }
 
+const NO_WIKI = 'Config không có inputs.wiki: không có gì để kiểm';
+
+function wikiCheck(project: string): void {
+  const dir = wikiDirOf(project);
+  if (!dir) return emit('wiki', 0, { applicable: false }, [], [NO_WIKI]);
+  const result = checkWiki(readWiki(dir));
+  const warnings = result.documentedRules ? [] : ['Không đọc được mục nào dạng "- **XXX-Rnn** [Tài liệu]"'];
+  emit('wiki', result.findings.length ? 1 : 0, { applicable: true, wiki: dir, ...result }, [], warnings);
+}
+
+/** Chỉ báo cáo: mã thoát 1 khi có dòng không truy được nguồn, không đụng gì tới test hay số đo. */
+function traceSources(project: string, pbi: string, runId: string | undefined): void {
+  const result = trace(project, pbi, runId);
+  if (!result) return emit('trace', 0, { applicable: false }, [], [NO_WIKI]);
+  const { problems, ...data } = result.data;
+  emit('trace', problems.length ? 1 : 0, {
+    applicable: true, ...data, problemCount: problems.length, problems: problems.slice(0, 60),
+  }, [], result.warnings);
+}
+
 /** Đầu ra màn hình phải đủ ngắn để Claude đọc được: test xanh ổn định chỉ đếm, bản đầy đủ nằm trong file. */
 function brief(project: string, result: Awaited<ReturnType<typeof run>>) {
   const { tests, violations, loadErrors, ...rest } = result;
@@ -85,6 +107,10 @@ async function main(): Promise<void> {
       emit('doctor', result.ok ? 0 : 3, result);
     } else if (command === 'guard') {
       guard(project, checkPbi(values.pbi), values.against);
+    } else if (command === 'wiki') {
+      wikiCheck(project);
+    } else if (command === 'trace') {
+      traceSources(project, checkPbi(values.pbi), values.run);
     } else if (command === 'freeze') {
       const { data, warnings } = freeze(project, checkPbi(values.pbi));
       emit('freeze', data.rejectedFiles.length ? 1 : 0, data, [], warnings);
@@ -118,7 +144,7 @@ async function main(): Promise<void> {
         changedExpectations: changedExpectations.length,
       }, [], warnings);
     } else {
-      throw new InputError(`Lệnh chưa có: "${command}". Hiện có: doctor, snapshot, guard, freeze, run, report, score`);
+      throw new InputError(`Lệnh chưa có: "${command}". Hiện có: doctor, snapshot, guard, freeze, run, report, score, trace, wiki`);
     }
   } catch (error) {
     const code = error instanceof LimitError ? 4

@@ -13,3 +13,8 @@ external/
 bench/**/tests/_qc/
 bench/**/qc/pbi/*/runs/*/iter-*/output/
 bench/**/qc/pbi/*/scores/*/*/output/
+
+# Báo cáo: file Word sinh lại bằng docs/report/xuat-word.py
+__pycache__/
+~$*
+docs/report/*.docx

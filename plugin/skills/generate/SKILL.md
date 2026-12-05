@@ -3,7 +3,7 @@ name: generate
 description: Sinh test Playwright từ plan đã được người dùng duyệt của một mã PBI. Dùng sau /qc:analyze khi plan đã ở trạng thái approved.
 argument-hint: "<mã PBI> [TC-ID...]"
 disable-model-invocation: true
-allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Bash(node *qc.mjs* guard *)
+allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Bash(node *qc.mjs* guard *) Bash(graphify query *) Bash(graphify explain *) Bash(graphify path *)
 ---
 
 # /qc:generate
@@ -25,9 +25,9 @@ Nhiệm vụ: viết file test Playwright cho các ca trong plan đã duyệt. *
 
 ## Các bước
 1. **Cổng duyệt.** Đọc `qc/pbi/<mã>/plan.md`. Nếu dòng `status:` không phải `approved`: dừng, nói plan đang ở trạng thái nào và nhắc người dùng tự sửa thành `approved`. Không tự sửa dòng này.
-2. **Đọc đầu vào.** `plan.json`, `spec.md`, `pbi.md`, `qc/qc.config.json`, và phần OpenAPI mà các ca cần (đặc tả lớn thì Grep đường dẫn, schema rồi chỉ đọc đoạn đó). Chọn các ca theo tham số; TC-ID không có trong plan thì báo và bỏ qua.
+2. **Đọc đầu vào.** `plan.json`, `spec.md`, `pbi.md`, `qc/qc.config.json`, và phần OpenAPI mà các ca cần (đặc tả lớn thì Grep đường dẫn, schema rồi chỉ đọc đoạn đó). Tra đặc tả **chỉ bằng Grep và Read**: không chạy `node -e`, `jq` hay script nào để đọc file (không được cấp quyền, và bị từ chối thì phải dừng theo điều cấm 9). Grep theo chuỗi đường dẫn hoặc tên schema, không đoán số khoảng trắng thụt lề; không khớp thì nới mẫu tìm. Chọn các ca theo tham số; TC-ID không có trong plan thì báo và bỏ qua.
    Plan là nguồn chính: `given[]` là trạng thái trước, `when[]` là thao tác, `then[]` là kỳ vọng kèm nguồn, `data` là giá trị dùng. Plan cũ chỉ có `steps[]`, `expected[]` thì dùng hai trường đó.
-   **Nếu config có `inputs.wiki`:** mở `<wiki>/index.md` rồi chỉ đọc trang cần để biết cách thao tác và đặt locator (trang màn hình, chạy app, dữ liệu), và đoạn quy tắc cần làm rõ. Không suy lại kỳ vọng từ wiki: thiếu hoặc sai trong plan thì bỏ ca và ghi lý do.
+   **Nếu config có `inputs.wiki`:** mở `<wiki>/index.md` rồi chỉ đọc trang cần để biết cách thao tác và đặt locator (trang màn hình, chạy app, dữ liệu), và đoạn quy tắc cần làm rõ. Không suy lại kỳ vọng từ wiki: thiếu hoặc sai trong plan thì bỏ ca và ghi lý do. Có `<wiki>/graphify-out/graph.json` thì được dùng `graphify query "<từ khóa>" --graph <wiki>/graphify-out/graph.json` (hoặc `explain`, `path`) để tìm trang cần mở; đồ thị không phải nguồn của kỳ vọng hay locator, vẫn phải đọc trang.
 3. **Kiểm tra đủ thông tin cho từng ca.** Ca nào thiếu endpoint, trường, kỳ vọng hoặc nguồn của kỳ vọng thì ghi vào danh sách "bỏ" kèm lý do, không sinh.
 4. **Viết test.** Nhóm theo lớp và resource: `tests/api/<resource>.spec.ts`, `tests/ui/<luồng>.spec.ts`.
    - Dòng đầu mỗi file: `import { test, expect } from '@playwright/test';` và không import gì khác trừ helper của engine nếu có.

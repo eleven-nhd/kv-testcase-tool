@@ -20,6 +20,7 @@ export interface Assertion {
   expected: string;
   line: number;
   matcherLine: number; // dòng Playwright báo cho bước expect
+  spec: string; // nội dung các chú thích "// spec:" của riêng assertion này, rỗng nếu không có
 }
 
 export interface TestInfo {
@@ -321,6 +322,7 @@ export function analyzeSource(file: string, source: string, opts: GuardOptions):
       matcher: found.matcher, negated: found.negated, expected: found.call.arguments.map(clean).join(', '),
       line: lineOf(call),
       matcherLine: sf.getLineAndCharacterOfPosition(found.access.name.getStart(sf)).line + 1,
+      spec: specOf(found.call),
     });
     if (isConditional(found.call, body)) {
       report('G8', call, 'Assertion bị bọc trong điều kiện, try hoặc catch', { test: info.title });
@@ -328,6 +330,20 @@ export function analyzeSource(file: string, source: string, opts: GuardOptions):
     if (!hasSpecComment(found.call)) {
       report('G7', call, 'Assertion không có "// spec:" ngay trước hoặc cùng dòng', { severity: 'warning', test: info.title });
     }
+  }
+
+  /** Chú thích spec ngay trước hoặc cùng dòng, kể cả trước từng phần tử trong một câu lệnh (ví dụ Promise.all). */
+  function specOf(node: ts.Node): string {
+    const ranges = new Map<number, ts.CommentRange>();
+    let current: ts.Node = node;
+    for (;;) {
+      for (const r of ts.getLeadingCommentRanges(text, current.getFullStart()) ?? []) ranges.set(r.pos, r);
+      if (!current.parent || ts.isBlock(current.parent) || ts.isSourceFile(current.parent)) break;
+      current = current.parent;
+    }
+    for (const r of ts.getTrailingCommentRanges(text, current.getEnd()) ?? []) ranges.set(r.pos, r);
+    return [...ranges.values()].sort((a, b) => a.pos - b.pos)
+      .flatMap((r) => /^\/\/\s*spec:(.*)$/.exec(text.slice(r.pos, r.end))?.[1]?.trim() || []).join('; ');
   }
 
   function hasSpecComment(node: ts.Node): boolean {

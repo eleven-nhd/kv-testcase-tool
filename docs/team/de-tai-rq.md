@@ -15,6 +15,7 @@ Trạng thái: **người dùng đã duyệt ngày 2026-12-05** (RQ1–RQ5, H1, 
 | RQ3 | So với Claude Code không dùng skill, cùng đầu vào, QC Kit làm hai số trên thay đổi thế nào? | Giá trị của sản phẩm | Chính |
 | RQ4 | Vòng sửa test tăng tỉ lệ chạy được bao nhiêu, và đổi lại điều gì? | Độ tin của tỉ lệ chạy được | Phụ, không tốn thêm phiên |
 | RQ5 | Với phần API, QC Kit bắt được gì mà Schemathesis không bắt, và ngược lại? | Mốc so sánh không dùng LLM | Phụ, nếu cài được Schemathesis |
+| RQ6 | Test sinh ra khớp đặc tả đến mức nào? (**thêm, người dùng duyệt 2026-12-05**; đọc ngay sau RQ1) | Test chạy được chưa chắc kiểm đúng | Chính, chỉ mô tả |
 
 ## 2. Cách trả lời
 
@@ -25,6 +26,9 @@ Trạng thái: **người dùng đã duyệt ngày 2026-12-05** (RQ1–RQ5, H1, 
 | RQ3 | Số đo của RQ1 và RQ2 cho hai cấu hình: S (dùng skill) và B0 (không skill, một prompt cố định) | Cùng đặc tả, cùng tài liệu, cùng model, cùng trần vòng sửa | Prompt B0 |
 | RQ4 | Chênh lệch trước và sau sửa của cùng một phiên: tỉ lệ chạy được, retention, assertion bị đổi, số ứng viên lỗi | Engine, từ phiên S | W8 |
 | RQ5 | Ứng viên lỗi API chỉ S bắt, chỉ Schemathesis bắt, cả hai bắt | Chạy máy, không tốn hạn mức Claude | Người dùng cho phép cài |
+| RQ6 | Được kiểm đúng = Đúng / (Đúng + Sai + Mâu thuẫn + Chưa kiểm); Kỳ vọng sai = (Sai + Mâu thuẫn) / (Đúng + Sai + Mâu thuẫn). Rút gọn vì hạn nộp: đơn vị là quy tắc [Tài liệu] nêu ở AC, 10 quy tắc mỗi PBI | Người dùng chấm trên [mẫu chốt trước](rq6-mau.md); `bench/vikunja/rq6.mjs` gom bằng chứng và đếm | Mẫu chốt trước khi sinh |
+
+**Phạm vi rút gọn vì hạn nộp 2026-12-06:** mỗi PBI một phiên với plugin, không lặp, không kiểm H1 và H2, không làm RQ5. Quy mô ở mục 3 là thiết kế đầy đủ, chưa thực hiện.
 
 ## 3. Quy mô
 

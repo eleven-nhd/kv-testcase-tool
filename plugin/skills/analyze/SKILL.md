@@ -3,7 +3,7 @@ name: analyze
 description: Đọc một PBI, đặc tả và wiki của project, rồi đề xuất spec test và plan để người dùng duyệt. Dùng khi người dùng muốn lập kế hoạch test cho một mã PBI.
 argument-hint: "<mã PBI> [api|ui|all]"
 disable-model-invocation: true
-allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Agent Bash(node *qc.mjs* snapshot *)
+allowed-tools: Read Glob Grep Write(qc/pbi/**) Edit(qc/pbi/**) Agent Bash(node *qc.mjs* snapshot *) Bash(graphify query *) Bash(graphify explain *) Bash(graphify path *)
 ---
 
 # /qc:analyze
@@ -24,6 +24,7 @@ Nhiệm vụ: đề xuất **spec test** và **plan** cho PBI đó. **Không vi�
 Áp dụng khi `qc.config.json` có `inputs.wiki` (thư mục wiki, tính từ gốc project). Không có trường này thì bỏ qua cả mục.
 
 1. **Đọc theo mục lục.** Mở `<wiki>/index.md` trước, rồi trang quy ước nguồn nếu mục lục chỉ tới (ví dụ `README.md`), rồi chỉ các trang của module mà PBI đụng tới và các trang chung cần thiết. Không đọc cả wiki, không đọc nhật ký hay bản tải thô trừ khi cần kiểm một câu trích.
+   **Có đồ thị wiki** (file `<wiki>/graphify-out/graph.json`): với mỗi AC, chạy `graphify query "<từ khóa của AC>" --graph <wiki>/graphify-out/graph.json` để tìm trang và đề mục liên quan, rồi **đọc chính các trang đó**. Đồ thị chỉ để tìm chỗ cần đọc: không phải nguồn kỳ vọng, không thay việc đọc mục quy tắc và câu trích. Chỉ dùng `query`, `explain`, `path`, mỗi lần gọi đúng một lệnh. Không có đồ thị hoặc lệnh lỗi thì đọc theo mục lục như thường và nêu trong báo cáo.
 2. **Wiki thiếu module thì dừng.** Không có `index.md`, mục lục không có trang quy tắc cho một module mà PBI cần, hoặc trang đó không tồn tại: dừng, nêu đúng module hay trang thiếu. Không lấp chỗ thiếu bằng mã nguồn, quan sát hay hiểu biết sẵn có của bạn về app.
 3. **Mức tin cậy của từng mục:**
    - Mục gắn **[Tài liệu]**: được làm kỳ vọng. Ghi mã quy tắc của mục đó làm nguồn.
